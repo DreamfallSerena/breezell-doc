@@ -5,6 +5,31 @@ next: false
 
 # Registro de cambios
 
+## 1.4.697 · Hot Update · 2026-11-29
+
+Una actualización en caliente para 1.4.6, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Lo más destacado
+
+- **La app del teléfono conecta en casa y fuera:** Box ▸ Teléfono tiene una Dirección externa, y el código de conexión la lleva junto con las direcciones de esta red; los túneles https conectan cifrados.
+- **Revertir, el cambio de contexto y la memoria recordada en el teléfono:** "Revertir hasta aquí", el menú de modelos (con el contexto 200K / 1M) y la memoria recordada para cada mensaje, como en el equipo.
+- **Apagar los teléfonos lo detiene todo:** Al desactivar "Permitir que se conecten teléfonos", lo que los teléfonos iniciaron en este equipo se detiene al momento y se libera lo que ocupaban.
+
+### App para el teléfono (pruebas internas)
+
+- **Dirección externa y túneles:** Pon la dirección que da tu túnel como Dirección externa en Box ▸ Teléfono: el código de conexión la lleva junto con las direcciones locales del equipo, y el teléfono usa la red local en casa y la dirección externa fuera, cambiando solo al volver a conectar, sin escanear de nuevo. Una dirección de túnel https (Cloudflare Tunnel, ngrok, cpolar) conecta cifrada y explica por qué cuando no puede; por un túnel, la tarjeta de conexión dice "A través de un túnel" y la frase de contraseña de la copia de ajustes solo se envía en la red local. En Equipos, en la barra lateral, también se puede escribir la dirección a mano.
+- **Revertir hasta aquí:** Cada mensaje que enviaste tiene el botón de revertir del equipo: tras confirmar, la conversación y los archivos vuelven a ese mensaje; no está disponible mientras el Agent trabaja. Al tocar dos veces un mensaje para editarlo, el editor ya no se cierra al instante.
+- **Menú de modelos:** El menú de modelos del teléfono es el del chat del equipo: el contexto (por ejemplo 200K / 1M), el razonamiento, el esfuerzo y Fast vienen del equipo, y al cambiar, el anillo de contexto junto al cuadro de mensajes muestra el tamaño que cuenta el equipo.
+- **Memoria recordada:** Bajo cada mensaje, la memoria recordada para él, como en el equipo; ábrela para ver las etiquetas y los detalles de cada recuerdo.
+- **Leer y escribir:** Guías de sangría en el árbol de archivos y en el código; un cuadro de mensajes más compacto y sin barra de desplazamiento, y las palabras de los botones ya no se seleccionan por error.
+- **Nombres y versiones de los teléfonos:** Los teléfonos conectados muestran su modelo (por ejemplo Pixel 8), y la página de actualizaciones lista cada teléfono conectado y la versión a la que puede actualizarse.
+
+### Equipo
+
+- **Apagar los teléfonos:** Al desactivar "Permitir que se conecten teléfonos" en Box ▸ Teléfono, lo que los teléfonos iniciaron en este equipo se detiene al momento: las ventanas abiertas para ellos (aunque haya trabajo en curso), sus terminales, y las páginas del navegador que manejaban vuelven a la normalidad; sus cachés se vacían.
+- **Túneles y seguridad:** Con el puerto expuesto a internet por un túnel, las conexiones sin iniciar sesión ya no ocupan el lugar de un teléfono y deben iniciarla en un tiempo límite, los tokens de inicio de sesión incorrectos ya no hacen que el equipo consulte al servidor sin parar, y un teléfono que entra por un túnel muestra su dirección real.
+- **Menú de modelos:** El menú de modelos del chat del equipo y el teléfono comparten unas mismas reglas; Claude Opus 5.5 ya no muestra la indicación de 272K de GPT-5.5, y un modelo cuyo razonamiento no se puede desactivar lo indica.
+
 ## 1.4.696 · Hot Update · 2026-11-29
 
 Una actualización en caliente para 1.4.6, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

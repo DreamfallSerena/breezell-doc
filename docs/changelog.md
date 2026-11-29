@@ -5,6 +5,31 @@ next: false
 
 # Changelog
 
+## 1.4.697 · Hot Update · 2026-11-29
+
+This is a hot update for 1.4.6, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Highlights
+
+- **The phone app connects at home and away:** Box ▸ Phone has an External address, and the connect code carries it with this network's addresses; https tunnels connect encrypted.
+- **Revert, the context switch and recalled memories on the phone:** The desktop's "Revert to this point", its model menu (with the 200K / 1M context) and each message's recalled memories.
+- **Turning phones off stops everything:** Turning off "Allow phones to connect" stops at once what phones started on this computer and frees what it held.
+
+### Phone app (internal testing)
+
+- **External address and tunnels:** Enter the address your tunnel gives as the External address in Box ▸ Phone: the connect code then carries it with this computer's local addresses, and the phone uses the local network at home and the external address away, switching on its own when it reconnects, with no new scan. An https tunnel address (Cloudflare Tunnel, ngrok, cpolar) connects encrypted and says why when it cannot; through a tunnel the connection card says "Through a tunnel" and a settings backup's passphrase is sent on the local network only. The sidebar's Computers also takes a computer's address typed by hand.
+- **Revert to this point:** Each message you sent has the desktop's revert button: after a confirm, the conversation and the files go back to that message; it is off while the Agent works. Double-tapping a message to edit it no longer closes the editor at once.
+- **Model menu:** The phone's model menu is the desktop's chat model menu: the context (for example 200K / 1M), reasoning, effort and Fast all come from the computer, and after a switch the context ring by the message box shows the size the computer counts.
+- **Recalled memories:** Under each message, the memories recalled for it, as on the desktop; open it to see each memory's tags and details.
+- **Reading and typing:** Indent guides in the file tree and in code; a more compact message box with no scroll bar, and a button's words are not picked by mistake.
+- **Phone names and versions:** Connected phones show their model (for example Pixel 8), and the Updates page lists each connected phone and the version it can update to.
+
+### Desktop
+
+- **Turning phones off:** Turning off "Allow phones to connect" in Box ▸ Phone stops at once what phones started on this computer: the windows opened for them (even with work running), their terminals, and the browser pages they drove go back to normal; the caches they used are cleared.
+- **Tunnels and security:** With the port exposed to the internet through a tunnel, connections that have not signed in no longer take a phone's place and must sign in within a time limit, bad sign-in tokens no longer keep the computer asking the server, and a phone coming through a tunnel shows its real address.
+- **Model menu:** The desktop's chat model menu and the phone share one set of rules; Claude Opus 5.5 no longer shows GPT-5.5's 272K hint, and a model whose reasoning cannot be turned off says so.
+
 ## 1.4.696 · Hot Update · 2026-11-29
 
 This is a hot update for 1.4.6, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

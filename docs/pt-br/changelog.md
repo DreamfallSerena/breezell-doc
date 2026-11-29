@@ -5,6 +5,31 @@ next: false
 
 # Registro de alterações
 
+## 1.4.697 · Hot Update · 2026-11-29
+
+Uma atualização rápida para a 1.4.6, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Destaques
+
+- **O app do celular conecta em casa e fora:** Box ▸ Celular tem um Endereço externo, e o código de conexão o leva junto com os endereços desta rede; túneis https conectam com criptografia.
+- **Reverter, a troca de contexto e as memórias lembradas no celular:** "Reverter até aqui", o menu de modelos (com o contexto 200K / 1M) e as memórias lembradas para cada mensagem, como no computador.
+- **Desligar os celulares para tudo:** Ao desativar "Permitir que celulares se conectem", o que os celulares iniciaram neste computador para na hora e o que ocupavam é liberado.
+
+### App para celular (testes internos)
+
+- **Endereço externo e túneis:** Coloque o endereço que o seu túnel dá como Endereço externo em Box ▸ Celular: o código de conexão passa a levá-lo junto com os endereços locais do computador, e o celular usa a rede local em casa e o endereço externo fora, trocando sozinho ao reconectar, sem escanear de novo. Um endereço de túnel https (Cloudflare Tunnel, ngrok, cpolar) conecta com criptografia e explica o motivo quando não consegue; por um túnel, o cartão de conexão diz "Por um túnel" e a frase-senha do backup das configurações só é enviada na rede local. Em Computadores, na barra lateral, também dá para digitar o endereço.
+- **Reverter até aqui:** Cada mensagem que você enviou tem o botão de reverter do computador: depois de confirmar, a conversa e os arquivos voltam àquela mensagem; fica indisponível enquanto o Agent trabalha. Tocar duas vezes numa mensagem para editá-la não fecha mais o editor na hora.
+- **Menu de modelos:** O menu de modelos do celular é o do chat do computador: o contexto (por exemplo 200K / 1M), o raciocínio, o esforço e o Fast vêm do computador, e depois de trocar, o anel de contexto ao lado da caixa de mensagem mostra o tamanho que o computador conta.
+- **Memórias lembradas:** Sob cada mensagem, as memórias lembradas para ela, como no computador; abra para ver as etiquetas e os detalhes de cada memória.
+- **Ler e digitar:** Guias de recuo na árvore de arquivos e no código; uma caixa de mensagem mais compacta e sem barra de rolagem, e as palavras dos botões não são mais selecionadas por engano.
+- **Nomes e versões dos celulares:** Os celulares conectados mostram o modelo (por exemplo Pixel 8), e a página de atualizações lista cada celular conectado e a versão para a qual ele pode atualizar.
+
+### Computador
+
+- **Desligar os celulares:** Ao desativar "Permitir que celulares se conectem" em Box ▸ Celular, o que os celulares iniciaram neste computador para na hora: as janelas abertas para eles (mesmo com trabalho em andamento), os terminais deles, e as páginas do navegador que controlavam voltam ao normal; os caches deles são limpos.
+- **Túneis e segurança:** Com a porta exposta à internet por um túnel, conexões sem login não ocupam mais o lugar de um celular e precisam entrar dentro de um prazo, tokens de login errados não fazem mais o computador consultar o servidor sem parar, e um celular que chega por um túnel aparece com o endereço real.
+- **Menu de modelos:** O menu de modelos do chat do computador e o celular compartilham as mesmas regras; o Claude Opus 5.5 não mostra mais a dica de 272K do GPT-5.5, e um modelo cujo raciocínio não pode ser desligado avisa isso.
+
 ## 1.4.696 · Hot Update · 2026-11-29
 
 Uma atualização rápida para a 1.4.6, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
