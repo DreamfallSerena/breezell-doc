@@ -5,6 +5,23 @@ next: false
 
 # Changelog
 
+## 1.4.696 · Hot Update · 2026-11-29
+
+This is a hot update for 1.4.6, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Highlights
+
+- **Files of an SSH project on the phone:** A project opened over SSH or in a dev container has the Files tab in the Breezell phone app (in internal testing) too: browse, search, edit and save.
+- **No white spin buttons on number fields:** Number fields no longer show a white block beside them in a dark theme.
+
+### Phone app (internal testing)
+
+- **Projects over SSH and in dev containers:** Such a project now has the Files tab on the phone: its files are read and written through the computer's window that has it open, and when none has it, that window opens in the background while the phone says "Opening this project's window on the computer". Files can be browsed, searched, opened, edited and saved, and a save is written to the remote. Git and the terminal are not on the phone for these projects yet.
+
+### Fixes
+
+- **Number fields:** Number fields such as Box ▸ Phone's "Port" no longer show white spin buttons in a dark theme; the value is still typed, or changed with the arrow keys.
+
 ## 1.4.695 · Hot Update · 2026-11-29
 
 This is a hot update for 1.4.6, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

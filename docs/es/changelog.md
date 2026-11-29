@@ -5,6 +5,23 @@ next: false
 
 # Registro de cambios
 
+## 1.4.696 · Hot Update · 2026-11-29
+
+Una actualización en caliente para 1.4.6, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Lo más destacado
+
+- **Los archivos de un proyecto por SSH, en el teléfono:** Un proyecto abierto por SSH o en un contenedor de desarrollo también tiene la pestaña Files en la app de Breezell para el teléfono (en pruebas internas): explorar, buscar, editar y guardar.
+- **Sin botones blancos en los campos numéricos:** En un tema oscuro, los campos numéricos ya no muestran un bloque blanco al lado.
+
+### App para el teléfono (pruebas internas)
+
+- **Proyectos por SSH y en contenedores de desarrollo:** Un proyecto así ahora tiene la pestaña Files en el teléfono: sus archivos se leen y escriben a través de la ventana del equipo que lo tiene abierto y, si ninguna lo tiene, esa ventana se abre en segundo plano mientras el teléfono dice "Opening this project's window on the computer". Los archivos se pueden explorar, buscar, abrir, editar y guardar, y lo guardado se escribe en el remoto. Git y la terminal todavía no están en el teléfono para estos proyectos.
+
+### Correcciones
+
+- **Campos numéricos:** Los campos numéricos como "Puerto" en Box ▸ Teléfono ya no muestran botones blancos de subir y bajar en un tema oscuro; el valor se sigue escribiendo o cambiando con las teclas de flecha.
+
 ## 1.4.695 · Hot Update · 2026-11-29
 
 Una actualización en caliente para 1.4.6, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

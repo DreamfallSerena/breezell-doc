@@ -5,6 +5,23 @@ next: false
 
 # Registro de alterações
 
+## 1.4.696 · Hot Update · 2026-11-29
+
+Uma atualização rápida para a 1.4.6, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Destaques
+
+- **Os arquivos de um projeto via SSH no celular:** Um projeto aberto via SSH ou num contêiner de desenvolvimento também tem a aba Files no app do Breezell para celular (em testes internos): navegar, buscar, editar e salvar.
+- **Sem botões brancos nos campos numéricos:** No tema escuro, os campos numéricos não mostram mais um bloco branco ao lado.
+
+### App para celular (testes internos)
+
+- **Projetos via SSH e em contêineres de desenvolvimento:** Um projeto assim agora tem a aba Files no celular: os arquivos são lidos e gravados pela janela do computador que o tem aberto e, se nenhuma o tiver, essa janela abre em segundo plano enquanto o celular diz "Opening this project's window on the computer". Os arquivos podem ser navegados, buscados, abertos, editados e salvos, e o que é salvo vai para o remoto. Git e o terminal ainda não estão no celular para esses projetos.
+
+### Correções
+
+- **Campos numéricos:** Campos numéricos como "Porta" em Box ▸ Celular não mostram mais botões brancos de subir e descer no tema escuro; o valor continua sendo digitado ou mudado com as teclas de seta.
+
 ## 1.4.695 · Hot Update · 2026-11-29
 
 Uma atualização rápida para a 1.4.6, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
