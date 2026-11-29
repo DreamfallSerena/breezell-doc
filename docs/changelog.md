@@ -5,6 +5,39 @@ next: false
 
 # Changelog
 
+## 1.4.695 · Hot Update · 2026-11-29
+
+This is a hot update for 1.4.6, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Highlights
+
+- **The Breezell phone app is in internal testing:** The Breezell phone app for Android is being tested. Once a phone is connected to this computer, you can talk to the Agent on the computer from it, see what it changed, and keep or undo the changes.
+- **Plugin agents' models in every picker:** The models of Claude Code and Antigravity CLI are listed in every model picker that can use them; with a conversation on one of them, Git commit messages, follow-up suggestions and Cross-Check no longer fail.
+- **A reply that thinks its output limit away is tried again:** When a reply uses up its output limit while still thinking, it is tried again at the lowest thinking strength, instead of being cut twice and stopping.
+
+### Phone app (internal testing)
+
+- **Connecting:** Turn on "Allow phones to connect" in Box ▸ Phone and scan the code on that page with the Breezell phone app: a phone on the same Wi-Fi connects to this computer.
+- **Conversations:** The phone shows this computer's projects and conversations. You can send messages with pictures, @-mention files and folders, and pick the conversation's model, mode and thinking strength. While the Agent works, the phone shows each step, its subagents and the commands it runs, and tells you when it is done.
+- **Reviewing changes:** Code Review shows what the Agent changed a step at a time, line by line, to keep or undo; it is the same record as the computer's Code Review.
+- **Files, Git and the terminal:** Browse and edit the project's files, with code in the computer's editor colours; see the project's Git branches and changes, and commit with a message written by AI; run commands in the computer's terminal; and see the pages open in the computer's built-in browser. Spreadsheets and Word documents open right on the phone.
+- **Box and keys:** Box's pages are on the phone too, and a setting changed there is saved on the computer. Keys saved on the computer are not sent to the phone unless "Send keys to the phone" is on in Box ▸ Phone.
+- **Projects and notices:** Any folder of the computer (WSL included) opens as a project, project groups are the same as on the computer, and Breezell's notices show on the phone.
+- **Languages and updates:** The phone app comes in English, 繁體中文, 简体中文, 日本語 and 한국어. Its new versions are paired with the computer's Breezell: once the computer is updated, the phone gets the matching version in the app.
+
+### Plugin agents
+
+- **In every model picker:** The models of Claude Code and Antigravity CLI (through the Agent Bridge plugin) are listed wherever they can do the work, Box ▸ Feature Options' "Teams · Design" and "Teams · Bugfix" included.
+- **Conversations on a plugin agent:** With a conversation on a plugin agent's model, Git commit messages, follow-up suggestions, Cross-Check, prompt optimizing and selection assist are done on that model; before, they failed.
+- **The model stays after a restart:** A conversation on a plugin agent's model is still on it when Breezell starts again, instead of being moved to the chat model before the plugin is up.
+
+### Conversations and the Agents page
+
+- **Thinking that uses up the output limit:** When a reply uses up its output limit while still thinking, the next try thinks at the model's lowest strength; before, it was sent again the same way, cut again, and stopped after two tries.
+- **Long Claude conversations:** Claude 4.5 and later models keep their whole output limit in long conversations, so a long think is not used up early as the conversation grows.
+- **Another project's conversation:** On the Agents page, another project's conversation has the same bar under each turn as this window's (Review, Git, Branch from here and more); before, it had only Copy.
+- **Closed subagents:** Subagents closed by their lead show as closed everywhere, also while no window has their project open; opening one shows its record without starting that project's window.
+
 ## 1.4.694 · Hot Update · 2026-11-27
 
 This is a hot update for 1.4.6, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

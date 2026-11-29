@@ -5,6 +5,39 @@ next: false
 
 # Registro de cambios
 
+## 1.4.695 · Hot Update · 2026-11-29
+
+Una actualización en caliente para 1.4.6, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Lo más destacado
+
+- **La app de Breezell para el teléfono, en pruebas internas:** La app de Breezell para Android está en pruebas. Con el teléfono conectado a este equipo, puedes hablar desde él con el Agent del equipo, ver qué cambió y conservar o deshacer los cambios.
+- **Los modelos de los agentes de plugins, en todos los selectores:** Los modelos de Claude Code y Antigravity CLI aparecen en cada selector de modelos que puede usarlos; en una conversación con uno de ellos, los mensajes de commit de Git, las sugerencias de seguimiento y Cross-Check ya no fallan.
+- **Una respuesta que gasta su límite pensando se intenta de nuevo:** Cuando una respuesta agota su límite de salida mientras aún piensa, se intenta otra vez con la menor intensidad de razonamiento, en vez de cortarse dos veces y detenerse.
+
+### App para el teléfono (pruebas internas)
+
+- **Conexión:** Activa "Permitir que se conecten teléfonos" en Box ▸ Teléfono y escanea el código de esa página con la app de Breezell: un teléfono en la misma Wi-Fi se conecta a este equipo.
+- **Conversaciones:** El teléfono muestra los proyectos y las conversaciones de este equipo. Puedes enviar mensajes con imágenes, mencionar archivos y carpetas con @ y elegir el modelo, el modo y la intensidad de razonamiento de la conversación. Mientras el Agent trabaja, el teléfono muestra cada paso, sus subagentes y los comandos que ejecuta, y te avisa al terminar.
+- **Revisar los cambios:** Revisión de código muestra lo que cambió el Agent paso a paso y línea por línea, para conservarlo o deshacerlo; es el mismo registro que la Revisión de código del equipo.
+- **Archivos, Git y terminal:** Explora y edita los archivos del proyecto, con el código en los colores del editor del equipo; mira las ramas y los cambios de Git del proyecto y haz commit con un mensaje escrito por la IA; ejecuta comandos en la terminal del equipo; y ve las páginas abiertas en el navegador integrado del equipo. Las hojas de cálculo y los documentos de Word se abren en el propio teléfono.
+- **Box y claves:** Las páginas de Box también están en el teléfono, y un ajuste cambiado allí se guarda en el equipo. Las claves guardadas en el equipo no se envían al teléfono salvo que "Enviar claves al teléfono" esté activado en Box ▸ Teléfono.
+- **Proyectos y avisos:** Cualquier carpeta del equipo (WSL incluido) se abre como proyecto, los grupos de proyectos son los mismos que en el equipo y los avisos de Breezell se ven en el teléfono.
+- **Idiomas y actualizaciones:** La app está en English, 繁體中文, 简体中文, 日本語 y 한국어. Sus versiones nuevas van emparejadas con el Breezell del equipo: al actualizar el equipo, el teléfono recibe la versión correspondiente en la app.
+
+### Agentes de plugins
+
+- **En todos los selectores de modelos:** Los modelos de Claude Code y Antigravity CLI (a través del plugin Agent Bridge) aparecen donde pueden hacer el trabajo, incluidos "Teams · Diseño" y "Teams · Bugfix" en Box ▸ Opciones de funciones.
+- **Conversaciones con un agente de plugin:** En una conversación con el modelo de un agente de plugin, los mensajes de commit de Git, las sugerencias de seguimiento, Cross-Check, optimizar el prompt y el asistente de selección se hacen con ese modelo; antes fallaban.
+- **El modelo se mantiene al reiniciar:** Una conversación con el modelo de un agente de plugin sigue en él cuando Breezell se inicia de nuevo, en vez de pasar al modelo del chat antes de que el plugin arranque.
+
+### Conversaciones y página Agents
+
+- **Razonamiento que agota el límite de salida:** Cuando una respuesta agota su límite de salida mientras aún piensa, el siguiente intento razona con la menor intensidad del modelo; antes se enviaba igual, se volvía a cortar y se detenía tras dos intentos.
+- **Conversaciones largas con Claude:** Los modelos Claude 4.5 y posteriores conservan todo su límite de salida en conversaciones largas, así que un razonamiento largo no se agota antes de tiempo cuando la conversación crece.
+- **La conversación de otro proyecto:** En la página Agents, la conversación de otro proyecto tiene bajo cada turno la misma barra que esta ventana (Revisar, Git, Ramificar desde aquí y más); antes solo tenía Copiar.
+- **Subagentes cerrados:** Los subagentes que cerró su líder se muestran cerrados en todas partes, también cuando ninguna ventana tiene abierto su proyecto; al abrir uno se ve su registro sin iniciar la ventana de ese proyecto.
+
 ## 1.4.694 · Hot Update · 2026-11-27
 
 Una actualización en caliente para 1.4.6, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
