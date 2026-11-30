@@ -5,6 +5,39 @@ next: false
 
 # Changelog
 
+## 1.4.698 · Hot Update · 2026-11-29
+
+This is a hot update for 1.4.6, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Highlights
+
+- **Memory boost (experimental):** Turn on Memory boost in Box ▸ Experimental and every conversation's model knows when and how to look things up in memory, for Breezell's models and plugin agents alike.
+- **A sharper memory lookup:** When the model looks up memory itself, it takes in what the conversation is doing and the files involved, and it can look up by file.
+- **Error cards and Try again on the phone:** A failed turn shows the desktop's error card and "Try again" on the phone, and the computer's own retries show their progress there too.
+
+### Memory
+
+- **Memory boost (experimental):** Box ▸ Experimental has a new Memory boost, off by default. When it is on, every conversation's model is told when to look things up in memory: when a task starts, when you refer to earlier work, on a new error, and before changing a file whose history it does not know; a memory that may predate a later change is checked against the code as it is now. It works for Breezell's models and for plugin agents (Claude Code, Antigravity CLI); with it on, the model may look things up more often.
+- **A sharper lookup:** When the model looks up memory itself, it takes in what the conversation is doing and the files involved, and it can look up by file: the memories about that file and its edits. Searching for a file name finds that file before its tests; words such as "yesterday" or "last week" bring up the memories from then first; the first results come with a one-line summary.
+- **Outdated memories:** A memory whose code a later change took out is listed last, with a note, and no longer added to conversations by itself; opening it reads the file again and drops the note if the code is still there.
+- **Memories used:** A memory the model looked up and then quoted in its reply counts as used; looking the same thing up again and again gets the model told to try another way.
+
+### Plugin agents
+
+- **What the context holds:** In Claude Code and Antigravity CLI conversations, the context panel by the message box lists the system prompt, tools, rules, memories, skills, MCP and subagents on their own instead of counting all of it as the conversation; update the Agent Bridge plugin to 1.2.3 for this.
+- **Memory boost:** With Memory boost on, plugin agents can look up Breezell's memory from the start, and what they look up and quote counts as used.
+
+### Agents page
+
+- **Quotes go to the right conversation:** On the Agents page, text you select in another conversation you opened to read is quoted into that conversation, no longer into the page's own chat under it.
+
+### Phone app (internal testing)
+
+- **Error card and Try again:** A turn that fails shows the desktop's error card on the phone: the title, the explanation, the error's details to open and copy, and "Try again", which runs that turn again on the computer; it is off while the Agent works, and says why. When Google asks for one more confirmation after sign-in, the card opens that page.
+- **Retry progress:** While the computer tries again by itself, the phone's waiting line shows the desktop's line, for example "Model response timed out. Retrying… (1/3)", counting down to the next try.
+- **Connection notice:** The ongoing notice follows the real connection: it says "Reconnecting to …" while reconnecting and goes away once you disconnect or reconnecting stops; its icon now shows in the status bar, not only in the notification shade.
+- **Phone app 1.0.2:** All of this needs the phone app 1.0.2, which the phone offers as an update; the error card and Try again also need this computer on 1.4.698.
+
 ## 1.4.697 · Hot Update · 2026-11-29
 
 This is a hot update for 1.4.6, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

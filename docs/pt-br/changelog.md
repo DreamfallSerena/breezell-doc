@@ -5,6 +5,39 @@ next: false
 
 # Registro de alterações
 
+## 1.4.698 · Hot Update · 2026-11-29
+
+Uma atualização rápida para a 1.4.6, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Destaques
+
+- **Memória reforçada (experimental):** Ative Memória reforçada em Box ▸ Experimental e o modelo de cada conversa passa a saber quando e como consultar a memória, nos modelos do Breezell e nos agentes de plugins.
+- **Busca na memória mais precisa:** Quando o modelo consulta a memória por conta própria, ele leva em conta o que a conversa está fazendo e os arquivos envolvidos, e pode buscar por arquivo.
+- **Cartão de erro e Tentar novamente no celular:** Um turno que falha mostra no celular o cartão de erro do computador com Tentar novamente, e as novas tentativas que o computador faz sozinho mostram o andamento ali também.
+
+### Memória
+
+- **Memória reforçada (experimental):** Box ▸ Experimental ganhou a Memória reforçada, desativada por padrão. Com ela ativada, o modelo de cada conversa é orientado sobre quando consultar a memória: ao começar uma tarefa, quando você menciona um trabalho anterior, diante de um erro novo e antes de mudar um arquivo cuja história ele não conhece; uma memória que pode ser anterior a uma mudança posterior é conferida com o código atual. Vale para os modelos do Breezell e para os agentes de plugins (Claude Code, Antigravity CLI); com ela, o modelo pode consultar a memória com mais frequência.
+- **Busca mais precisa:** Quando o modelo consulta a memória por conta própria, ele leva em conta o que a conversa está fazendo e os arquivos envolvidos, e pode buscar por arquivo: as memórias sobre esse arquivo e as edições dele. Buscar um nome de arquivo encontra o próprio arquivo antes dos testes dele; palavras como "ontem" ou "semana passada" trazem primeiro as memórias daquela época; os primeiros resultados vêm com um resumo de uma linha.
+- **Memórias desatualizadas:** Uma memória cujo código uma mudança posterior removeu aparece por último, com uma nota, e deixa de entrar sozinha nas conversas; ao abri-la, o arquivo é lido de novo e a nota some se o código ainda estiver lá.
+- **Memórias usadas:** Uma memória que o modelo consultou e depois citou na resposta conta como usada; se ele busca a mesma coisa várias vezes seguidas, é orientado a tentar outro caminho.
+
+### Agentes de plugins
+
+- **O que o contexto contém:** Nas conversas do Claude Code e do Antigravity CLI, o painel de contexto ao lado da caixa de mensagem mostra separadamente o prompt do sistema, as ferramentas, as regras, as memórias, as habilidades, o MCP e os subagentes, em vez de contar tudo como conversa; atualize o plugin Agent Bridge para a 1.2.3 para isso.
+- **Memória reforçada:** Com a Memória reforçada ativada, os agentes de plugins podem consultar a memória do Breezell desde o início, e o que eles consultam e citam conta como usado.
+
+### Página Agents
+
+- **Citações na conversa certa:** Na página Agents, o texto que você seleciona em outra conversa aberta para leitura é citado nessa conversa, e não mais na conversa da própria página que fica por baixo.
+
+### App para celular (testes internos)
+
+- **Cartão de erro e Tentar novamente:** Um turno que falha mostra no celular o cartão de erro do computador: o título, a explicação, os detalhes do erro para abrir e copiar, e Tentar novamente, que executa esse turno de novo no computador; fica indisponível enquanto o Agent trabalha e explica por quê. Quando o Google pede mais uma confirmação depois do login, o cartão abre essa página.
+- **Andamento das novas tentativas:** Enquanto o computador tenta de novo por conta própria, a linha de espera do celular mostra a mesma linha do computador, por exemplo "O tempo de resposta do modelo esgotou. Tentando novamente… (1/3)", com a contagem até a próxima tentativa.
+- **Aviso de conexão:** O aviso fixo acompanha a conexão real: diz que está reconectando enquanto reconecta e some quando você desconecta ou as tentativas param; o ícone agora aparece na barra de status, não só na aba de notificações.
+- **App 1.0.2:** Tudo isso precisa do app 1.0.2, que o celular oferece como atualização; o cartão de erro e Tentar novamente também precisam deste computador na 1.4.698.
+
 ## 1.4.697 · Hot Update · 2026-11-29
 
 Uma atualização rápida para a 1.4.6, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.

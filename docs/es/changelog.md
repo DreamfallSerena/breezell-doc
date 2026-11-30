@@ -5,6 +5,39 @@ next: false
 
 # Registro de cambios
 
+## 1.4.698 · Hot Update · 2026-11-29
+
+Una actualización en caliente para 1.4.6, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Lo más destacado
+
+- **Memoria reforzada (experimental):** Activa Memoria reforzada en Box ▸ Experimental y el modelo de cada conversación sabrá cuándo y cómo consultar la memoria, tanto los modelos de Breezell como los agentes de plugins.
+- **Búsqueda en la memoria más precisa:** Cuando el modelo consulta la memoria por su cuenta, tiene en cuenta lo que hace la conversación y los archivos implicados, y puede buscar por archivo.
+- **Tarjeta de error y Reintentar en el teléfono:** Un turno fallido muestra en el teléfono la tarjeta de error del equipo con Reintentar, y los reintentos que hace el equipo por su cuenta muestran allí su avance.
+
+### Memoria
+
+- **Memoria reforzada (experimental):** Box ▸ Experimental tiene una nueva Memoria reforzada, desactivada por defecto. Activada, al modelo de cada conversación se le indica cuándo consultar la memoria: al empezar una tarea, cuando mencionas trabajo anterior, ante un error nuevo y antes de cambiar un archivo cuya historia no conoce; un recuerdo que puede ser anterior a un cambio posterior se compara con el código actual. Sirve para los modelos de Breezell y para los agentes de plugins (Claude Code, Antigravity CLI); con ella el modelo puede consultar la memoria más a menudo.
+- **Búsqueda más precisa:** Cuando el modelo consulta la memoria por su cuenta, tiene en cuenta lo que hace la conversación y los archivos implicados, y puede buscar por archivo: los recuerdos sobre ese archivo y sus ediciones. Buscar un nombre de archivo encuentra el archivo antes que sus pruebas; palabras como "ayer" o "la semana pasada" traen primero los recuerdos de entonces; los primeros resultados llevan un resumen de una línea.
+- **Recuerdos desactualizados:** Un recuerdo cuyo código quitó un cambio posterior aparece al final, con una nota, y ya no se añade solo a las conversaciones; al abrirlo se vuelve a leer el archivo y la nota desaparece si el código sigue ahí.
+- **Recuerdos usados:** Un recuerdo que el modelo consultó y luego citó en su respuesta cuenta como usado; si busca lo mismo una y otra vez, se le indica que pruebe otro camino.
+
+### Agentes de plugins
+
+- **Qué contiene el contexto:** En las conversaciones de Claude Code y Antigravity CLI, el panel de contexto junto al cuadro de mensaje muestra por separado el prompt del sistema, las herramientas, las reglas, los recuerdos, las habilidades, MCP y los subagentes, en lugar de contarlo todo como conversación; actualiza el plugin Agent Bridge a 1.2.3 para esto.
+- **Memoria reforzada:** Con Memoria reforzada activada, los agentes de plugins pueden consultar la memoria de Breezell desde el inicio, y lo que consultan y citan cuenta como usado.
+
+### Página Agents
+
+- **Las citas van a la conversación correcta:** En la página Agents, el texto que seleccionas en otra conversación abierta para leer se cita en esa conversación, ya no en la conversación propia de la página que queda debajo.
+
+### App para el teléfono (pruebas internas)
+
+- **Tarjeta de error y Reintentar:** Un turno que falla muestra en el teléfono la tarjeta de error del equipo: el título, la explicación, los detalles del error para abrir y copiar, y Reintentar, que vuelve a ejecutar ese turno en el equipo; está desactivado mientras el Agent trabaja y explica por qué. Cuando Google pide una confirmación más tras iniciar sesión, la tarjeta abre esa página.
+- **Avance de los reintentos:** Mientras el equipo vuelve a intentarlo por su cuenta, la línea de espera del teléfono muestra la misma línea que el equipo, por ejemplo "Se agotó el tiempo de respuesta del modelo. Reintentando… (1/3)", con la cuenta atrás hasta el siguiente intento.
+- **Aviso de conexión:** El aviso permanente sigue a la conexión real: dice que se está reconectando mientras lo hace y desaparece al desconectar o cuando deja de intentarlo; su icono ahora aparece en la barra de estado, no solo en el panel de notificaciones.
+- **App 1.0.2:** Todo esto necesita la app 1.0.2, que el teléfono ofrece como actualización; la tarjeta de error y Reintentar también necesitan este equipo en 1.4.698.
+
 ## 1.4.697 · Hot Update · 2026-11-29
 
 Una actualización en caliente para 1.4.6, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
