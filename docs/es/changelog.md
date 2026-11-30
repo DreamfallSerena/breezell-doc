@@ -5,6 +5,63 @@ next: false
 
 # Registro de cambios
 
+## 1.4.699 · Hot Update · 2026-11-30
+
+Una actualización en caliente para 1.4.6, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Lo más destacado
+
+- **Proyectos abiertos en segundo plano:** La página Agents y el teléfono muestran los proyectos abiertos en segundo plano para ejecutar agentes, qué hacen y cuánta memoria usa cada uno, y permiten cerrar los que ya no necesitas.
+- **Modos de plugins por conversación:** Un modo que añade un plugin se recuerda por conversación, y el modelo, los subagentes y los compañeros de esa conversación trabajan en él.
+- **Una página Agents y un cambio de conversación más rápidos:** Abrir la conversación larga de otro proyecto y moverse entre conversaciones es más rápido.
+
+### Modelos
+
+- **xhigh para Gemini 4 Hydrogen y Neon:** Con una clave de Google, Gemini 4 Hydrogen y Neon pueden razonar en xhigh; Argon y Carbon siguen llegando hasta high.
+- **Modelos nuevos:** Solar 4, MiMo-V2.6-Flash-MOPD, Inkling 2 Mini, DaisyRose 27B y Pixtral Large 2502 en OpenRouter, y Xing4.1-Preview de TeleAI, usan ahora sus propios límites de salida, ajustes de razonamiento e iconos.
+- **Inicio de sesión:** Iniciar sesión con cuentas de Copilot, Kimi Code, Grok, Antigravity y DeepSeek Harness usa sus versiones de cliente más recientes.
+
+### Plugins
+
+- **Modos de plugins por conversación:** Un modo que añade un plugin se recuerda ahora por conversación: elegirlo en una ya no cambia las demás ni otras ventanas; el modelo, los subagentes y los compañeros de esa conversación trabajan en él, y la página Agents muestra el mismo modo. Si el plugin se desactiva o el modo desaparece, el selector indica qué modo integrado se usa en su lugar.
+- **Mensajes en cola:** Los mensajes puestos en cola mientras responde Claude Code o Antigravity CLI se envían en cuanto termina.
+
+### Página Agents
+
+- **Proyectos abiertos en segundo plano:** La barra lateral tiene una nueva lista Abiertos en segundo plano: los proyectos abiertos en segundo plano para ejecutar agentes (desde la página Agents o un teléfono), cada uno trabajando, esperándote o inactivo, con la memoria que usa; con clic derecho se abre en el IDE o se cierra, y se pregunta antes si sus agentes están trabajando. Cada uno es un editor completo, así que cerrar los que no necesitas libera memoria.
+- **Razonamiento de los subagentes:** La tarjeta de modelo de un subagente abre el panel de modelos completo, donde se puede elegir su nivel de razonamiento.
+- **Carga:** Una conversación que se está cargando ocupa el mismo ancho que al leerla.
+
+### Rendimiento
+
+- **La conversación larga de otro proyecto:** Abrir en la página Agents la conversación larga de otro proyecto ya no la redibuja una y otra vez a medida que llegan sus partes, así que se abre con mucha más fluidez.
+- **Mucho menos tráfico entre ventanas:** Al leer la conversación de otro proyecto, de la ventana de ese proyecto solo llega lo que cambió desde la lectura; una conversación inactiva casi no necesita nada.
+- **Ir y volver:** Las conversaciones que dejaste hace poco siguen listas, así que al volver no se recargan y aparecen antes.
+- **Volver a abrir una conversación:** La conversación de otro proyecto que acabas de leer en la página Agents se guarda un rato, y al abrirla de nuevo aparece al instante.
+
+### Conversaciones
+
+- **Tipografía y código en línea:** El texto de las conversaciones, los iconos de archivo y el código en línea tienen un aspecto renovado; el código en línea que no es un nombre de archivo usa el color de código del tema.
+
+### Memoria
+
+- **Una forma de trabajar que enseñaste:** Una forma de trabajar que enseñas en una conversación se convierte en un recuerdo propio: dicha una vez, se guarda con menos confianza; dicha de nuevo en otra conversación, se guarda para siempre.
+- **Turnos con comprobaciones fallidas:** Si las comprobaciones de un turno (las pruebas, por ejemplo) fallaron, su resultado ya no se guarda como lección; sus otros recuerdos se guardan como siempre.
+- **Nada se pierde en bloque:** Al ordenar los recuerdos, uno con un problema se omite solo y los demás recuerdos del turno se guardan.
+
+### Box
+
+- **Almacenamiento:** La tarjeta de espacios de trabajo de Almacenamiento ya no muestra dos paginadores.
+
+### App para el teléfono (pruebas internas)
+
+- **Proyectos abiertos en segundo plano:** La barra lateral tiene una nueva lista Open in Background con el estado y la memoria de cada proyecto, como en la página Agents; toca uno para abrirlo en el teléfono o cerrarlo en el equipo; se pregunta antes si sus agentes están trabajando y se explica por qué si el equipo lo mantiene abierto.
+- **Modos de plugins:** El selector de modo de la conversación muestra los modos que añadieron los plugins en el equipo; el elegido va con el siguiente mensaje y cada conversación recuerda el suyo.
+- **Git a través del equipo:** La página Git ahora maneja el panel Git del equipo: el mensaje de commit es el del equipo en ambos sentidos, con Commit, Amend, Commit and Push, mensaje de commit por IA, casillas de fragmentos, push y guardar cambios aparte; una casilla se marca con un toque y los archivos no cambian de sitio.
+- **Tamaño de la interfaz:** This phone ▸ Display tiene un control Interface size de 40% a 130%, 80% por defecto.
+- **Volver a la conversación principal:** Al volver de la página de un subagente a su conversación principal se ve al instante la parte más reciente, sin mostrar primero mensajes antiguos y luego saltar.
+- **App 1.0.3:** Todo esto necesita la app 1.0.3, que el teléfono ofrece como actualización; los proyectos en segundo plano, los modos de plugins y la página Git también necesitan este equipo en 1.4.699.
+
 ## 1.4.698 · Hot Update · 2026-11-29
 
 Una actualización en caliente para 1.4.6, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

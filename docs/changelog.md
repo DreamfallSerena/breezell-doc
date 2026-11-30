@@ -5,6 +5,63 @@ next: false
 
 # Changelog
 
+## 1.4.699 · Hot Update · 2026-11-30
+
+This is a hot update for 1.4.6, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Highlights
+
+- **Projects open in the background:** The Agents page and the phone show the projects opened in the background to run agents, what they are doing and how much memory each takes, and close the ones you no longer need.
+- **Plugin modes per conversation:** A mode a plugin adds is kept per conversation, and that conversation's model, subagents and teammates all work in it.
+- **A faster Agents page and switching:** Opening another project's long conversation and switching back and forth between conversations are faster.
+
+### Models
+
+- **xhigh for Gemini 4 Hydrogen and Neon:** With a Google key, Gemini 4 Hydrogen and Neon can think at xhigh; Argon and Carbon still stop at high.
+- **New models:** Solar 4, MiMo-V2.6-Flash-MOPD, Inkling 2 Mini, DaisyRose 27B and Pixtral Large 2502 on OpenRouter, and TeleAI's Xing4.1-Preview, now get their own output limits, thinking settings and icons.
+- **Sign-in:** Signing in with Copilot, Kimi Code, Grok, Antigravity and DeepSeek Harness accounts uses their latest client versions.
+
+### Plugins
+
+- **Plugin modes per conversation:** A mode a plugin adds is now kept per conversation: picking it in one no longer changes the others or other windows; that conversation's model, subagents and teammates all work in it, and the Agents page shows the same mode. When its plugin is turned off or the mode is gone, the picker says which built-in mode is used instead.
+- **Queued messages:** Messages queued while Claude Code or Antigravity CLI is answering are sent once it finishes.
+
+### Agents page
+
+- **Projects open in the background:** The side bar has a new Open in Background list: the projects opened in the background to run agents (from the Agents page or a phone), each working, waiting for you or idle, with the memory it takes; right-click one to open it in the IDE or close it, asked first while its agents work. Each is a whole editor, so closing the ones you no longer need frees memory.
+- **Subagent effort:** A subagent's model card opens the full model panel, so its thinking effort can be picked there.
+- **Loading:** A conversation that is loading takes the reading width.
+
+### Performance
+
+- **Another project's long conversation:** Opening another project's long conversation on the Agents page no longer redraws it again and again as its parts arrive, so it opens much more smoothly.
+- **Far less sent between windows:** Reading another project's conversation now takes from that project's window only what changed since it was read; a conversation that has been idle needs next to nothing.
+- **Switching back and forth:** The conversations you left most recently stay ready, so going back to one no longer reloads it and it shows sooner.
+- **Opening a conversation again:** Another project's conversation you just read on the Agents page is kept a while, so opening it again shows it at once.
+
+### Conversations
+
+- **Typography and inline code:** Conversation text, file icons and inline code have a refreshed look; inline code that is not a file name takes the theme's code color.
+
+### Memory
+
+- **A way of working you taught:** A way of working you teach in a conversation becomes a memory of its own: said once, it is kept with lower trust; said again in another conversation, it is kept for good.
+- **Turns whose checks failed:** When a turn's checks (tests, for example) failed, its outcome is no longer kept as a lesson; its other memories are kept as usual.
+- **Nothing lost in bulk:** When memories are sorted out, one that has a problem is skipped on its own and the turn's other memories are kept.
+
+### Box
+
+- **Storage:** The Storage page's workspaces card no longer shows two pagers.
+
+### Phone app (internal testing)
+
+- **Projects open in the background:** The side bar has a new Open in Background list with each project's state and memory, as the Agents page shows them; tap one to open it on the phone or close it on the computer, asked first while its agents work, and told why when the computer keeps it open.
+- **Plugin modes:** The conversation's mode picker lists the modes plugins added on the computer; the one picked goes with the next message, and each conversation keeps its own.
+- **Git through the computer:** The Git page now works the computer's Git panel: the commit message is the computer's, both ways, with Commit, Amend, Commit and Push, an AI commit message, hunk checkboxes, push and shelve; a checkbox ticks with one tap and the files keep their places.
+- **Interface size:** This phone ▸ Display has an interface size slider from 40% to 130%, 80% by default.
+- **Back to the lead:** Going back from a subagent's page to its lead shows the newest part at once, instead of older messages first and then a jump.
+- **Phone app 1.0.3:** All of this needs the phone app 1.0.3, which the phone offers as an update; the background projects, plugin modes and the Git page also need this computer on 1.4.699.
+
 ## 1.4.698 · Hot Update · 2026-11-29
 
 This is a hot update for 1.4.6, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

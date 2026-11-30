@@ -5,6 +5,63 @@ next: false
 
 # Registro de alterações
 
+## 1.4.699 · Hot Update · 2026-11-30
+
+Uma atualização rápida para a 1.4.6, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Destaques
+
+- **Projetos abertos em segundo plano:** A página Agents e o celular mostram os projetos abertos em segundo plano para executar agentes, o que estão fazendo e quanta memória cada um usa, e fecham os que você não precisa mais.
+- **Modos de plugins por conversa:** Um modo adicionado por um plugin é lembrado por conversa, e o modelo, os subagentes e os colegas dessa conversa trabalham nele.
+- **Página Agents e troca de conversa mais rápidas:** Abrir a conversa longa de outro projeto e alternar entre conversas ficou mais rápido.
+
+### Modelos
+
+- **xhigh no Gemini 4 Hydrogen e no Neon:** Com uma chave do Google, o Gemini 4 Hydrogen e o Neon podem pensar em xhigh; Argon e Carbon continuam indo até high.
+- **Novos modelos:** Solar 4, MiMo-V2.6-Flash-MOPD, Inkling 2 Mini, DaisyRose 27B e Pixtral Large 2502 no OpenRouter, e o Xing4.1-Preview da TeleAI, agora usam seus próprios limites de saída, ajustes de raciocínio e ícones.
+- **Login:** Entrar com contas do Copilot, Kimi Code, Grok, Antigravity e DeepSeek Harness usa as versões de cliente mais recentes deles.
+
+### Plugins
+
+- **Modos de plugins por conversa:** Um modo adicionado por um plugin agora é lembrado por conversa: escolhê-lo em uma não muda as outras nem outras janelas; o modelo, os subagentes e os colegas dessa conversa trabalham nele, e a página Agents mostra o mesmo modo. Se o plugin for desativado ou o modo deixar de existir, o seletor diz qual modo embutido é usado no lugar.
+- **Mensagens na fila:** Mensagens colocadas na fila enquanto o Claude Code ou o Antigravity CLI responde são enviadas assim que a resposta termina.
+
+### Página Agents
+
+- **Projetos abertos em segundo plano:** A barra lateral tem uma nova lista Abertos em segundo plano: os projetos abertos em segundo plano para executar agentes (pela página Agents ou por um celular), cada um trabalhando, esperando você ou ocioso, com a memória que usa; com o botão direito você o abre no IDE ou o fecha, e há uma pergunta antes se os agentes dele estiverem trabalhando. Cada um é um editor completo, então fechar os que você não precisa libera memória.
+- **Raciocínio dos subagentes:** O cartão de modelo de um subagente abre o painel de modelos completo, onde dá para escolher o nível de raciocínio.
+- **Carregamento:** Uma conversa carregando ocupa a mesma largura da leitura.
+
+### Desempenho
+
+- **A conversa longa de outro projeto:** Abrir na página Agents a conversa longa de outro projeto não a redesenha mais a cada parte que chega, então ela abre com muito mais fluidez.
+- **Muito menos dados entre janelas:** Ao ler a conversa de outro projeto, da janela desse projeto vem só o que mudou desde a leitura; uma conversa parada quase não precisa de nada.
+- **Ir e voltar:** As conversas que você deixou por último continuam prontas, então ao voltar elas não são recarregadas e aparecem mais cedo.
+- **Abrir de novo:** A conversa de outro projeto que você acabou de ler na página Agents fica guardada por um tempo e, aberta de novo, aparece na hora.
+
+### Conversas
+
+- **Tipografia e código em linha:** O texto das conversas, os ícones de arquivo e o código em linha ganharam visual novo; código em linha que não é nome de arquivo usa a cor de código do tema.
+
+### Memória
+
+- **Um jeito de trabalhar que você ensinou:** Um jeito de trabalhar que você ensina em uma conversa vira uma memória própria: dito uma vez, fica guardado com menos confiança; dito de novo em outra conversa, fica guardado de vez.
+- **Turnos com verificações falhas:** Quando as verificações de um turno (testes, por exemplo) falham, o resultado dele não é mais guardado como lição; as outras memórias do turno são guardadas normalmente.
+- **Nada se perde em bloco:** Ao organizar as memórias, uma com problema é pulada sozinha e as outras memórias do turno são guardadas.
+
+### Box
+
+- **Armazenamento:** O cartão de espaços de trabalho do Armazenamento não mostra mais dois paginadores.
+
+### App para celular (testes internos)
+
+- **Projetos abertos em segundo plano:** A barra lateral tem uma nova lista Open in Background com o estado e a memória de cada projeto, como na página Agents; toque em um para abri-lo no celular ou fechá-lo no computador; há uma pergunta antes se os agentes dele estiverem trabalhando, e o motivo aparece se o computador o mantiver aberto.
+- **Modos de plugins:** O seletor de modo da conversa lista os modos que os plugins adicionaram no computador; o escolhido vai com a próxima mensagem, e cada conversa lembra o seu.
+- **Git pelo computador:** A página Git agora opera o painel Git do computador: a mensagem de commit é a do computador nos dois sentidos, com Commit, Amend, Commit and Push, mensagem de commit por IA, caixas de trechos, push e guardar alterações à parte; uma caixa marca com um toque e os arquivos não mudam de lugar.
+- **Tamanho da interface:** This phone ▸ Display tem um controle Interface size de 40% a 130%, 80% por padrão.
+- **De volta à conversa principal:** Ao voltar da página de um subagente para a conversa principal, a parte mais recente aparece na hora, sem mostrar mensagens antigas primeiro e depois pular.
+- **App 1.0.3:** Tudo isso precisa do app 1.0.3, que o celular oferece como atualização; os projetos em segundo plano, os modos de plugins e a página Git também precisam deste computador na 1.4.699.
+
 ## 1.4.698 · Hot Update · 2026-11-29
 
 Uma atualização rápida para a 1.4.6, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
