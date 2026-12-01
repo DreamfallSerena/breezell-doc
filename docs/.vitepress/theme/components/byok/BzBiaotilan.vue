@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { useData } from "vitepress";
+import { onBeforeUnmount, onMounted, ref } from "vue";
 import BzCodicon from "./BzCodicon.vue";
 import { shiyongwenben } from "./shuju";
 // Breezell 1.4.6 的窗口（Windows，全新帳號）：標題列 + Agents 頁。
@@ -14,7 +13,6 @@ withDefaults(defineProps<{ gaoliang?: "box" | "chilun" | ""; caidan?: boolean }>
   caidan: false,
 });
 const { t } = shiyongwenben();
-const { isDark } = useData();
 const W = 880;
 const H = 340;
 const wai = ref<HTMLElement>();
@@ -44,10 +42,6 @@ const caidanxiang: (string | [string, string?, boolean?])[] = [
   "-",
   ["Check for Updates..."],
 ];
-// 淺色 Breezell 主題的視窗顆粒（breezellGrainOverlay.ts）
-const keli =
-  "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
-const keliYangshi = computed(() => (isDark.value ? {} : { backgroundImage: keli }));
 </script>
 <template>
   <div class="bz">
@@ -189,7 +183,7 @@ const keliYangshi = computed(() => (isDark.value ? {} : { backgroundImage: keli 
             </div>
           </template>
         </div>
-        <div class="bz-keli" :style="keliYangshi" />
+        <div class="bz-keli" />
       </div>
     </div>
   </div>
@@ -259,10 +253,15 @@ const keliYangshi = computed(() => (isDark.value ? {} : { backgroundImage: keli 
   position: absolute;
   inset: 0;
   pointer-events: none;
+  /* 淺色 Breezell 主題的視窗顆粒（breezellGrainOverlay.ts）；深色主題沒有 */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 180px 180px;
   opacity: 0.35;
   z-index: 10;
+}
+.dark .bz-keli {
+  display: none;
 }
 .bz-w :deep(.bz-ci) {
   color: var(--icon);
