@@ -9,17 +9,11 @@ BYOK 是 **Bring Your Own Key**（自帶金鑰）的意思。Breezell 不使用�
 
 本指南以 Claude 模型為例，帶你走完整個設定流程：`claude-opus-5-5`、`claude-sonnet-5-5`、`claude-haiku-5-5` 和 `claude-fable-5-1`。
 
-::: tip 關於本頁的畫面
-本頁沒有任何螢幕截圖。下方所有 Breezell 畫面，都是根據 Breezell 原始碼以 HTML 重新繪製而成。文字會跟著本頁的語言顯示，顏色則跟著本站的淺色／深色切換（Breezell Light / Breezell Dark）。
-
-橘色外框和數字標記用來指出要點選的位置，並不屬於 Breezell 介面。部分畫面可以互動：你可以切換通訊協定、編輯 Base URL、按下 **Claude 1M**、開關推理，以及拖動強度滑桿。
-:::
-
 ## 開始之前
 
 你需要準備三樣東西：
 
-1. **Custom API 或更高方案的 Breezell 帳號。** 用自己的金鑰使用第三方模型屬於付費功能。沒有這個方案時，提供者頁面不會顯示表單，而是顯示 <BzWenben jian="box.models.gate.planRequired" />；如果尚未登入，則會顯示 <BzWenben jian="box.models.gate.signIn" />。
+1. **一個 Breezell 帳號。** 自訂 API 目前免費使用。如果尚未登入，提供者頁面不會顯示表單，而是顯示 <BzWenben jian="box.models.gate.signIn" />。
 2. **一把金鑰。** 可以是從 Anthropic Console 取得的 Anthropic API 金鑰（以 `sk-ant-` 開頭），也可以是中轉站、閘道或自架代理的 Base URL 與金鑰。
 3. **中轉站使用的通訊協定。** 請向提供者確認它提供的是 Anthropic Messages API（`/v1/messages`）、OpenAI Chat Completions API（`/v1/chat/completions`），還是兩者都有。
 
@@ -303,7 +297,6 @@ BYOK 設定到此全部完成。
 
 | 你看到的狀況 | 代表的意思 | 處理方式 |
 | --- | --- | --- |
-| <BzWenben jian="box.models.gate.planRequired" /> | 你的方案不包含自訂提供者。 | 升級到 Custom API 或更高方案。 |
 | <BzWenben jian="box.models.fetchNeedsEndpoint" /> | 這個槽位還沒有 Base URL。 | 填寫 <BzWenben jian="settings.baseUrl" />。 |
 | <BzWenben jian="box.models.fetchNeedsKey" /> | 金鑰欄位是空的。 | 貼上金鑰。 |
 | <BzWenben jian="box.models.fetchAuthFailed" /> | 提供者回傳了 401 / 403。 | 重新複製金鑰，確認它屬於這個提供者，並檢查它的方案和 IP 白名單。 |

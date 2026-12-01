@@ -9,17 +9,11 @@ BYOK는 **Bring Your Own Key**, 즉 본인의 키를 직접 가져와 쓴다는 
 
 이 가이드에서는 Claude 모델 `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-fable-5-1`을 예로 들어 전체 설정 과정을 안내합니다.
 
-::: tip 이 페이지의 화면 안내
-이 페이지에는 스크린샷이 없습니다. 아래의 Breezell 화면은 모두 Breezell 소스 코드를 바탕으로 HTML로 다시 만든 것입니다. 화면의 텍스트는 이 페이지의 언어를 따르고, 색상은 이 사이트의 라이트 / 다크 전환(Breezell Light / Breezell Dark)을 따릅니다.
-
-주황색 테두리와 번호 배지는 클릭할 위치를 알려 주는 표시이며, Breezell 화면의 일부가 아닙니다. 일부 화면은 직접 조작해 볼 수 있습니다. 프로토콜을 바꾸고, 기본 URL을 편집하고, **Claude 1M**을 누르고, 추론을 켜고 끄고, 강도 슬라이더를 끌어 보세요.
-:::
-
 ## 시작하기 전에
 
 다음 세 가지가 필요합니다.
 
-1. **Custom API 이상 플랜의 Breezell 계정.** 본인 키로 쓰는 서드파티 모델은 유료 기능입니다. 해당 플랜이 없으면 공급자 페이지에 폼 대신 <BzWenben jian="box.models.gate.planRequired" /> 문구가 표시되고, 로그인하지 않은 상태라면 <BzWenben jian="box.models.gate.signIn" /> 문구가 표시됩니다.
+1. **Breezell 계정.** Custom API는 현재 무료입니다. 로그인하지 않은 상태라면 공급자 페이지에 폼 대신 <BzWenben jian="box.models.gate.signIn" /> 문구가 표시됩니다.
 2. **키.** Anthropic Console에서 발급한 Anthropic API 키(`sk-ant-`로 시작) 또는 중계 서버, 게이트웨이, 자체 호스팅 프록시의 기본 URL과 키 중 하나가 필요합니다.
 3. **중계 서버가 사용하는 프로토콜.** 공급자에게 Anthropic Messages API(`/v1/messages`)와 OpenAI Chat Completions API(`/v1/chat/completions`) 중 어느 쪽을 제공하는지, 혹은 둘 다 제공하는지 확인하세요.
 
@@ -303,7 +297,6 @@ Breezell이 Claude 5 모델에 사용하는 값은 다음과 같습니다.
 
 | 표시 내용 | 의미 | 조치 |
 | --- | --- | --- |
-| <BzWenben jian="box.models.gate.planRequired" /> | 현재 플랜에는 사용자 지정 공급자가 포함되어 있지 않습니다. | Custom API 이상 플랜으로 업그레이드하세요. |
 | <BzWenben jian="box.models.fetchNeedsEndpoint" /> | 슬롯에 아직 기본 URL이 없습니다. | <BzWenben jian="settings.baseUrl" />을 입력합니다. |
 | <BzWenben jian="box.models.fetchNeedsKey" /> | 키 입력란이 비어 있습니다. | 키를 붙여넣습니다. |
 | <BzWenben jian="box.models.fetchAuthFailed" /> | 공급자가 401 / 403을 반환했습니다. | 키를 다시 복사하고, 이 공급자의 키가 맞는지, 요금제와 IP 허용 목록은 어떤지 확인합니다. |

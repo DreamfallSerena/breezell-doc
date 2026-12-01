@@ -9,17 +9,11 @@ BYOK means **Bring Your Own Key**. Instead of using the official Breezell quota,
 
 This guide walks through the whole setup with Claude models: `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` and `claude-fable-5-1`.
 
-::: tip About the screens on this page
-There are no screenshots on this page. Every Breezell screen below is rebuilt in HTML from the Breezell source code. The text follows the language of this page, and the colors follow the light / dark switch of this site (Breezell Light / Breezell Dark).
-
-Orange rings and numbered badges show where to click. They are not part of Breezell. Some screens are interactive: you can switch the protocol, edit the Base URL, press **Claude 1M**, toggle reasoning and drag the effort slider.
-:::
-
 ## Before you start
 
 You need three things:
 
-1. **A Breezell account on the Custom API plan or higher.** Third-party models on your own key are a paid feature. Without the plan, the provider page shows <BzWenben jian="box.models.gate.planRequired" /> instead of the form, and if you are not signed in it shows <BzWenben jian="box.models.gate.signIn" />.
+1. **A Breezell account.** Custom API is free right now. If you are not signed in, the provider page shows <BzWenben jian="box.models.gate.signIn" /> instead of the form.
 2. **A key.** Either an Anthropic API key from the Anthropic Console (it starts with `sk-ant-`), or the Base URL and key of a relay, gateway or self-hosted proxy.
 3. **The protocol your relay speaks.** Ask your provider whether it offers the Anthropic Messages API (`/v1/messages`), the OpenAI Chat Completions API (`/v1/chat/completions`), or both.
 
@@ -303,7 +297,6 @@ Prices are the list prices in Breezell's built-in catalog for the Anthropic API.
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
-| <BzWenben jian="box.models.gate.planRequired" /> | Your plan does not include custom providers. | Upgrade to the Custom API plan or higher. |
 | <BzWenben jian="box.models.fetchNeedsEndpoint" /> | The slot has no Base URL yet. | Fill in <BzWenben jian="settings.baseUrl" />. |
 | <BzWenben jian="box.models.fetchNeedsKey" /> | The key field is empty. | Paste the key. |
 | <BzWenben jian="box.models.fetchAuthFailed" /> | The provider returned 401 / 403. | Copy the key again, check that it belongs to this provider, and check its plan and IP allowlist. |

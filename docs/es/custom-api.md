@@ -9,17 +9,11 @@ BYOK significa **Bring Your Own Key** («trae tu propia clave»). En lugar de us
 
 Esta guía recorre toda la configuración con modelos Claude: `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` y `claude-fable-5-1`.
 
-::: tip Sobre las pantallas de esta página
-En esta página no hay capturas de pantalla. Todas las pantallas de Breezell que verás a continuación están recreadas en HTML a partir del código fuente de Breezell. El texto sigue el idioma de esta página y los colores siguen el selector claro / oscuro de este sitio (Breezell Light / Breezell Dark).
-
-Los anillos naranjas y las insignias numeradas indican dónde hacer clic; no forman parte de Breezell. Algunas pantallas son interactivas: puedes cambiar el protocolo, editar la URL base, pulsar **Claude 1M**, activar o desactivar el razonamiento y arrastrar el control deslizante de esfuerzo.
-:::
-
 ## Antes de empezar
 
 Necesitas tres cosas:
 
-1. **Una cuenta de Breezell con el plan Custom API o superior.** Usar modelos de terceros con tu propia clave es una función de pago. Sin ese plan, la página del proveedor muestra <BzWenben jian="box.models.gate.planRequired" /> en lugar del formulario y, si no has iniciado sesión, muestra <BzWenben jian="box.models.gate.signIn" />.
+1. **Una cuenta de Breezell.** Custom API es gratis por ahora. Si no has iniciado sesión, la página del proveedor muestra <BzWenben jian="box.models.gate.signIn" /> en lugar del formulario.
 2. **Una clave.** Puede ser una clave API de Anthropic obtenida en la Anthropic Console (empieza por `sk-ant-`), o bien la URL base y la clave de un relay, una pasarela o un proxy autoalojado.
 3. **El protocolo que habla tu relay.** Pregunta a tu proveedor si ofrece la API Anthropic Messages (`/v1/messages`), la API OpenAI Chat Completions (`/v1/chat/completions`) o ambas.
 
@@ -303,7 +297,6 @@ Los precios son los de lista del catálogo integrado de Breezell para la API de 
 
 | Lo que ves | Qué significa | Qué hacer |
 | --- | --- | --- |
-| <BzWenben jian="box.models.gate.planRequired" /> | Tu plan no incluye proveedores personalizados. | Cambia al plan Custom API o superior. |
 | <BzWenben jian="box.models.fetchNeedsEndpoint" /> | La ranura aún no tiene URL base. | Rellena <BzWenben jian="settings.baseUrl" />. |
 | <BzWenben jian="box.models.fetchNeedsKey" /> | El campo de la clave está vacío. | Pega la clave. |
 | <BzWenben jian="box.models.fetchAuthFailed" /> | El proveedor devolvió 401 / 403. | Vuelve a copiar la clave, comprueba que corresponde a este proveedor y revisa su plan y su lista blanca de IP. |

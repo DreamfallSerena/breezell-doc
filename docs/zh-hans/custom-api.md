@@ -9,17 +9,11 @@ BYOK 即 **Bring Your Own Key**（自带密钥）。Breezell 不再使用官方�
 
 本指南以 Claude 模型为例，完整走一遍配置流程，涉及的模型有：`claude-opus-5-5`、`claude-sonnet-5-5`、`claude-haiku-5-5` 和 `claude-fable-5-1`。
 
-::: tip 关于本页的界面示意
-本页没有使用截图。下面所有 Breezell 界面都是依照 Breezell 源码用 HTML 重新搭建的：文字跟随本页语言，配色跟随本站的浅色 / 深色切换（Breezell Light / Breezell Dark）。
-
-橙色圆圈和数字角标标出了需要点击的位置，它们并不属于 Breezell 界面本身。部分界面可以直接操作：你可以切换协议、修改基础地址、点击 **Claude 1M**、开关推理，以及拖动强度滑块。
-:::
-
 ## 开始之前
 
 你需要准备三样东西：
 
-1. **一个 Custom API 及以上套餐的 Breezell 账号。** 用自己的密钥调用第三方模型属于付费功能。没有该套餐时，提供商页面不会显示配置表单，而是显示 <BzWenben jian="box.models.gate.planRequired" />；如果尚未登录，则显示 <BzWenben jian="box.models.gate.signIn" />。
+1. **一个 Breezell 账号。** 自定义 API 目前免费使用。如果尚未登录，提供商页面不会显示配置表单，而是显示 <BzWenben jian="box.models.gate.signIn" />。
 2. **一个密钥。** 可以是在 Anthropic Console 中创建的 Anthropic API 密钥（以 `sk-ant-` 开头），也可以是中转站、网关或自建代理的基础地址（Base URL）和密钥。
 3. **中转站所用的协议。** 向你的提供商确认：它提供的是 Anthropic Messages API（`/v1/messages`）、OpenAI Chat Completions API（`/v1/chat/completions`），还是两者都提供。
 
@@ -303,7 +297,6 @@ Breezell 对 Claude 5 模型使用的值如下：
 
 | 你看到的现象 | 原因 | 处理方法 |
 | --- | --- | --- |
-| <BzWenben jian="box.models.gate.planRequired" /> | 你的套餐不包含自定义提供商。 | 升级到 Custom API 及以上套餐。 |
 | <BzWenben jian="box.models.fetchNeedsEndpoint" /> | 槽位还没有填写基础地址。 | 填写 <BzWenben jian="settings.baseUrl" />。 |
 | <BzWenben jian="box.models.fetchNeedsKey" /> | 密钥字段为空。 | 粘贴密钥。 |
 | <BzWenben jian="box.models.fetchAuthFailed" /> | 提供商返回了 401 / 403。 | 重新复制密钥，确认它属于这个提供商，并检查对应的套餐和 IP 白名单。 |
