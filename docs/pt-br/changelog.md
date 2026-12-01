@@ -5,6 +5,50 @@ next: false
 
 # Registro de alterações
 
+## 1.4.6991 · Hot Update · 2026-12-01
+
+Uma atualização rápida para a 1.4.6, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Destaques
+
+- **Subagentes continuam de onde pararam:** Quando um subagente para por um erro ou por um reinício do editor, o agente principal pode mandá-lo continuar de onde parou, com tudo o que já leu, em vez de começar do zero com um novo.
+- **Um cartão de alterações em cada turno:** Cada turno termina com um cartão recolhível dos arquivos alterados: por ele você abre os arquivos, revisa as alterações ou faz ações do Git. A janela de commit do Git também foi redesenhada.
+- **Extra High no Gemini 4:** Gemini 4 Hydrogen e Neon oferecem o nível de raciocínio Extra High em qualquer forma de conexão.
+
+### Agentes
+
+- **Uma conexão perdida não encerra mais o turno:** Se a conexão cair enquanto o modelo escreve uma chamada de ferramenta, a chamada fica como não executada e é escrita de novo; o texto anterior é mantido e o turno continua.
+- **Subagentes parados continuam:** Quando um subagente para por um erro ou por um reinício do editor, o agente principal pode mandá-lo continuar. Se ele falhar de novo antes de fazer qualquer coisa, o agente principal informa o erro a você.
+- **Subagentes fechados não rodam mais:** Um subagente fechado não oferece mais Tentar de novo e não volta a ser executado.
+- **Parar o principal mantém os subagentes:** Box ▸ Opções de Recursos ▸ Subagentes tem uma nova chave "Parar os subagentes com o agente principal", desligada por padrão: Parar encerra só o turno do principal, os subagentes terminam o trabalho e os relatórios esperam o próximo turno do principal.
+- **Leituras, comandos e scripts:** O agente pode ler várias partes de um arquivo de uma vez e rodar um comando em uma pasta específica, a saída dos comandos ficou mais compacta e editar arquivos por script ficou mais confiável.
+
+### Modelos
+
+- **Extra High no Gemini 4 Hydrogen e Neon:** Extra High está disponível com uma chave do Google, uma API personalizada ou qualquer outra conexão. Onde não se sabe se vai funcionar, um cartão acima da caixa de mensagem avisa, com "Usar High". Pelo Antigravity CLI não há mais aviso.
+- **Novos modelos:** Os aliases mais recentes do Gemini e do Kimi, além de Step 5, Ling 3.2 Air, LingSante 3.1 Air VL, MAI-Image 2.7, HY-World 2.1 Panorama e Recraft V4.1 Flash V2.
+
+### Página Agents
+
+- **"@" lista os arquivos daquele projeto:** Ao ler a conversa de outro projeto na página Agents, "@" na caixa de mensagem agora lista os arquivos daquele projeto, não os desta janela.
+
+### Interface
+
+- **Janela de commit do Git:** Redesenhada: mostra o branch atual, os ícones dos arquivos e as linhas adicionadas e removidas, e permite ver as alterações de cada arquivo.
+- **Histórico e conta:** O painel do histórico de chats foi redesenhado, com o botão Novo Agent e as linhas selecionadas em cinza neutro; o menu da conta no Box também foi redesenhado.
+- **Abas do navegador:** A barra de abas do navegador integrado usa as mesmas cores das abas do editor, e o botão de seguir o agente usa a cor do tema.
+- **Outras correções:** A barra de alterações não guarda mais itens que já não existem; dá para colar imagens SVG; ir para uma linha do código não a seleciona mais.
+
+### Memória
+
+- **Cada projeto com suas memórias:** Dois projetos que já foram abertos juntos em uma janela mesclada não leem mais as memórias um do outro como próprias.
+
+### Celular (beta)
+
+- **Aviso do Extra High:** Ao escolher Extra High para o Gemini 4 Hydrogen ou o Neon no celular, onde pode não funcionar aparece sob a opção o mesmo aviso do computador.
+- **A pasta antes do comando:** Um comando rodado na própria pasta mostra primeiro a pasta no título da etapa.
+- **Sem atualizar o app:** As duas só precisam do computador na 1.4.6991; o app já instalado no celular mostra.
+
 ## 1.4.699 · Hot Update · 2026-11-30
 
 Uma atualização rápida para a 1.4.6, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.

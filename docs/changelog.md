@@ -5,6 +5,50 @@ next: false
 
 # Changelog
 
+## 1.4.6991 · Hot Update · 2026-12-01
+
+This is a hot update for 1.4.6, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Highlights
+
+- **Subagents pick up where they stopped:** When a subagent stops on an error or an editor restart, the lead agent can tell it to go on from where it stopped, with everything it has read, instead of starting a new one from scratch.
+- **A changes card for every turn:** Each turn ends with a collapsible card of the files it changed: open them, review the changes or run Git actions from there. The Git commit dialog is redesigned too.
+- **Extra High for Gemini 4:** Gemini 4 Hydrogen and Neon offer Extra High thinking however you connect to them.
+
+### Agents
+
+- **A dropped connection no longer ends the turn:** When the connection drops while the model is writing a tool call, the call is recorded as not run and written again; the text before it stays and the turn goes on.
+- **Stopped subagents go on:** When a subagent stops on an error or an editor restart, the lead agent can tell it to go on. If it then fails again before doing anything, the lead tells you the error instead.
+- **Closed subagents stay closed:** A closed subagent no longer offers Retry and never runs again.
+- **Stopping the lead keeps its subagents:** Box ▸ Feature Options ▸ Subagents has a new "Stop subagents with the lead agent" switch, off by default: Stop ends only the lead's turn, its subagents finish their work, and their reports wait for the lead's next turn.
+- **Reads, commands and scripts:** The agent can read several parts of a file at once and run a command in a given folder, command output is more compact, and editing files from a script is more reliable.
+
+### Models
+
+- **Extra High for Gemini 4 Hydrogen and Neon:** Extra High is offered with a Google key, a custom API or any other connection. Where it is not known to take effect, a card above the message box says so, with "Use High". Through Antigravity CLI it is no longer flagged.
+- **New models:** The latest Gemini and Kimi aliases, plus Step 5, Ling 3.2 Air, LingSante 3.1 Air VL, MAI-Image 2.7, HY-World 2.1 Panorama and Recraft V4.1 Flash V2.
+
+### Agents page
+
+- **"@" lists that project's files:** Reading another project's conversation on the Agents page, "@" in its message box now lists that project's files, not this window's.
+
+### Interface
+
+- **Git commit dialog:** Redesigned: it shows the current branch, file icons and lines added and removed, and you can inspect each file's changes.
+- **History and account:** The chat history panel is redesigned, with the New Agent button and selected rows in neutral gray; the account menu in Box is redesigned too.
+- **Browser tabs:** The built-in browser's tab strip matches the editor tabs, and the follow-agent button uses the theme color.
+- **Other fixes:** The changes bar no longer keeps entries that are gone; SVG images can be pasted; jumping to a line no longer selects it.
+
+### Memory
+
+- **Each project keeps its own memories:** Two projects that were once open together in a merged window no longer read each other's memories as their own.
+
+### Phone (beta)
+
+- **Extra High hint:** Picking Extra High for Gemini 4 Hydrogen or Neon on the phone shows the same hint as the computer under the option when it may not take effect.
+- **Folder before the command:** A command run in a folder of its own shows the folder first in its step header.
+- **No app update needed:** Both only need the computer on 1.4.6991; the app already on the phone shows them.
+
 ## 1.4.699 · Hot Update · 2026-11-30
 
 This is a hot update for 1.4.6, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

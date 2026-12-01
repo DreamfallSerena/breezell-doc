@@ -5,6 +5,50 @@ next: false
 
 # Registro de cambios
 
+## 1.4.6991 · Hot Update · 2026-12-01
+
+Una actualización en caliente para 1.4.6, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Destacado
+
+- **Los subagentes siguen donde se detuvieron:** Cuando un subagente se detiene por un error o un reinicio del editor, el agente principal puede pedirle que siga desde donde se detuvo, con todo lo que ya leyó, en lugar de empezar de cero con uno nuevo.
+- **Una tarjeta de cambios en cada turno:** Cada turno termina con una tarjeta plegable de los archivos que cambió: desde ella puedes abrirlos, revisar los cambios o hacer acciones de Git. El cuadro de commit de Git también se rediseñó.
+- **Extra High en Gemini 4:** Gemini 4 Hydrogen y Neon ofrecen el nivel de razonamiento Extra High sea cual sea la forma de conectarte.
+
+### Agentes
+
+- **Una conexión cortada ya no termina el turno:** Si la conexión se corta mientras el modelo escribe una llamada a una herramienta, la llamada queda como no ejecutada y se escribe de nuevo; el texto anterior se conserva y el turno sigue.
+- **Los subagentes detenidos continúan:** Cuando un subagente se detiene por un error o un reinicio del editor, el agente principal puede pedirle que continúe. Si vuelve a fallar sin haber hecho nada, el agente principal te cuenta el error en su lugar.
+- **Los subagentes cerrados no vuelven a ejecutarse:** Un subagente cerrado ya no ofrece Reintentar y no vuelve a ejecutarse.
+- **Detener al principal no detiene a sus subagentes:** Box ▸ Opciones de funciones ▸ Subagentes tiene un nuevo interruptor "Detener los subagentes con el agente principal", desactivado por defecto: Detener termina solo el turno del principal, sus subagentes terminan su trabajo y sus informes esperan al siguiente turno del principal.
+- **Lecturas, comandos y scripts:** El agente puede leer varias partes de un archivo a la vez y ejecutar un comando en una carpeta concreta, la salida de los comandos es más compacta y editar archivos desde un script es más fiable.
+
+### Modelos
+
+- **Extra High en Gemini 4 Hydrogen y Neon:** Extra High está disponible con una clave de Google, una API personalizada o cualquier otra conexión. Donde no se sabe si tendrá efecto, una tarjeta sobre el cuadro de mensaje lo avisa, con "Usar High". A través de Antigravity CLI ya no se avisa.
+- **Modelos nuevos:** Los alias más recientes de Gemini y Kimi, además de Step 5, Ling 3.2 Air, LingSante 3.1 Air VL, MAI-Image 2.7, HY-World 2.1 Panorama y Recraft V4.1 Flash V2.
+
+### Página Agents
+
+- **"@" muestra los archivos de ese proyecto:** Al leer la conversación de otro proyecto en la página Agents, "@" en su cuadro de mensaje muestra ahora los archivos de ese proyecto, no los de esta ventana.
+
+### Interfaz
+
+- **Cuadro de commit de Git:** Rediseñado: muestra la rama actual, los iconos de los archivos y las líneas añadidas y quitadas, y permite revisar los cambios de cada archivo.
+- **Historial y cuenta:** El panel del historial de chats se rediseñó, con el botón Nuevo Agent y las filas seleccionadas en gris neutro; el menú de cuenta de Box también se rediseñó.
+- **Pestañas del navegador:** La barra de pestañas del navegador integrado usa los mismos colores que las pestañas del editor, y el botón de seguir al agente usa el color del tema.
+- **Otras correcciones:** La barra de cambios ya no conserva entradas que ya no existen; se pueden pegar imágenes SVG; saltar a una línea de código ya no la selecciona.
+
+### Memoria
+
+- **Cada proyecto con sus memorias:** Dos proyectos que alguna vez se abrieron juntos en una ventana combinada ya no leen las memorias del otro como propias.
+
+### Teléfono (beta)
+
+- **Aviso de Extra High:** Al elegir Extra High para Gemini 4 Hydrogen o Neon en el teléfono, donde puede no tener efecto aparece bajo la opción el mismo aviso que en el ordenador.
+- **La carpeta antes del comando:** Un comando ejecutado en su propia carpeta muestra primero la carpeta en el título de su paso.
+- **Sin actualizar la app:** Ambas cosas solo necesitan el ordenador en la 1.4.6991; la app ya instalada en el teléfono las muestra.
+
 ## 1.4.699 · Hot Update · 2026-11-30
 
 Una actualización en caliente para 1.4.6, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
