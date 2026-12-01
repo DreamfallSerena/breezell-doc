@@ -7,6 +7,7 @@ import type { App } from "vue";
 import "./components/byok/byok.css";
 import BzBiaotilan from "./components/byok/BzBiaotilan.vue";
 import BzHezi from "./components/byok/BzHezi.vue";
+import BzJietu from "./components/byok/BzJietu.vue";
 import BzMoxingye from "./components/byok/BzMoxingye.vue";
 import BzJianrongpeizhi from "./components/byok/BzJianrongpeizhi.vue";
 import BzMoxingxuanxiang from "./components/byok/BzMoxingxuanxiang.vue";
@@ -578,6 +579,7 @@ function zhuceyuanjian(yingyong: App | undefined) {
 
   yingyong.component("BzBiaotilan", BzBiaotilan);
   yingyong.component("BzHezi", BzHezi);
+  yingyong.component("BzJietu", BzJietu);
   yingyong.component("BzMoxingye", BzMoxingye);
   yingyong.component("BzJianrongpeizhi", BzJianrongpeizhi);
   yingyong.component("BzMoxingxuanxiang", BzMoxingxuanxiang);

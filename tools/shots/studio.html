@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/repo/out/vs/base/browser/ui/codicons/codicon/codicon.css">
+<link rel="stylesheet" href="/repo/out/vs/base/browser/ui/codicons/codicon/codicon-modifiers.css">
+<link rel="stylesheet" id="theme-vars" href="/theme-dark.css">
+<link rel="stylesheet" href="/repo/src/vs/workbench/contrib/breezell/browser/react/src2/styles.css">
+<link rel="stylesheet" href="/repo/src/vs/workbench/contrib/breezell/browser/media/breezell.css">
+<link rel="stylesheet" href="/repo/src/vs/workbench/contrib/breezell/browser/media/newUserTour.css">
+<style>
+:root{--vscode-font-family:"Segoe WPC","Segoe UI",sans-serif;--vscode-font-size:13px;--vscode-font-weight:400;--vscode-editor-font-family:Consolas,"Courier New",monospace;--vscode-editor-font-size:13px;--vscode-editor-font-weight:400}
+html,body{margin:0;height:100%;background:var(--vscode-editor-background);color:var(--vscode-foreground);font-family:var(--vscode-font-family);font-size:13px;overflow:hidden}
+#host{position:absolute;inset:0}
+.monaco-workbench,.breezell-scope{font-family:var(--vscode-font-family)}
+::-webkit-scrollbar{width:0;height:0}
+#chrome{position:absolute;left:0;right:0;top:0;height:35px;display:flex;align-items:center;background:var(--vscode-titleBar-activeBackground);color:var(--vscode-titleBar-activeForeground);box-sizing:border-box;padding-left:10px;z-index:30}
+#chrome img{width:16px;height:16px;border-radius:4px;margin-right:6px}
+#chrome .gap{flex:1}
+#chrome>.codicon{width:46px;height:35px;line-height:35px;text-align:center;font-size:14px;color:color-mix(in srgb,var(--vscode-titleBar-activeForeground) 80%,transparent)}
+.bz-switch{display:flex;align-items:stretch;gap:2px;height:24px;box-sizing:border-box;margin-left:6px;padding:2px;border-radius:7px;background-color:color-mix(in srgb,var(--vscode-titleBar-activeForeground) 5%,transparent);border:1px solid color-mix(in srgb,var(--vscode-titleBar-activeForeground) 8%,transparent)}
+.bz-tab{appearance:none;border:none;margin:0;padding:0 10px;display:inline-flex;align-items:center;border-radius:5px;font-size:11px;font-family:inherit;font-weight:500;letter-spacing:.01em;background:transparent;color:color-mix(in srgb,var(--vscode-titleBar-activeForeground) 62%,transparent)}
+.bz-tab.active{background-color:color-mix(in srgb,var(--vscode-titleBar-activeForeground) 16%,transparent);color:var(--vscode-titleBar-activeForeground);box-shadow:0 1px 2px rgba(0,0,0,.22),inset 0 1px 0 color-mix(in srgb,var(--vscode-titleBar-activeForeground) 10%,transparent)}
+#side{position:absolute;top:35px;right:0;bottom:0;left:56%;display:flex;flex-direction:column;background:#1a1a1a;border-left:1px solid #2a2a2a;color:#e4e4e4;font-size:12.5px;z-index:5}
+#side .tabs{display:flex;height:33px;background:#161616;font-size:12px}
+#side .tabs span{display:flex;align-items:center;gap:6px;padding:0 13px;color:#959da5;border-right:1px solid #222}
+#side .tabs span.on{background:#1a1a1a;color:#e4e4e4}
+#side .tabs em{font-size:13px;color:#6394bf;font-style:normal}
+#side .crumb{height:22px;line-height:22px;padding-left:14px;font-size:11.5px;color:#8a8f96}
+#side .code{flex:1;padding:6px 0;font-family:var(--vscode-editor-font-family);font-size:12.5px;line-height:20px;overflow:hidden}
+#side .ln{display:flex;white-space:pre}
+#side .ln b{width:44px;padding-right:14px;box-sizing:border-box;text-align:right;font-weight:400;color:#dedcd550;flex:none}
+#side i{font-style:normal}#side .k{color:#E394DC}#side .s{color:#E394DC}#side .t{color:#82CCE0}#side .f{color:#64AF64}#side .c{color:#737373}#side .n{color:#d4976c}
+#side .term{height:40%;border-top:1px solid #2a2a2a;display:flex;flex-direction:column}
+#side .thead{display:flex;gap:18px;padding:0 14px;height:30px;align-items:center;font-size:11px;color:#8a8f96;letter-spacing:.04em}
+#side .thead .on{color:#e4e4e4;border-bottom:1px solid #e4e4e4;line-height:24px}
+#side .tbody{padding:4px 14px;font-family:var(--vscode-editor-font-family);font-size:12.5px;line-height:19px;white-space:pre}
+#side .p{color:#82CCE0}#side .ok{color:#4d9375}#side .d{color:#737373}
+.film-menu{position:fixed;z-index:2400;min-width:190px;padding:4px;box-sizing:border-box;background:var(--vscode-menu-background);border:1px solid var(--vscode-menu-border);border-radius:8px;box-shadow:0 6px 22px rgba(0,0,0,.45);color:var(--vscode-menu-foreground);font-size:12.5px}
+.film-menu .row{display:flex;align-items:center;gap:4px;height:26px;padding:0 10px 0 4px;border-radius:5px;white-space:nowrap}
+.film-menu .row.off{opacity:.42}.film-menu .row.hot{background:var(--vscode-menu-selectionBackground)}
+.film-menu .row .codicon{width:16px;font-size:13px;flex:none}.film-menu .row .l{flex:1}
+.film-menu hr{border:0;border-top:1px solid var(--vscode-menu-separatorBackground);margin:4px 6px}
+.film-toast{position:fixed;right:14px;bottom:14px;width:430px;z-index:2300;box-sizing:border-box;padding:12px 14px 11px;background:var(--vscode-notifications-background);border:1px solid var(--vscode-notifications-border);border-radius:9px;box-shadow:0 6px 22px rgba(0,0,0,.45);color:var(--vscode-notifications-foreground);font-size:13px;line-height:1.5}
+.film-toast .m{display:flex;gap:9px}.film-toast .codicon{color:var(--vscode-notificationsInfoIcon-foreground);font-size:16px;line-height:20px}
+.film-toast .b{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}
+.film-toast button{appearance:none;border:0;border-radius:5px;height:25px;padding:0 11px;font:inherit;font-size:12.5px;background:var(--vscode-button-secondaryBackground);color:var(--vscode-button-secondaryForeground)}
+.film-toast button.primary{background:var(--vscode-button-background);color:#11141a}
+
+.breezell-workbench-grain{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.35;background-repeat:repeat;background-size:180px 180px;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style></head><body class="monaco-workbench vs-dark"><div id="host"></div>
+<script>window._VSCODE_FILE_ROOT=location.origin+'/repo/out/';window.process={env:{},platform:'win32',versions:{},cwd:()=>'/',nextTick:f=>queueMicrotask(f)};window.global=window;window.require=n=>{throw new Error('no '+n)};</script>
+<script src="/studio.js"></script></body></html>

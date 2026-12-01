@@ -45,7 +45,7 @@ Há três formas de abri-lo:
 
 Na barra lateral do Box, abra o grupo <BzWenben jian="box.title" /> e clique em <BzWenben jian="tab.models" />. Normalmente, é nessa página que o Box já abre.
 
-<BzHezi gaoliang="moxing" />
+<BzJietu ming="step2-models" />
 
 No topo da página há quatro visualizações: <BzWenben jian="box.usage.tab.models" />, <BzWenben jian="box.usage.tab.cache" />, <BzWenben jian="box.usage.tab.tokens" /> e <BzWenben jian="box.usage.tab.breezell" />. Fique na primeira.
 
@@ -67,7 +67,7 @@ Logo abaixo, as categorias de provedores dividem os provedores em quatro grupos:
 3. Clique no cartão **Anthropic**. O provedor selecionado aparece logo abaixo com o status <BzWenben jian="box.models.notConfigured" />.
 4. Clique em <BzWenben jian="box.models.editConfig" /> para abrir a configuração dele.
 
-<BzMoxingye fenlei="api" gaoliang="peizhi" biaoji="4" :peizhi="false" />
+<BzJietu ming="a1-anthropic" />
 
 ### A2. Colar a sua chave da Anthropic
 
@@ -77,17 +77,16 @@ A configuração tem um único campo: a chave de API.
 2. Crie uma chave e copie-a. Ela tem este formato: `sk-ant-api03-...`.
 3. Cole-a no campo. O ícone de olho mostra ou oculta a chave.
 
-<BzMoxingye fenlei="api" gaoliang="miyao" biaoji="1" :xuanzeqi="false" :yetou="false" />
+<BzJietu ming="a2-key" />
 
 O Breezell limpa a chave antes de usá-la: remove espaços, aspas em volta, um `Bearer ` no início e caracteres invisíveis que costumam vir junto quando você copia. O provedor Anthropic não tem campo de URL Base; o Breezell sempre usa `https://api.anthropic.com`.
 
-### A3. Ativar os modelos Claude que você quer
-
+### A3. Ativar os modelos Claude que você quer {#a3}
 Assim que a chave é salva, o status muda para <BzWenben jian="box.models.configured" /> e a lista mostra os modelos Claude integrados do Breezell, do mais recente para o mais antigo.
 
 Só os cinco primeiros já vêm habilitados: `claude-fable-5-1`, `claude-fable-5`, `claude-opus-5`, `claude-opus-5-5` e `claude-opus-4-8`. Ligue o interruptor no fim de uma linha para incluir o modelo no seletor de modelos do chat, por exemplo `claude-sonnet-5-5` e `claude-haiku-5-5`.
 
-<BzMoxingye fenlei="api" yipeizhi gaoliang="kaiguan" :xuanzeqi="false" :peizhi="false" :yetou="false" :dakai="['claude-sonnet-5-5', 'claude-haiku-5-5']" />
+<BzJietu ming="a3-models" />
 
 Como ler a tabela:
 
@@ -116,13 +115,13 @@ Use esta rota para um relay, um gateway de API ou um proxy auto-hospedado que of
 3. Para manter vários relays separados, clique em <BzWenben jian="box.models.addCompat" /> para cada um. O Breezell tem 50 slots, e cada slot é um canal independente, com endereço, chave, protocolo e modelos próprios.
 4. Clique em <BzWenben jian="box.models.editConfig" />.
 
-<BzMoxingye fenlei="compat" tigongshang="compat" nicheng="" moxing="kong" gaoliang="xinzeng" biaoji="3" :peizhi="false" />
+<BzJietu ming="b1-compat" />
 
 ### B2. Preencher o slot
 
-O formulário é o mesmo em todos os slots. Experimente abaixo: altere a URL Base ou o protocolo e veja o campo <BzWenben jian="settings.requestUrl" /> se atualizar, exatamente como no Breezell.
+O formulário é o mesmo em todos os slots. O campo <BzWenben jian="settings.requestUrl" />, abaixo da predefinição, mostra o endereço completo que o slot chama e muda assim que você edita a URL Base ou troca o protocolo.
 
-<BzJianrongpeizhi duli />
+<BzJietu ming="b2-form" />
 
 **<BzWenben jian="settings.sectionConnection" />**
 
@@ -175,6 +174,8 @@ O valor precisa ser um JSON válido: aspas duplas tanto nas chaves quanto nos va
 }
 ```
 
+<BzJietu ming="b4-headers" />
+
 O botão **Claude 1M** preenche exatamente esse cabeçalho. Use-o quando o seu relay precisar do cabeçalho beta para aceitar prompts maiores que 200K. Mesmo assim, o chat do Breezell continua iniciando cada modelo Claude em 200K; a troca para 1M é feita por modelo, no seletor de modelos do chat (veja [Context, Reasoning e Fast](#context-reasoning-and-fast)).
 
 Abaixo dos cabeçalhos fica o cartão <BzWenben jian="settings.accountPool" />. Um pool de contas alterna entre várias chaves ou rotas em um mesmo slot. Você não precisa dele em uma primeira configuração.
@@ -185,7 +186,7 @@ Um slot novo não tem modelos. Adicione-os de uma destas duas formas.
 
 **Buscar a lista.** Clique em <BzWenben jian="box.models.fetch" />. O Breezell pergunta ao relay quais modelos ele tem e os mostra em uma lista de seleção. Marque os modelos Claude e clique em <BzWenben jian="box.models.addSelected" />.
 
-<BzMoxingye fenlei="compat" tigongshang="compat" yipeizhi moxing="kong" quede gaoliang="quedeliebiao" biaoji="2" :xuanzeqi="false" :peizhi="false" :yetou="false" />
+<BzJietu ming="b5-fetch" />
 
 **Digitar o ID.** Digite o ID do modelo em <BzWenben jian="box.models.addModelPlaceholder" /> e clique em <BzWenben jian="box.models.add" />. Use o ID exatamente como o relay o nomeia, por exemplo `claude-opus-5-5`. Essa é a opção certa quando o relay não tem lista de modelos.
 
@@ -193,7 +194,7 @@ Um slot novo não tem modelos. Adicione-os de uma destas duas formas.
 
 Clique em <BzWenben jian="box.models.health.checkSlot" /> para enviar uma solicitação curta a este slot. Um modelo que falha recebe o selo <BzWenben jian="box.models.health.ribbonFail" />, e um modelo lento, o selo <BzWenben jian="box.models.health.ribbonTimeout" />; um slot totalmente inacessível aparece marcado como <BzWenben jian="box.models.health.ribbonDown" /> no cartão.
 
-<BzMoxingye fenlei="compat" tigongshang="compat" yipeizhi moxing="jianrong" gaoliang="jiance" biaoji="1" :xuanzeqi="false" :peizhi="false" :yetou="false" />
+<BzJietu ming="b6-check" />
 
 Para uma análise mais detalhada, clique em <BzWenben jian="box.models.checkConnectivity" /> acima dos cartões dos slots. Essa opção verifica vários slots e modelos de uma vez, e <BzWenben jian="box.models.health.checkStreaming" /> mostra se um relay transmite as respostas aos poucos (<BzWenben jian="box.models.health.stream.streaming" />), segura o raciocínio (<BzWenben jian="box.models.health.stream.heldThinking" />) ou envia tudo no final (<BzWenben jian="box.models.health.stream.buffered" />).
 
@@ -205,7 +206,7 @@ Alguns relays só oferecem o Claude no formato OpenAI Chat Completions. Configur
 2. Mantenha a predefinição <BzWenben jian="settings.endpointPreset.openaiSiliconFlowChat" /> (`/v1/chat/completions`).
 3. Adicione os modelos com os IDs que o relay usa. Muitos relays usam `claude-opus-5-5`; alguns colocam o fornecedor como prefixo, como em `anthropic/claude-opus-5-5`.
 
-<BzJianrongpeizhi duli xieyi="openai" jichudizhi="https://relay.example.com/v1" :zhanshizhanghaochi="false" />
+<BzJietu ming="c-form" />
 
 O Breezell reconhece os modelos Claude pelo nome, então `anthropic/claude-opus-5-5` ou `claude-opus-5.5` recebem os mesmos limites que `claude-opus-5-5`. Repare no que o próprio formulário diz: <BzWenben jian="settings.apiFormat.openaiTip3" /> Além disso, no protocolo OpenAI o Breezell não consegue oferecer **Fast** para o Claude Opus. Se o seu relay também oferece `/v1/messages`, mude o slot para **Anthropic**.
 
@@ -215,7 +216,7 @@ O Breezell reconhece os modelos Claude pelo nome, então `anthropic/claude-opus-
 
 Cada linha de modelo tem um botão **⋯**. Para um modelo Claude em um slot compatível, ele oferece <BzWenben jian="box.models.pin" />, <BzWenben jian="box.models.advanced" /> e <BzWenben jian="box.models.remove" />. Passe o mouse sobre uma linha para ver o ícone de copiar ao lado do nome do modelo.
 
-<BzMoxingye fenlei="compat" tigongshang="compat" yipeizhi moxing="jianrong" caidan gaoliang="gengduo" biaoji="1" :xuanzeqi="false" :peizhi="false" :yetou="false" />
+<BzJietu ming="menu" />
 
 ### Definir o preço
 
@@ -227,7 +228,7 @@ O Breezell reconhece todos os IDs de modelo Claude deste guia e preenche os limi
 
 Primeiro, ative <BzWenben jian="models.enableCustomSettings" />; até lá, todos os cartões ficam cinza e somente leitura.
 
-<BzGaoji />
+<BzJietu ming="advanced" />
 
 Os valores que o Breezell usa para os modelos Claude 5:
 
@@ -257,15 +258,15 @@ O chat continua aberto ao lado do Box; clique em **IDE** na barra de título se 
 - A guia <BzWenben jian="box.models.group.api" /> lista os modelos Claude que você habilitou no provedor Anthropic (rota A), com o preço de tabela de cada um.
 - Mude para **OpenAI-Compatible** na parte de baixo do seletor para ver os slots compatíveis (rotas B e C). Cada slot é um grupo que tem o apelido dele como título.
 
-<BzLiaotian xuanzeqi="api" gaoliang="hang" moxing="claude-opus-5-5" />
+<BzJietu ming="chat-picker-api" />
 
-<BzLiaotian xuanzeqi="compat" gaoliang="fenye" biaoji="1" moxing="claude-opus-5-5" />
+<BzJietu ming="chat-picker-compat" />
 
 ### Context, Reasoning e Fast {#context-reasoning-and-fast}
 
-Passe o mouse sobre um modelo no seletor para abrir as opções dele. Este painel é interativo: experimente.
+Passe o mouse sobre um modelo no seletor para abrir as opções dele. O painel abre ao lado do seletor:
 
-<BzLiaotian xuanzeqi="compat" xuanxiang moxing="claude-opus-5-5" />
+<BzJietu ming="chat-options" />
 
 - **Context**: `200K` (marcado como <BzWenben jian="inputToolbar.contextDefault" />) ou `1M`. O Breezell inicia todo modelo Claude em 200K e só envia o orçamento maior depois que você escolhe `1M`.
 - **Reasoning**: o Claude Fable, o Opus e o Sonnet 5.x sempre raciocinam, então o interruptor fica travado como ligado. O `claude-haiku-5-5` permite desligá-lo para respostas rápidas.
@@ -278,9 +279,43 @@ A sua escolha aparece ao lado do nome do modelo, abaixo da caixa de entrada, por
 
 Digite uma mensagem e envie. Se tudo estiver configurado, a resposta volta pela sua própria chave.
 
-<BzLiaotian moxing="claude-opus-5-5" wen="Olá! Qual modelo é você?" da="Olá! Sou o Claude Opus 5.5, rodando no Breezell com a sua própria chave de API. O que vamos construir hoje?" />
+<BzJietu ming="chat-reply" />
 
 Você concluiu a configuração do BYOK.
+
+## Entrar com uma conta (sem chave de API)
+
+Se você já paga o **ChatGPT Plus / Pro** ou o **GitHub Copilot**, pode usar essas assinaturas no Breezell sem nenhuma chave de API. As solicitações vão para o endpoint oficial do provedor e contam na sua assinatura; não há uma cobrança de API separada.
+
+### 1. Abra Login com conta
+
+Na página de modelos, clique em <BzWenben jian="box.models.group.signin" />. Ali aparecem todos os provedores que se usam com uma conta: Codex (ChatGPT), Kimi, Grok, Copilot, Gemini (conta Google), DeepSeek, MiniMax, Muse Code e OpenRouter.
+
+<BzJietu ming="signin-tiles" />
+
+### 2. Codex: entre com o ChatGPT
+
+Clique em **Codex** e depois em <BzWenben jian="box.models.editConfig" />. O cartão mostra **Not signed in**. Clique em **Sign in to OpenAI Codex**: o navegador abre a página de login da OpenAI. Entre com uma conta ChatGPT Plus ou Pro (contas gratuitas não podem usar o Codex) e volte ao Breezell. O cartão passa a mostrar **Signed in as** com o seu e-mail.
+
+<BzJietu ming="signin-codex" />
+
+### 3. Copilot: entre com um código de dispositivo
+
+Clique em **Copilot**, depois em <BzWenben jian="box.models.editConfig" /> e em **Sign in to GitHub**. O Breezell abre `github.com/login/device` e mostra um código. Digite esse código na página do GitHub e autorize. Se o navegador não abrir, cole nele a URL que aparece abaixo do código.
+
+<BzJietu ming="signin-copilot-code" />
+
+Quando o GitHub autoriza, o cartão mostra **Signed in as** com o seu usuário do GitHub. **Sign out**, no mesmo cartão, remove a conta do Breezell.
+
+<BzJietu ming="signin-copilot-done" />
+
+Os outros provedores de <BzWenben jian="box.models.group.signin" /> funcionam do mesmo jeito: clique no cartão e depois no botão de login da configuração dele.
+
+### 4. Escolha o modelo no chat
+
+Ative os modelos que quiser na lista do provedor, como em [A3](#a3). No seletor de modelos do chat, eles ficam na aba **<BzWenben jian="settings.providersTabSignIn" />**, agrupados por provedor.
+
+<BzJietu ming="signin-picker" />
 
 ## Qual modelo Claude usar
 

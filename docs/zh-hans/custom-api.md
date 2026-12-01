@@ -45,7 +45,7 @@ Breezell 的设置位于 **Box** 页面。标题栏左侧的切换按钮有三�
 
 在 Box 侧栏中展开 <BzWenben jian="box.title" /> 分组，点击 <BzWenben jian="tab.models" />。Box 打开时通常默认就停在这个页面。
 
-<BzHezi gaoliang="moxing" />
+<BzJietu ming="step2-models" />
 
 页面顶部有四个视图：<BzWenben jian="box.usage.tab.models" />、<BzWenben jian="box.usage.tab.cache" />、<BzWenben jian="box.usage.tab.tokens" /> 和 <BzWenben jian="box.usage.tab.breezell" />。停留在第一个视图即可。
 
@@ -67,7 +67,7 @@ Breezell 的设置位于 **Box** 页面。标题栏左侧的切换按钮有三�
 3. 点击 **Anthropic** 卡片。选中的提供商会显示在下方，状态为 <BzWenben jian="box.models.notConfigured" />。
 4. 点击 <BzWenben jian="box.models.editConfig" />，打开它的配置。
 
-<BzMoxingye fenlei="api" gaoliang="peizhi" biaoji="4" :peizhi="false" />
+<BzJietu ming="a1-anthropic" />
 
 ### A2. 粘贴 Anthropic 密钥
 
@@ -77,17 +77,16 @@ Breezell 的设置位于 **Box** 页面。标题栏左侧的切换按钮有三�
 2. 创建一个密钥并复制，它的格式类似 `sk-ant-api03-...`。
 3. 把密钥粘贴到输入框中。点击眼睛图标可以显示或隐藏密钥。
 
-<BzMoxingye fenlei="api" gaoliang="miyao" biaoji="1" :xuanzeqi="false" :yetou="false" />
+<BzJietu ming="a2-key" />
 
 Breezell 在使用密钥前会先做一遍清理：去掉空格、两端的引号、开头的 `Bearer `，以及复制时经常夹带的不可见字符。Anthropic 提供商没有基础地址字段，Breezell 始终使用 `https://api.anthropic.com`。
 
-### A3. 启用需要的 Claude 模型
-
+### A3. 启用需要的 Claude 模型 {#a3}
 密钥保存后，状态会立即变为 <BzWenben jian="box.models.configured" />，列表中按从新到旧的顺序列出 Breezell 内置的 Claude 模型。
 
 默认只启用前五个：`claude-fable-5-1`、`claude-fable-5`、`claude-opus-5`、`claude-opus-5-5` 和 `claude-opus-4-8`。打开某一行末尾的开关，即可把该模型加入对话页的模型选择器，例如 `claude-sonnet-5-5` 和 `claude-haiku-5-5`。
 
-<BzMoxingye fenlei="api" yipeizhi gaoliang="kaiguan" :xuanzeqi="false" :peizhi="false" :yetou="false" :dakai="['claude-sonnet-5-5', 'claude-haiku-5-5']" />
+<BzJietu ming="a3-models" />
 
 表格各列的含义如下：
 
@@ -116,13 +115,13 @@ Breezell 在使用密钥前会先做一遍清理：去掉空格、两端的引�
 3. 如果想把多个中转站分开管理，每个中转站各点击一次 <BzWenben jian="box.models.addCompat" />。Breezell 共有 50 个槽位，每个槽位都是独立的通道，拥有各自的地址、密钥、协议和模型。
 4. 点击 <BzWenben jian="box.models.editConfig" />。
 
-<BzMoxingye fenlei="compat" tigongshang="compat" nicheng="" moxing="kong" gaoliang="xinzeng" biaoji="3" :peizhi="false" />
+<BzJietu ming="b1-compat" />
 
 ### B2. 填写槽位
 
-所有槽位的表单都一样。你可以在下面直接试一试：修改基础地址或协议，<BzWenben jian="settings.requestUrl" /> 会随之更新，与 Breezell 中的表现完全一致。
+所有槽位的表单都一样。预设下方的 <BzWenben jian="settings.requestUrl" /> 就是这个槽位实际调用的完整地址，修改基础地址或切换协议时会立即更新。
 
-<BzJianrongpeizhi duli />
+<BzJietu ming="b2-form" />
 
 **<BzWenben jian="settings.sectionConnection" />**
 
@@ -175,6 +174,8 @@ Breezell 在使用密钥前会先做一遍清理：去掉空格、两端的引�
 }
 ```
 
+<BzJietu ming="b4-headers" />
+
 点击 **Claude 1M** 按钮，填入的正是这个请求头。如果你的中转站需要这个 beta 请求头才能接受超过 200K 的提示，就使用它。不过，Breezell 对话中的每个 Claude 模型仍默认从 200K 开始；要切换到 1M，需要在对话页的模型选择器中按模型分别设置（参见[上下文、推理与 Fast](#context-reasoning-and-fast)）。
 
 在请求头下方，你会看到 <BzWenben jian="settings.accountPool" /> 卡片。账号池可以在同一个槽位上轮换多个密钥或线路。首次配置时用不到它。
@@ -185,7 +186,7 @@ Breezell 在使用密钥前会先做一遍清理：去掉空格、两端的引�
 
 **拉取列表。** 点击 <BzWenben jian="box.models.fetch" />。Breezell 会向中转站查询它提供哪些模型，并以勾选列表的形式显示出来。勾选需要的 Claude 模型，然后点击 <BzWenben jian="box.models.addSelected" />。
 
-<BzMoxingye fenlei="compat" tigongshang="compat" yipeizhi moxing="kong" quede gaoliang="quedeliebiao" biaoji="2" :xuanzeqi="false" :peizhi="false" :yetou="false" />
+<BzJietu ming="b5-fetch" />
 
 **手动输入 ID。** 在 <BzWenben jian="box.models.addModelPlaceholder" /> 中输入模型 ID，然后点击 <BzWenben jian="box.models.add" />。ID 必须与中转站的命名完全一致，例如 `claude-opus-5-5`。如果中转站不提供模型列表，就用这种方式。
 
@@ -193,7 +194,7 @@ Breezell 在使用密钥前会先做一遍清理：去掉空格、两端的引�
 
 点击 <BzWenben jian="box.models.health.checkSlot" />，向这个槽位发送一条简短的请求。失败的模型会带上 <BzWenben jian="box.models.health.ribbonFail" /> 标记，响应太慢的模型会带上 <BzWenben jian="box.models.health.ribbonTimeout" /> 标记；完全无法连接的槽位会在卡片上标记为 <BzWenben jian="box.models.health.ribbonDown" />。
 
-<BzMoxingye fenlei="compat" tigongshang="compat" yipeizhi moxing="jianrong" gaoliang="jiance" biaoji="1" :xuanzeqi="false" :peizhi="false" :yetou="false" />
+<BzJietu ming="b6-check" />
 
 如需更细致的检查，点击槽位卡片上方的 <BzWenben jian="box.models.checkConnectivity" />。它可以同时检测多个槽位和模型，其中 <BzWenben jian="box.models.health.checkStreaming" /> 会告诉你中转站是逐段推送回复（<BzWenben jian="box.models.health.stream.streaming" />）、压住了思考过程（<BzWenben jian="box.models.health.stream.heldThinking" />），还是到最后才一次性发出全部内容（<BzWenben jian="box.models.health.stream.buffered" />）。
 
@@ -205,7 +206,7 @@ Breezell 在使用密钥前会先做一遍清理：去掉空格、两端的引�
 2. 保持预设 <BzWenben jian="settings.endpointPreset.openaiSiliconFlowChat" />（`/v1/chat/completions`）。
 3. 按中转站使用的 ID 添加模型。很多中转站使用 `claude-opus-5-5`，也有一些会加上厂商前缀，例如 `anthropic/claude-opus-5-5`。
 
-<BzJianrongpeizhi duli xieyi="openai" jichudizhi="https://relay.example.com/v1" :zhanshizhanghaochi="false" />
+<BzJietu ming="c-form" />
 
 Breezell 按名称识别 Claude 模型，因此 `anthropic/claude-opus-5-5` 或 `claude-opus-5.5` 会获得与 `claude-opus-5-5` 相同的限制参数。请留意表单本身的提示：<BzWenben jian="settings.apiFormat.openaiTip3" />。此外，在 OpenAI 协议下，Breezell 也无法为 Claude Opus 提供 **Fast**。如果你的中转站同时提供 `/v1/messages`，请把槽位切换为 **Anthropic**。
 
@@ -215,7 +216,7 @@ Breezell 按名称识别 Claude 模型，因此 `anthropic/claude-opus-5-5` 或 
 
 每个模型行都有一个 **⋯** 按钮。对于兼容槽位上的 Claude 模型，菜单中提供 <BzWenben jian="box.models.pin" />、<BzWenben jian="box.models.advanced" /> 和 <BzWenben jian="box.models.remove" />。将鼠标悬停在某一行上，模型名称旁会出现复制图标。
 
-<BzMoxingye fenlei="compat" tigongshang="compat" yipeizhi moxing="jianrong" caidan gaoliang="gengduo" biaoji="1" :xuanzeqi="false" :peizhi="false" :yetou="false" />
+<BzJietu ming="menu" />
 
 ### 设置价格
 
@@ -227,7 +228,7 @@ Breezell 能识别本指南中出现的所有 Claude 模型 ID，并自动填好
 
 请先打开 <BzWenben jian="models.enableCustomSettings" />；在此之前，所有卡片都呈灰色且为只读状态。
 
-<BzGaoji />
+<BzJietu ming="advanced" />
 
 Breezell 对 Claude 5 模型使用的值如下：
 
@@ -257,15 +258,15 @@ Breezell 对 Claude 5 模型使用的值如下：
 - <BzWenben jian="box.models.group.api" /> 分页列出你在 Anthropic 提供商上启用的 Claude 模型（方式 A），并附上标价。
 - 切换到选择器底部的 **OpenAI-Compatible**，可以看到各个兼容槽位（方式 B 和 C）。每个槽位是一个分组，分组标题就是它的昵称。
 
-<BzLiaotian xuanzeqi="api" gaoliang="hang" moxing="claude-opus-5-5" />
+<BzJietu ming="chat-picker-api" />
 
-<BzLiaotian xuanzeqi="compat" gaoliang="fenye" biaoji="1" moxing="claude-opus-5-5" />
+<BzJietu ming="chat-picker-compat" />
 
 ### 上下文、推理与 Fast {#context-reasoning-and-fast}
 
-将鼠标悬停在选择器中的某个模型上，即可打开它的选项。下面这个面板可以直接操作，不妨试一试。
+将鼠标悬停在选择器中的某个模型上，即可打开它的选项。面板会出现在选择器旁边：
 
-<BzLiaotian xuanzeqi="compat" xuanxiang moxing="claude-opus-5-5" />
+<BzJietu ming="chat-options" />
 
 - **Context**：`200K`（标为 <BzWenben jian="inputToolbar.contextDefault" />）或 `1M`。Breezell 中每个 Claude 模型都默认从 200K 开始，只有你选择 `1M` 之后，才会按更大的上下文预算发送请求。
 - **Reasoning**：Claude Fable、Opus 和 Sonnet 5.x 始终开启推理，因此这个开关锁定为开启。`claude-haiku-5-5` 允许关闭推理，以便快速作答。
@@ -278,9 +279,43 @@ Breezell 对 Claude 5 模型使用的值如下：
 
 输入一条消息并发送。如果一切配置正确，回复就会经由你自己的密钥返回。
 
-<BzLiaotian moxing="claude-opus-5-5" wen="你好！你是哪个模型？" da="你好！我是 Claude Opus 5.5，正通过你自己的 API 密钥在 Breezell 中运行。今天我们来做点什么？" />
+<BzJietu ming="chat-reply" />
 
 至此，BYOK 配置全部完成。
+
+## 账号直登（不需要 API 密钥）
+
+如果你已经订阅了 **ChatGPT Plus / Pro** 或 **GitHub Copilot**，可以直接在 Breezell 中使用这些订阅，不需要任何 API 密钥。请求会发往服务商的官方端点，计入你的订阅额度，不会另外产生 API 账单。
+
+### 1. 打开账号登录
+
+在模型页面点击 <BzWenben jian="box.models.group.signin" />。这里列出所有用账号登录的服务商：Codex（ChatGPT）、Kimi、Grok、Copilot、Gemini（Google 账号）、DeepSeek、MiniMax、Muse Code 和 OpenRouter。
+
+<BzJietu ming="signin-tiles" />
+
+### 2. Codex：用 ChatGPT 账号登录
+
+点击 **Codex**，再点击 <BzWenben jian="box.models.editConfig" />。卡片显示 **Not signed in**。点击 **Sign in to OpenAI Codex**，浏览器会打开 OpenAI 的登录页面。用 ChatGPT Plus 或 Pro 账号登录（免费账号无法使用 Codex），然后回到 Breezell，卡片会变成 **Signed in as** 你的邮箱。
+
+<BzJietu ming="signin-codex" />
+
+### 3. Copilot：用设备验证码登录
+
+点击 **Copilot**，再点击 <BzWenben jian="box.models.editConfig" /> 和 **Sign in to GitHub**。Breezell 会打开 `github.com/login/device`，并显示一串验证码。在 GitHub 页面输入这串验证码并授权。如果浏览器没有自动打开，把验证码下方显示的网址粘贴到浏览器中即可。
+
+<BzJietu ming="signin-copilot-code" />
+
+GitHub 授权后，卡片会显示 **Signed in as** 你的 GitHub 用户名。在同一张卡片上点击 **Sign out**，即可从 Breezell 中移除这个账号。
+
+<BzJietu ming="signin-copilot-done" />
+
+<BzWenben jian="box.models.group.signin" /> 中的其他服务商用法相同：点击卡片，再点击它配置中的登录按钮。
+
+### 4. 在对话中选择模型
+
+在服务商的模型列表中打开需要的模型，方法与 [A3](#a3) 相同。在对话页的模型选择器中，它们位于 **<BzWenben jian="settings.providersTabSignIn" />** 分页下，按服务商分组。
+
+<BzJietu ming="signin-picker" />
 
 ## 该选哪个 Claude 模型
 

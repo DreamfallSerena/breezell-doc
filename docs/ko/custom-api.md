@@ -45,7 +45,7 @@ Box를 여는 방법은 세 가지입니다.
 
 Box 사이드바에서 <BzWenben jian="box.title" /> 그룹을 열고 <BzWenben jian="tab.models" />을 클릭합니다. 보통 Box를 열면 처음 표시되는 페이지입니다.
 
-<BzHezi gaoliang="moxing" />
+<BzJietu ming="step2-models" />
 
 페이지 상단에는 <BzWenben jian="box.usage.tab.models" />, <BzWenben jian="box.usage.tab.cache" />, <BzWenben jian="box.usage.tab.tokens" />, <BzWenben jian="box.usage.tab.breezell" />의 네 가지 보기가 있습니다. 첫 번째 보기를 그대로 사용합니다.
 
@@ -67,7 +67,7 @@ Box 사이드바에서 <BzWenben jian="box.title" /> 그룹을 열고 <BzWenben 
 3. **Anthropic** 타일을 클릭합니다. 선택한 공급자가 아래에 <BzWenben jian="box.models.notConfigured" /> 상태로 표시됩니다.
 4. <BzWenben jian="box.models.editConfig" /> 버튼을 클릭해 구성을 엽니다.
 
-<BzMoxingye fenlei="api" gaoliang="peizhi" biaoji="4" :peizhi="false" />
+<BzJietu ming="a1-anthropic" />
 
 ### A2. Anthropic 키 붙여넣기
 
@@ -77,17 +77,16 @@ Box 사이드바에서 <BzWenben jian="box.title" /> 그룹을 열고 <BzWenben 
 2. 키를 만들어 복사합니다. 키는 `sk-ant-api03-...` 형태입니다.
 3. 입력란에 붙여넣습니다. 눈 모양 아이콘으로 키를 표시하거나 숨길 수 있습니다.
 
-<BzMoxingye fenlei="api" gaoliang="miyao" biaoji="1" :xuanzeqi="false" :yetou="false" />
+<BzJietu ming="a2-key" />
 
 Breezell은 키를 사용하기 전에 정리합니다. 공백, 앞뒤를 감싼 따옴표, 맨 앞의 `Bearer `, 그리고 복사할 때 자주 딸려 오는 보이지 않는 문자를 제거합니다. Anthropic 공급자에는 기본 URL 입력란이 없으며, Breezell은 항상 `https://api.anthropic.com`을 사용합니다.
 
-### A3. 사용할 Claude 모델 켜기
-
+### A3. 사용할 Claude 모델 켜기 {#a3}
 키가 저장되면 바로 상태가 <BzWenben jian="box.models.configured" />으로 바뀌고, 목록에 Breezell 내장 Claude 모델이 최신 모델부터 표시됩니다.
 
 처음에는 앞의 다섯 개인 `claude-fable-5-1`, `claude-fable-5`, `claude-opus-5`, `claude-opus-5-5`, `claude-opus-4-8`만 활성화되어 있습니다. `claude-sonnet-5-5`, `claude-haiku-5-5` 같은 다른 모델을 채팅 모델 선택기에 추가하려면 행 끝의 스위치를 켭니다.
 
-<BzMoxingye fenlei="api" yipeizhi gaoliang="kaiguan" :xuanzeqi="false" :peizhi="false" :yetou="false" :dakai="['claude-sonnet-5-5', 'claude-haiku-5-5']" />
+<BzJietu ming="a3-models" />
 
 표의 각 열은 다음과 같습니다.
 
@@ -116,13 +115,13 @@ Anthropic Messages API로 Claude를 제공하는 중계 서버, API 게이트웨
 3. 여러 중계 서버를 따로 관리하려면 중계 서버마다 <BzWenben jian="box.models.addCompat" /> 버튼을 클릭합니다. Breezell에는 슬롯이 50개 있으며, 각 슬롯은 주소, 키, 프로토콜, 모델을 따로 갖는 독립된 채널입니다.
 4. <BzWenben jian="box.models.editConfig" /> 버튼을 클릭합니다.
 
-<BzMoxingye fenlei="compat" tigongshang="compat" nicheng="" moxing="kong" gaoliang="xinzeng" biaoji="3" :peizhi="false" />
+<BzJietu ming="b1-compat" />
 
 ### B2. 슬롯 정보 입력
 
-폼은 모든 슬롯에서 같습니다. 아래에서 직접 해 보세요. 기본 URL이나 프로토콜을 바꾸면 Breezell에서와 똑같이 <BzWenben jian="settings.requestUrl" /> 항목이 바뀝니다.
+폼은 모든 슬롯에서 같습니다. 프리셋 아래의 <BzWenben jian="settings.requestUrl" />은 이 슬롯이 실제로 호출하는 전체 주소이며, 기본 URL을 편집하거나 프로토콜을 바꾸면 바로 갱신됩니다.
 
-<BzJianrongpeizhi duli />
+<BzJietu ming="b2-form" />
 
 **<BzWenben jian="settings.sectionConnection" />**
 
@@ -175,6 +174,8 @@ Anthropic Messages API로 Claude를 제공하는 중계 서버, API 게이트웨
 }
 ```
 
+<BzJietu ming="b4-headers" />
+
 **Claude 1M** 버튼을 누르면 바로 이 헤더가 입력됩니다. 중계 서버가 200K보다 큰 프롬프트를 받으려면 베타 헤더가 필요한 경우에 사용하세요. 이 헤더를 넣어도 Breezell 채팅은 각 Claude 모델을 200K로 시작하며, 1M으로의 전환은 채팅 모델 선택기에서 모델별로 합니다([Context, Reasoning, Fast](#context-reasoning-and-fast) 참조).
 
 헤더 아래에는 <BzWenben jian="settings.accountPool" /> 카드가 있습니다. 계정 풀은 한 슬롯에서 여러 키나 경로를 번갈아 사용하는 기능입니다. 처음 설정할 때는 필요하지 않습니다.
@@ -185,7 +186,7 @@ Anthropic Messages API로 Claude를 제공하는 중계 서버, API 게이트웨
 
 **목록 가져오기.** <BzWenben jian="box.models.fetch" /> 버튼을 클릭합니다. Breezell이 중계 서버에 어떤 모델이 있는지 물어본 뒤 체크리스트로 보여 줍니다. Claude 모델을 체크하고 <BzWenben jian="box.models.addSelected" /> 버튼을 클릭합니다.
 
-<BzMoxingye fenlei="compat" tigongshang="compat" yipeizhi moxing="kong" quede gaoliang="quedeliebiao" biaoji="2" :xuanzeqi="false" :peizhi="false" :yetou="false" />
+<BzJietu ming="b5-fetch" />
 
 **ID 직접 입력.** <BzWenben jian="box.models.addModelPlaceholder" /> 입력란에 모델 ID를 입력하고 <BzWenben jian="box.models.add" /> 버튼을 클릭합니다. ID는 `claude-opus-5-5`처럼 중계 서버가 쓰는 이름 그대로 입력해야 합니다. 중계 서버가 모델 목록을 제공하지 않을 때는 이 방법을 사용합니다.
 
@@ -193,7 +194,7 @@ Anthropic Messages API로 Claude를 제공하는 중계 서버, API 게이트웨
 
 <BzWenben jian="box.models.health.checkSlot" /> 버튼을 클릭하면 이 슬롯에 짧은 요청을 보냅니다. 실패한 모델에는 <BzWenben jian="box.models.health.ribbonFail" /> 배지가, 느린 모델에는 <BzWenben jian="box.models.health.ribbonTimeout" /> 배지가 붙고, 아예 연결할 수 없는 슬롯은 타일에 <BzWenben jian="box.models.health.ribbonDown" /> 표시가 붙습니다.
 
-<BzMoxingye fenlei="compat" tigongshang="compat" yipeizhi moxing="jianrong" gaoliang="jiance" biaoji="1" :xuanzeqi="false" :peizhi="false" :yetou="false" />
+<BzJietu ming="b6-check" />
 
 더 자세히 확인하려면 슬롯 타일 위의 <BzWenben jian="box.models.checkConnectivity" /> 버튼을 클릭합니다. 여러 슬롯과 모델을 한 번에 검사할 수 있으며, <BzWenben jian="box.models.health.checkStreaming" /> 기능을 사용하면 중계 서버가 응답을 조금씩 스트리밍하는지(<BzWenben jian="box.models.health.stream.streaming" />), 추론을 붙잡아 두는지(<BzWenben jian="box.models.health.stream.heldThinking" />), 마지막에 한꺼번에 보내는지(<BzWenben jian="box.models.health.stream.buffered" />) 알 수 있습니다.
 
@@ -205,7 +206,7 @@ Anthropic Messages API로 Claude를 제공하는 중계 서버, API 게이트웨
 2. 프리셋은 <BzWenben jian="settings.endpointPreset.openaiSiliconFlowChat" />(`/v1/chat/completions`)을 그대로 둡니다.
 3. 중계 서버가 쓰는 ID로 모델을 추가합니다. 많은 중계 서버가 `claude-opus-5-5`를 쓰지만, `anthropic/claude-opus-5-5`처럼 앞에 업체 이름을 붙이는 곳도 있습니다.
 
-<BzJianrongpeizhi duli xieyi="openai" jichudizhi="https://relay.example.com/v1" :zhanshizhanghaochi="false" />
+<BzJietu ming="c-form" />
 
 Breezell은 이름으로 Claude 모델을 인식하므로 `anthropic/claude-opus-5-5`나 `claude-opus-5.5`에도 `claude-opus-5-5`와 같은 한도가 적용됩니다. 폼에 표시되는 안내도 참고하세요. <BzWenben jian="settings.apiFormat.openaiTip3" />. 또한 OpenAI 프로토콜에서는 Breezell이 Claude Opus에 **Fast**를 제공할 수 없습니다. 중계 서버가 `/v1/messages`도 제공한다면 슬롯을 **Anthropic**으로 전환하세요.
 
@@ -215,7 +216,7 @@ Breezell은 이름으로 Claude 모델을 인식하므로 `anthropic/claude-opus
 
 모든 모델 행에는 **⋯** 버튼이 있습니다. 호환 슬롯의 Claude 모델이라면 <BzWenben jian="box.models.pin" />, <BzWenben jian="box.models.advanced" />, <BzWenben jian="box.models.remove" /> 메뉴가 나옵니다. 행에 마우스를 올리면 모델 이름 옆에 복사 아이콘이 나타납니다.
 
-<BzMoxingye fenlei="compat" tigongshang="compat" yipeizhi moxing="jianrong" caidan gaoliang="gengduo" biaoji="1" :xuanzeqi="false" :peizhi="false" :yetou="false" />
+<BzJietu ming="menu" />
 
 ### 가격 설정
 
@@ -227,7 +228,7 @@ Breezell은 이 가이드에 나오는 모든 Claude 모델 ID를 인식하고 �
 
 먼저 <BzWenben jian="models.enableCustomSettings" />를 켭니다. 켜기 전에는 모든 카드가 회색이며 읽기 전용입니다.
 
-<BzGaoji />
+<BzJietu ming="advanced" />
 
 Breezell이 Claude 5 모델에 사용하는 값은 다음과 같습니다.
 
@@ -257,15 +258,15 @@ Breezell이 Claude 5 모델에 사용하는 값은 다음과 같습니다.
 - <BzWenben jian="box.models.group.api" /> 탭에는 Anthropic 공급자(방법 A)에서 활성화한 Claude 모델이 정가와 함께 표시됩니다.
 - 선택기 하단에서 **OpenAI-Compatible**로 전환하면 호환 슬롯(방법 B, C)이 표시됩니다. 각 슬롯은 별명을 제목으로 하는 그룹으로 나타납니다.
 
-<BzLiaotian xuanzeqi="api" gaoliang="hang" moxing="claude-opus-5-5" />
+<BzJietu ming="chat-picker-api" />
 
-<BzLiaotian xuanzeqi="compat" gaoliang="fenye" biaoji="1" moxing="claude-opus-5-5" />
+<BzJietu ming="chat-picker-compat" />
 
 ### Context, Reasoning, Fast {#context-reasoning-and-fast}
 
-선택기에서 모델에 마우스를 올리면 옵션이 열립니다. 아래 패널은 직접 조작해 볼 수 있으니 한번 사용해 보세요.
+선택기에서 모델에 마우스를 올리면 옵션이 열립니다. 패널은 선택기 옆에 열립니다.
 
-<BzLiaotian xuanzeqi="compat" xuanxiang moxing="claude-opus-5-5" />
+<BzJietu ming="chat-options" />
 
 - **Context**: `200K`(<BzWenben jian="inputToolbar.contextDefault" /> 표시) 또는 `1M`입니다. Breezell은 모든 Claude 모델을 200K로 시작하며, `1M`을 선택해야만 더 큰 컨텍스트로 요청을 보냅니다.
 - **Reasoning**: Claude Fable, Opus, Sonnet 5.x는 항상 추론하므로 스위치가 켜진 상태로 잠겨 있습니다. `claude-haiku-5-5`는 빠르게 답변받고 싶을 때 추론을 끌 수 있습니다.
@@ -278,9 +279,43 @@ Breezell이 Claude 5 모델에 사용하는 값은 다음과 같습니다.
 
 메시지를 입력하고 보냅니다. 설정이 모두 올바르면 본인 키를 통해 응답이 돌아옵니다.
 
-<BzLiaotian moxing="claude-opus-5-5" wen="안녕하세요! 어떤 모델인가요?" da="안녕하세요! 저는 Claude Opus 5.5이고, 직접 등록하신 API 키를 통해 Breezell에서 실행되고 있습니다. 오늘은 무엇을 만들어 볼까요?" />
+<BzJietu ming="chat-reply" />
 
 이제 BYOK 설정을 모두 마쳤습니다.
+
+## 계정으로 로그인 (API 키 불필요)
+
+이미 **ChatGPT Plus / Pro** 또는 **GitHub Copilot**을 구독하고 있다면 API 키 없이 그 구독을 Breezell에서 쓸 수 있습니다. 요청은 서비스의 공식 엔드포인트로 가며 구독 한도에서 처리되고, API 요금이 따로 청구되지 않습니다.
+
+### 1. 계정 로그인 열기
+
+모델 페이지에서 <BzWenben jian="box.models.group.signin" />을 클릭합니다. 계정으로 로그인하는 서비스가 모두 나옵니다: Codex(ChatGPT), Kimi, Grok, Copilot, Gemini(Google 계정), DeepSeek, MiniMax, Muse Code, OpenRouter.
+
+<BzJietu ming="signin-tiles" />
+
+### 2. Codex: ChatGPT 계정으로 로그인
+
+**Codex**를 클릭한 다음 <BzWenben jian="box.models.editConfig" />을 클릭합니다. 카드에 **Not signed in**이 표시됩니다. **Sign in to OpenAI Codex**를 클릭하면 브라우저에서 OpenAI 로그인 페이지가 열립니다. ChatGPT Plus 또는 Pro 계정으로 로그인하고(무료 계정은 Codex를 쓸 수 없습니다) Breezell로 돌아오면, 카드가 **Signed in as**와 이메일로 바뀝니다.
+
+<BzJietu ming="signin-codex" />
+
+### 3. Copilot: 기기 코드로 로그인
+
+**Copilot**을 클릭하고 <BzWenben jian="box.models.editConfig" />, **Sign in to GitHub**를 차례로 클릭합니다. Breezell이 `github.com/login/device`를 열고 코드를 보여 줍니다. GitHub 페이지에 그 코드를 입력하고 승인합니다. 브라우저가 열리지 않았다면 코드 아래에 표시된 URL을 브라우저에 붙여넣습니다.
+
+<BzJietu ming="signin-copilot-code" />
+
+GitHub에서 승인하면 카드에 **Signed in as**와 GitHub 사용자 이름이 표시됩니다. 같은 카드의 **Sign out**을 누르면 Breezell에서 계정이 제거됩니다.
+
+<BzJietu ming="signin-copilot-done" />
+
+<BzWenben jian="box.models.group.signin" />의 다른 서비스도 같은 방법입니다. 카드를 클릭한 다음 설정의 로그인 버튼을 누릅니다.
+
+### 4. 채팅에서 모델 선택
+
+[A3](#a3)와 같은 방법으로 서비스의 모델 목록에서 쓸 모델을 켭니다. 채팅의 모델 선택기에서는 **<BzWenben jian="settings.providersTabSignIn" />** 탭에 서비스별로 묶여 나옵니다.
+
+<BzJietu ming="signin-picker" />
 
 ## 어떤 Claude 모델을 사용할까요
 
