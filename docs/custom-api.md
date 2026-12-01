@@ -29,12 +29,12 @@ For Claude, prefer **A** or **B**. Breezell itself recommends it in the slot for
 
 ## Step 1: Open Box (Breezell Settings)
 
-Breezell Settings live on the **Box** page. Box replaces the activity bar, side bar, editor area and panel while you are in it; click **Agent** to go back to your code.
+Breezell Settings live on the **Box** page. The switch at the left of the title bar has three pages: **Box**, **Agents** (your conversations, the page a new window opens on) and **IDE** (the editor with the chat beside it). Click **Agents** or **IDE** to leave Box.
 
 There are three ways to open it:
 
 - Click **Box** in the switch at the left of the title bar.
-- Click the gear icon at the top right and choose <BzWenben jian="box.title" />.
+- Click the gear icon at the top right and choose **Breezell Settings**.
 - Open the Command Palette and run `Breezell: Open Settings`.
 
 <BzBiaotilan gaoliang="box" />
@@ -252,7 +252,7 @@ On a slot with the **OpenAI** protocol, <BzWenben jian="models.systemMessage" />
 
 ### Pick the model
 
-The chat stays open next to Box; click **Agent** in the title bar if you also want your editor back. Under the chat input box, click the model name to open the model picker.
+The chat stays open next to Box; click **IDE** in the title bar if you also want your editor back. Under the chat input box, click the model name to open the model picker.
 
 - The <BzWenben jian="box.models.group.api" /> tab lists the Claude models you enabled on the Anthropic provider (Route A), with their list price.
 - Switch to **OpenAI-Compatible** at the bottom of the picker to see the compatible slots (Routes B and C). Each slot is a group titled with its nickname.

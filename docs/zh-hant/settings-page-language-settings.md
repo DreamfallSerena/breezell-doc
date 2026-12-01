@@ -26,7 +26,7 @@ Breezell 視窗分成兩層，每一層都有各自的語言設定：
 
 ### 1. 開啟 Box
 
-點選標題列左側切換器中的 **Box**。你也可以從右上角的齒輪選單選擇 <BzWenben jian="box.title" />，或在命令選擇區中執行 `Breezell: Open Settings`。
+點選標題列左側切換器中的 **Box**。你也可以從右上角的齒輪選單選擇 **Breezell Settings**，或在命令選擇區中執行 `Breezell: Open Settings`。
 
 <BzBiaotilan gaoliang="box" />
 

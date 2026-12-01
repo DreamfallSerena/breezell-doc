@@ -780,7 +780,16 @@
   "box.account.balance": "Balance",
   "box.account.freeHint": "Upgrade for more",
   "box.account.lifetime": "Lifetime",
-  "box.account.daysLeft": "{0} days left"
+  "box.account.daysLeft": "{0} days left",
+  "agentsPage.newChat": "New Chat",
+  "agentsPage.customize": "Customize",
+  "agentsPage.agents": "Agents",
+  "agentsPage.noAgentsYet": "No agents yet",
+  "agentsPage.noProject": "No Project",
+  "agentsPage.env.local": "This PC",
+  "agentsPage.chip.plan": "Plan a New Idea",
+  "agentsPage.chip.teams": "Work as a Team",
+  "chat.input.newlineHint": "Shift+Enter newline"
  },
  "zh-hans": {
   "box.title": "Breezell 设置",
@@ -1563,7 +1572,16 @@
   "box.account.balance": "余额",
   "box.account.freeHint": "升级解锁更多额度",
   "box.account.lifetime": "永久买断",
-  "box.account.daysLeft": "剩 {0} 天"
+  "box.account.daysLeft": "剩 {0} 天",
+  "agentsPage.newChat": "新对话",
+  "agentsPage.customize": "自定义",
+  "agentsPage.agents": "Agent",
+  "agentsPage.noAgentsYet": "还没有 Agent",
+  "agentsPage.noProject": "没有项目",
+  "agentsPage.env.local": "本机",
+  "agentsPage.chip.plan": "规划新想法",
+  "agentsPage.chip.teams": "以团队进行",
+  "chat.input.newlineHint": "Shift+Enter 换行"
  },
  "zh-hant": {
   "box.title": "Breezell 設定",
@@ -2346,7 +2364,16 @@
   "box.account.balance": "餘額",
   "box.account.freeHint": "升級解鎖更多額度",
   "box.account.lifetime": "永久買斷",
-  "box.account.daysLeft": "剩 {0} 天"
+  "box.account.daysLeft": "剩 {0} 天",
+  "agentsPage.newChat": "新對話",
+  "agentsPage.customize": "自訂",
+  "agentsPage.agents": "Agent",
+  "agentsPage.noAgentsYet": "還沒有 Agent",
+  "agentsPage.noProject": "沒有專案",
+  "agentsPage.env.local": "本機",
+  "agentsPage.chip.plan": "規劃新想法",
+  "agentsPage.chip.teams": "以團隊進行",
+  "chat.input.newlineHint": "Shift+Enter 換行"
  },
  "ja": {
   "box.title": "Breezell 設定",
@@ -3129,7 +3156,16 @@
   "box.account.balance": "残高",
   "box.account.freeHint": "アップグレードで拡張",
   "box.account.lifetime": "買い切り",
-  "box.account.daysLeft": "残り {0} 日"
+  "box.account.daysLeft": "残り {0} 日",
+  "agentsPage.newChat": "新しいチャット",
+  "agentsPage.customize": "カスタマイズ",
+  "agentsPage.agents": "エージェント",
+  "agentsPage.noAgentsYet": "まだエージェントはありません",
+  "agentsPage.noProject": "プロジェクトなし",
+  "agentsPage.env.local": "この PC",
+  "agentsPage.chip.plan": "新しいアイデアを計画",
+  "agentsPage.chip.teams": "チームで進める",
+  "chat.input.newlineHint": "Shift+Enter で改行"
  },
  "ko": {
   "box.title": "Breezell 설정",
@@ -3912,7 +3948,16 @@
   "box.account.balance": "잔액",
   "box.account.freeHint": "업그레이드하고 더 쓰기",
   "box.account.lifetime": "평생 이용",
-  "box.account.daysLeft": "{0}일 남음"
+  "box.account.daysLeft": "{0}일 남음",
+  "agentsPage.newChat": "새 채팅",
+  "agentsPage.customize": "사용자 지정",
+  "agentsPage.agents": "에이전트",
+  "agentsPage.noAgentsYet": "아직 에이전트가 없습니다",
+  "agentsPage.noProject": "프로젝트 없음",
+  "agentsPage.env.local": "내 PC",
+  "agentsPage.chip.plan": "새 아이디어 계획하기",
+  "agentsPage.chip.teams": "팀으로 진행",
+  "chat.input.newlineHint": "Shift+Enter 줄바꿈"
  },
  "es": {
   "box.title": "Ajustes de Breezell",
@@ -4695,7 +4740,16 @@
   "box.account.balance": "Saldo",
   "box.account.freeHint": "Mejora para tener más",
   "box.account.lifetime": "De por vida",
-  "box.account.daysLeft": "Quedan {0} días"
+  "box.account.daysLeft": "Quedan {0} días",
+  "agentsPage.newChat": "Nuevo chat",
+  "agentsPage.customize": "Personalizar",
+  "agentsPage.agents": "Agentes",
+  "agentsPage.noAgentsYet": "Aún no hay agentes",
+  "agentsPage.noProject": "Sin proyecto",
+  "agentsPage.env.local": "Este equipo",
+  "agentsPage.chip.plan": "Planificar una idea nueva",
+  "agentsPage.chip.teams": "Trabajar en equipo",
+  "chat.input.newlineHint": "Shift+Enter nueva línea"
  },
  "pt-br": {
   "box.title": "Configurações do Breezell",
@@ -5478,7 +5532,16 @@
   "box.account.balance": "Saldo",
   "box.account.freeHint": "Faça upgrade para ter mais",
   "box.account.lifetime": "Vitalício",
-  "box.account.daysLeft": "{0} dias restantes"
+  "box.account.daysLeft": "{0} dias restantes",
+  "agentsPage.newChat": "Novo chat",
+  "agentsPage.customize": "Personalizar",
+  "agentsPage.agents": "Agentes",
+  "agentsPage.noAgentsYet": "Ainda não há agentes",
+  "agentsPage.noProject": "Sem projeto",
+  "agentsPage.env.local": "Este computador",
+  "agentsPage.chip.plan": "Planejar uma nova ideia",
+  "agentsPage.chip.teams": "Trabalhar em equipe",
+  "chat.input.newlineHint": "Shift+Enter nova linha"
  },
  "ru": {
   "box.title": "Настройки Breezell",
@@ -6261,6 +6324,15 @@
   "box.account.balance": "Баланс",
   "box.account.freeHint": "Больше на платном плане",
   "box.account.lifetime": "Навсегда",
-  "box.account.daysLeft": "Осталось {0} дн."
+  "box.account.daysLeft": "Осталось {0} дн.",
+  "agentsPage.newChat": "Новый чат",
+  "agentsPage.customize": "Настроить",
+  "agentsPage.agents": "Агенты",
+  "agentsPage.noAgentsYet": "Агентов пока нет",
+  "agentsPage.noProject": "Без проекта",
+  "agentsPage.env.local": "Этот компьютер",
+  "agentsPage.chip.plan": "Спланировать новую идею",
+  "agentsPage.chip.teams": "Работать командой",
+  "chat.input.newlineHint": "Shift+Enter новая строка"
  }
 }

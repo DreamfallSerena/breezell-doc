@@ -29,12 +29,12 @@ Para Claude, elige preferiblemente **A** o **B**. El propio Breezell lo recomien
 
 ## Paso 1: Abrir Box (Ajustes de Breezell)
 
-Los ajustes de Breezell están en la página **Box**. Mientras estás en Box, esta ocupa el lugar de la barra de actividad, la barra lateral, el área del editor y el panel; haz clic en **Agent** para volver a tu código.
+Los ajustes de Breezell están en la página **Box**. El conmutador situado a la izquierda de la barra de título tiene tres páginas: **Box**, **Agents** (tus conversaciones; es la página con la que se abre una ventana nueva) e **IDE** (el editor con el chat al lado). Haz clic en **Agents** o en **IDE** para salir de Box.
 
 Hay tres formas de abrirla:
 
 - Haz clic en **Box** en el conmutador situado a la izquierda de la barra de título.
-- Haz clic en el icono del engranaje, arriba a la derecha, y elige <BzWenben jian="box.title" />.
+- Haz clic en el icono del engranaje, arriba a la derecha, y elige **Breezell Settings**.
 - Abre la paleta de comandos y ejecuta `Breezell: Open Settings`.
 
 <BzBiaotilan gaoliang="box" />
@@ -252,7 +252,7 @@ En una ranura con el protocolo **OpenAI**, <BzWenben jian="models.systemMessage"
 
 ### Elegir el modelo
 
-El chat sigue abierto junto a Box; haz clic en **Agent** en la barra de título si también quieres recuperar el editor. Debajo del cuadro de entrada del chat, haz clic en el nombre del modelo para abrir el selector de modelos.
+El chat sigue abierto junto a Box; haz clic en **IDE** en la barra de título si también quieres recuperar el editor. Debajo del cuadro de entrada del chat, haz clic en el nombre del modelo para abrir el selector de modelos.
 
 - La pestaña <BzWenben jian="box.models.group.api" /> muestra los modelos Claude que habilitaste en el proveedor Anthropic (ruta A), con su precio de lista.
 - Cambia a **OpenAI-Compatible**, en la parte inferior del selector, para ver las ranuras compatibles (rutas B y C). Cada ranura es un grupo que lleva su alias como título.

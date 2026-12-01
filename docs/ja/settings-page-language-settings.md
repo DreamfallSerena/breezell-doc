@@ -26,7 +26,7 @@ Breezell のウィンドウは 2 つの層でできており、それぞれに�
 
 ### 1. Box を開く
 
-タイトルバー左側の切り替えで **Box** をクリックします。右上の歯車メニューから <BzWenben jian="box.title" /> を選ぶか、コマンドパレットで `Breezell: Open Settings` を実行して開くこともできます。
+タイトルバー左側の切り替えで **Box** をクリックします。右上の歯車メニューから **Breezell Settings** を選ぶか、コマンドパレットで `Breezell: Open Settings` を実行して開くこともできます。
 
 <BzBiaotilan gaoliang="box" />
 

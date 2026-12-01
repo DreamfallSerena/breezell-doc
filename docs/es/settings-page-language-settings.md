@@ -26,7 +26,7 @@ Casi todo lo que usas a diario es la interfaz de Breezell, así que normalmente 
 
 ### 1. Abrir Box
 
-Haz clic en **Box** en el conmutador situado a la izquierda de la barra de título. También puedes elegir <BzWenben jian="box.title" /> en el menú del engranaje, arriba a la derecha, o ejecutar `Breezell: Open Settings` desde la paleta de comandos.
+Haz clic en **Box** en el conmutador situado a la izquierda de la barra de título. También puedes elegir **Breezell Settings** en el menú del engranaje, arriba a la derecha, o ejecutar `Breezell: Open Settings` desde la paleta de comandos.
 
 <BzBiaotilan gaoliang="box" />
 

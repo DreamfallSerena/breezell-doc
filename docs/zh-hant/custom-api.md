@@ -29,12 +29,12 @@ BYOK 是 **Bring Your Own Key**（自帶金鑰）的意思。Breezell 不使用�
 
 ## 步驟 1：開啟 Box（Breezell 設定）
 
-Breezell 設定位於 **Box** 頁面。進入 Box 時，它會取代活動列、側邊欄、編輯器區域和面板；點選 **Agent** 即可回到你的程式碼。
+Breezell 設定位於 **Box** 頁面。標題列左側的切換器有三個頁面：**Box**、**Agents**（對話清單，新視窗預設開在這一頁）和 **IDE**（編輯器，旁邊是對話）。點選 **Agents** 或 **IDE** 即可離開 Box。
 
 開啟方式有三種：
 
 - 點選標題列左側切換器中的 **Box**。
-- 點選右上角的齒輪圖示，再選擇 <BzWenben jian="box.title" />。
+- 點選右上角的齒輪圖示，再選擇 **Breezell Settings**。
 - 開啟命令選擇區，執行 `Breezell: Open Settings`。
 
 <BzBiaotilan gaoliang="box" />
@@ -252,7 +252,7 @@ Breezell 對 Claude 5 模型使用的數值如下：
 
 ### 選擇模型
 
-對話會在 Box 旁邊保持開啟；如果也想叫回編輯器，請點選標題列中的 **Agent**。在對話輸入框下方點選模型名稱，即可開啟模型選擇器。
+對話會在 Box 旁邊保持開啟；如果也想叫回編輯器，請點選標題列中的 **IDE**。在對話輸入框下方點選模型名稱，即可開啟模型選擇器。
 
 - <BzWenben jian="box.models.group.api" /> 分頁會列出你在 Anthropic 提供者（路線 A）上啟用的 Claude 模型，並附上定價。
 - 切換到選擇器底部的 **OpenAI-Compatible**，就能看到相容槽位（路線 B 和 C）。每個槽位都是一個群組，以它的暱稱作為標題。

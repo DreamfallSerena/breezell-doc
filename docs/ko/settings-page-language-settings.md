@@ -26,7 +26,7 @@ Breezell 창은 두 개의 계층으로 이루어져 있으며, 계층마다 별
 
 ### 1. Box 열기
 
-제목 표시줄 왼쪽의 전환 버튼에서 **Box**를 클릭합니다. 오른쪽 위의 톱니바퀴 메뉴에서 <BzWenben jian="box.title" />을 선택하거나, 명령 팔레트에서 `Breezell: Open Settings`를 실행해도 됩니다.
+제목 표시줄 왼쪽의 전환 버튼에서 **Box**를 클릭합니다. 오른쪽 위의 톱니바퀴 메뉴에서 **Breezell Settings**을 선택하거나, 명령 팔레트에서 `Breezell: Open Settings`를 실행해도 됩니다.
 
 <BzBiaotilan gaoliang="box" />
 

@@ -26,7 +26,7 @@ Most of what you use every day is the Breezell interface, so the first setting i
 
 ### 1. Open Box
 
-Click **Box** in the switch at the left of the title bar. You can also choose <BzWenben jian="box.title" /> from the gear menu at the top right, or run `Breezell: Open Settings` from the Command Palette.
+Click **Box** in the switch at the left of the title bar. You can also choose **Breezell Settings** from the gear menu at the top right, or run `Breezell: Open Settings` from the Command Palette.
 
 <BzBiaotilan gaoliang="box" />
 
