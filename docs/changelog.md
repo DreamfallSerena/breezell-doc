@@ -5,6 +5,27 @@ next: false
 
 # Changelog
 
+## 1.4.74 · Hot Update · 2026-12-07
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Highlights
+
+- **Stop works while a request is being prepared:** If you press Stop while Breezell is still preparing the request it is about to send, the turn ends at once and no request is sent afterwards.
+- **Terminal output no longer split into one character per line:** For commands in PowerShell on Windows and similar terminals, the card and the result the model gets now match what the terminal shows.
+
+### Stop
+
+- **Stop while the request is prepared:** Before sending a request, Breezell reads memories and rules, loads prompts, measures the conversation, gathers earlier tool results and, when needed, condenses the conversation. Before, pressing Stop during this waited for all of it to finish, and if one step never answered, the turn could not stop. Now Stop ends the turn at once, and no request is sent afterwards.
+- **Stop before a file edit:** If you press Stop while Breezell is making the checkpoint for a file it is about to edit, the edit does not start later.
+- **Waiting for a tool to start counts too:** In 1.4.73 Stop's deadline covered only waiting for a tool's result; now it starts while the tool is still starting, so a tool slow to start no longer holds the turn. A tool that starts late is still told to stop, and its result is not used.
+- **Plugin agents:** Stop also ends a Claude Code or Antigravity CLI turn at once while it is still being prepared (its history, memories, attachments, rules and prompts), and when they call Breezell's tools (such as file edits, error checks, MCP tools, plan updates and memory lookups), Stop no longer waits for one that never answers.
+
+### Terminal
+
+- **Output matches the terminal:** In PowerShell on Windows and similar terminals, commands redraw the screen by moving the cursor. Before, Breezell sometimes read such output with the command or its output split into one character per line, or with progress text the terminal had already overwritten. Now the output is read the way the terminal reads it: cursor moves, progress bars, screen clears, wide characters such as Chinese, and colour codes all mean what they mean in the terminal.
+- **The card and the model see the same output:** The terminal card in the conversation and the command result the model gets are read from the same output.
+
 ## 1.4.73 · Hot Update · 2026-12-07
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

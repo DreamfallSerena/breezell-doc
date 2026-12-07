@@ -5,6 +5,27 @@ next: false
 
 # Registro de cambios
 
+## 1.4.74 · Hot Update · 2026-12-07
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Lo más destacado
+
+- **Detener funciona mientras se prepara la solicitud:** Si pulsas Detener mientras Breezell todavía prepara la solicitud que va a enviar, el turno termina al instante y después no se envía ninguna solicitud.
+- **La salida del terminal ya no se parte en un carácter por línea:** Con comandos en PowerShell en Windows y terminales parecidos, la tarjeta y el resultado que recibe el modelo coinciden con lo que muestra el terminal.
+
+### Detener
+
+- **Detener mientras se prepara la solicitud:** Antes de enviar una solicitud, Breezell lee memorias y reglas, carga los prompts, mide la conversación, reúne resultados anteriores de herramientas y, si hace falta, condensa la conversación. Antes, pulsar Detener en ese momento esperaba a que todo terminara, y si un paso no respondía, el turno no se detenía. Ahora Detener termina el turno al instante y después no se envía ninguna solicitud.
+- **Detener antes de editar un archivo:** Si pulsas Detener mientras Breezell crea el punto de control de un archivo que va a editar, la edición no empieza más tarde.
+- **Esperar a que una herramienta arranque también cuenta:** En 1.4.73 el plazo de Detener solo cubría la espera del resultado de una herramienta; ahora empieza mientras la herramienta todavía arranca, así que una herramienta lenta en arrancar ya no retiene el turno. Una herramienta que arranca tarde igualmente recibe la orden de detenerse y su resultado no se usa.
+- **Agentes de plugin:** Detener también termina al instante un turno de Claude Code o Antigravity CLI que aún se está preparando (su historial, memorias, adjuntos, reglas y prompts), y cuando llaman a herramientas de Breezell (como editar archivos, comprobar errores, herramientas MCP, actualizar el plan o buscar en la memoria), Detener ya no espera a una que no responde.
+
+### Terminal
+
+- **La salida coincide con el terminal:** En PowerShell en Windows y terminales parecidos, los comandos redibujan la pantalla moviendo el cursor. Antes, Breezell a veces leía esa salida con el comando o su salida partidos en un carácter por línea, o con texto de progreso que el terminal ya había sobrescrito. Ahora la salida se lee como la lee el terminal: los movimientos del cursor, las barras de progreso, el borrado de pantalla, los caracteres anchos como el chino y los códigos de color significan lo mismo que en el terminal.
+- **La tarjeta y el modelo ven la misma salida:** La tarjeta del terminal en la conversación y el resultado del comando que recibe el modelo se leen de la misma salida.
+
 ## 1.4.73 · Hot Update · 2026-12-07
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

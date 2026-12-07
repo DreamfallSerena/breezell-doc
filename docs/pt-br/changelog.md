@@ -5,6 +5,27 @@ next: false
 
 # Registro de alterações
 
+## 1.4.74 · Hot Update · 2026-12-07
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Destaques
+
+- **Parar funciona enquanto a solicitação é preparada:** Se você clicar em Parar enquanto o Breezell ainda prepara a solicitação que vai enviar, o turno termina na hora e nenhuma solicitação é enviada depois.
+- **A saída do terminal não é mais quebrada em um caractere por linha:** Em comandos no PowerShell do Windows e terminais parecidos, o cartão e o resultado que o modelo recebe agora batem com o que o terminal mostra.
+
+### Parar
+
+- **Parar enquanto a solicitação é preparada:** Antes de enviar uma solicitação, o Breezell lê memórias e regras, carrega prompts, mede a conversa, junta resultados anteriores de ferramentas e, quando precisa, condensa a conversa. Antes, clicar em Parar nesse momento esperava tudo isso terminar, e se uma etapa não respondia, o turno não parava. Agora Parar encerra o turno na hora, e nenhuma solicitação é enviada depois.
+- **Parar antes de editar um arquivo:** Se você clicar em Parar enquanto o Breezell cria o ponto de controle de um arquivo que vai editar, a edição não começa mais tarde.
+- **Esperar uma ferramenta iniciar também conta:** Na 1.4.73, o prazo de Parar cobria só a espera pelo resultado de uma ferramenta; agora ele começa enquanto a ferramenta ainda está iniciando, então uma ferramenta lenta para iniciar não segura mais o turno. Uma ferramenta que inicia tarde ainda recebe o pedido de parar, e o resultado dela não é usado.
+- **Agentes de plugin:** Parar também encerra na hora um turno do Claude Code ou do Antigravity CLI que ainda está sendo preparado (histórico, memórias, anexos, regras e prompts), e quando eles chamam ferramentas do Breezell (como editar arquivos, verificar erros, ferramentas MCP, atualizar o plano ou consultar a memória), Parar não espera mais por uma que não responde.
+
+### Terminal
+
+- **A saída bate com o terminal:** No PowerShell do Windows e em terminais parecidos, os comandos redesenham a tela movendo o cursor. Antes, o Breezell às vezes lia essa saída com o comando ou a saída quebrados em um caractere por linha, ou com texto de progresso que o terminal já tinha sobrescrito. Agora a saída é lida do jeito que o terminal lê: movimentos do cursor, barras de progresso, limpeza de tela, caracteres largos como o chinês e códigos de cor significam o mesmo que no terminal.
+- **O cartão e o modelo veem a mesma saída:** O cartão do terminal na conversa e o resultado do comando que o modelo recebe são lidos da mesma saída.
+
 ## 1.4.73 · Hot Update · 2026-12-07
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
