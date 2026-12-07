@@ -5,6 +5,20 @@ next: false
 
 # Registro de alterações
 
+## 1.4.71 · Hot Update · 2026-12-06
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Destaques
+
+- **Os colegas do Teams não giram mais em falso:** No modo Teams, um colega que já tinha terminado o trabalho era acordado de novo e de novo, recebia uma tarefa de acompanhamento sem conteúdo e gastava um turno nela. Isso foi corrigido. Não dependia do modelo: acontecia com o Qwen e com outros modelos.
+
+### Teams
+
+- **Colegas que terminaram continuam terminados:** Quando o agente principal ou outro colega usava o navegador integrado, o Breezell mandava à equipe um aviso do navegador compartilhado. Esse aviso acordava cada colega que já tinha terminado, criava para ele uma tarefa de acompanhamento contendo só o aviso (por exemplo, "owen: follow-up") e o fazia gastar um turno e uma solicitação ao modelo e informar o principal de novo, toda vez que o navegador era usado. Agora esses avisos são lidos na próxima vez que o colega acorda e não acordam ninguém sozinhos.
+- **Colegas parados continuam parados:** Um colega que você ou o principal pararam também não é mais acordado por esses avisos; quando o principal ou você escrevem para ele diretamente, ele continua como antes.
+- **Mensagens para todos continuam chegando:** Uma mensagem que o principal ou um colega manda para todos ("*") continua acordando cada membro.
+
 ## 1.4.7 · 2026-12-06
 
 Esta é uma nova versão completa: baixe o instalador e instale de novo. Ela inclui tudo das atualizações rápidas 1.4.6.1 a 1.4.6991. A seguir, as mudanças desde a 1.4.6991, por componente.

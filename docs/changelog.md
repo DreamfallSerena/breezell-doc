@@ -5,6 +5,20 @@ next: false
 
 # Changelog
 
+## 1.4.71 · Hot Update · 2026-12-06
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Highlights
+
+- **Teams teammates no longer spin idle:** In Teams mode, a teammate that had finished its work was woken again and again, handed a follow-up task with nothing in it, and spent a turn on it. This is fixed. It did not depend on the model: Qwen and other models all ran into it.
+
+### Teams
+
+- **Finished teammates stay finished:** When the lead agent or another teammate used the built-in browser, Breezell sent the team a shared-browser notice. That notice woke every teammate that had finished, gave it a follow-up task holding only the notice (such as "owen: follow-up"), and had it spend a turn and a model request on it and report to the lead again, every time the browser was used. Now such notices are read with a teammate's next wake and wake no one by themselves.
+- **Stopped teammates stay stopped:** A teammate you or the lead stopped is no longer woken by these notices either; when the lead or you write to it, it goes on as before.
+- **Messages to everyone still arrive:** A message the lead or a teammate sends to everyone ("*") still wakes each member.
+
 ## 1.4.7 · 2026-12-06
 
 This is a new full release: download the installer and install it again. It includes everything from the 1.4.6.1 to 1.4.6991 hot updates. Below are the changes since 1.4.6991, by component.

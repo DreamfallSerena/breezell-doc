@@ -5,6 +5,20 @@ next: false
 
 # Registro de cambios
 
+## 1.4.71 · Hot Update · 2026-12-06
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Lo más destacado
+
+- **Los compañeros de Teams ya no dan vueltas en vacío:** En el modo Teams, un compañero que había terminado su trabajo se despertaba una y otra vez, recibía una tarea de seguimiento sin contenido y gastaba un turno en ella. Ya está corregido. No dependía del modelo: pasaba con Qwen y con otros modelos.
+
+### Teams
+
+- **Los compañeros que terminaron siguen terminados:** Cuando el agente principal u otro compañero usaba el navegador integrado, Breezell enviaba al equipo un aviso del navegador compartido. Ese aviso despertaba a cada compañero que había terminado, le creaba una tarea de seguimiento que solo contenía el aviso (por ejemplo, "owen: follow-up") y le hacía gastar un turno y una solicitud al modelo y volver a informar al principal, cada vez que se usaba el navegador. Ahora esos avisos se leen la próxima vez que el compañero despierta y no despiertan a nadie por sí solos.
+- **Los compañeros detenidos siguen detenidos:** Un compañero que tú o el principal detuvieron tampoco se despierta ya con estos avisos; si el principal o tú le escriben directamente, sigue trabajando como antes.
+- **Los mensajes para todos siguen llegando:** Un mensaje que el principal o un compañero envía a todos ("*") sigue despertando a cada miembro.
+
 ## 1.4.7 · 2026-12-06
 
 Esta es una nueva versión completa: descarga el instalador y vuelve a instalar. Incluye todo lo de las actualizaciones en caliente de la 1.4.6.1 a la 1.4.6991. A continuación, los cambios desde la 1.4.6991, por componente.
