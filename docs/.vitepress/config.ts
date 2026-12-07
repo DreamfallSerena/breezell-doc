@@ -79,7 +79,7 @@ export default defineConfig({
       {
         text: "Guide",
         link: "/introduction",
-        activeMatch: "^/(introduction|settings-page-language-settings|custom-api|custom-model-vision|prompt-settings|feature-options-overview|dialog-box-overview|super-memory|mode-selection|entanglement-mode-overview|project-group|agents-page|git)(/|$)",
+        activeMatch: "^/(introduction|settings-page-language-settings|custom-api|custom-model-vision|prompt-settings|feature-options-overview|phone-guide|dialog-box-overview|super-memory|mode-selection|entanglement-mode-overview|project-group|agents-page|git)(/|$)",
       },
       { text: "About", link: "/about" },
       { text: "Contact", link: "/contact" },
@@ -117,6 +117,7 @@ export default defineConfig({
             { text: "Custom Model Vision", link: "/custom-model-vision" },
             { text: "Prompt & Skill Settings", link: "/prompt-settings" },
             { text: "Feature Options Overview", link: "/feature-options-overview" },
+            { text: "Phone & Self-Hosted Servers", link: "/phone-guide" },
           ],
         },
         {
@@ -162,6 +163,7 @@ export default defineConfig({
             { text: "Custom Model Vision", link: "/custom-model-vision" },
             { text: "Prompt & Skill Settings", link: "/prompt-settings" },
             { text: "Feature Options Overview", link: "/feature-options-overview" },
+            { text: "Phone & Self-Hosted Servers", link: "/phone-guide" },
           ],
         },
         {
@@ -207,6 +209,7 @@ export default defineConfig({
             { text: "Custom Model Vision", link: "/custom-model-vision" },
             { text: "Prompt & Skill Settings", link: "/prompt-settings" },
             { text: "Feature Options Overview", link: "/feature-options-overview" },
+            { text: "Phone & Self-Hosted Servers", link: "/phone-guide" },
           ],
         },
         {
@@ -248,6 +251,7 @@ export default defineConfig({
             { text: "Custom Model Vision", link: "/custom-model-vision" },
             { text: "Prompt & Skill Settings", link: "/prompt-settings" },
             { text: "Feature Options Overview", link: "/feature-options-overview" },
+            { text: "Phone & Self-Hosted Servers", link: "/phone-guide" },
           ],
         },
         {

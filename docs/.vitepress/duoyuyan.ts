@@ -16,6 +16,7 @@ type yuyanwenben = {
   zidingyishijue: string;
   tishicishezhi: string;
   gongnengxuanxiang: string;
+  shoujiduan: string;
   gaojicaozuo: string;
   moshijieshao: string;
   duihuakuang: string;
@@ -51,6 +52,7 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     zidingyishijue: "Custom Model Vision",
     tishicishezhi: "Prompt & Skill Settings",
     gongnengxuanxiang: "Feature Options Overview",
+    shoujiduan: "Phone & Self-Hosted Servers",
     gaojicaozuo: "Advanced Operations",
     moshijieshao: "Mode Guides",
     duihuakuang: "Dialog Box Overview",
@@ -84,6 +86,7 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     zidingyishijue: "カスタムモデルの視覚機能",
     tishicishezhi: "プロンプトとスキルの設定",
     gongnengxuanxiang: "機能オプションの概要",
+    shoujiduan: "スマートフォンと自前サーバー",
     gaojicaozuo: "高度な操作",
     moshijieshao: "モードガイド",
     duihuakuang: "ダイアログボックスの概要",
@@ -117,6 +120,7 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     zidingyishijue: "사용자 지정 모델 비전",
     tishicishezhi: "프롬프트 및 스킬 설정",
     gongnengxuanxiang: "기능 옵션 개요",
+    shoujiduan: "모바일 및 자체 서버",
     gaojicaozuo: "고급 작업",
     moshijieshao: "모드 안내",
     duihuakuang: "대화 상자 개요",
@@ -150,6 +154,7 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     zidingyishijue: "Visión para modelos personalizados",
     tishicishezhi: "Configuración de instrucciones y habilidades",
     gongnengxuanxiang: "Resumen de opciones",
+    shoujiduan: "Móvil y servidores propios",
     gaojicaozuo: "Operaciones avanzadas",
     moshijieshao: "Guías de modos",
     duihuakuang: "Resumen del cuadro de diálogo",
@@ -183,6 +188,7 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     zidingyishijue: "Visão para modelos personalizados",
     tishicishezhi: "Configurações de prompt e habilidades",
     gongnengxuanxiang: "Visão geral das opções",
+    shoujiduan: "Celular e servidores próprios",
     gaojicaozuo: "Operações avançadas",
     moshijieshao: "Guias de modos",
     duihuakuang: "Visão geral da caixa de diálogo",
@@ -216,6 +222,7 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     zidingyishijue: "Зрение для пользовательских моделей",
     tishicishezhi: "Настройки промптов и навыков",
     gongnengxuanxiang: "Обзор параметров",
+    shoujiduan: "Телефон и собственные серверы",
     gaojicaozuo: "Расширенные операции",
     moshijieshao: "Руководства по режимам",
     duihuakuang: "Обзор диалогового окна",
@@ -249,6 +256,7 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     zidingyishijue: "自定义模型视觉",
     tishicishezhi: "提示词和技能设置",
     gongnengxuanxiang: "功能选项概览",
+    shoujiduan: "手机端与自建服务器",
     gaojicaozuo: "高级操作",
     moshijieshao: "模式介绍",
     duihuakuang: "对话框概览",
@@ -282,6 +290,7 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     zidingyishijue: "自訂模型視覺",
     tishicishezhi: "提示詞和技能設定",
     gongnengxuanxiang: "功能選項總覽",
+    shoujiduan: "手機端與自架伺服器",
     gaojicaozuo: "進階操作",
     moshijieshao: "模式介紹",
     duihuakuang: "對話方塊總覽",
@@ -327,6 +336,7 @@ function qudebianlan(luyou: string, wenben: yuyanwenben) {
     { text: wenben.zidingyishijue, link: lianjie("/custom-model-vision") },
     { text: wenben.tishicishezhi, link: lianjie("/prompt-settings") },
     { text: wenben.gongnengxuanxiang, link: lianjie("/feature-options-overview") },
+    { text: wenben.shoujiduan, link: lianjie("/phone-guide") },
   ];
   const gaoji = [
     { text: wenben.duihuakuang, link: lianjie("/dialog-box-overview") },
@@ -396,8 +406,8 @@ export function qudezhutipeizhi(luyou: string) {
   const jiemian = jiemianwenben[luyou as keyof typeof jiemianwenben];
   const lianjie = (lujing: string) => qudelianjie(luyou, lujing);
   const zhinanzhengze = luyou === "root"
-    ? "^/(introduction|settings-page-language-settings|custom-api|custom-model-vision|prompt-settings|feature-options-overview|dialog-box-overview|super-memory|mode-selection|entanglement-mode-overview|project-group|agents-page|git)(/|$)"
-    : `^/${luyou}/(introduction|settings-page-language-settings|custom-api|custom-model-vision|prompt-settings|feature-options-overview|dialog-box-overview|super-memory|mode-selection|entanglement-mode-overview|project-group|agents-page|git)(/|$)`;
+    ? "^/(introduction|settings-page-language-settings|custom-api|custom-model-vision|prompt-settings|feature-options-overview|phone-guide|dialog-box-overview|super-memory|mode-selection|entanglement-mode-overview|project-group|agents-page|git)(/|$)"
+    : `^/${luyou}/(introduction|settings-page-language-settings|custom-api|custom-model-vision|prompt-settings|feature-options-overview|phone-guide|dialog-box-overview|super-memory|mode-selection|entanglement-mode-overview|project-group|agents-page|git)(/|$)`;
 
   return {
     search: {
