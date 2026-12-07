@@ -5,6 +5,19 @@ next: false
 
 # Registro de alterações
 
+## 1.4.72 · Hot Update · 2026-12-07
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Destaques
+
+- **Perguntas de agentes de plugin não travam mais:** Quando um agente de plugin (Claude Code, Antigravity CLI) faz uma pergunta, o cartão dela agora fica na tela até você responder. Antes, o que o agente enviava em seguida podia escondê-lo e a conversa ficava parada: o agente esperava sua resposta e você não via mais a pergunta.
+
+### Agentes de plugin (Claude Code, Antigravity CLI)
+
+- **O cartão da pergunta fica até você responder:** Depois de perguntar, um agente de plugin costuma enviar mais partes do mesmo passo: raciocínio, texto ou outras chamadas de ferramentas (o Antigravity CLI envia o raciocínio de um passo depois da pergunta). Antes, a primeira dessas partes voltava a conversa ao estado de execução e escondia o cartão: o agente esperava sua resposta e você não via mais a pergunta. Agora o cartão fica até você escolher suas respostas e clicar em "Continuar", ou clicar em "Pular".
+- **Nada do que chega enquanto isso se perde:** Raciocínio, texto e resultados de ferramentas que chegam enquanto o cartão espera são guardados e mostrados depois da resposta, e o agente continua o trabalho.
+
 ## 1.4.71 · Hot Update · 2026-12-06
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.

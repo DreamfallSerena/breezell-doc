@@ -5,6 +5,19 @@ next: false
 
 # Changelog
 
+## 1.4.72 · Hot Update · 2026-12-07
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Highlights
+
+- **Plugin agents' questions no longer get stuck:** When a plugin agent (Claude Code, Antigravity CLI) asks you a question, its card now stays until you answer. Before, what the agent sent next could hide it, and you and the agent were left waiting on each other.
+
+### Plugin agents (Claude Code, Antigravity CLI)
+
+- **The question card stays until you answer:** After asking, a plugin agent often sends more of the same step: thoughts, text or other tool calls (Antigravity CLI sends a step's thought after its question). Before, the first of these put the conversation back into its running state and hid the question card: the agent waited for your answer while you could no longer see the question. Now the card stays until you choose your answers and press "Continue", or press "Skip".
+- **Nothing sent meanwhile is lost:** Thoughts, text and tool results that arrive while the card waits are kept and shown once you answer, and the agent carries on.
+
 ## 1.4.71 · Hot Update · 2026-12-06
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
