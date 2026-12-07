@@ -1,14 +1,16 @@
 ---
 title: Resumen de opciones de funciones
-description: Todos los interruptores de la página Opciones de funciones de Breezell (modelos dedicados, sugerencias de seguimiento, permisos de herramientas, comportamiento del editor, notificaciones, modo Plan, búsqueda web y acceso a archivos), con su valor predeterminado y lo que hace cada uno.
+description: "Opciones actuales de Breezell y sus valores predeterminados: modelos de subagentes, títulos, Cross-Check, aprobaciones, navegador, notificaciones, búsqueda y ajustes de plugins."
 ---
 
 # Resumen de opciones de funciones
 
 **Opciones de funciones** es la página de Box en la que decides con qué modelo funciona cada función secundaria y hasta dónde puede actuar el agente por su cuenta. Tiene cinco grupos: <BzWenben jian="featureOptions.group.models" />, <BzWenben jian="featureOptions.group.execution" />, <BzWenben jian="featureOptions.group.editor" />, <BzWenben jian="featureOptions.group.intelligence" /> y <BzWenben jian="featureOptions.group.system" />.
 
+Estos son los cinco grupos integrados. Si un plugin ofrece ajustes de funciones, aparece además un grupo <BzWenben jian="featureOptions.group.plugins" /> al final.
+
 ::: tip Sobre las pantallas de esta página
-Las pantallas de Breezell que verás a continuación están recreadas en HTML a partir del código fuente de Breezell. Su texto sigue el idioma de esta página. Cada interruptor y cada menú empieza con el valor predeterminado de Breezell, y puedes hacer clic en ellos para ver cómo cambia una fila.
+Los ejemplos de abajo reflejan los ajustes actuales y usan el idioma de esta página. Empiezan con los valores predeterminados de Breezell, salvo el ejemplo que muestra un modelo dedicado para los mensajes de commit. Puedes probar los interruptores y menús sin cambiar los ajustes de la aplicación.
 :::
 
 ## Abrir Opciones de funciones
@@ -18,31 +20,40 @@ Las pantallas de Breezell que verás a continuación están recreadas en HTML a 
 
 <BzHezi ye="tab.featureOptions" gaoliang="ye" biaoji="1"><BzGongneng qianru yetou zu="models" /></BzHezi>
 
-Cada cambio se guarda en el momento en que lo haces y se aplica a todos los espacios de trabajo. Para ir directamente a una opción, escribe parte de su nombre en el cuadro de búsqueda de la parte superior de la barra lateral de Box: Breezell se desplaza hasta la fila y la resalta.
+La mayoría de las opciones integradas se guardan al instante y se aplican a todos los espacios de trabajo. La lista de comandos permitidos es independiente para cada proyecto. El modo preciso de Windows se guarda después de instalar correctamente su programa auxiliar; los campos de plugins pueden guardarse al confirmar, perder el foco o soltar un deslizador. Busca parte del nombre en la barra lateral de Box para ir a una opción.
 
 La finalización automática no está en esta página. Su interruptor, su modelo y su protocolo tienen su propia página: <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.fim" />.
 
 ## Modelos
 
-<BzWenben jian="featureOptions.dedicatedModels.desc" /> Todas las filas de modelo de este grupo funcionan igual:
+Teams, commits, títulos, sugerencias, Cross-Check, optimización de prompts y traducción siguen el modelo del chat de forma predeterminada. Sus interruptores permiten elegir modelos dedicados. Los subagentes usan el comportamiento de selección automática descrito abajo.
 
-- Interruptor **desactivado** (predeterminado): la fila muestra <BzWenben jian="models.analysisModel.followChat" />, y la función usa el modelo seleccionado bajo el campo de entrada del chat.
-- Interruptor **activado**: la fila muestra <BzWenben jian="models.analysisModel.custom" />, y debajo aparece un selector de modelo. La función usa siempre el modelo que elijas ahí, sea cual sea el que use el chat.
+- Interruptor **desactivado** (predeterminado): la fila muestra <BzWenben jian="models.scmModel.followChat" />, y la función usa el modelo seleccionado bajo el campo de entrada del chat.
+- Interruptor **activado**: la fila muestra <BzWenben jian="models.scmModel.custom" />, y debajo aparece un selector de modelo. La función usa siempre el modelo que elijas ahí, sea cual sea el que use el chat.
 
-Si más adelante el modelo dedicado se elimina o se desactiva en <BzWenben jian="tab.models" />, la función vuelve sin avisar al modelo de Chat.
+Si un modelo dedicado se elimina o desactiva, Breezell intenta elegir otro disponible y da prioridad al mismo proveedor. Revisa la selección: no vuelve necesariamente al modelo del chat y el interruptor de modelo dedicado sigue activado.
 
 ### Modelos dedicados
 
 <BzGongneng zu="models" zhuanyong="scmModel" gaoliang="scmModel" biaoji="1" />
 
-| Fila | Se usa para |
-| --- | --- |
-| <BzWenben jian="models.analysisModel.title" /> | Los subagentes que el agente inicia para explorar y analizar el código en su lugar |
-| <BzWenben jian="models.teamDesignModel.title" /> | Los miembros del equipo que se ocupan de la interfaz, del aspecto visual y del pulido de páginas en el modo Teams |
-| <BzWenben jian="models.teamBugfixModel.title" /> | Los miembros del equipo que localizan, reproducen y corrigen errores en el modo Teams |
-| <BzWenben jian="models.scmModel.title" /> | El mensaje de commit que se genera en Control de código fuente |
+| Opción | Predeterminado | Qué hace |
+| --- | --- | --- |
+| <BzWenben jian="models.analysisModel.title" /> | Activado: selección automática | <BzWenben jian="models.analysisModel.desc" /> |
+| <BzWenben jian="models.teamDesignModel.title" /> | <BzWenben jian="models.scmModel.followChat" /> | Los miembros del equipo que se ocupan de la interfaz, del aspecto visual y del pulido de páginas en el modo Teams |
+| <BzWenben jian="models.teamBugfixModel.title" /> | <BzWenben jian="models.scmModel.followChat" /> | Los miembros del equipo que localizan, reproducen y corrigen errores en el modo Teams |
+| <BzWenben jian="models.scmModel.title" /> | <BzWenben jian="models.scmModel.followChat" /> | El mensaje de commit que se genera en Control de código fuente |
 
-Una configuración habitual: chatear con `claude-opus-5` y dar a las tareas secundarias un modelo más pequeño. En el ejemplo de arriba, <BzWenben jian="models.scmModel.title" /> está cambiado a <BzWenben jian="models.scmModel.custom" /> y funciona con `claude-haiku-5-5`, que escribe los mensajes de commit más rápido y con menos coste. El estilo de esos mensajes viene de la página Commit de [Configuración de instrucciones y habilidades](/prompt-settings#commit-message).
+Una configuración habitual: chatear con `claude-opus-5` y dar a las tareas secundarias un modelo más pequeño. En el ejemplo de arriba, <BzWenben jian="models.scmModel.title" /> está cambiado a <BzWenben jian="models.scmModel.custom" /> y funciona con `claude-haiku-5-5`, que escribe los mensajes de commit más rápido y con menos coste. El estilo de esos mensajes viene de la página Commit de [Configuración de instrucciones y habilidades](./prompt-settings#commit-message).
+
+### Título de conversación
+
+<BzWenben jian="featureOptions.chatTitle.desc" />
+
+| Opción | Predeterminado | Qué hace |
+| --- | --- | --- |
+| <BzWenben jian="featureOptions.chatTitle.autoUpdate" /> | Activado | <BzWenben jian="featureOptions.chatTitle.autoUpdateDesc" /> |
+| <BzWenben jian="models.chatTitleModel.title" /> | <BzWenben jian="models.chatTitleModel.followChat" /> | <BzWenben jian="models.chatTitleModel.desc" /> |
 
 ### Sugerencias de seguimiento
 
@@ -54,6 +65,15 @@ Una configuración habitual: chatear con `claude-opus-5` y dar a las tareas secu
 | <BzWenben jian="featureOptions.followUp.count" /> | 4 | 2, 3 o 4 tarjetas de sugerencia bajo cada respuesta. |
 | <BzWenben jian="featureOptions.followUp.clickAction" /> | <BzWenben jian="featureOptions.followUp.clickSend" /> | Con <BzWenben jian="featureOptions.followUp.clickSend" />, la sugerencia se envía al instante; con <BzWenben jian="featureOptions.followUp.clickInsert" />, puedes editarla antes de enviarla. <BzWenben jian="featureOptions.followUp.clickActionDesc" /> |
 | <BzWenben jian="models.followUpModel.title" /> | <BzWenben jian="models.followUpModel.followChat" /> | Aquí basta con un modelo pequeño y rápido, como `claude-haiku-5-5`. |
+
+### Cross-Check
+
+Antes de la respuesta final, Cross-Check compara los cambios grandes con la solicitud y el plan, y devuelve al agente el trabajo pendiente. Omite los cambios pequeños de un solo archivo. Cada turno permite como máximo una revisión y una ronda de corrección; puedes omitir una revisión en curso.
+
+| Opción | Predeterminado | Qué hace |
+| --- | --- | --- |
+| <BzWenben jian="featureOptions.crossCheck.enable" /> | Desactivado | <BzWenben jian="featureOptions.crossCheck.enableDesc" /> |
+| <BzWenben jian="models.crossCheckModel.title" /> | <BzWenben jian="models.crossCheckModel.followChat" /> | <BzWenben jian="models.crossCheckModel.desc" /> |
 
 ### Optimizar prompt
 
@@ -80,18 +100,35 @@ Cuando resaltas texto en una respuesta del chat, aparece una pequeña barra con 
 
 | Interruptor | Predeterminado | Abarca |
 | --- | --- | --- |
-| <BzWenben jian="featureOptions.toolPermissions.edits" /> | Activado | Editar, escribir, renombrar y eliminar archivos y carpetas |
-| <BzWenben jian="featureOptions.toolPermissions.terminal" /> | Desactivado | Comandos de terminal y scripts que el agente escribe y ejecuta |
+| <BzWenben jian="featureOptions.toolPermissions.edits" /> | Activado | Editar, escribir, renombrar y eliminar archivos y carpetas, incluidos los scripts de herramientas por lotes que escriben archivos |
+| <BzWenben jian="featureOptions.toolPermissions.terminal" /> | Activado | Comandos de terminal y sus scripts temporales de shell; los lotes de herramientas de solo lectura no usan esta aprobación |
 | <BzWenben jian="featureOptions.toolPermissions.database" /> | Activado | Ejecutar sentencias y crear conexiones o bases de datos con las herramientas de base de datos de Breezell |
 | <BzWenben jian="featureOptions.toolPermissions.media" /> | Desactivado | Generar imágenes |
+| <BzWenben jian="featureOptions.toolPermissions.desktop" /> | Desactivado | Clics, escritura, pulsaciones, arrastres y apertura de aplicaciones con Computer Use; las herramientas de observación quedan excluidas |
 | <BzWenben jian="featureOptions.toolPermissions.mcpTools" /> | Activado | Herramientas de los servidores MCP que añadiste |
 | <BzWenben jian="featureOptions.toolPermissions.teams" /> | Desactivado | <BzWenben jian="featureOptions.toolPermissions.teamsDesc" /> en el modo Teams |
 
 ::: warning Aprobar terminal automáticamente
-Con <BzWenben jian="featureOptions.toolPermissions.terminal" /> activado, el agente ejecuta cualquier comando que decida, como instalaciones, compilaciones o la eliminación de archivos, sin preguntar. Actívalo solo en proyectos donde sea seguro, por ejemplo con un estado de Git limpio al que puedas volver.
+Este interruptor está activado de forma predeterminada. Con <BzWenben jian="featureOptions.toolPermissions.terminal" /> activado, el agente ejecuta cualquier comando que decida, como instalaciones, compilaciones o la eliminación de archivos, sin preguntar. Actívalo solo en proyectos donde sea seguro, por ejemplo con un estado de Git limpio al que puedas volver.
 :::
 
 Aun con <BzWenben jian="featureOptions.toolPermissions.edits" /> activado, las ediciones siguen apareciendo como cambios que puedes revisar, a menos que también actives <BzWenben jian="featureOptions.codeBehavior.autoAcceptChanges" /> más abajo.
+
+### Comandos siempre permitidos en este proyecto
+
+La lista empieza vacía y pertenece al proyecto actual. Con la aprobación automática del terminal desactivada, elige 「Always allow」 en la tarjeta de confirmación para añadir un comando. Los comandos coincidentes se ejecutan sin preguntar; los que pueden borrar una carpeta entera siguen necesitando confirmación. Elimina una entrada aquí para revocar el permiso. En una ventana sin proyecto se muestran las listas de todos los proyectos.
+
+| Opción | Predeterminado | Qué hace |
+| --- | --- | --- |
+| <BzWenben jian="featureOptions.toolPermissions.allowedCommands" /> | Lista vacía | <BzWenben jian="featureOptions.toolPermissions.allowedCommandsDesc" /> |
+
+### Subagentes
+
+<BzWenben jian="featureOptions.subagents.desc" />
+
+| Opción | Predeterminado | Qué hace |
+| --- | --- | --- |
+| <BzWenben jian="featureOptions.subagents.stopWithLead" /> | Desactivado | <BzWenben jian="featureOptions.subagents.stopWithLeadDesc" /> |
 
 ## Editor
 
@@ -105,8 +142,11 @@ Aun con <BzWenben jian="featureOptions.toolPermissions.edits" /> activado, las e
 | <BzWenben jian="featureOptions.codeBehavior.autoAcceptChanges" /> | Desactivado | Las ediciones de la IA se conservan de inmediato, sin el paso de aceptar / rechazar en el editor. |
 | <BzWenben jian="featureOptions.codeBehavior.autoOpenFile" /> | Desactivado | Abre cada archivo en el editor cuando la IA lo edita. |
 | <BzWenben jian="featureOptions.codeBehavior.browserHeadless" /> | Activado | <BzWenben jian="featureOptions.codeBehavior.browserHeadlessDesc" /> |
+| <BzWenben jian="featureOptions.codeBehavior.browserFollowAgent" /> | Desactivado | Al activarlo, usa una pestaña Agent visible y dedicada, con prioridad sobre el modo sin interfaz. |
 | <BzWenben jian="featureOptions.codeBehavior.expandEditOnComplete" /> | Desactivado | <BzWenben jian="featureOptions.codeBehavior.expandEditOnCompleteDesc" /> |
 | <BzWenben jian="featureOptions.codeBehavior.showInlineSuggestions" /> | Activado | Cuando seleccionas código en el editor, aparecen junto a él pequeños botones para añadir ese código al chat o editarlo. |
+
+El seguimiento del agente usa una pestaña visible dedicada con la marca 「Agent」 y tiene prioridad sobre el modo sin interfaz. Al desactivar el seguimiento, la visibilidad depende del ajuste sin interfaz y del estado actual del navegador.
 
 ### Notificaciones
 
@@ -134,22 +174,22 @@ Al elegir un sonido, este se reproduce una vez, y lo mismo ocurre al activar uno
 | <BzWenben jian="featureOptions.contextManagement.planSwitchPref" /> | <BzWenben jian="planSwitch.alwaysAsk" /> | <BzWenben jian="featureOptions.contextManagement.planSwitchPrefDesc" /> |
 | <BzWenben jian="featureOptions.nativeWebSearch.title" /> | <BzWenben jian="featureOptions.nativeWebSearch.auto" /> | Permite que el modelo use la búsqueda web integrada de su proveedor. Consulta más abajo. |
 
-<BzWenben jian="featureOptions.nativeWebSearch.title" /> decide cuándo se añade a una solicitud la búsqueda propia del proveedor. Normalmente, Breezell busca con sus propias herramientas web, que requieren que hayas iniciado sesión.
+En modelos de texto compatibles, controla si Breezell añade la búsqueda integrada del proveedor a una solicitud. La disponibilidad del modo de respaldo se comprueba antes del envío; un fallo de búsqueda no inicia automáticamente otra búsqueda con el proveedor.
 
 | Opción | Qué ocurre |
 | --- | --- |
-| <BzWenben jian="featureOptions.nativeWebSearch.auto" /> | Se usan las herramientas de búsqueda de Breezell. Solo cuando no pueden ejecutarse (por ejemplo, si no has iniciado sesión), el modelo busca con su proveedor. |
-| <BzWenben jian="featureOptions.nativeWebSearch.always" /> | La búsqueda del proveedor se añade a cada solicitud, junto a las herramientas de Breezell. |
-| <BzWenben jian="featureOptions.nativeWebSearch.off" /> | La búsqueda del proveedor no se usa nunca. |
+| <BzWenben jian="featureOptions.nativeWebSearch.auto" /> | Añade la búsqueda del proveedor solo si las herramientas web de Breezell no están disponibles antes del envío, por ejemplo si no has iniciado sesión. |
+| <BzWenben jian="featureOptions.nativeWebSearch.always" /> | Añade la búsqueda compatible del proveedor a cada solicitud, junto con las herramientas de Breezell. |
+| <BzWenben jian="featureOptions.nativeWebSearch.off" /> | No añade la búsqueda nativa controlada por Breezell. No desactiva la búsqueda propia de Perplexity. |
 
-La búsqueda integrada solo existe en algunos proveedores: Anthropic (Claude), OpenAI, Gemini con una clave de API, xAI, Perplexity, OpenRouter, Qwen y Zhipu. Con otros modelos, esta opción no tiene ningún efecto.
+Hay modelos compatibles de Anthropic, OpenAI (incluido Codex), Gemini con clave de API, xAI, Perplexity, OpenRouter (incluido el inicio de sesión), Qwen y Zhipu. Se excluyen Gemini con cuenta Google, xAI code-fast, los Qwen cuyo nombre contiene open y los modelos de generación multimedia. Las conexiones Qwen en formato Anthropic tampoco reciben búsqueda nativa.
 
 ### Modos y skills
 
 | Interruptor | Predeterminado | Qué hace |
 | --- | --- | --- |
-| <BzWenben jian="featureOptions.superpowers.enable" /> | Activado | <BzWenben jian="featureOptions.superpowers.desc" /> Son las skills integradas que aparecen en [Configuración de instrucciones y habilidades](/prompt-settings#use-skills-in-a-chat). |
-| <BzWenben jian="featureOptions.entanglement.enable" /> | Activado | <BzWenben jian="featureOptions.entanglement.enableDesc" /> Consulta [Modo Entanglement](/entanglement-mode-overview). |
+| <BzWenben jian="featureOptions.superpowers.enable" /> | Activado | <BzWenben jian="featureOptions.superpowers.desc" /> Son las skills integradas que aparecen en [Configuración de instrucciones y habilidades](./prompt-settings#use-skills-in-a-chat). |
+| <BzWenben jian="featureOptions.entanglement.enable" /> | Activado | <BzWenben jian="featureOptions.entanglement.enableDesc" /> Consulta [Modo Entanglement](./entanglement-mode-overview). |
 
 ## Sistema
 
@@ -167,11 +207,15 @@ La búsqueda integrada solo existe en algunos proveedores: Anthropic (Claude), O
 | Interruptor | Predeterminado | Qué hace |
 | --- | --- | --- |
 | <BzWenben jian="featureOptions.netActivity.enable" /> | Activado | <BzWenben jian="featureOptions.netActivity.enableDesc" /> |
-| <BzWenben jian="featureOptions.netActivity.precise" /> | Desactivado | Solo en Windows. <BzWenben jian="featureOptions.netActivity.preciseDesc" /> |
+| <BzWenben jian="featureOptions.netActivity.precise" /> | Desactivado | Solo en Windows, con la velocidad de red del terminal activada. <BzWenben jian="featureOptions.netActivity.preciseDesc" /> |
+
+## Plugins
+
+Solo aparece cuando un plugin activado ofrece ajustes de funciones. Las tarjetas pueden incluir interruptores, opciones, deslizadores, texto o colores. El plugin define los nombres, valores y opciones predeterminadas; no hay un valor común de Breezell.
 
 ## Resumen
 
-- Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />; los cambios se guardan al instante.
-- <BzWenben jian="featureOptions.group.models" />: las funciones secundarias siguen el modelo de Chat hasta que les asignas uno dedicado.
-- <BzWenben jian="featureOptions.group.execution" />: lo que el agente puede hacer sin preguntar. Los comandos de terminal piden confirmación de forma predeterminada.
+- Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />: La mayoría de los ajustes integrados se guardan al instante; las excepciones se indican arriba.
+- <BzWenben jian="featureOptions.group.models" />: Las funciones secundarias siguen el modelo del chat de forma predeterminada. Los subagentes tienen su propio interruptor de selección automática.
+- <BzWenben jian="featureOptions.group.execution" />: Lo que el agente puede hacer sin preguntar. La aprobación automática del terminal está activada de forma predeterminada; desactívala para revisar cada comando.
 - <BzWenben jian="featureOptions.group.editor" />, <BzWenben jian="featureOptions.group.intelligence" />, <BzWenben jian="featureOptions.group.system" />: corrección de errores de lint, notificaciones, tarjetas de plan, búsqueda web, skills de Superpowers y acceso a archivos fuera del espacio de trabajo.

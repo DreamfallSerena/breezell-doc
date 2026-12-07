@@ -17,16 +17,6 @@ BYOK 是 **Bring Your Own Key**（自帶金鑰）的意思。Breezell 不使用�
 2. **一把金鑰。** 可以是從 Anthropic Console 取得的 Anthropic API 金鑰（以 `sk-ant-` 開頭），也可以是中轉站、閘道或自架代理的 Base URL 與金鑰。
 3. **中轉站使用的通訊協定。** 請向提供者確認它提供的是 Anthropic Messages API（`/v1/messages`）、OpenAI Chat Completions API（`/v1/chat/completions`），還是兩者都有。
 
-## 選擇路線
-
-| 路線 | 適用情況 | 在 Breezell 中的位置 | 通訊協定 |
-| --- | --- | --- | --- |
-| **A. Anthropic API** | 你有 Anthropic Console 發出的金鑰 | <BzWenben jian="box.models.group.api" /> › Anthropic | Anthropic Messages（內建） |
-| **B. 相容槽位 + Anthropic 通訊協定** | 你的中轉站提供 `/v1/messages` | <BzWenben jian="box.models.group.compat" /> › 任一槽位 | Anthropic |
-| **C. 相容槽位 + OpenAI 通訊協定** | 你的中轉站只提供 `/v1/chat/completions` | <BzWenben jian="box.models.group.compat" /> › 任一槽位 | OpenAI |
-
-使用 Claude 時，建議優先選擇 **A** 或 **B**。Breezell 本身也在槽位表單中這樣建議：<BzWenben jian="settings.apiFormat.anthropicTip" />
-
 ## 步驟 1：開啟 Box（Breezell 設定）
 
 Breezell 設定位於 **Box** 頁面。標題列左側的切換器有三個頁面：**Box**、**Agents**（對話清單，新視窗預設開在這一頁）和 **IDE**（編輯器，旁邊是對話）。點選 **Agents** 或 **IDE** 即可離開 Box。
@@ -57,6 +47,16 @@ Breezell 設定位於 **Box** 頁面。標題列左側的切換器有三個頁�
 | <BzWenben jian="box.models.group.signin" /> | 以帳號登入的提供者，例如 Codex 或 Copilot。 |
 | <BzWenben jian="box.models.group.api" /> | 使用你自己金鑰的各廠商官方 API，包括 Anthropic。 |
 | <BzWenben jian="box.models.group.compat" /> | 最多 50 個自訂槽位，用於中轉站、閘道和自架代理。 |
+
+## 選擇路線
+
+| 路線 | 適用情況 | 在 Breezell 中的位置 | 通訊協定 |
+| --- | --- | --- | --- |
+| **A. Anthropic API** | 你有 Anthropic Console 發出的金鑰 | <BzWenben jian="box.models.group.api" /> › Anthropic | Anthropic Messages（內建） |
+| **B. 相容槽位 + Anthropic 通訊協定** | 你的中轉站提供 `/v1/messages` | <BzWenben jian="box.models.group.compat" /> › 任一槽位 | Anthropic |
+| **C. 相容槽位 + OpenAI 通訊協定** | 你的中轉站只提供 `/v1/chat/completions` | <BzWenben jian="box.models.group.compat" /> › 任一槽位 | OpenAI |
+
+使用 Claude 時，建議優先選擇 **A** 或 **B**。Breezell 本身也在槽位表單中這樣建議：<BzWenben jian="settings.apiFormat.anthropicTip" />
 
 ## 路線 A：Anthropic API
 
@@ -210,6 +210,40 @@ Breezell 使用金鑰前會先清理它：移除空白、前後的引號、開�
 
 Breezell 會依名稱辨識 Claude 模型，所以 `anthropic/claude-opus-5-5` 或 `claude-opus-5.5` 都會套用和 `claude-opus-5-5` 相同的限制。請留意表單本身的提示：「<BzWenben jian="settings.apiFormat.openaiTip3" />」。此外，在 OpenAI 通訊協定下，Breezell 也無法為 Claude Opus 提供 **Fast**。如果你的中轉站同時提供 `/v1/messages`，請把槽位切換成 **Anthropic**。
 
+## 在對話中使用 Claude {#use-claude-in-chat}
+
+### 選擇模型
+
+對話會在 Box 旁邊保持開啟；如果也想叫回編輯器，請點選標題列中的 **IDE**。在對話輸入框下方點選模型名稱，即可開啟模型選擇器。
+
+- <BzWenben jian="box.models.group.api" /> 分頁會列出你在 Anthropic 提供者（路線 A）上啟用的 Claude 模型，並附上定價。
+- 切換到選擇器底部的 **OpenAI-Compatible**，就能看到相容槽位（路線 B 和 C）。每個槽位都是一個群組，以它的暱稱作為標題。
+
+<BzJietu ming="chat-picker-api" />
+
+<BzJietu ming="chat-picker-compat" />
+
+### Context、Reasoning 與 Fast {#context-reasoning-and-fast}
+
+將滑鼠游標移到選擇器中的模型上，就會開啟它的選項。面板會出現在選擇器旁邊：
+
+<BzJietu ming="chat-options" />
+
+- **Context**：`200K`（標示為 <BzWenben jian="inputToolbar.contextDefault" />）或 `1M`。Breezell 會讓每個 Claude 模型從 200K 開始，只有在你選擇 `1M` 之後，才會改用較大的上下文額度。
+- **Reasoning**：Claude Fable、Opus 和 Sonnet 5.x 一律會推理，所以這個開關鎖定為開啟。`claude-haiku-5-5` 則可以關閉推理，換取更快的回答。
+- **Effort**：`Low`、`Medium`、`High`、`Extra High` 和 `Max`，從 **Faster** 到 **Smarter**。滑桿拉到 `Max` 時會變成紫色。
+- **Fast**：只在 `claude-opus-5-5`（以及 Opus 5／Opus 4.8）上提供。費用為 2 倍，回答速度約快 2.5 倍。
+
+你的選擇會顯示在輸入框下方的模型名稱旁，例如 `claude-opus-5-5 200K Medium` 或 `claude-opus-5-5 1M High Fast`。每個模型都會各自記住設定。
+
+### 傳送訊息
+
+輸入訊息並送出。如果一切都設定正確，回覆就會透過你自己的金鑰傳回來。
+
+<BzJietu ming="chat-reply" />
+
+BYOK 設定到此全部完成。
+
 ## 管理你的 Claude 模型
 
 ### 列選單
@@ -249,40 +283,6 @@ Breezell 對 Claude 5 模型使用的數值如下：
 
 在使用 **OpenAI** 通訊協定的槽位上，<BzWenben jian="models.systemMessage" /> 可選 `system-role` 或 `developer-role`，<BzWenben jian="models.toolFormat" /> 可選 `OpenAI Style` 或 `None (XML)`。使用 Claude 時請保持 `OpenAI Style`，工具呼叫才能正常運作。
 
-## 在對話中使用 Claude {#use-claude-in-chat}
-
-### 選擇模型
-
-對話會在 Box 旁邊保持開啟；如果也想叫回編輯器，請點選標題列中的 **IDE**。在對話輸入框下方點選模型名稱，即可開啟模型選擇器。
-
-- <BzWenben jian="box.models.group.api" /> 分頁會列出你在 Anthropic 提供者（路線 A）上啟用的 Claude 模型，並附上定價。
-- 切換到選擇器底部的 **OpenAI-Compatible**，就能看到相容槽位（路線 B 和 C）。每個槽位都是一個群組，以它的暱稱作為標題。
-
-<BzJietu ming="chat-picker-api" />
-
-<BzJietu ming="chat-picker-compat" />
-
-### Context、Reasoning 與 Fast {#context-reasoning-and-fast}
-
-將滑鼠游標移到選擇器中的模型上，就會開啟它的選項。面板會出現在選擇器旁邊：
-
-<BzJietu ming="chat-options" />
-
-- **Context**：`200K`（標示為 <BzWenben jian="inputToolbar.contextDefault" />）或 `1M`。Breezell 會讓每個 Claude 模型從 200K 開始，只有在你選擇 `1M` 之後，才會改用較大的上下文額度。
-- **Reasoning**：Claude Fable、Opus 和 Sonnet 5.x 一律會推理，所以這個開關鎖定為開啟。`claude-haiku-5-5` 則可以關閉推理，換取更快的回答。
-- **Effort**：`Low`、`Medium`、`High`、`Extra High` 和 `Max`，從 **Faster** 到 **Smarter**。滑桿拉到 `Max` 時會變成紫色。
-- **Fast**：只在 `claude-opus-5-5`（以及 Opus 5／Opus 4.8）上提供。費用為 2 倍，回答速度約快 2.5 倍。
-
-你的選擇會顯示在輸入框下方的模型名稱旁，例如 `claude-opus-5-5 200K Medium` 或 `claude-opus-5-5 1M High Fast`。每個模型都會各自記住設定。
-
-### 傳送訊息
-
-輸入訊息並送出。如果一切都設定正確，回覆就會透過你自己的金鑰傳回來。
-
-<BzJietu ming="chat-reply" />
-
-BYOK 設定到此全部完成。
-
 ## 帳號直登（不需要 API 金鑰）
 
 如果你已經訂閱了 **ChatGPT Plus / Pro** 或 **GitHub Copilot**，可以直接在 Breezell 中使用這些訂閱，不需要任何 API 金鑰。請求會送到服務商的官方端點，計入你的訂閱額度，不會另外產生 API 帳單。
@@ -316,17 +316,6 @@ GitHub 授權後，卡片會顯示 **Signed in as** 你的 GitHub 使用者名�
 在服務商的模型清單中開啟需要的模型，方法和 [A3](#a3) 相同。在對話頁的模型選擇器中，它們位於 **<BzWenben jian="settings.providersTabSignIn" />** 分頁下，依服務商分組。
 
 <BzJietu ming="signin-picker" />
-
-## 該用哪個 Claude 模型
-
-| 模型 ID | 上下文 | 輸入／輸出價格（每百萬 token） | 預設強度 | 可關閉推理 | Fast | 適合用途 |
-| --- | --- | --- | --- | --- | --- | --- |
-| `claude-fable-5-1` | 1M | $10 / $50 | High | 否 | 否 | 最困難的問題和大型重構 |
-| `claude-opus-5-5` | 1M | $4 / $20 | Medium | 否 | 是（2×） | 日常 Agent 工作：預設首選 |
-| `claude-sonnet-5-5` | 1M | $2 / $10 | High | 否 | 否 | 兼顧速度與成本 |
-| `claude-haiku-5-5` | 1M | $0.10 / $0.50 | Medium | 是 | 否 | 快速提問和小幅修改 |
-
-以上價格是 Breezell 內建價目表中 Anthropic API 的定價，中轉站則會自行定價。`claude-haiku-5-5` 的提示超過 100K token 時，會以 5 倍費率計費。
 
 ## 疑難排解
 

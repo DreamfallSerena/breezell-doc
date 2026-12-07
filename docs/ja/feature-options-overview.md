@@ -1,14 +1,16 @@
 ---
 title: 機能オプションの概要
-description: Breezell の機能オプションページにあるすべてのスイッチ（専用モデル、フォローアップ提案、ツール権限、エディターの動作、通知、Plan モード、ウェブ検索、ファイルアクセス）について、既定値と役割を説明します。
+description: "現在の Breezell の機能オプションと既定値。サブエージェントのモデル、会話タイトル、Cross-Check、ツール承認、ブラウザー、通知、検索、プラグイン設定を説明します。"
 ---
 
 # 機能オプションの概要
 
 **機能オプション**は、Box の中で、各補助機能をどのモデルで動かすか、そしてエージェントがどこまで自分の判断で操作してよいかを決めるページです。<BzWenben jian="featureOptions.group.models" />、<BzWenben jian="featureOptions.group.execution" />、<BzWenben jian="featureOptions.group.editor" />、<BzWenben jian="featureOptions.group.intelligence" />、<BzWenben jian="featureOptions.group.system" /> の 5 つのグループで構成されています。
 
+以上が 5 つの組み込みグループです。プラグインが機能設定を提供する場合は、最下部に <BzWenben jian="featureOptions.group.plugins" /> グループも表示されます。
+
 ::: tip このページの画面について
-以下の Breezell の画面は、Breezell のソースコードをもとに HTML で再現したものです。表示テキストはこのページの言語に従います。すべてのスイッチとメニューは Breezell の既定値で表示されており、クリックすると行の表示がどう変わるかを確認できます。
+以下の例は現在の設定項目に対応し、このページの言語で表示されます。コミットメッセージ用の専用モデルを示す例を除き、初期値は Breezell の既定値です。スイッチやメニューを操作しても、アプリの設定は変わりません。
 :::
 
 ## 機能オプションを開く
@@ -18,31 +20,40 @@ description: Breezell の機能オプションページにあるすべてのス�
 
 <BzHezi ye="tab.featureOptions" gaoliang="ye" biaoji="1"><BzGongneng qianru yetou zu="models" /></BzHezi>
 
-変更は操作した時点で保存され、すべてのワークスペースに適用されます。特定のオプションにすぐ移動したい場合は、Box サイドバー上部の検索ボックスに名前の一部を入力してください。Breezell がその行までスクロールし、ハイライト表示します。
+組み込み設定の多くはすぐに保存され、すべてのワークスペースに適用されます。コマンドの許可リストはプロジェクトごとに分かれています。Windows の精密モードは補助プログラムのインストール成功後に保存されます。プラグインの入力欄は確定時、フォーカスを外した時、スライダーを離した時などに保存されます。Box サイドバー上部で名前の一部を検索すると、その設定に移動できます。
 
 自動補完はこのページにはありません。そのスイッチ、モデル、プロトコルは専用のページにあります：<BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.fim" />。
 
 ## モデル
 
-<BzWenben jian="featureOptions.dedicatedModels.desc" /> このグループのモデル行は、すべて同じように動作します。
+Teams、コミットメッセージ、タイトル、フォローアップ、Cross-Check、プロンプト最適化、翻訳は、既定でチャットモデルを使います。各モデル行のスイッチをオンにすると専用モデルを選べます。サブエージェントのモデルには、下表の自動選択方式が使われます。
 
-- スイッチが**オフ**（既定）：行に <BzWenben jian="models.analysisModel.followChat" /> と表示され、その機能はチャット入力欄の下で選択されているモデルを使います。
-- スイッチが**オン**：行に <BzWenben jian="models.analysisModel.custom" /> と表示され、その下にモデル選択メニューが現れます。チャットでどのモデルを使っていても、その機能は常にここで選んだモデルを使います。
+- スイッチが**オフ**（既定）：行に <BzWenben jian="models.scmModel.followChat" /> と表示され、その機能はチャット入力欄の下で選択されているモデルを使います。
+- スイッチが**オン**：行に <BzWenben jian="models.scmModel.custom" /> と表示され、その下にモデル選択メニューが現れます。チャットでどのモデルを使っていても、その機能は常にここで選んだモデルを使います。
 
-専用モデルがあとで <BzWenben jian="tab.models" /> で削除またはオフにされた場合、その機能は通知なしでチャットのモデルに戻ります。
+専用モデルが削除または無効化されると、Breezell は同じプロバイダーを優先して別の利用可能なモデルを選びます。選択結果を確認してください。必ずチャットモデルに戻るわけではなく、専用モデルのスイッチも自動ではオフになりません。
 
 ### 専用モデル
 
 <BzGongneng zu="models" zhuanyong="scmModel" gaoliang="scmModel" biaoji="1" />
 
-| 行 | 用途 |
-| --- | --- |
-| <BzWenben jian="models.analysisModel.title" /> | エージェントがコードの調査や分析のために起動するサブエージェント |
-| <BzWenben jian="models.teamDesignModel.title" /> | Teams モードで UI、ビジュアル、ページの仕上げを担当するチームメンバー |
-| <BzWenben jian="models.teamBugfixModel.title" /> | Teams モードでバグの特定、再現、修正を担当するチームメンバー |
-| <BzWenben jian="models.scmModel.title" /> | ソース管理で生成されるコミットメッセージ |
+| オプション | 既定値 | 内容 |
+| --- | --- | --- |
+| <BzWenben jian="models.analysisModel.title" /> | オン：自動選択 | <BzWenben jian="models.analysisModel.desc" /> |
+| <BzWenben jian="models.teamDesignModel.title" /> | <BzWenben jian="models.scmModel.followChat" /> | Teams モードで UI、ビジュアル、ページの仕上げを担当するチームメンバー |
+| <BzWenben jian="models.teamBugfixModel.title" /> | <BzWenben jian="models.scmModel.followChat" /> | Teams モードでバグの特定、再現、修正を担当するチームメンバー |
+| <BzWenben jian="models.scmModel.title" /> | <BzWenben jian="models.scmModel.followChat" /> | ソース管理で生成されるコミットメッセージ |
 
-よくある構成は、チャットには `claude-opus-5` を使い、補助的な作業には小さめのモデルを割り当てるというものです。上の例では、<BzWenben jian="models.scmModel.title" /> が <BzWenben jian="models.scmModel.custom" /> に切り替えられ、`claude-haiku-5-5` で動作しています。これにより、コミットメッセージをより速く、より低コストで作成できます。メッセージのスタイルは、[プロンプトとスキルの設定](/prompt-settings#commit-message) の Commit ページで設定します。
+よくある構成は、チャットには `claude-opus-5` を使い、補助的な作業には小さめのモデルを割り当てるというものです。上の例では、<BzWenben jian="models.scmModel.title" /> が <BzWenben jian="models.scmModel.custom" /> に切り替えられ、`claude-haiku-5-5` で動作しています。これにより、コミットメッセージをより速く、より低コストで作成できます。メッセージのスタイルは、[プロンプトとスキルの設定](./prompt-settings#commit-message) の Commit ページで設定します。
+
+### 会話タイトル
+
+<BzWenben jian="featureOptions.chatTitle.desc" />
+
+| オプション | 既定値 | 内容 |
+| --- | --- | --- |
+| <BzWenben jian="featureOptions.chatTitle.autoUpdate" /> | オン | <BzWenben jian="featureOptions.chatTitle.autoUpdateDesc" /> |
+| <BzWenben jian="models.chatTitleModel.title" /> | <BzWenben jian="models.chatTitleModel.followChat" /> | <BzWenben jian="models.chatTitleModel.desc" /> |
 
 ### フォローアップ提案
 
@@ -54,6 +65,15 @@ description: Breezell の機能オプションページにあるすべてのス�
 | <BzWenben jian="featureOptions.followUp.count" /> | 4 | 各返信の下に 2、3、または 4 枚の提案カードを表示します。 |
 | <BzWenben jian="featureOptions.followUp.clickAction" /> | <BzWenben jian="featureOptions.followUp.clickSend" /> | <BzWenben jian="featureOptions.followUp.clickSend" /> は提案をすぐに送信し、<BzWenben jian="featureOptions.followUp.clickInsert" /> は送信前に編集できます。<BzWenben jian="featureOptions.followUp.clickActionDesc" /> |
 | <BzWenben jian="models.followUpModel.title" /> | <BzWenben jian="models.followUpModel.followChat" /> | ここでは `claude-haiku-5-5` のような小型で高速なモデルで十分です。 |
+
+### Cross-Check
+
+Cross-Check は最終回答の前に大きな変更を依頼や計画と照合し、不足をエージェントへ返して修正させます。小規模な単一ファイルの変更は対象外です。各ターンで検査と修正はそれぞれ最大 1 回で、検査中はスキップできます。
+
+| オプション | 既定値 | 内容 |
+| --- | --- | --- |
+| <BzWenben jian="featureOptions.crossCheck.enable" /> | オフ | <BzWenben jian="featureOptions.crossCheck.enableDesc" /> |
+| <BzWenben jian="models.crossCheckModel.title" /> | <BzWenben jian="models.crossCheckModel.followChat" /> | <BzWenben jian="models.crossCheckModel.desc" /> |
 
 ### プロンプトを最適化
 
@@ -80,18 +100,35 @@ description: Breezell の機能オプションページにあるすべてのス�
 
 | スイッチ | 既定値 | 対象 |
 | --- | --- | --- |
-| <BzWenben jian="featureOptions.toolPermissions.edits" /> | オン | ファイルやフォルダーの編集、書き込み、名前変更、削除 |
-| <BzWenben jian="featureOptions.toolPermissions.terminal" /> | オフ | ターミナルコマンドと、エージェントが作成して実行するスクリプト |
+| <BzWenben jian="featureOptions.toolPermissions.edits" /> | オン | ファイルやフォルダーの編集、書き込み、名前変更、削除と、ファイルを書き換えるツールの一括スクリプト |
+| <BzWenben jian="featureOptions.toolPermissions.terminal" /> | オン | ターミナルコマンドとその一時 shell スクリプト。読み取り専用のツール一括呼び出しはこの承認の対象外です |
 | <BzWenben jian="featureOptions.toolPermissions.database" /> | オン | Breezell のデータベースツールによるステートメントの実行、接続やデータベースの作成 |
 | <BzWenben jian="featureOptions.toolPermissions.media" /> | オフ | 画像の生成 |
+| <BzWenben jian="featureOptions.toolPermissions.desktop" /> | オフ | Computer Use によるクリック、入力、キー操作、ドラッグ、アプリの起動。画面の観察だけを行うツールは対象外です |
 | <BzWenben jian="featureOptions.toolPermissions.mcpTools" /> | オン | 追加した MCP サーバーのツール |
 | <BzWenben jian="featureOptions.toolPermissions.teams" /> | オフ | Teams モードで <BzWenben jian="featureOptions.toolPermissions.teamsDesc" /> |
 
 ::: warning ターミナルの自動承認
-<BzWenben jian="featureOptions.toolPermissions.terminal" /> をオンにすると、エージェントはインストール、ビルド、ファイルの削除など、自分で判断したコマンドを確認なしで実行します。たとえばいつでも戻せるクリーンな Git の状態があるなど、それが安全なプロジェクトでのみオンにしてください。
+この設定は既定でオンです。 <BzWenben jian="featureOptions.toolPermissions.terminal" /> をオンにすると、エージェントはインストール、ビルド、ファイルの削除など、自分で判断したコマンドを確認なしで実行します。たとえばいつでも戻せるクリーンな Git の状態があるなど、それが安全なプロジェクトでのみオンにしてください。
 :::
 
 <BzWenben jian="featureOptions.toolPermissions.edits" /> がオンでも、下の <BzWenben jian="featureOptions.codeBehavior.autoAcceptChanges" /> もオンにしない限り、編集はレビューできる変更として表示されます。
+
+### このプロジェクトで常に許可するコマンド
+
+リストは既定で空で、現在のプロジェクトに適用されます。ターミナルの自動承認をオフにして、コマンドの確認カードで「Always allow」を選ぶと追加できます。一致するコマンドは確認なしで実行されますが、フォルダー全体を削除する可能性があるものは確認が必要です。ここで項目を削除すると許可を取り消せます。プロジェクトを開いていないウィンドウには全プロジェクトのリストが表示されます。
+
+| オプション | 既定値 | 内容 |
+| --- | --- | --- |
+| <BzWenben jian="featureOptions.toolPermissions.allowedCommands" /> | 空のリスト | <BzWenben jian="featureOptions.toolPermissions.allowedCommandsDesc" /> |
+
+### サブエージェント
+
+<BzWenben jian="featureOptions.subagents.desc" />
+
+| オプション | 既定値 | 内容 |
+| --- | --- | --- |
+| <BzWenben jian="featureOptions.subagents.stopWithLead" /> | オフ | <BzWenben jian="featureOptions.subagents.stopWithLeadDesc" /> |
 
 ## エディター
 
@@ -105,8 +142,11 @@ description: Breezell の機能オプションページにあるすべてのス�
 | <BzWenben jian="featureOptions.codeBehavior.autoAcceptChanges" /> | オフ | AI の編集はすぐに確定され、エディターでの承認 / 拒否の手順がなくなります。 |
 | <BzWenben jian="featureOptions.codeBehavior.autoOpenFile" /> | オフ | AI がファイルを編集するたびに、そのファイルをエディターで開きます。 |
 | <BzWenben jian="featureOptions.codeBehavior.browserHeadless" /> | オン | <BzWenben jian="featureOptions.codeBehavior.browserHeadlessDesc" /> |
+| <BzWenben jian="featureOptions.codeBehavior.browserFollowAgent" /> | オフ | オンにすると可視の Agent 専用タブを使い、ヘッドレス設定より優先されます。 |
 | <BzWenben jian="featureOptions.codeBehavior.expandEditOnComplete" /> | オフ | <BzWenben jian="featureOptions.codeBehavior.expandEditOnCompleteDesc" /> |
 | <BzWenben jian="featureOptions.codeBehavior.showInlineSuggestions" /> | オン | エディターでコードを選択すると、その横に、コードをチャットに追加したり編集したりするための小さなボタンが表示されます。 |
+
+ブラウザーのエージェント追従は「Agent」と表示された専用の可視タブを使い、ヘッドレス設定より優先されます。追従をオフにした後の表示は、ヘッドレス設定と現在のブラウザーの状態で決まります。
 
 ### 通知
 
@@ -134,22 +174,22 @@ description: Breezell の機能オプションページにあるすべてのス�
 | <BzWenben jian="featureOptions.contextManagement.planSwitchPref" /> | <BzWenben jian="planSwitch.alwaysAsk" /> | <BzWenben jian="featureOptions.contextManagement.planSwitchPrefDesc" /> |
 | <BzWenben jian="featureOptions.nativeWebSearch.title" /> | <BzWenben jian="featureOptions.nativeWebSearch.auto" /> | モデルがプロバイダーの組み込みウェブ検索を使えるようにします。詳しくは下記を参照してください。 |
 
-<BzWenben jian="featureOptions.nativeWebSearch.title" /> は、プロバイダー自身の検索をどのような場合にリクエストへ追加するかを決めます。Breezell は通常、独自のウェブツールで検索しますが、これを使うにはサインインが必要です。
+対応するテキストモデルのリクエストに、プロバイダーの組み込み検索を追加するかを決めます。フォールバックの可否は送信前に判定されます。検索の失敗を受けて、プロバイダー検索を自動で再実行する機能ではありません。
 
 | 選択肢 | 動作 |
 | --- | --- |
-| <BzWenben jian="featureOptions.nativeWebSearch.auto" /> | Breezell の検索ツールが使われます。それらを実行できない場合（たとえばサインインしていない場合）にのみ、代わりにモデルがプロバイダーの検索を使います。 |
-| <BzWenben jian="featureOptions.nativeWebSearch.always" /> | Breezell のツールに加えて、すべてのリクエストにプロバイダーの検索が追加されます。 |
-| <BzWenben jian="featureOptions.nativeWebSearch.off" /> | プロバイダーの検索は使われません。 |
+| <BzWenben jian="featureOptions.nativeWebSearch.auto" /> | 送信前に Breezell のウェブツールが利用できない場合だけ追加します。未ログインの場合などが該当します。 |
+| <BzWenben jian="featureOptions.nativeWebSearch.always" /> | 対応するプロバイダー検索を Breezell のツールとともにすべてのリクエストに追加します。 |
+| <BzWenben jian="featureOptions.nativeWebSearch.off" /> | Breezell が制御する組み込み検索を追加しません。Perplexity 自体に備わる検索は無効になりません。 |
 
-組み込み検索を備えているのは一部のプロバイダーだけです：Anthropic（Claude）、OpenAI、Gemini（API キー使用時）、xAI、Perplexity、OpenRouter、Qwen、Zhipu。それ以外のモデルでは、このオプションは効果がありません。
+対象は Anthropic、OpenAI（Codex を含む）、Gemini API、xAI、Perplexity、OpenRouter（アカウントログインを含む）、Qwen、Zhipu の対応モデルです。Gemini の Google ログイン、xAI code-fast、名前に open を含む Qwen、メディア生成モデルは対象外です。Anthropic 形式で接続する Qwen にも検索は追加されません。
 
 ### モードとスキル
 
 | スイッチ | 既定値 | 内容 |
 | --- | --- | --- |
-| <BzWenben jian="featureOptions.superpowers.enable" /> | オン | <BzWenben jian="featureOptions.superpowers.desc" /> これらは [プロンプトとスキルの設定](/prompt-settings#use-skills-in-a-chat) に一覧表示されている組み込みスキルです。 |
-| <BzWenben jian="featureOptions.entanglement.enable" /> | オン | <BzWenben jian="featureOptions.entanglement.enableDesc" /> [Entanglement モード](/entanglement-mode-overview) を参照してください。 |
+| <BzWenben jian="featureOptions.superpowers.enable" /> | オン | <BzWenben jian="featureOptions.superpowers.desc" /> これらは [プロンプトとスキルの設定](./prompt-settings#use-skills-in-a-chat) に一覧表示されている組み込みスキルです。 |
+| <BzWenben jian="featureOptions.entanglement.enable" /> | オン | <BzWenben jian="featureOptions.entanglement.enableDesc" /> [Entanglement モード](./entanglement-mode-overview) を参照してください。 |
 
 ## システム
 
@@ -167,11 +207,15 @@ description: Breezell の機能オプションページにあるすべてのス�
 | スイッチ | 既定値 | 内容 |
 | --- | --- | --- |
 | <BzWenben jian="featureOptions.netActivity.enable" /> | オン | <BzWenben jian="featureOptions.netActivity.enableDesc" /> |
-| <BzWenben jian="featureOptions.netActivity.precise" /> | オフ | Windows のみ。<BzWenben jian="featureOptions.netActivity.preciseDesc" /> |
+| <BzWenben jian="featureOptions.netActivity.precise" /> | オフ | Windows のみ。ターミナルのネットワーク速度を先にオンにしてください。 <BzWenben jian="featureOptions.netActivity.preciseDesc" /> |
+
+## プラグイン
+
+有効なプラグインが機能設定を提供する場合にだけ表示されます。カードにはスイッチ、選択肢、スライダー、テキスト欄、色の入力欄などが並びます。名前、選択肢、既定値はプラグインが定義するため、Breezell 共通の既定値はありません。
 
 ## まとめ
 
-- Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />：変更はすぐに保存されます。
-- <BzWenben jian="featureOptions.group.models" />：補助機能は、専用モデルを指定するまでチャットのモデルに従います。
-- <BzWenben jian="featureOptions.group.execution" />：エージェントが確認なしで実行できる操作です。ターミナルコマンドは既定で確認を求めます。
+- Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />: 組み込み設定の多くは即座に保存されます。例外は上記を参照してください。
+- <BzWenben jian="featureOptions.group.models" />: 補助機能は既定でチャットモデルを使います。サブエージェントには専用の自動選択スイッチがあります。
+- <BzWenben jian="featureOptions.group.execution" />: 確認なしで実行できる操作を設定します。ターミナルの自動承認は既定でオンです。コマンドを個別に確認する場合はオフにしてください。
 - <BzWenben jian="featureOptions.group.editor" />、<BzWenben jian="featureOptions.group.intelligence" />、<BzWenben jian="featureOptions.group.system" />：Lint の修正、通知、プランカード、ウェブ検索、Superpowers スキル、ワークスペース外のファイルアクセス。

@@ -1,14 +1,16 @@
 ---
 title: Обзор параметров функций
-description: Все переключатели на странице «Функции» в Breezell — отдельные модели, подсказки для продолжения, разрешения инструментов, поведение редактора, уведомления, режим плана, веб-поиск и доступ к файлам — с их значениями по умолчанию и назначением.
+description: "Текущие параметры Breezell и значения по умолчанию: модели субагентов, заголовки, Cross-Check, разрешения, браузер, уведомления, поиск и настройки плагинов."
 ---
 
 # Обзор параметров функций
 
 **Функции** — это страница в Box, где вы решаете, на какой модели работает каждая вспомогательная функция и насколько самостоятельно может действовать агент. На ней пять групп: <BzWenben jian="featureOptions.group.models" />, <BzWenben jian="featureOptions.group.execution" />, <BzWenben jian="featureOptions.group.editor" />, <BzWenben jian="featureOptions.group.intelligence" /> и <BzWenben jian="featureOptions.group.system" />.
 
+Это пять встроенных групп. Если плагин предоставляет настройки функций, внизу появляется дополнительная группа <BzWenben jian="featureOptions.group.plugins" />.
+
 ::: tip Об экранах на этой странице
-Экраны Breezell ниже воссозданы на HTML по исходному коду Breezell. Текст на них следует языку этой страницы. Все переключатели и меню изначально стоят в значениях Breezell по умолчанию; нажимайте на них, чтобы увидеть, как меняется строка.
+Примеры ниже отражают текущие настройки и используют язык этой страницы. Начальные значения соответствуют значениям Breezell по умолчанию, кроме примера с отдельной моделью для сообщений коммитов. Переключатели и меню здесь не меняют настройки приложения.
 :::
 
 ## Как открыть страницу «Функции»
@@ -18,31 +20,40 @@ description: Все переключатели на странице «Функ�
 
 <BzHezi ye="tab.featureOptions" gaoliang="ye" biaoji="1"><BzGongneng qianru yetou zu="models" /></BzHezi>
 
-Каждое изменение сохраняется сразу и действует во всех рабочих областях. Чтобы сразу перейти к нужному параметру, введите часть его названия в поле поиска в верхней части боковой панели Box: Breezell прокрутит страницу до этой строки и подсветит её.
+Большинство встроенных настроек сохраняются сразу и действуют во всех рабочих областях. Список разрешённых команд ведётся отдельно для каждого проекта. Точный режим Windows сохраняется после успешной установки помощника; поля плагинов могут сохраняться при подтверждении, потере фокуса или отпускании ползунка. Найдите часть названия в боковой панели Box, чтобы перейти к настройке.
 
 Автодополнения на этой странице нет. Для его переключателя, модели и протокола есть отдельная страница: <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.fim" />.
 
 ## Модели
 
-<BzWenben jian="featureOptions.dedicatedModels.desc" /> Все строки моделей в этой группе работают одинаково:
+Teams, коммиты, заголовки, подсказки, Cross-Check, оптимизация промптов и перевод по умолчанию используют модель чата. Их переключатели позволяют выбрать отдельные модели. Для субагентов действует описанный ниже автоматический выбор.
 
-- Переключатель **выключен** (по умолчанию): в строке указано <BzWenben jian="models.analysisModel.followChat" />, и функция использует модель, выбранную под полем ввода чата.
-- Переключатель **включён**: в строке указано <BzWenben jian="models.analysisModel.custom" />, а под ней появляется меню выбора модели. Функция всегда использует выбранную там модель, независимо от того, какая модель стоит в чате.
+- Переключатель **выключен** (по умолчанию): в строке указано <BzWenben jian="models.scmModel.followChat" />, и функция использует модель, выбранную под полем ввода чата.
+- Переключатель **включён**: в строке указано <BzWenben jian="models.scmModel.custom" />, а под ней появляется меню выбора модели. Функция всегда использует выбранную там модель, независимо от того, какая модель стоит в чате.
 
-Если отдельную модель позже удалить или выключить на странице <BzWenben jian="tab.models" />, функция незаметно вернётся к модели чата.
+Если отдельная модель удалена или отключена, Breezell пытается выбрать другую доступную, предпочитая того же провайдера. Проверьте выбор: возврат к модели чата не гарантирован, а переключатель отдельной модели остаётся включённым.
 
 ### Отдельные модели
 
 <BzGongneng zu="models" zhuanyong="scmModel" gaoliang="scmModel" biaoji="1" />
 
-| Строка | Для чего используется |
-| --- | --- |
-| <BzWenben jian="models.analysisModel.title" /> | Субагенты, которых агент запускает, чтобы исследовать и анализировать за него код |
-| <BzWenben jian="models.teamDesignModel.title" /> | Участники команды, которые занимаются UI, визуальной частью и доводкой страниц в режиме Teams |
-| <BzWenben jian="models.teamBugfixModel.title" /> | Участники команды, которые находят, воспроизводят и исправляют ошибки в режиме Teams |
-| <BzWenben jian="models.scmModel.title" /> | Сообщение коммита, которое генерируется в Source Control |
+| Параметр | По умолчанию | Что делает |
+| --- | --- | --- |
+| <BzWenben jian="models.analysisModel.title" /> | Вкл.: автоматический выбор | <BzWenben jian="models.analysisModel.desc" /> |
+| <BzWenben jian="models.teamDesignModel.title" /> | <BzWenben jian="models.scmModel.followChat" /> | Участники команды, которые занимаются UI, визуальной частью и доводкой страниц в режиме Teams |
+| <BzWenben jian="models.teamBugfixModel.title" /> | <BzWenben jian="models.scmModel.followChat" /> | Участники команды, которые находят, воспроизводят и исправляют ошибки в режиме Teams |
+| <BzWenben jian="models.scmModel.title" /> | <BzWenben jian="models.scmModel.followChat" /> | Сообщение коммита, которое генерируется в Source Control |
 
-Типичная настройка: общаться в чате с `claude-opus-5`, а вспомогательные задачи отдать модели поменьше. В примере выше строка <BzWenben jian="models.scmModel.title" /> переключена на <BzWenben jian="models.scmModel.custom" /> и работает на `claude-haiku-5-5`, которая пишет сообщения коммитов быстрее и дешевле. Стиль этих сообщений задаётся на странице Commit в [Настройках промптов и навыков](/prompt-settings#commit-message).
+Типичная настройка: общаться в чате с `claude-opus-5`, а вспомогательные задачи отдать модели поменьше. В примере выше строка <BzWenben jian="models.scmModel.title" /> переключена на <BzWenben jian="models.scmModel.custom" /> и работает на `claude-haiku-5-5`, которая пишет сообщения коммитов быстрее и дешевле. Стиль этих сообщений задаётся на странице Commit в [Настройках промптов и навыков](./prompt-settings#commit-message).
+
+### Заголовок чата
+
+<BzWenben jian="featureOptions.chatTitle.desc" />
+
+| Параметр | По умолчанию | Что делает |
+| --- | --- | --- |
+| <BzWenben jian="featureOptions.chatTitle.autoUpdate" /> | Вкл. | <BzWenben jian="featureOptions.chatTitle.autoUpdateDesc" /> |
+| <BzWenben jian="models.chatTitleModel.title" /> | <BzWenben jian="models.chatTitleModel.followChat" /> | <BzWenben jian="models.chatTitleModel.desc" /> |
 
 ### Подсказки для продолжения
 
@@ -54,6 +65,15 @@ description: Все переключатели на странице «Функ�
 | <BzWenben jian="featureOptions.followUp.count" /> | 4 | 2, 3 или 4 карточки с подсказками под каждым ответом. |
 | <BzWenben jian="featureOptions.followUp.clickAction" /> | <BzWenben jian="featureOptions.followUp.clickSend" /> | <BzWenben jian="featureOptions.followUp.clickSend" /> — подсказка отправляется сразу; <BzWenben jian="featureOptions.followUp.clickInsert" /> — её можно сначала отредактировать. <BzWenben jian="featureOptions.followUp.clickActionDesc" /> |
 | <BzWenben jian="models.followUpModel.title" /> | <BzWenben jian="models.followUpModel.followChat" /> | Здесь достаточно небольшой быстрой модели, например `claude-haiku-5-5`. |
+
+### Cross-Check
+
+Перед итоговым ответом Cross-Check сверяет крупные изменения с запросом и планом, а затем возвращает агенту недостающую работу. Небольшие изменения одного файла пропускаются. За ход допускается не более одной проверки и одного раунда исправлений; текущую проверку можно пропустить.
+
+| Параметр | По умолчанию | Что делает |
+| --- | --- | --- |
+| <BzWenben jian="featureOptions.crossCheck.enable" /> | Выкл. | <BzWenben jian="featureOptions.crossCheck.enableDesc" /> |
+| <BzWenben jian="models.crossCheckModel.title" /> | <BzWenben jian="models.crossCheckModel.followChat" /> | <BzWenben jian="models.crossCheckModel.desc" /> |
 
 ### Оптимизация промпта
 
@@ -80,18 +100,35 @@ description: Все переключатели на странице «Функ�
 
 | Переключатель | По умолчанию | Что охватывает |
 | --- | --- | --- |
-| <BzWenben jian="featureOptions.toolPermissions.edits" /> | Вкл. | Редактирование, запись, переименование и удаление файлов и папок |
-| <BzWenben jian="featureOptions.toolPermissions.terminal" /> | Выкл. | Команды терминала, а также скрипты, которые агент пишет и запускает |
+| <BzWenben jian="featureOptions.toolPermissions.edits" /> | Вкл. | Редактирование, запись, переименование и удаление файлов и папок, включая пакетные скрипты инструментов, записывающие файлы |
+| <BzWenben jian="featureOptions.toolPermissions.terminal" /> | Вкл. | Команды терминала и их временные shell-скрипты; пакетные вызовы инструментов только для чтения не используют это разрешение |
 | <BzWenben jian="featureOptions.toolPermissions.database" /> | Вкл. | Выполнение запросов и создание подключений или баз данных с помощью инструментов баз данных Breezell |
 | <BzWenben jian="featureOptions.toolPermissions.media" /> | Выкл. | Генерация изображений |
+| <BzWenben jian="featureOptions.toolPermissions.desktop" /> | Выкл. | Щелчки, ввод, нажатия клавиш, перетаскивание и запуск приложений через Computer Use; инструменты наблюдения не входят в эту категорию |
 | <BzWenben jian="featureOptions.toolPermissions.mcpTools" /> | Вкл. | Инструменты с добавленных вами MCP-серверов |
 | <BzWenben jian="featureOptions.toolPermissions.teams" /> | Выкл. | <BzWenben jian="featureOptions.toolPermissions.teamsDesc" /> в режиме Teams |
 
 ::: warning Автоодобрение терминала
-Если <BzWenben jian="featureOptions.toolPermissions.terminal" /> включено, агент без вопросов выполняет любую команду, которую сочтёт нужной, — например установку пакетов, сборку или удаление файлов. Включайте его только в проектах, где это безопасно, например когда есть чистое состояние Git, к которому можно вернуться.
+По умолчанию этот переключатель включён. Если <BzWenben jian="featureOptions.toolPermissions.terminal" /> включено, агент без вопросов выполняет любую команду, которую сочтёт нужной, — например установку пакетов, сборку или удаление файлов. Включайте его только в проектах, где это безопасно, например когда есть чистое состояние Git, к которому можно вернуться.
 :::
 
 Даже если <BzWenben jian="featureOptions.toolPermissions.edits" /> включено, правки по-прежнему отображаются как изменения, которые можно проверить, — если только вы не включите ещё и <BzWenben jian="featureOptions.codeBehavior.autoAcceptChanges" /> (см. ниже).
+
+### Команды, всегда разрешённые в этом проекте
+
+Изначально список пуст и действует в текущем проекте. При выключенном автоодобрении терминала выберите 「Always allow」 в карточке подтверждения команды. Совпадающие команды будут выполняться без вопросов; команды, способные удалить целую папку, по-прежнему требуют подтверждения. Удалите запись здесь, чтобы отозвать разрешение. Окно без проекта показывает списки всех проектов.
+
+| Параметр | По умолчанию | Что делает |
+| --- | --- | --- |
+| <BzWenben jian="featureOptions.toolPermissions.allowedCommands" /> | Пустой список | <BzWenben jian="featureOptions.toolPermissions.allowedCommandsDesc" /> |
+
+### Субагенты
+
+<BzWenben jian="featureOptions.subagents.desc" />
+
+| Параметр | По умолчанию | Что делает |
+| --- | --- | --- |
+| <BzWenben jian="featureOptions.subagents.stopWithLead" /> | Выкл. | <BzWenben jian="featureOptions.subagents.stopWithLeadDesc" /> |
 
 ## Редактор
 
@@ -105,8 +142,11 @@ description: Все переключатели на странице «Функ�
 | <BzWenben jian="featureOptions.codeBehavior.autoAcceptChanges" /> | Выкл. | Правки ИИ принимаются сразу, без шага «принять / отклонить» в редакторе. |
 | <BzWenben jian="featureOptions.codeBehavior.autoOpenFile" /> | Выкл. | Открывает каждый файл в редакторе, когда ИИ его редактирует. |
 | <BzWenben jian="featureOptions.codeBehavior.browserHeadless" /> | Вкл. | <BzWenben jian="featureOptions.codeBehavior.browserHeadlessDesc" /> |
+| <BzWenben jian="featureOptions.codeBehavior.browserFollowAgent" /> | Выкл. | При включении используется отдельная видимая вкладка Agent, что имеет приоритет над фоновым режимом. |
 | <BzWenben jian="featureOptions.codeBehavior.expandEditOnComplete" /> | Выкл. | <BzWenben jian="featureOptions.codeBehavior.expandEditOnCompleteDesc" /> |
 | <BzWenben jian="featureOptions.codeBehavior.showInlineSuggestions" /> | Вкл. | Когда вы выделяете код в редакторе, рядом с ним появляются небольшие кнопки, чтобы добавить этот код в чат или отредактировать его. |
+
+Следование за агентом использует отдельную видимую вкладку с отметкой 「Agent」 и имеет приоритет над фоновым режимом. После выключения следования видимость зависит от фоновой настройки и текущего состояния браузера.
 
 ### Уведомления
 
@@ -134,22 +174,22 @@ description: Все переключатели на странице «Функ�
 | <BzWenben jian="featureOptions.contextManagement.planSwitchPref" /> | <BzWenben jian="planSwitch.alwaysAsk" /> | <BzWenben jian="featureOptions.contextManagement.planSwitchPrefDesc" /> |
 | <BzWenben jian="featureOptions.nativeWebSearch.title" /> | <BzWenben jian="featureOptions.nativeWebSearch.auto" /> | Позволяет модели использовать встроенный веб-поиск своего провайдера. Подробнее см. ниже. |
 
-<BzWenben jian="featureOptions.nativeWebSearch.title" /> определяет, когда к запросу добавляется собственный поиск провайдера. Обычно Breezell ищет с помощью своих веб-инструментов, а для них нужно войти в аккаунт.
+Для поддерживаемых текстовых моделей эта настройка определяет, добавляет ли Breezell встроенный поиск провайдера к запросу. Доступность резервного режима проверяется до отправки; ошибка поиска не запускает автоматически второй поиск через провайдера.
 
 | Вариант | Что происходит |
 | --- | --- |
-| <BzWenben jian="featureOptions.nativeWebSearch.auto" /> | Используются инструменты поиска Breezell. Только если они не могут работать (например, когда вы не вошли в аккаунт), модель ищет через своего провайдера. |
-| <BzWenben jian="featureOptions.nativeWebSearch.always" /> | Поиск провайдера добавляется к каждому запросу вместе с инструментами Breezell. |
-| <BzWenben jian="featureOptions.nativeWebSearch.off" /> | Поиск провайдера никогда не используется. |
+| <BzWenben jian="featureOptions.nativeWebSearch.auto" /> | Добавлять поиск провайдера, только если веб-инструменты Breezell недоступны до отправки запроса, например без входа в аккаунт. |
+| <BzWenben jian="featureOptions.nativeWebSearch.always" /> | Добавлять поддерживаемый поиск провайдера к каждому запросу вместе с инструментами Breezell. |
+| <BzWenben jian="featureOptions.nativeWebSearch.off" /> | Не добавлять встроенный поиск, управляемый Breezell. Это не отключает собственный поиск Perplexity. |
 
-Встроенный поиск есть только у некоторых провайдеров: Anthropic (Claude), OpenAI, Gemini с ключом API, xAI, Perplexity, OpenRouter, Qwen и Zhipu. Для остальных моделей этот параметр ни на что не влияет.
+Поддерживаемые модели есть у Anthropic, OpenAI (включая Codex), Gemini с ключом API, xAI, Perplexity, OpenRouter (включая вход через аккаунт), Qwen и Zhipu. Исключены Gemini со входом Google, xAI code-fast, модели Qwen с open в имени и модели генерации медиа. Для Qwen с подключением в формате Anthropic встроенный поиск также не добавляется.
 
 ### Режимы и навыки
 
 | Переключатель | По умолчанию | Что делает |
 | --- | --- | --- |
-| <BzWenben jian="featureOptions.superpowers.enable" /> | Вкл. | <BzWenben jian="featureOptions.superpowers.desc" /> Это встроенные навыки, перечисленные в [Настройках промптов и навыков](/prompt-settings#use-skills-in-a-chat). |
-| <BzWenben jian="featureOptions.entanglement.enable" /> | Вкл. | <BzWenben jian="featureOptions.entanglement.enableDesc" /> См. [Режим Entanglement](/entanglement-mode-overview). |
+| <BzWenben jian="featureOptions.superpowers.enable" /> | Вкл. | <BzWenben jian="featureOptions.superpowers.desc" /> Это встроенные навыки, перечисленные в [Настройках промптов и навыков](./prompt-settings#use-skills-in-a-chat). |
+| <BzWenben jian="featureOptions.entanglement.enable" /> | Вкл. | <BzWenben jian="featureOptions.entanglement.enableDesc" /> См. [Режим Entanglement](./entanglement-mode-overview). |
 
 ## Система
 
@@ -167,11 +207,15 @@ description: Все переключатели на странице «Функ�
 | Переключатель | По умолчанию | Что делает |
 | --- | --- | --- |
 | <BzWenben jian="featureOptions.netActivity.enable" /> | Вкл. | <BzWenben jian="featureOptions.netActivity.enableDesc" /> |
-| <BzWenben jian="featureOptions.netActivity.precise" /> | Выкл. | Только для Windows. <BzWenben jian="featureOptions.netActivity.preciseDesc" /> |
+| <BzWenben jian="featureOptions.netActivity.precise" /> | Выкл. | Только в Windows, при включённой скорости сети терминала. <BzWenben jian="featureOptions.netActivity.preciseDesc" /> |
+
+## Плагины
+
+Группа появляется, только когда активный плагин предоставляет настройки функций. Карточки могут содержать переключатели, списки, ползунки, текстовые поля и выбор цвета. Названия, варианты и значения по умолчанию задаёт плагин; общего значения Breezell для них нет.
 
 ## Итог
 
-- Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />; изменения сохраняются сразу.
-- <BzWenben jian="featureOptions.group.models" />: вспомогательные функции следуют модели чата, пока вы не назначите им отдельную модель.
-- <BzWenben jian="featureOptions.group.execution" />: что агент может делать без вопросов. Для команд терминала по умолчанию запрашивается подтверждение.
+- Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />: Большинство встроенных настроек сохраняются сразу; исключения указаны выше.
+- <BzWenben jian="featureOptions.group.models" />: Вспомогательные функции по умолчанию используют модель чата. У субагентов есть отдельный переключатель автоматического выбора.
+- <BzWenben jian="featureOptions.group.execution" />: Какие действия агент выполняет без вопросов. Автоодобрение терминала включено по умолчанию; выключите его для проверки отдельных команд.
 - <BzWenben jian="featureOptions.group.editor" />, <BzWenben jian="featureOptions.group.intelligence" />, <BzWenben jian="featureOptions.group.system" />: исправление ошибок линтера, уведомления, карточки плана, веб-поиск, навыки Superpowers и доступ к файлам за пределами рабочей области.

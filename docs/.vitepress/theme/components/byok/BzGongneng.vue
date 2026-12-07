@@ -9,7 +9,8 @@ import { shiyongwenben } from "./shuju";
 // 開關的初始值是 Breezell 的預設值（breezellSettingsTypes.ts defaultGlobalSettings），可以點擊切換；
 // 「專用模型」列打開後，下面會出現模型選擇欄，和 Breezell 一樣。
 type hang =
-  | { lei: "kaiguan"; id: string; ming: string; shuo?: string; zhi: boolean; jinwindows?: boolean }
+  | { lei: "kaiguan"; id: string; ming: string; shuo?: string; zhi: boolean; jinwindows?: boolean; yilai?: string }
+  | { lei: "tishi"; id: string; ming: string; shuo: string }
   | { lei: "xuanze"; id: string; ming: string; shuo?: string; xuan: string[]; zhi?: number }
   | { lei: "moxing"; id: string; ming: string; shuo?: string; gen: string; zhuan: string };
 type ka = { id: string; tubiao: string; biaoti: string; shuoming?: string; liang?: boolean; hang: hang[] };
@@ -55,10 +56,20 @@ const quanbu: zu[] = [
         shuoming: "featureOptions.dedicatedModels.cardDesc",
         liang: true,
         hang: [
-          moxinghang("analysisModel", "analysisModel"),
+          { lei: "kaiguan", id: "analysisModel", ming: "models.analysisModel.title", shuo: "models.analysisModel.desc", zhi: true },
           moxinghang("teamDesignModel", "teamDesignModel"),
           moxinghang("teamBugfixModel", "teamBugfixModel"),
           moxinghang("scmModel", "scmModel"),
+        ],
+      },
+      {
+        id: "chatTitle",
+        tubiao: "message-square",
+        biaoti: "featureOptions.chatTitle.title",
+        shuoming: "featureOptions.chatTitle.desc",
+        hang: [
+          { lei: "kaiguan", id: "chatTitle.autoUpdate", ming: "featureOptions.chatTitle.autoUpdate", shuo: "featureOptions.chatTitle.autoUpdateDesc", zhi: true },
+          moxinghang("chatTitle.model", "chatTitleModel"),
         ],
       },
       {
@@ -71,6 +82,16 @@ const quanbu: zu[] = [
           { lei: "xuanze", id: "followUp.count", ming: "featureOptions.followUp.count", shuo: "featureOptions.followUp.countDesc", xuan: ["2", "3", "4"], zhi: 2 },
           { lei: "xuanze", id: "followUp.clickAction", ming: "featureOptions.followUp.clickAction", shuo: "featureOptions.followUp.clickActionDesc", xuan: ["featureOptions.followUp.clickSend", "featureOptions.followUp.clickInsert"] },
           moxinghang("followUp.model", "followUpModel"),
+        ],
+      },
+      {
+        id: "crossCheck",
+        tubiao: "circle-check",
+        biaoti: "featureOptions.crossCheck.title",
+        shuoming: "featureOptions.crossCheck.desc",
+        hang: [
+          { lei: "kaiguan", id: "crossCheck.enable", ming: "featureOptions.crossCheck.enable", shuo: "featureOptions.crossCheck.enableDesc", zhi: false },
+          moxinghang("crossCheck.model", "crossCheckModel"),
         ],
       },
       {
@@ -108,11 +129,22 @@ const quanbu: zu[] = [
         liang: true,
         hang: [
           { lei: "kaiguan", id: "toolPermissions.edits", ming: "featureOptions.toolPermissions.edits", zhi: true },
-          { lei: "kaiguan", id: "toolPermissions.terminal", ming: "featureOptions.toolPermissions.terminal", zhi: false },
+          { lei: "kaiguan", id: "toolPermissions.terminal", ming: "featureOptions.toolPermissions.terminal", zhi: true },
           { lei: "kaiguan", id: "toolPermissions.database", ming: "featureOptions.toolPermissions.database", zhi: true },
           { lei: "kaiguan", id: "toolPermissions.media", ming: "featureOptions.toolPermissions.media", zhi: false },
+          { lei: "kaiguan", id: "toolPermissions.desktop", ming: "featureOptions.toolPermissions.desktop", zhi: false },
           { lei: "kaiguan", id: "toolPermissions.mcpTools", ming: "featureOptions.toolPermissions.mcpTools", zhi: true },
           { lei: "kaiguan", id: "toolPermissions.teams", ming: "featureOptions.toolPermissions.teams", shuo: "featureOptions.toolPermissions.teamsDesc", zhi: false },
+          { lei: "tishi", id: "toolPermissions.allowedCommands", ming: "featureOptions.toolPermissions.allowedCommands", shuo: "featureOptions.toolPermissions.allowedCommandsEmpty" },
+        ],
+      },
+      {
+        id: "subagents",
+        tubiao: "users",
+        biaoti: "featureOptions.subagents.title",
+        shuoming: "featureOptions.subagents.desc",
+        hang: [
+          { lei: "kaiguan", id: "subagents.stopWithLead", ming: "featureOptions.subagents.stopWithLead", shuo: "featureOptions.subagents.stopWithLeadDesc", zhi: false },
         ],
       },
     ],
@@ -131,6 +163,7 @@ const quanbu: zu[] = [
           { lei: "kaiguan", id: "codeBehavior.autoAcceptChanges", ming: "featureOptions.codeBehavior.autoAcceptChanges", zhi: false },
           { lei: "kaiguan", id: "codeBehavior.autoOpenFile", ming: "featureOptions.codeBehavior.autoOpenFile", zhi: false },
           { lei: "kaiguan", id: "codeBehavior.browserHeadless", ming: "featureOptions.codeBehavior.browserHeadless", shuo: "featureOptions.codeBehavior.browserHeadlessDesc", zhi: true },
+          { lei: "kaiguan", id: "codeBehavior.browserFollowAgent", ming: "featureOptions.codeBehavior.browserFollowAgent", shuo: "featureOptions.codeBehavior.browserFollowAgentDesc", zhi: false },
           { lei: "kaiguan", id: "codeBehavior.expandEditOnComplete", ming: "featureOptions.codeBehavior.expandEditOnComplete", shuo: "featureOptions.codeBehavior.expandEditOnCompleteDesc", zhi: false },
           { lei: "kaiguan", id: "codeBehavior.showInlineSuggestions", ming: "featureOptions.codeBehavior.showInlineSuggestions", zhi: true },
         ],
@@ -200,7 +233,7 @@ const quanbu: zu[] = [
         shuoming: "featureOptions.netActivity.desc",
         hang: [
           { lei: "kaiguan", id: "netActivity.enable", ming: "featureOptions.netActivity.enable", shuo: "featureOptions.netActivity.enableDesc", zhi: true },
-          { lei: "kaiguan", id: "netActivity.precise", ming: "featureOptions.netActivity.precise", shuo: "featureOptions.netActivity.preciseDesc", zhi: false, jinwindows: true },
+          { lei: "kaiguan", id: "netActivity.precise", ming: "featureOptions.netActivity.precise", shuo: "featureOptions.netActivity.preciseDesc", zhi: false, jinwindows: true, yilai: "netActivity.enable" },
         ],
       },
     ],
@@ -219,7 +252,7 @@ for (const z of quanbu)
   for (const k of z.ka)
     for (const h of k.hang) {
       if (h.lei === "xuanze") xuanzhong[h.id] = h.zhi ?? 0;
-      else zhuangtai[h.id] = h.lei === "kaiguan" ? h.zhi : props.zhuanyong.split(",").includes(h.id);
+      else if (h.lei !== "tishi") zhuangtai[h.id] = h.lei === "kaiguan" ? h.zhi : props.zhuanyong.split(",").includes(h.id);
     }
 const dakai = ref("");
 const xianshiming = (x: string) => (x.includes(".") ? t(x as never) : x);
@@ -265,7 +298,7 @@ const xuan = (id: string, i: number) => {
                 </div>
                 <div class="bz-gn-kong">
                   <template v-if="h.lei === 'kaiguan'">
-                    <button type="button" class="bz-kaiguan" :class="{ 'bz-kai': zhuangtai[h.id] }" @click="zhuangtai[h.id] = !zhuangtai[h.id]" />
+                    <button type="button" class="bz-kaiguan" :class="{ 'bz-kai': zhuangtai[h.id] }" :disabled="!!h.yilai && !zhuangtai[h.yilai]" @click="zhuangtai[h.id] = !zhuangtai[h.id]" />
                   </template>
                   <template v-else-if="h.lei === 'xuanze'">
                     <div class="bz-gn-xuan">
@@ -288,7 +321,7 @@ const xuan = (id: string, i: number) => {
                       </div>
                     </div>
                   </template>
-                  <template v-else>
+                  <template v-else-if="h.lei === 'moxing'">
                     <span class="bz-gn-gen">{{ t((zhuangtai[h.id] ? h.zhuan : h.gen) as never) }}</span>
                     <button type="button" class="bz-kaiguan" :class="{ 'bz-kai': zhuangtai[h.id] }" @click="zhuangtai[h.id] = !zhuangtai[h.id]" />
                   </template>

@@ -17,16 +17,6 @@ BYOK는 **Bring Your Own Key**, 즉 본인의 키를 직접 가져와 쓴다는 
 2. **키.** Anthropic Console에서 발급한 Anthropic API 키(`sk-ant-`로 시작) 또는 중계 서버, 게이트웨이, 자체 호스팅 프록시의 기본 URL과 키 중 하나가 필요합니다.
 3. **중계 서버가 사용하는 프로토콜.** 공급자에게 Anthropic Messages API(`/v1/messages`)와 OpenAI Chat Completions API(`/v1/chat/completions`) 중 어느 쪽을 제공하는지, 혹은 둘 다 제공하는지 확인하세요.
 
-## 연결 방법 선택
-
-| 방법 | 이럴 때 사용 | Breezell에서의 위치 | 프로토콜 |
-| --- | --- | --- | --- |
-| **A. Anthropic API** | Anthropic Console에서 발급한 키가 있을 때 | <BzWenben jian="box.models.group.api" /> › Anthropic | Anthropic Messages(내장) |
-| **B. 호환 슬롯 + Anthropic 프로토콜** | 중계 서버가 `/v1/messages`를 제공할 때 | <BzWenben jian="box.models.group.compat" /> › 슬롯 | Anthropic |
-| **C. 호환 슬롯 + OpenAI 프로토콜** | 중계 서버가 `/v1/chat/completions`만 제공할 때 | <BzWenben jian="box.models.group.compat" /> › 슬롯 | OpenAI |
-
-Claude에는 **A** 또는 **B**를 권장합니다. Breezell도 슬롯 폼에서 다음과 같이 권장합니다. <BzWenben jian="settings.apiFormat.anthropicTip" />
-
 ## 1단계: Box(Breezell 설정) 열기
 
 Breezell 설정은 **Box** 페이지에 있습니다. 제목 표시줄 왼쪽의 전환 버튼에는 **Box**, **Agents**(대화 목록이며 새 창은 이 페이지로 열립니다), **IDE**(편집기와 그 옆의 채팅) 세 페이지가 있습니다. Box에서 나가려면 **Agents**나 **IDE**를 클릭합니다.
@@ -57,6 +47,16 @@ Box 사이드바에서 <BzWenben jian="box.title" /> 그룹을 열고 <BzWenben 
 | <BzWenben jian="box.models.group.signin" /> | Codex, Copilot처럼 계정으로 로그인해서 쓰는 공급자입니다. |
 | <BzWenben jian="box.models.group.api" /> | Anthropic을 비롯해 본인 키로 쓰는 각 업체의 공식 API입니다. |
 | <BzWenben jian="box.models.group.compat" /> | 중계 서버, 게이트웨이, 자체 호스팅 프록시용 사용자 지정 슬롯으로, 최대 50개까지 둘 수 있습니다. |
+
+## 연결 방법 선택
+
+| 방법 | 이럴 때 사용 | Breezell에서의 위치 | 프로토콜 |
+| --- | --- | --- | --- |
+| **A. Anthropic API** | Anthropic Console에서 발급한 키가 있을 때 | <BzWenben jian="box.models.group.api" /> › Anthropic | Anthropic Messages(내장) |
+| **B. 호환 슬롯 + Anthropic 프로토콜** | 중계 서버가 `/v1/messages`를 제공할 때 | <BzWenben jian="box.models.group.compat" /> › 슬롯 | Anthropic |
+| **C. 호환 슬롯 + OpenAI 프로토콜** | 중계 서버가 `/v1/chat/completions`만 제공할 때 | <BzWenben jian="box.models.group.compat" /> › 슬롯 | OpenAI |
+
+Claude에는 **A** 또는 **B**를 권장합니다. Breezell도 슬롯 폼에서 다음과 같이 권장합니다. <BzWenben jian="settings.apiFormat.anthropicTip" />
 
 ## 방법 A: Anthropic API
 
@@ -210,6 +210,40 @@ Anthropic Messages API로 Claude를 제공하는 중계 서버, API 게이트웨
 
 Breezell은 이름으로 Claude 모델을 인식하므로 `anthropic/claude-opus-5-5`나 `claude-opus-5.5`에도 `claude-opus-5-5`와 같은 한도가 적용됩니다. 폼에 표시되는 안내도 참고하세요. <BzWenben jian="settings.apiFormat.openaiTip3" />. 또한 OpenAI 프로토콜에서는 Breezell이 Claude Opus에 **Fast**를 제공할 수 없습니다. 중계 서버가 `/v1/messages`도 제공한다면 슬롯을 **Anthropic**으로 전환하세요.
 
+## 채팅에서 Claude 사용하기 {#use-claude-in-chat}
+
+### 모델 선택
+
+채팅은 Box 옆에 계속 열려 있습니다. 편집기도 함께 보려면 제목 표시줄에서 **IDE**를 클릭합니다. 채팅 입력 상자 아래의 모델 이름을 클릭하면 모델 선택기가 열립니다.
+
+- <BzWenben jian="box.models.group.api" /> 탭에는 Anthropic 공급자(방법 A)에서 활성화한 Claude 모델이 정가와 함께 표시됩니다.
+- 선택기 하단에서 **OpenAI-Compatible**로 전환하면 호환 슬롯(방법 B, C)이 표시됩니다. 각 슬롯은 별명을 제목으로 하는 그룹으로 나타납니다.
+
+<BzJietu ming="chat-picker-api" />
+
+<BzJietu ming="chat-picker-compat" />
+
+### Context, Reasoning, Fast {#context-reasoning-and-fast}
+
+선택기에서 모델에 마우스를 올리면 옵션이 열립니다. 패널은 선택기 옆에 열립니다.
+
+<BzJietu ming="chat-options" />
+
+- **Context**: `200K`(<BzWenben jian="inputToolbar.contextDefault" /> 표시) 또는 `1M`입니다. Breezell은 모든 Claude 모델을 200K로 시작하며, `1M`을 선택해야만 더 큰 컨텍스트로 요청을 보냅니다.
+- **Reasoning**: Claude Fable, Opus, Sonnet 5.x는 항상 추론하므로 스위치가 켜진 상태로 잠겨 있습니다. `claude-haiku-5-5`는 빠르게 답변받고 싶을 때 추론을 끌 수 있습니다.
+- **Effort**: **Faster**부터 **Smarter**까지 `Low`, `Medium`, `High`, `Extra High`, `Max`가 있습니다. `Max`에서는 슬라이더가 보라색으로 바뀝니다.
+- **Fast**: `claude-opus-5-5`(및 Opus 5 / Opus 4.8)에서만 사용할 수 있습니다. 비용은 2배이고, 응답은 약 2.5배 빠릅니다.
+
+선택한 옵션은 입력 상자 아래의 모델 이름 옆에 `claude-opus-5-5 200K Medium`이나 `claude-opus-5-5 1M High Fast`처럼 표시되며, 모델별로 기억됩니다.
+
+### 메시지 보내기
+
+메시지를 입력하고 보냅니다. 설정이 모두 올바르면 본인 키를 통해 응답이 돌아옵니다.
+
+<BzJietu ming="chat-reply" />
+
+이제 BYOK 설정을 모두 마쳤습니다.
+
 ## Claude 모델 관리
 
 ### 행 메뉴
@@ -249,40 +283,6 @@ Breezell이 Claude 5 모델에 사용하는 값은 다음과 같습니다.
 
 **OpenAI** 프로토콜을 사용하는 슬롯에서는 <BzWenben jian="models.systemMessage" />에서 `system-role` 또는 `developer-role`을, <BzWenben jian="models.toolFormat" />에서 `OpenAI Style` 또는 `None (XML)`을 선택할 수 있습니다. 도구 호출이 제대로 동작하도록 Claude에는 `OpenAI Style`을 그대로 사용하세요.
 
-## 채팅에서 Claude 사용하기 {#use-claude-in-chat}
-
-### 모델 선택
-
-채팅은 Box 옆에 계속 열려 있습니다. 편집기도 함께 보려면 제목 표시줄에서 **IDE**를 클릭합니다. 채팅 입력 상자 아래의 모델 이름을 클릭하면 모델 선택기가 열립니다.
-
-- <BzWenben jian="box.models.group.api" /> 탭에는 Anthropic 공급자(방법 A)에서 활성화한 Claude 모델이 정가와 함께 표시됩니다.
-- 선택기 하단에서 **OpenAI-Compatible**로 전환하면 호환 슬롯(방법 B, C)이 표시됩니다. 각 슬롯은 별명을 제목으로 하는 그룹으로 나타납니다.
-
-<BzJietu ming="chat-picker-api" />
-
-<BzJietu ming="chat-picker-compat" />
-
-### Context, Reasoning, Fast {#context-reasoning-and-fast}
-
-선택기에서 모델에 마우스를 올리면 옵션이 열립니다. 패널은 선택기 옆에 열립니다.
-
-<BzJietu ming="chat-options" />
-
-- **Context**: `200K`(<BzWenben jian="inputToolbar.contextDefault" /> 표시) 또는 `1M`입니다. Breezell은 모든 Claude 모델을 200K로 시작하며, `1M`을 선택해야만 더 큰 컨텍스트로 요청을 보냅니다.
-- **Reasoning**: Claude Fable, Opus, Sonnet 5.x는 항상 추론하므로 스위치가 켜진 상태로 잠겨 있습니다. `claude-haiku-5-5`는 빠르게 답변받고 싶을 때 추론을 끌 수 있습니다.
-- **Effort**: **Faster**부터 **Smarter**까지 `Low`, `Medium`, `High`, `Extra High`, `Max`가 있습니다. `Max`에서는 슬라이더가 보라색으로 바뀝니다.
-- **Fast**: `claude-opus-5-5`(및 Opus 5 / Opus 4.8)에서만 사용할 수 있습니다. 비용은 2배이고, 응답은 약 2.5배 빠릅니다.
-
-선택한 옵션은 입력 상자 아래의 모델 이름 옆에 `claude-opus-5-5 200K Medium`이나 `claude-opus-5-5 1M High Fast`처럼 표시되며, 모델별로 기억됩니다.
-
-### 메시지 보내기
-
-메시지를 입력하고 보냅니다. 설정이 모두 올바르면 본인 키를 통해 응답이 돌아옵니다.
-
-<BzJietu ming="chat-reply" />
-
-이제 BYOK 설정을 모두 마쳤습니다.
-
 ## 계정으로 로그인 (API 키 불필요)
 
 이미 **ChatGPT Plus / Pro** 또는 **GitHub Copilot**을 구독하고 있다면 API 키 없이 그 구독을 Breezell에서 쓸 수 있습니다. 요청은 서비스의 공식 엔드포인트로 가며 구독 한도에서 처리되고, API 요금이 따로 청구되지 않습니다.
@@ -316,17 +316,6 @@ GitHub에서 승인하면 카드에 **Signed in as**와 GitHub 사용자 이름�
 [A3](#a3)와 같은 방법으로 서비스의 모델 목록에서 쓸 모델을 켭니다. 채팅의 모델 선택기에서는 **<BzWenben jian="settings.providersTabSignIn" />** 탭에 서비스별로 묶여 나옵니다.
 
 <BzJietu ming="signin-picker" />
-
-## 어떤 Claude 모델을 사용할까요
-
-| 모델 ID | 컨텍스트 | 가격 입력 / 출력(100만 토큰당) | 기본 강도 | 추론 끄기 | Fast | 추천 용도 |
-| --- | --- | --- | --- | --- | --- | --- |
-| `claude-fable-5-1` | 1M | $10 / $50 | High | 불가 | 미지원 | 가장 어려운 문제와 대규모 리팩터링 |
-| `claude-opus-5-5` | 1M | $4 / $20 | Medium | 불가 | 지원(2배) | 일상적인 에이전트 작업, 기본 추천 모델 |
-| `claude-sonnet-5-5` | 1M | $2 / $10 | High | 불가 | 미지원 | 속도와 비용의 균형 |
-| `claude-haiku-5-5` | 1M | $0.10 / $0.50 | Medium | 가능 | 미지원 | 간단한 질문과 작은 수정 |
-
-가격은 Breezell 내장 카탈로그에 있는 Anthropic API 정가입니다. 중계 서버는 가격을 자체적으로 정합니다. `claude-haiku-5-5`는 100K 토큰을 넘는 프롬프트에 5배 요금이 부과됩니다.
 
 ## 문제 해결
 

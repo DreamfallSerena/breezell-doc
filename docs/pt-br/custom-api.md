@@ -17,16 +17,6 @@ Você precisa de três coisas:
 2. **Uma chave.** Pode ser uma chave de API da Anthropic, criada no Anthropic Console (ela começa com `sk-ant-`), ou a URL Base e a chave de um relay, gateway ou proxy auto-hospedado.
 3. **O protocolo que o seu relay usa.** Pergunte ao seu provedor se ele oferece a API Anthropic Messages (`/v1/messages`), a API OpenAI Chat Completions (`/v1/chat/completions`) ou as duas.
 
-## Escolher a rota
-
-| Rota | Use quando | Onde fica no Breezell | Protocolo |
-| --- | --- | --- | --- |
-| **A. API da Anthropic** | Você tem uma chave do Anthropic Console | <BzWenben jian="box.models.group.api" /> › Anthropic | Anthropic Messages (integrado) |
-| **B. Slot compatível + protocolo Anthropic** | O seu relay oferece `/v1/messages` | <BzWenben jian="box.models.group.compat" /> › um slot | Anthropic |
-| **C. Slot compatível + protocolo OpenAI** | O seu relay só oferece `/v1/chat/completions` | <BzWenben jian="box.models.group.compat" /> › um slot | OpenAI |
-
-Para o Claude, prefira **A** ou **B**. O próprio Breezell recomenda isso no formulário do slot: <BzWenben jian="settings.apiFormat.anthropicTip" />
-
 ## Passo 1: abrir o Box (Configurações do Breezell)
 
 As Configurações do Breezell ficam na página **Box**. O alternador à esquerda da barra de título tem três páginas: **Box**, **Agents** (suas conversas; é a página em que uma janela nova abre) e **IDE** (o editor com o chat ao lado). Clique em **Agents** ou **IDE** para sair do Box.
@@ -57,6 +47,16 @@ Logo abaixo, as categorias de provedores dividem os provedores em quatro grupos:
 | <BzWenben jian="box.models.group.signin" /> | Provedores em que você entra com uma conta, como Codex ou Copilot. |
 | <BzWenben jian="box.models.group.api" /> | APIs oficiais de fornecedores com a sua própria chave, incluindo a Anthropic. |
 | <BzWenben jian="box.models.group.compat" /> | Até 50 slots personalizados para relays, gateways e proxies auto-hospedados. |
+
+## Escolher a rota
+
+| Rota | Use quando | Onde fica no Breezell | Protocolo |
+| --- | --- | --- | --- |
+| **A. API da Anthropic** | Você tem uma chave do Anthropic Console | <BzWenben jian="box.models.group.api" /> › Anthropic | Anthropic Messages (integrado) |
+| **B. Slot compatível + protocolo Anthropic** | O seu relay oferece `/v1/messages` | <BzWenben jian="box.models.group.compat" /> › um slot | Anthropic |
+| **C. Slot compatível + protocolo OpenAI** | O seu relay só oferece `/v1/chat/completions` | <BzWenben jian="box.models.group.compat" /> › um slot | OpenAI |
+
+Para o Claude, prefira **A** ou **B**. O próprio Breezell recomenda isso no formulário do slot: <BzWenben jian="settings.apiFormat.anthropicTip" />
 
 ## Rota A: a API da Anthropic
 
@@ -210,6 +210,40 @@ Alguns relays só oferecem o Claude no formato OpenAI Chat Completions. Configur
 
 O Breezell reconhece os modelos Claude pelo nome, então `anthropic/claude-opus-5-5` ou `claude-opus-5.5` recebem os mesmos limites que `claude-opus-5-5`. Repare no que o próprio formulário diz: <BzWenben jian="settings.apiFormat.openaiTip3" /> Além disso, no protocolo OpenAI o Breezell não consegue oferecer **Fast** para o Claude Opus. Se o seu relay também oferece `/v1/messages`, mude o slot para **Anthropic**.
 
+## Usar o Claude no chat {#use-claude-in-chat}
+
+### Escolher o modelo
+
+O chat continua aberto ao lado do Box; clique em **IDE** na barra de título se quiser ter o editor de volta também. Abaixo da caixa de entrada do chat, clique no nome do modelo para abrir o seletor de modelos.
+
+- A guia <BzWenben jian="box.models.group.api" /> lista os modelos Claude que você habilitou no provedor Anthropic (rota A), com o preço de tabela de cada um.
+- Mude para **OpenAI-Compatible** na parte de baixo do seletor para ver os slots compatíveis (rotas B e C). Cada slot é um grupo que tem o apelido dele como título.
+
+<BzJietu ming="chat-picker-api" />
+
+<BzJietu ming="chat-picker-compat" />
+
+### Context, Reasoning e Fast {#context-reasoning-and-fast}
+
+Passe o mouse sobre um modelo no seletor para abrir as opções dele. O painel abre ao lado do seletor:
+
+<BzJietu ming="chat-options" />
+
+- **Context**: `200K` (marcado como <BzWenben jian="inputToolbar.contextDefault" />) ou `1M`. O Breezell inicia todo modelo Claude em 200K e só envia o orçamento maior depois que você escolhe `1M`.
+- **Reasoning**: o Claude Fable, o Opus e o Sonnet 5.x sempre raciocinam, então o interruptor fica travado como ligado. O `claude-haiku-5-5` permite desligá-lo para respostas rápidas.
+- **Effort**: `Low`, `Medium`, `High`, `Extra High` e `Max`, de **Faster** a **Smarter**. O controle deslizante fica roxo em `Max`.
+- **Fast**: só no `claude-opus-5-5` (e no Opus 5 / Opus 4.8). Custa 2× e responde cerca de 2,5× mais rápido.
+
+A sua escolha aparece ao lado do nome do modelo, abaixo da caixa de entrada, por exemplo `claude-opus-5-5 200K Medium` ou `claude-opus-5-5 1M High Fast`. Ela fica salva para cada modelo.
+
+### Enviar uma mensagem
+
+Digite uma mensagem e envie. Se tudo estiver configurado, a resposta volta pela sua própria chave.
+
+<BzJietu ming="chat-reply" />
+
+Você concluiu a configuração do BYOK.
+
 ## Gerenciar os seus modelos Claude
 
 ### O menu da linha
@@ -249,40 +283,6 @@ Os campos que recebem quantidades de tokens aceitam os sufixos `k` ou `m`: `128k
 
 Em um slot com o protocolo **OpenAI**, <BzWenben jian="models.systemMessage" /> oferece `system-role` ou `developer-role`, e <BzWenben jian="models.toolFormat" /> oferece `OpenAI Style` ou `None (XML)`. Mantenha `OpenAI Style` para o Claude, para que as chamadas de ferramentas funcionem.
 
-## Usar o Claude no chat {#use-claude-in-chat}
-
-### Escolher o modelo
-
-O chat continua aberto ao lado do Box; clique em **IDE** na barra de título se quiser ter o editor de volta também. Abaixo da caixa de entrada do chat, clique no nome do modelo para abrir o seletor de modelos.
-
-- A guia <BzWenben jian="box.models.group.api" /> lista os modelos Claude que você habilitou no provedor Anthropic (rota A), com o preço de tabela de cada um.
-- Mude para **OpenAI-Compatible** na parte de baixo do seletor para ver os slots compatíveis (rotas B e C). Cada slot é um grupo que tem o apelido dele como título.
-
-<BzJietu ming="chat-picker-api" />
-
-<BzJietu ming="chat-picker-compat" />
-
-### Context, Reasoning e Fast {#context-reasoning-and-fast}
-
-Passe o mouse sobre um modelo no seletor para abrir as opções dele. O painel abre ao lado do seletor:
-
-<BzJietu ming="chat-options" />
-
-- **Context**: `200K` (marcado como <BzWenben jian="inputToolbar.contextDefault" />) ou `1M`. O Breezell inicia todo modelo Claude em 200K e só envia o orçamento maior depois que você escolhe `1M`.
-- **Reasoning**: o Claude Fable, o Opus e o Sonnet 5.x sempre raciocinam, então o interruptor fica travado como ligado. O `claude-haiku-5-5` permite desligá-lo para respostas rápidas.
-- **Effort**: `Low`, `Medium`, `High`, `Extra High` e `Max`, de **Faster** a **Smarter**. O controle deslizante fica roxo em `Max`.
-- **Fast**: só no `claude-opus-5-5` (e no Opus 5 / Opus 4.8). Custa 2× e responde cerca de 2,5× mais rápido.
-
-A sua escolha aparece ao lado do nome do modelo, abaixo da caixa de entrada, por exemplo `claude-opus-5-5 200K Medium` ou `claude-opus-5-5 1M High Fast`. Ela fica salva para cada modelo.
-
-### Enviar uma mensagem
-
-Digite uma mensagem e envie. Se tudo estiver configurado, a resposta volta pela sua própria chave.
-
-<BzJietu ming="chat-reply" />
-
-Você concluiu a configuração do BYOK.
-
 ## Entrar com uma conta (sem chave de API)
 
 Se você já paga o **ChatGPT Plus / Pro** ou o **GitHub Copilot**, pode usar essas assinaturas no Breezell sem nenhuma chave de API. As solicitações vão para o endpoint oficial do provedor e contam na sua assinatura; não há uma cobrança de API separada.
@@ -316,17 +316,6 @@ Os outros provedores de <BzWenben jian="box.models.group.signin" /> funcionam do
 Ative os modelos que quiser na lista do provedor, como em [A3](#a3). No seletor de modelos do chat, eles ficam na aba **<BzWenben jian="settings.providersTabSignIn" />**, agrupados por provedor.
 
 <BzJietu ming="signin-picker" />
-
-## Qual modelo Claude usar
-
-| ID do modelo | Contexto | Preço entrada / saída (por 1M de tokens) | Intensidade padrão | Desligar raciocínio | Fast | Indicado para |
-| --- | --- | --- | --- | --- | --- | --- |
-| `claude-fable-5-1` | 1M | US$ 10 / US$ 50 | High | Não | Não | Os problemas mais difíceis e refatorações longas |
-| `claude-opus-5-5` | 1M | US$ 4 / US$ 20 | Medium | Não | Sim (2×) | Trabalho de agente no dia a dia: a escolha padrão |
-| `claude-sonnet-5-5` | 1M | US$ 2 / US$ 10 | High | Não | Não | Equilíbrio entre velocidade e custo |
-| `claude-haiku-5-5` | 1M | US$ 0,10 / US$ 0,50 | Medium | Sim | Não | Perguntas rápidas e pequenas edições |
-
-Os preços são os de tabela do catálogo integrado do Breezell para a API da Anthropic. Um relay define os próprios preços. No `claude-haiku-5-5`, prompts com mais de 100K tokens são cobrados a 5× a tarifa.
 
 ## Solução de problemas
 

@@ -1,14 +1,16 @@
 ---
 title: 功能选项概览
-description: 逐项说明 Breezell 功能选项页面上的每个开关：专用模型、后续建议、工具权限、编辑器行为、通知、计划模式、联网搜索和文件访问，包括默认值和作用。
+description: "按当前 Breezell 代码介绍功能选项，包括子代理模型、对话标题、Cross-Check、工具审批、浏览器行为、通知、搜索、插件设置及默认值。"
 ---
 
 # 功能选项概览
 
 **功能选项**是 Box 中的一个页面，用来决定各项辅助功能使用哪个模型，以及 Agent 可以在多大程度上自主行动。页面分为五组：<BzWenben jian="featureOptions.group.models" />、<BzWenben jian="featureOptions.group.execution" />、<BzWenben jian="featureOptions.group.editor" />、<BzWenben jian="featureOptions.group.intelligence" /> 和 <BzWenben jian="featureOptions.group.system" />。
 
+以上是五个内置分组。插件提供功能设置时，页面底部还会出现 <BzWenben jian="featureOptions.group.plugins" /> 分组。
+
 ::: tip 关于本页的界面示意
-下面的 Breezell 界面都是依照 Breezell 源码用 HTML 重新搭建的，界面文字跟随本页语言。所有开关和菜单都处于 Breezell 的默认值，你可以点击它们，看看每一行会怎样变化。
+下方示例对应当前的设置项，文字随本页语言切换。除了明确展示独立提交信息模型的示例外，初始值均采用 Breezell 的默认值。你可以操作开关和菜单；这些操作不会更改软件设置。
 :::
 
 ## 打开功能选项
@@ -18,31 +20,40 @@ description: 逐项说明 Breezell 功能选项页面上的每个开关：专用
 
 <BzHezi ye="tab.featureOptions" gaoliang="ye" biaoji="1"><BzGongneng qianru yetou zu="models" /></BzHezi>
 
-每项更改都会在你操作的同时保存，并对所有工作区生效。如果想直接跳到某个选项，在 Box 侧栏顶部的搜索框中输入它名称的一部分：Breezell 会滚动到该行并将其高亮。
+大部分内置选项会立即保存，并应用于所有工作区。命令允许列表按项目分开。Windows 精准模式在辅助程序安装成功后才保存；插件字段可能在确认输入、失焦或松开滑块时保存。在 Box 侧栏顶部搜索选项名称的一部分，即可跳到对应设置。
 
 自动补全不在本页。它的开关、模型和协议有单独的页面：<BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.fim" />。
 
 ## 模型
 
-<BzWenben jian="featureOptions.dedicatedModels.desc" />本组中每个模型行的用法都相同：
+Teams、提交信息、对话标题、后续建议、Cross-Check、提示词优化与翻译，默认都跟随对话模型。这些模型行可以打开独立模型开关，再选择专用模型。子代理模型则使用下表说明的自动选择方式。
 
-- 开关**关闭**（默认）：该行显示 <BzWenben jian="models.analysisModel.followChat" />，功能使用对话输入框下方选中的模型。
-- 开关**开启**：该行显示 <BzWenben jian="models.analysisModel.custom" />，下方会出现一个模型选择器。无论对话使用哪个模型，该功能始终使用你在这里选的模型。
+- 开关**关闭**（默认）：该行显示 <BzWenben jian="models.scmModel.followChat" />，功能使用对话输入框下方选中的模型。
+- 开关**开启**：该行显示 <BzWenben jian="models.scmModel.custom" />，下方会出现一个模型选择器。无论对话使用哪个模型，该功能始终使用你在这里选的模型。
 
-如果之后在 <BzWenben jian="tab.models" /> 中删除或关闭了这个专用模型，该功能会不加提示地改回使用对话模型。
+专用模型被删除或禁用时，Breezell 会尝试选择其他可用模型，优先使用同一提供商。请重新检查选择结果：它不一定回到对话模型，独立模型开关也不会自动关闭。
 
 ### 专用模型
 
 <BzGongneng zu="models" zhuanyong="scmModel" gaoliang="scmModel" biaoji="1" />
 
-| 行 | 用途 |
-| --- | --- |
-| <BzWenben jian="models.analysisModel.title" /> | Agent 为探索和分析代码而启动的子代理 |
-| <BzWenben jian="models.teamDesignModel.title" /> | Teams 模式中负责 UI、视觉和页面打磨的团队成员 |
-| <BzWenben jian="models.teamBugfixModel.title" /> | Teams 模式中负责定位、复现和修复 Bug 的团队成员 |
-| <BzWenben jian="models.scmModel.title" /> | 在源代码管理中生成的提交信息 |
+| 选项 | 默认值 | 作用 |
+| --- | --- | --- |
+| <BzWenben jian="models.analysisModel.title" /> | 开启：自动选择 | <BzWenben jian="models.analysisModel.desc" /> |
+| <BzWenben jian="models.teamDesignModel.title" /> | <BzWenben jian="models.scmModel.followChat" /> | Teams 模式中负责 UI、视觉和页面打磨的团队成员 |
+| <BzWenben jian="models.teamBugfixModel.title" /> | <BzWenben jian="models.scmModel.followChat" /> | Teams 模式中负责定位、复现和修复 Bug 的团队成员 |
+| <BzWenben jian="models.scmModel.title" /> | <BzWenben jian="models.scmModel.followChat" /> | 在源代码管理中生成的提交信息 |
 
-一种常见的配置是：用 `claude-opus-5` 对话，把这些辅助任务交给更小的模型。在上面的示例中，<BzWenben jian="models.scmModel.title" /> 已切换为 <BzWenben jian="models.scmModel.custom" />，并运行在 `claude-haiku-5-5` 上，这样生成提交信息更快，也更省钱。这些提交信息的风格由[提示词和技能设置](/prompt-settings#commit-message)中的 Commit 页面决定。
+一种常见的配置是：用 `claude-opus-5` 对话，把这些辅助任务交给更小的模型。在上面的示例中，<BzWenben jian="models.scmModel.title" /> 已切换为 <BzWenben jian="models.scmModel.custom" />，并运行在 `claude-haiku-5-5` 上，这样生成提交信息更快，也更省钱。这些提交信息的风格由[提示词和技能设置](./prompt-settings#commit-message)中的 Commit 页面决定。
+
+### 对话标题
+
+<BzWenben jian="featureOptions.chatTitle.desc" />
+
+| 选项 | 默认值 | 作用 |
+| --- | --- | --- |
+| <BzWenben jian="featureOptions.chatTitle.autoUpdate" /> | 开启 | <BzWenben jian="featureOptions.chatTitle.autoUpdateDesc" /> |
+| <BzWenben jian="models.chatTitleModel.title" /> | <BzWenben jian="models.chatTitleModel.followChat" /> | <BzWenben jian="models.chatTitleModel.desc" /> |
 
 ### 后续建议
 
@@ -54,6 +65,15 @@ description: 逐项说明 Breezell 功能选项页面上的每个开关：专用
 | <BzWenben jian="featureOptions.followUp.count" /> | 4 | 每条回复下方显示 2、3 或 4 张建议卡片。 |
 | <BzWenben jian="featureOptions.followUp.clickAction" /> | <BzWenben jian="featureOptions.followUp.clickSend" /> | 选择 <BzWenben jian="featureOptions.followUp.clickSend" /> 会立即发出建议；选择 <BzWenben jian="featureOptions.followUp.clickInsert" /> 则可以先编辑。<BzWenben jian="featureOptions.followUp.clickActionDesc" /> |
 | <BzWenben jian="models.followUpModel.title" /> | <BzWenben jian="models.followUpModel.followChat" /> | 这里用 `claude-haiku-5-5` 这类小而快的模型就够了。 |
+
+### Cross-Check
+
+交卷前，Cross-Check 会将较大幅度的修改与需求、计划逐项比较，再把缺项交回 Agent 修正。小型单文件修改会跳过；每轮最多一次检查与一轮修正，等待时可以跳过。
+
+| 选项 | 默认值 | 作用 |
+| --- | --- | --- |
+| <BzWenben jian="featureOptions.crossCheck.enable" /> | 关闭 | <BzWenben jian="featureOptions.crossCheck.enableDesc" /> |
+| <BzWenben jian="models.crossCheckModel.title" /> | <BzWenben jian="models.crossCheckModel.followChat" /> | <BzWenben jian="models.crossCheckModel.desc" /> |
 
 ### 优化提示词
 
@@ -80,18 +100,35 @@ description: 逐项说明 Breezell 功能选项页面上的每个开关：专用
 
 | 开关 | 默认值 | 涵盖范围 |
 | --- | --- | --- |
-| <BzWenben jian="featureOptions.toolPermissions.edits" /> | 开启 | 编辑、写入、重命名和删除文件及文件夹 |
-| <BzWenben jian="featureOptions.toolPermissions.terminal" /> | 关闭 | 终端命令，以及 Agent 编写并运行的脚本 |
+| <BzWenben jian="featureOptions.toolPermissions.edits" /> | 开启 | 编辑、写入、重命名、删除文件和文件夹，以及会写入文件的批量工具脚本 |
+| <BzWenben jian="featureOptions.toolPermissions.terminal" /> | 开启 | 终端命令及其临时 shell 脚本；只读的工具批次不使用此项审批 |
 | <BzWenben jian="featureOptions.toolPermissions.database" /> | 开启 | 使用 Breezell 的数据库工具执行语句、创建连接或数据库 |
 | <BzWenben jian="featureOptions.toolPermissions.media" /> | 关闭 | 生成图片 |
+| <BzWenben jian="featureOptions.toolPermissions.desktop" /> | 关闭 | Computer Use 的点击、输入、按键、拖拽及打开应用程序；仅观察画面的工具不属于此类 |
 | <BzWenben jian="featureOptions.toolPermissions.mcpTools" /> | 开启 | 来自你添加的 MCP 服务器的工具 |
 | <BzWenben jian="featureOptions.toolPermissions.teams" /> | 关闭 | 在 Teams 模式下，<BzWenben jian="featureOptions.toolPermissions.teamsDesc" /> |
 
 ::: warning 自动批准终端
-开启 <BzWenben jian="featureOptions.toolPermissions.terminal" /> 后，Agent 会直接运行它决定执行的任何命令，例如安装、构建或删除文件，不会先询问你。只在这样做安全的项目中开启它，例如 Git 状态干净、可以随时回退的项目。
+此选项默认开启。 开启 <BzWenben jian="featureOptions.toolPermissions.terminal" /> 后，Agent 会直接运行它决定执行的任何命令，例如安装、构建或删除文件，不会先询问你。只在这样做安全的项目中开启它，例如 Git 状态干净、可以随时回退的项目。
 :::
 
 即使开启了 <BzWenben jian="featureOptions.toolPermissions.edits" />，修改仍会以可审阅的更改形式显示，除非你同时开启下方的 <BzWenben jian="featureOptions.codeBehavior.autoAcceptChanges" />。
+
+### 这个项目里总是允许的命令
+
+列表默认为空，作用范围是当前项目。关闭终端自动批准后，在命令确认卡片上点击「Always allow」即可添加。匹配列表的命令之后可以直接运行；可能删除整个文件夹的命令仍需确认。在这里移除条目即可撤销允许。未打开项目的窗口会列出各项目的列表。
+
+| 选项 | 默认值 | 作用 |
+| --- | --- | --- |
+| <BzWenben jian="featureOptions.toolPermissions.allowedCommands" /> | 空列表 | <BzWenben jian="featureOptions.toolPermissions.allowedCommandsDesc" /> |
+
+### 子代理
+
+<BzWenben jian="featureOptions.subagents.desc" />
+
+| 选项 | 默认值 | 作用 |
+| --- | --- | --- |
+| <BzWenben jian="featureOptions.subagents.stopWithLead" /> | 关闭 | <BzWenben jian="featureOptions.subagents.stopWithLeadDesc" /> |
 
 ## 编辑器
 
@@ -105,8 +142,11 @@ description: 逐项说明 Breezell 功能选项页面上的每个开关：专用
 | <BzWenben jian="featureOptions.codeBehavior.autoAcceptChanges" /> | 关闭 | AI 的修改会立即保留，编辑器中不再有接受 / 拒绝这一步。 |
 | <BzWenben jian="featureOptions.codeBehavior.autoOpenFile" /> | 关闭 | AI 编辑某个文件时，在编辑器中打开该文件。 |
 | <BzWenben jian="featureOptions.codeBehavior.browserHeadless" /> | 开启 | <BzWenben jian="featureOptions.codeBehavior.browserHeadlessDesc" /> |
+| <BzWenben jian="featureOptions.codeBehavior.browserFollowAgent" /> | 关闭 | 开启后使用可见的 Agent 专用标签页，并优先于无头模式。 |
 | <BzWenben jian="featureOptions.codeBehavior.expandEditOnComplete" /> | 关闭 | <BzWenben jian="featureOptions.codeBehavior.expandEditOnCompleteDesc" /> |
 | <BzWenben jian="featureOptions.codeBehavior.showInlineSuggestions" /> | 开启 | 在编辑器中选中代码时，旁边会出现几个小按钮，用于把代码添加到对话或编辑这段代码。 |
+
+「Agent 跟随」使用带「Agent」标记的可见专用标签页，并优先于无头模式。关闭跟随后，是否显示页面仍取决于无头设置和当前浏览器状态。
 
 ### 通知
 
@@ -134,22 +174,22 @@ description: 逐项说明 Breezell 功能选项页面上的每个开关：专用
 | <BzWenben jian="featureOptions.contextManagement.planSwitchPref" /> | <BzWenben jian="planSwitch.alwaysAsk" /> | <BzWenben jian="featureOptions.contextManagement.planSwitchPrefDesc" /> |
 | <BzWenben jian="featureOptions.nativeWebSearch.title" /> | <BzWenben jian="featureOptions.nativeWebSearch.auto" /> | 允许模型使用其提供商内置的联网搜索，详见下文。 |
 
-<BzWenben jian="featureOptions.nativeWebSearch.title" /> 决定何时在请求中加入提供商自带的搜索。Breezell 通常使用自己的联网工具进行搜索，这些工具需要你登录。
+此选项决定是否为支持的文本模型附加提供商内置搜索。「后备」会在发送请求前判断工具是否可用；某次搜索失败不会自动触发提供商的第二次搜索。
 
 | 选择 | 结果 |
 | --- | --- |
-| <BzWenben jian="featureOptions.nativeWebSearch.auto" /> | 使用 Breezell 的搜索工具。只有在这些工具无法运行时（例如你未登录），模型才会改用其提供商的搜索。 |
-| <BzWenben jian="featureOptions.nativeWebSearch.always" /> | 每次请求都会加入提供商的搜索，与 Breezell 的工具同时提供。 |
-| <BzWenben jian="featureOptions.nativeWebSearch.off" /> | 从不使用提供商的搜索。 |
+| <BzWenben jian="featureOptions.nativeWebSearch.auto" /> | 发送请求前，只有 Breezell 的联网工具不可用时，才附加提供商搜索，例如尚未登录时。 |
+| <BzWenben jian="featureOptions.nativeWebSearch.always" /> | 每次请求都附加支持的提供商搜索，与 Breezell 的工具同时提供。 |
+| <BzWenben jian="featureOptions.nativeWebSearch.off" /> | 不附加由 Breezell 控制的原生搜索。这不会关闭 Perplexity 本身内置的搜索。 |
 
-只有部分提供商具备内置搜索：Anthropic（Claude）、OpenAI、使用 API 密钥接入的 Gemini、xAI、Perplexity、OpenRouter、Qwen 和 Zhipu。对于其他模型，此选项不起作用。
+支持的模型来自 Anthropic、OpenAI（含 Codex）、Gemini API、xAI、Perplexity、OpenRouter（含账号登录）、Qwen 和 Zhipu。Gemini 的 Google 账号登录、xAI code-fast、名称含 open 的 Qwen，以及媒体生成模型不适用；Qwen 使用 Anthropic 格式接入时也不会附加原生搜索。
 
 ### 模式与技能
 
 | 开关 | 默认值 | 作用 |
 | --- | --- | --- |
-| <BzWenben jian="featureOptions.superpowers.enable" /> | 开启 | <BzWenben jian="featureOptions.superpowers.desc" />这些就是[提示词和技能设置](/prompt-settings#use-skills-in-a-chat)中列出的内置技能。 |
-| <BzWenben jian="featureOptions.entanglement.enable" /> | 开启 | <BzWenben jian="featureOptions.entanglement.enableDesc" />参见 [Entanglement 模式](/entanglement-mode-overview)。 |
+| <BzWenben jian="featureOptions.superpowers.enable" /> | 开启 | <BzWenben jian="featureOptions.superpowers.desc" />这些就是[提示词和技能设置](./prompt-settings#use-skills-in-a-chat)中列出的内置技能。 |
+| <BzWenben jian="featureOptions.entanglement.enable" /> | 开启 | <BzWenben jian="featureOptions.entanglement.enableDesc" />参见 [Entanglement 模式](./entanglement-mode-overview)。 |
 
 ## 系统
 
@@ -167,11 +207,15 @@ description: 逐项说明 Breezell 功能选项页面上的每个开关：专用
 | 开关 | 默认值 | 作用 |
 | --- | --- | --- |
 | <BzWenben jian="featureOptions.netActivity.enable" /> | 开启 | <BzWenben jian="featureOptions.netActivity.enableDesc" /> |
-| <BzWenben jian="featureOptions.netActivity.precise" /> | 关闭 | 仅限 Windows。<BzWenben jian="featureOptions.netActivity.preciseDesc" /> |
+| <BzWenben jian="featureOptions.netActivity.precise" /> | 关闭 | 仅限 Windows，且必须先开启终端网络速度。 <BzWenben jian="featureOptions.netActivity.preciseDesc" /> |
+
+## 插件
+
+只有启用的插件提供功能设置时，才会显示这个分组。卡片可以包含开关、菜单、滑块、文本或颜色字段；名称、可选值与默认值由插件定义，没有统一的 Breezell 默认值。
 
 ## 小结
 
-- Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />；更改会立即保存。
-- <BzWenben jian="featureOptions.group.models" />：辅助功能默认跟随对话模型，直到你为它们指定专用模型。
-- <BzWenben jian="featureOptions.group.execution" />：Agent 无需询问即可执行哪些操作。终端命令默认会先询问。
+- Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />: 大部分内置设置会立即保存，例外见上文。
+- <BzWenben jian="featureOptions.group.models" />: 辅助功能默认跟随对话模型；子代理另有自动选择开关。
+- <BzWenben jian="featureOptions.group.execution" />: Agent 无需询问就能做哪些事。终端自动批准默认开启；关闭后可以逐条审核命令。
 - <BzWenben jian="featureOptions.group.editor" />、<BzWenben jian="featureOptions.group.intelligence" />、<BzWenben jian="featureOptions.group.system" />：Lint 修复、通知、计划卡片、联网搜索、Superpowers 技能，以及工作区之外的文件访问。
