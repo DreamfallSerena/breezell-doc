@@ -5,6 +5,35 @@ next: false
 
 # Registro de alterações
 
+## 1.4.73 · Hot Update · 2026-12-07
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Destaques
+
+- **Parar não trava mais:** Ao clicar em Parar, o turno termina em poucos segundos. Uma ferramenta que não responde não o mantém mais rodando até você reiniciar o Breezell.
+- **Vídeos não bloqueiam mais o envio:** Quando o modelo não assiste vídeo ou um clipe passa do limite, o modelo recebe o caminho do arquivo de vídeo para trabalhar com suas ferramentas; você é avisado quando um clipe é grande demais.
+- **Novos modelos no OpenCode Go:** GLM-5.4 e MiniMax M4.
+
+### Parar
+
+- **Sem esperar por uma ferramenta que não responde:** Antes, quando algumas ferramentas (como write_to_file, run_script ou update_memory) não respondiam, Parar continuava esperando por elas: o turno não terminava e só um reinício o encerrava. Agora, depois de Parar, uma ferramenta que grava arquivos ou uma que pode ser interrompida (como um comando de terminal) tem no máximo mais 5 segundos para devolver o resultado real, e as demais são liberadas na hora. Uma ferramenta liberada pode terminar em segundo plano, mas o resultado não é mais usado.
+- **Agentes de plugin também:** Quando o Claude Code ou o Antigravity CLI chamam ferramentas do Breezell, Parar segue a mesma regra.
+
+### Vídeos anexados
+
+- **Um clipe que o modelo não aceita vai como caminho de arquivo:** Antes, um vídeo anexado sempre ia inteiro na solicitação, aceitassem ou não o modelo e a conexão. Agora, quando o modelo não tem entrada de vídeo, a conexão não leva vídeo ou o clipe passa do limite do provedor por solicitação, o Breezell entrega ao modelo o caminho completo do arquivo de vídeo e avisa que ele não viu o vídeo. Se a tarefa precisar, o modelo pode trabalhar com o arquivo usando as próprias ferramentas.
+- **Um aviso quando o clipe é grande demais:** Quando o modelo assiste vídeo mas um clipe passa do limite, aparece o aviso "Seu vídeo é grande demais: … então foi enviado como caminho de arquivo.", com o clipe, o modelo e o limite em MB.
+- **O Gemini não bloqueia mais o envio:** Antes, um clipe acima do limite do Gemini impedia o envio da mensagem; agora ele vai como caminho de arquivo, como acima.
+- **Um clipe sem arquivo é salvo antes:** Um vídeo colado, ou arrastado de fora do espaço de trabalho, é salvo como arquivo no envio, para que o modelo receba o caminho.
+- **Os clipes mais novos primeiro:** Quando uma solicitação não comporta todos os clipes, os mais novos vão como vídeo e os mais antigos como caminhos de arquivo.
+
+### OpenCode Go
+
+- **GLM-5.4 e MiniMax M4:** A lista de modelos do OpenCode Go ganha o GLM-5.4 e o MiniMax M4, com os preços que o Go publica.
+- **MiniMax M3.1 Flash assiste vídeo:** Pelo OpenCode Go, o MiniMax M3.1 Flash agora recebe os vídeos anexados diretamente.
+- **GLM-5.4 recebe vídeos como caminhos:** O OpenCode Go não aceita vídeo para o GLM-5.4, então pelo Go os vídeos dele vão como caminhos de arquivo.
+
 ## 1.4.72 · Hot Update · 2026-12-07
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.

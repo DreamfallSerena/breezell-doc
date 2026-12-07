@@ -5,6 +5,35 @@ next: false
 
 # Changelog
 
+## 1.4.73 · Hot Update · 2026-12-07
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Highlights
+
+- **Stop no longer gets stuck:** After you press Stop, the turn ends within seconds. A tool that never answers no longer keeps it running until you restart Breezell.
+- **Videos no longer block a send:** When a model cannot watch video, or a clip is over its limit, the model gets the video file's path to work on with its tools; you are told when a clip is too large.
+- **New OpenCode Go models:** GLM-5.4 and MiniMax M4.
+
+### Stop
+
+- **No more waiting on a tool that never answers:** Before, when some tools (such as write_to_file, run_script or update_memory) never answered, Stop just kept waiting for them: the turn could not stop, and only a restart ended it. Now, after Stop, a tool that writes files or one that can be interrupted (such as a terminal command) gets at most 5 more seconds to return its real result, and every other tool is let go at once. A tool let go may still finish in the background, but its result is no longer used.
+- **Plugin agents too:** When Claude Code or Antigravity CLI calls Breezell's tools, Stop follows the same rule.
+
+### Video attachments
+
+- **A clip the model cannot take goes as its file path:** Before, an attached video always went into the request as it was, whether or not the model or connection could take it. Now, when the model has no video input, the connection cannot carry video, or the clip is over the provider's limit for one request, Breezell gives the model the video file's full path instead and tells it that it has not seen the video. The model can work on the file with its own tools when the task needs it.
+- **A notice when a clip is too large:** When the model does watch video but a clip is over its limit, a notice says "Your video is too large: … so it was sent as a file path instead.", naming the clip, the model and the limit in MB.
+- **Gemini no longer blocks the send:** Before, a clip over Gemini's limit kept the message from being sent; now it goes as a file path, as above.
+- **A clip with no file is saved first:** A video pasted in, or dropped from outside the workspace, is saved as a file when you send it, so the model can get its path.
+- **The newest clips go first:** When one request cannot hold every clip, the newest go as video and the older ones as file paths.
+
+### OpenCode Go
+
+- **GLM-5.4 and MiniMax M4:** OpenCode Go's model list adds GLM-5.4 and MiniMax M4, with the prices Go lists.
+- **MiniMax M3.1 Flash watches video:** Through OpenCode Go, MiniMax M3.1 Flash now gets attached videos directly.
+- **GLM-5.4 gets videos as paths:** OpenCode Go does not accept video for GLM-5.4, so through Go its videos go as file paths.
+
 ## 1.4.72 · Hot Update · 2026-12-07
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

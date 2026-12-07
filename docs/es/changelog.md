@@ -5,6 +5,35 @@ next: false
 
 # Registro de cambios
 
+## 1.4.73 · Hot Update · 2026-12-07
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Lo más destacado
+
+- **Detener ya no se queda atascado:** Al pulsar Detener, el turno termina en pocos segundos. Una herramienta que no responde ya no lo mantiene en marcha hasta reiniciar Breezell.
+- **Los videos ya no bloquean el envío:** Si el modelo no puede ver video o un clip supera su límite, el modelo recibe la ruta del archivo de video para trabajar con sus herramientas; se te avisa cuando un clip es demasiado grande.
+- **Nuevos modelos en OpenCode Go:** GLM-5.4 y MiniMax M4.
+
+### Detener
+
+- **Ya no se espera a una herramienta que no responde:** Antes, cuando algunas herramientas (como write_to_file, run_script o update_memory) no respondían, Detener seguía esperándolas: el turno no terminaba y solo un reinicio lo cerraba. Ahora, tras pulsar Detener, una herramienta que escribe archivos o una que se puede interrumpir (como un comando de terminal) tiene como mucho 5 segundos más para devolver su resultado real, y las demás se sueltan al instante. Una herramienta soltada puede terminar en segundo plano, pero su resultado ya no se usa.
+- **También en los agentes de plugin:** Cuando Claude Code o Antigravity CLI llaman a herramientas de Breezell, Detener sigue la misma regla.
+
+### Videos adjuntos
+
+- **Un clip que el modelo no acepta va como ruta de archivo:** Antes, un video adjunto siempre se metía tal cual en la solicitud, pudiera o no recibirlo el modelo o la conexión. Ahora, si el modelo no acepta video, la conexión no puede llevarlo o el clip supera el límite del proveedor por solicitud, Breezell le da al modelo la ruta completa del archivo de video y le indica que no lo ha visto. El modelo puede trabajar con el archivo con sus propias herramientas si la tarea lo necesita.
+- **Un aviso cuando el clip es demasiado grande:** Si el modelo sí ve video pero un clip supera su límite, aparece el aviso "Tu video es demasiado grande: … así que se envió como ruta de archivo.", con el clip, el modelo y el límite en MB.
+- **Gemini ya no bloquea el envío:** Antes, un clip por encima del límite de Gemini impedía enviar el mensaje; ahora va como ruta de archivo, como arriba.
+- **Un clip sin archivo se guarda primero:** Un video pegado, o arrastrado desde fuera del espacio de trabajo, se guarda como archivo al enviarlo, para que el modelo reciba su ruta.
+- **Primero los clips más recientes:** Cuando una solicitud no puede llevar todos los clips, los más recientes van como video y los más antiguos como rutas de archivo.
+
+### OpenCode Go
+
+- **GLM-5.4 y MiniMax M4:** La lista de modelos de OpenCode Go suma GLM-5.4 y MiniMax M4, con los precios que publica Go.
+- **MiniMax M3.1 Flash ve video:** A través de OpenCode Go, MiniMax M3.1 Flash recibe ahora los videos adjuntos directamente.
+- **GLM-5.4 recibe los videos como rutas:** OpenCode Go no acepta video para GLM-5.4, así que a través de Go sus videos van como rutas de archivo.
+
 ## 1.4.72 · Hot Update · 2026-12-07
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
