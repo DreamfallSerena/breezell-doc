@@ -5,6 +5,157 @@ next: false
 
 # Changelog
 
+## 1.4.7 · 2026-12-06
+
+This is a new full release: download the installer and install it again. It includes everything from the 1.4.6.1 to 1.4.6991 hot updates. Below are the changes since 1.4.6991, by component.
+
+### Highlights
+
+- **Room Sharing:** Box has a new "Room Sharing". Put the models of your own API sources in a room and share them: people who join with the room number and key use them on the "Rooms" tab of the chat's model picker. You decide which models each member gets and how much they can use each day.
+- **A big Image Studio update:** Brush region edits, outpainting, background removal, variations, multi-model comparison, before-and-after comparison, local adjustments and export, prompt polishing and prompts from a picture, and 13 video models on OpenRouter.
+- **Titles that follow the conversation:** When you send a new message, the title adjusts to the conversation by itself; a conversation you renamed by hand is never overwritten. Titles can also have a model of their own.
+- **One kind of notification card:** Every notification that pops up and the bell's notification list are cards of one deck, with their whole text; a background conversation that finishes or fails, and a window that closed unexpectedly, are shown with a card too.
+- **Under the hood:** The editor is now based on VS Code 1.150 and runs on Electron 45.6.0.
+- **Phone app 1.0.9:** One phone can add several computers, and connect remotely through your own servers.
+
+### Room Sharing (Box ▸ Room Sharing)
+
+- **My rooms:** "New room" creates a room. Its card shows its state (Open, Paused, Expired), its members, its models and how many people wait for approval.
+  - The "Settings" tab: name, description, visibility (a public room is listed in the lobby; a hidden one is joined only by its number; both need the key), member limit, closing date (empty: stays open), daily requests per member, daily tokens per member, what new members can use (every model, chosen models, or "None until I give some"), and "New members wait for my approval".
+  - The room key: type your own or press "Generate"; it is shown only once, when the room is created. Afterwards you can only "Reset key", and choose to remove the current members at the same time so that they join again with the new key.
+  - While you "Pause room", members can neither use the room's models nor enter it; the settings and members are kept, and "Reopen" opens it again. "Delete room" deletes its sources, members and usage records too, and cannot be undone.
+  - "Copy room number" and "Copy invitation (number and key)": the copied invitation starts with Breezell and its website address, and pasting it is all the other person has to do.
+- **Sources and models:** On the "Sources & models" tab, "Add source" takes an API address, a wire format (Anthropic Messages, OpenAI Chat or OpenAI Responses) and an API key; "Fetch models" lists what the source offers, and you filter and tick the ones the room gets. When a source lists none, add them by name. Keys are kept encrypted and never shown in plain text again once saved, not even on the owner's screen; members' requests to the room's models are made by Breezell, so a member who is not allowed to see the keys never receives them on their device.
+- **Members:** The "Members" list lets you approve requests to join ("Let in"), "Ban" and "Unban", "Remove", write a note on each member and choose the models they can use; it also shows when each one joined and last used the room.
+- **Whether members see the keys:** By default members only use the models and never see the keys. Before you turn on "Members can see the API addresses and keys", Breezell warns you that members can then use your keys directly outside the room, at your cost. It can also be allowed for single members only.
+- **Usage:** The "Usage" tab lists requests, input tokens and output tokens per day (UTC).
+- **Joining a room:** In the "Lobby", search public rooms by name or description and join; join a hidden room with "Join by room number" and the number and key its owner gave you. Paste a whole invitation into either the number or the key field and both are filled in and you join at once. In a room that needs approval you see "Waiting for the owner to let you in." until you are let in.
+- **Using it in a conversation:** A room's models are on the "Rooms" tab of the chat's model picker, grouped by room. The "Joined" tab lists the models each room gives you, your daily allowance and what you used today, and has "Leave room"; a room that is paused, expired or closed says it cannot be used now.
+- **Account:** Room Sharing needs a Breezell account. When the sign-in runs out it is renewed and the rooms are read again, so the rooms you joined are not emptied. The room's "Privacy" page says how keys are kept and how conversations and usage records are handled.
+
+### Image Studio
+
+- **Region edits:** Besides "Box", the mask tools have "Brush" and "Eraser", with a brush size, undo (Ctrl+Z), redo (Ctrl+Y) and "Clear brush mask".
+  - A reference picture in the message box can be region-edited directly: it is marked "Edit", and the extra instructions apply only to the boxed picture.
+- **Outpainting:** "Outpaint" takes a target aspect, a subject scale and a position (center, top, bottom, left, right), or drag the original picture into place, and a description of what the expanded area should show.
+- **Quick edits:** "Remove BG" keeps the original's shape; "Variations" makes different versions of the same picture.
+- **Multi-model comparison:** Turn on "Compare" in the composer to send one prompt to 2 to 4 image models at once and see them side by side (the button reads "Compare ×N").
+- **Before and after:** An edited result can switch to "Compare" to see it beside the original.
+- **Local adjustments and export:** "Adjust & Export" works on this computer, without calling a model.
+  - Adjustments: exposure, contrast, saturation, warmth, film grain and vignette.
+  - Filter presets: Original, Vivid, Warm, Cool, Film, B&W.
+  - "Crop & transform": free crop, rotate 90° left or right, flip.
+  - "Export": quality and width, or "Save to library"; hold "Hold original" to compare.
+- **Prompt assist:** "Polish" has the chat model polish and expand the prompt, and "Undo" takes it back; "Describe" writes a prompt from a reference picture. Both need a chat model set in Box. New styles too: Architectural, Editorial Poster, Product Studio, 3D Blind Box and more.
+- **Video:** 13 video models on OpenRouter, with the pictures and other inputs they take.
+  - A new "Camera" parameter: Static lock, Slow push-in, Pull out, Horizontal pan, 360° orbit, Tracking shot, Crane up, Aerial drone, Handheld.
+  - "Capture frame" takes the current frame of a video, to add as a reference picture or "Set as first frame" and go on with the next shot.
+- **Library:** "Add to favorites", filter by model, put several works in a "Collection" or "Remove from collection", and export many at once ("Export (N)"). Favorites and collections are more reliable, and a batch export no longer freezes the editor.
+
+### Conversations
+
+- **Conversation titles:** When you send a new message, the title adjusts from the current title and the newest message: a new topic changes it, a short follow-up keeps the topic, and a conversation you renamed by hand is never overwritten.
+  - The switch is "Update title on new messages" under Box ▸ Feature Options ▸ Conversation title; with it off, a title is made once, from the first message.
+  - Box ▸ Models has a new "Chat · Title Generation": "Follow Chat model", or a "Dedicated model".
+  - A conversation brought from another window or imported keeps its title; subagents and teammates are named when they are made and are never renamed; a Teams lead's title is refreshed too. Titles in the history no longer have a hover tip.
+- **The changes card of each turn:** The "N files changed" card at the end of each turn is better in these ways.
+  - It lists the files subagents changed too, with "All", "Main" and "Subagent" to switch between; a subagent's name has "Open subagent conversation", and "Open files" opens the files.
+  - Files the agent changed with run_script are listed like direct edits, on the card, in Code Review and in each file's added and removed lines, and the card jumps to where they changed; deleted folders are listed too.
+  - The card lists what the turn bar counts and what Git commits; the Git commit dialog's line counts are what is still uncommitted, its shades and checkboxes match the Agents page's Git, and the card speaks your interface language.
+  - In a narrow side bar the card's buttons become icons; resizing the panel no longer breaks its row; expanding it scrolls it into view.
+- **Long conversations:** A long conversation opens with its newest 100 messages and never waits for another conversation to be saved; another project's conversations are read the same way. Clickable code names in replies are searched for once, so long conversations scroll more smoothly.
+- **Replies written in the background:** What a reply wrote while its conversation was not on screen shows at once when you open it, instead of being replayed; only the words that arrive afterwards fade in.
+- **The wait line:** It also shows while an edit is checked for problems and before a tool starts running, instead of a blank space.
+- **Content moderation:** When an API service's content moderation refuses a request, Breezell retries by itself and says the reason is "a content-moderation refusal"; the error card says it is content moderation, not the network or a malformed request, so you can change the content or the model and try again.
+- **Conversation lists:** The IDE's history, the Agents page and the phone sort conversations by when you last sent a message in them, so two agents at work no longer keep swapping places.
+- **A turn's total time:** Two cases that undercounted it are fixed, and the computer and the phone show the same time.
+- **The credits-used-up card:** It shows only when a turn that uses Breezell's credits really ran out, not as soon as a conversation opens, and never on a plugin agent's conversation.
+- **Deleted files:** Clicking a file on an edit or write card that no longer exists says "File no longer there" on a notice card, instead of doing nothing.
+- **Where the chat appears:** Going back from a subagent's page, the terminal's "Add to Chat", Ctrl+L or another window bringing up the chat shows it where you are, instead of taking you from the Agents page back to the IDE.
+
+### Terminal and projects
+
+- **Confirming deletions:** Whether a delete command is dangerous is now judged by the folder the command really runs in, and you are asked again when needed.
+- **fish:** Folders with unusual names are quoted correctly.
+- **Long commands and output:** A very long command or output no longer freezes the window.
+- **The Agents page's terminals:** In a window with several folders, a new terminal on the Agents page starts in the conversation's focus folder; without one it asks for the folder, as the IDE does.
+- **Projects open in the background:** "Open in IDE" brings a background project's window to the front, and background projects in WSL close properly.
+
+### Plugin agents (Claude Code, Antigravity CLI)
+
+- **Stop at once:** Stop shows as stopped at once, and the next turn waits until the previous one has really ended.
+- **Long conversations go on:** In a long plugin-agent conversation, once earlier replies leave memory, it still goes on in its session instead of starting over.
+- **Background work:** Titles and the other background work of plugin-agent conversations run light on the plugin's own model and leave no extra conversation behind.
+- **With Agent Bridge 1.2.4:** Agent Bridge on the plugin market is now 1.2.4; once updated, you get the following.
+  - Claude Code and Antigravity CLI can use Breezell's run_script, deleting and renaming files, updating memories, finding settings, reading your terminals, the built-in browser (screenshots reach the agent as pictures) and the database tools; their changes are reviewed like Breezell's own edits.
+  - A mode a plugin added reaches the agent with its instructions.
+  - A new message while the agent works no longer stops its subagents; on Stop, "Stop subagents with the lead agent" under Box ▸ Feature Options ▸ Subagents decides.
+  - Antigravity CLI's own MCP calls are asked about in Breezell.
+
+### Git
+
+- **Your Git settings honoured:** The Agents page's Git panel, the Git commit dialog of each turn, and commits, merges and pushes from the phone all follow your Git settings in the editor, with the same results as the Source Control view.
+- **Force push:** The Agents page's Git push has "Force push", which asks first; without git.allowForcePush in the settings it says force pushing is not allowed.
+- **AI commit messages:** Wherever they are written, they no longer contain the model's thinking, extra quotes or code fences.
+- **WSL and SSH projects:** Git commands run where the project is, and a WSL or SSH folder opens by its own spelling; the Agents page's Git no longer counts files on another drive as part of the repository.
+
+### Memories
+
+- **Sleeping and waking:** Memories go to sleep by time and outcomes only: counted from their last use, P0 never, P1 after 30 days and P2 after 7 days unused; how many there are no longer matters. Sleeping memories are still recalled, and any use, plugin agents' replies included, wakes them. An automatic memory is deleted only after a year asleep and unused (half a year for P2).
+- **Memory settings:** "Budget & Maintenance" is now "Lifetime & Maintenance": it says how long memories are kept and shows how many memories, skills and lessons are in use; the library marks each memory's state.
+
+### Models and providers
+
+- **New models:** MiniMax-M4, Qwen4-35B-A3B, Amazon Ergo-1.0 (with the AWS icon, its thinking carried over between requests, and its own output limit), and AMD Radeon Cloud's Hy4-flash.
+- **Model lists:** AMD Radeon Cloud's and OpenCode Go's model lists are up to date; an AMD model's thinking slider offers only what its requests really send.
+- **New provider:** OpenDesign API, on several wire formats, with its official icon.
+- **Anthropic-format addresses:** AMD, DeepSeek, Kimi, MiMo, Zhipu and OpenCode on the Anthropic format, custom API slots included, send their requests to the right address and no longer fail with 404, 403 or 405.
+- **Gemini account sign-in removed:** Signing in to Gemini with a Google account can get the Google account suspended, so Box, the model picker, the image page and the phone no longer offer it. Earlier sign-ins count as signed out, conversations that used it move to another model, and nothing is sent through it any more. Gemini with a Google API key is not affected.
+- **Sign-in client versions:** The GitHub Copilot, Kimi Code, Grok and DeepSeek account sign-ins use the newest client versions.
+
+### Notifications
+
+- **One deck of cards:** Every notification that pops up is a card of one deck in the corner, and VS Code's own notifications no longer appear.
+  - The whole text shows, without being cut off; buttons, menus and progress bars are on the card.
+  - The countdown that closes a card pauses while the pointer is on it, while it is open, or while the window is not focused.
+  - Many notifications stack up with "+N more", which you can "Collapse" or "Clear all".
+- **The bell's notification list:** The same cards as those that pop up; "Do Not Disturb" and "Hide notifications" work as before.
+- **Background conversation cards:** When a conversation finishes in the background ("Chat ready", with "Jump to Chat"), fails ("Chat error", with "View Chat"), or a window closed unexpectedly last time ("Session saved", with "Open Conversation"), a card appears in the corner, which you can also leave for "Later"; the history and the Agents page mark unread states with dots of the same colours.
+- **Other notifications:** Failed account sign-ins and sign-outs, export and import results, failed restores, Gemini's attachment limit, joining a group and others are the same cards too.
+
+### Interface and editor
+
+- **VS Code 1.150:** The editor is now based on VS Code 1.150 and runs on Electron 45.6.0.
+  - The Settings editor no longer shows VS Code's own Chat group; Breezell's AI settings are all in Box.
+  - File icons on editor tabs are centered again; the chat side bar's title takes the free width, with New Chat, Rules & Skills & Memory and Chat History on the right, and no extra maximize button.
+  - .ts files in the breadcrumbs no longer offer "Video Preview"; Breezell's code boxes no longer pop up hover tips.
+- **The built-in browser's start page:** Redesigned.
+  - Type an address, ":port" or a local HTML path, "Pick local HTML file to preview", or drop a file on it to preview.
+  - It lists "Open tabs", "Quick preview" (the HTML file in the editor, the workspace's HTML and the servers running on this computer) and "Recent", where you can reload a tab, copy its address or remove a record; files have the Explorer's icons.
+  - The chat panel, the address bar and the phone read a typed address by the same rule.
+- **Diagrams:** A Mermaid diagram in a reply has "View larger", which fits the window; zoom with the wheel, drag to move, double-click to zoom or fit, and "Copy diagram source".
+- **Syntax colours:** A scheme picked under a dark theme no longer leaves near-white, unreadable text on a light theme.
+- **Linux packages:** The right native components for the target architecture, and an updated dependency list.
+
+### Files and search
+
+- **Results in one file:** A search in a single file lists its lines under that file, instead of each line number as a file of its own.
+- **Large files:** Files over 16 MB are skipped by search instead of being read whole.
+- **WSL files:** On Windows, outside changes to a file opened through a `\\wsl.localhost` path are noticed; a file on a Windows drive mounted in WSL opens as that drive's path.
+
+### Phone app 1.0.9 (internal testing)
+
+- **Comes with 1.4.7:** Once the computer is on 1.4.7, the phones connected to it are offered 1.0.9.
+- **Several computers:** One phone can add several computers (local network, your own tunnel, Breezell remote), listed side by side to switch between at any time; a new one never takes the place of the one in use.
+- **Your own servers:** On the computer or the phone, Box ▸ Phone ▸ Your own servers ▸ "Add a server" takes the server address, SSH port, user, and a password or private key; "Deploy" sets it up in one go.
+  - Add several and choose "Which one to use": the fastest from this computer, the one with the fewest connections, or the first that runs, in the list's order.
+  - Each shows CPU, memory, disk, connections and uptime, and can be paused, updated, renamed, given a domain (its encryption certificate is obtained and renewed automatically) or removed.
+  - When the server already runs a remote bridge, take it over, or share it with other accounts without getting in each other's way. Your own servers use no remote hours.
+- **Breezell remote hours:** Counted per connected phone (two at once count double); a computer that is only online counts none. You are asked before a second phone starts counting, and when the hours run out the phone says so at once, with your remote hours and balance.
+- **Reading and viewing:** Pictures open full screen and zoom with two fingers; formulas and Mermaid diagrams in replies look as they do on the computer; with the PDF reader from the plugin market installed, PDFs open on the phone.
+- **Conversations:** A subagent's report is a card of its own; a long pasted message reaches the computer, and one that is too long says so plainly; the mode and model menu asks other windows and tries again when it fails to load, and no longer fills the screen on older systems' WebViews.
+- **Git and projects:** The Git page asks before a force push as the computer's Git settings say; a long press on a background project opens its panel, where you can close it (right-click on a computer).
+
 ## 1.4.6991 · Hot Update · 2026-12-01
 
 This is a hot update for 1.4.6, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

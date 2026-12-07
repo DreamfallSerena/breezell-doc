@@ -5,6 +5,157 @@ next: false
 
 # Registro de cambios
 
+## 1.4.7 · 2026-12-06
+
+Esta es una nueva versión completa: descarga el instalador y vuelve a instalar. Incluye todo lo de las actualizaciones en caliente de la 1.4.6.1 a la 1.4.6991. A continuación, los cambios desde la 1.4.6991, por componente.
+
+### Destacado
+
+- **Salas compartidas:** Box tiene unas nuevas "Salas compartidas". Pon en una sala los modelos de tus propias fuentes de API y compártelos: quien entra con el número y la clave de la sala los usa en la pestaña "Salas" del selector de modelos del chat. Tú decides qué modelos recibe cada miembro y cuánto puede usar cada día.
+- **Una gran actualización de Image Studio:** Edición por regiones con pincel, ampliación de imagen, quitar el fondo, variaciones, comparación de varios modelos, comparación antes y después, ajustes locales y exportación, mejora de prompts y prompts a partir de una imagen, y 13 modelos de vídeo en OpenRouter.
+- **Títulos que siguen la conversación:** Al enviar un mensaje nuevo, el título se ajusta solo a la conversación; una conversación que renombraste a mano nunca se sobrescribe. Los títulos también pueden tener un modelo propio.
+- **Un solo tipo de tarjeta de notificación:** Cada notificación emergente y la lista de notificaciones de la campana son tarjetas de una misma baraja, con su texto completo; una conversación en segundo plano que termina o falla, y una ventana que se cerró inesperadamente, también se muestran con una tarjeta.
+- **Por dentro:** El editor ahora se basa en VS Code 1.150 y funciona con Electron 45.6.0.
+- **App del teléfono 1.0.9:** Un teléfono puede añadir varios ordenadores y conectarse a distancia a través de tus propios servidores.
+
+### Salas compartidas (Box ▸ Salas compartidas)
+
+- **Mis salas:** "Nueva sala" crea una sala. Su tarjeta muestra su estado (Abierta, En pausa, Caducada), sus miembros, sus modelos y cuántas personas esperan aprobación.
+  - La pestaña "Configuración": nombre, descripción, visibilidad (una sala pública aparece en el vestíbulo; una oculta solo se entra con su número; ambas piden la clave), límite de miembros, fecha de cierre (vacía: sigue abierta), solicitudes diarias por miembro, tokens diarios por miembro, qué pueden usar los miembros nuevos (todos los modelos, modelos elegidos o "Ninguno hasta que los asigne") y "Los nuevos miembros esperan mi aprobación".
+  - La clave de la sala: escribe la tuya o pulsa "Generar"; solo se muestra una vez, al crear la sala. Después solo puedes "Restablecer clave", y elegir quitar a los miembros actuales al mismo tiempo para que vuelvan a entrar con la clave nueva.
+  - Mientras "Pausar sala" está activo, los miembros no pueden usar los modelos de la sala ni entrar en ella; los ajustes y los miembros se conservan, y "Reabrir" la abre de nuevo. "Eliminar sala" también elimina sus fuentes, miembros y registros de uso, y no se puede deshacer.
+  - "Copiar número de sala" y "Copiar invitación (número y clave)": la invitación copiada empieza con Breezell y la dirección de su sitio web, y pegarla es todo lo que tiene que hacer la otra persona.
+- **Fuentes y modelos:** En la pestaña "Fuentes y modelos", "Añadir fuente" pide una dirección de API, un formato de conexión (Anthropic Messages, OpenAI Chat u OpenAI Responses) y una clave de API; "Obtener modelos" lista lo que ofrece la fuente, y filtras y marcas los que recibe la sala. Cuando una fuente no lista ninguno, añádelos por su nombre. Las claves se guardan cifradas y, una vez guardadas, nunca se vuelven a mostrar en texto claro, ni siquiera en la pantalla del propietario; las solicitudes de los miembros a los modelos de la sala las hace Breezell, así que un miembro que no puede ver las claves nunca las recibe en su dispositivo.
+- **Miembros:** La lista "Miembros" te permite aprobar solicitudes de entrada ("Admitir"), "Bloquear" y "Desbloquear", "Quitar", escribir una nota sobre cada miembro y elegir los modelos que puede usar; también muestra cuándo entró cada uno y cuándo usó la sala por última vez.
+- **Si los miembros ven las claves:** Por defecto los miembros solo usan los modelos y nunca ven las claves. Antes de activar "Los miembros pueden ver las direcciones y claves de API", Breezell te avisa de que entonces los miembros podrán usar tus claves directamente fuera de la sala, a tu costa. También se puede permitir solo a miembros concretos.
+- **Uso:** La pestaña "Uso" lista las solicitudes, los tokens de entrada y los tokens de salida por día (UTC).
+- **Entrar en una sala:** En el "Vestíbulo", busca salas públicas por nombre o descripción y entra; entra en una sala oculta con "Unirse con el número de sala" y el número y la clave que te dio su propietario. Pega una invitación completa en el campo del número o en el de la clave y se rellenan ambos y entras de inmediato. En una sala que pide aprobación ves "Esperando a que el propietario te deje entrar." hasta que te dejan entrar.
+- **Usarla en una conversación:** Los modelos de una sala están en la pestaña "Salas" del selector de modelos del chat, agrupados por sala. La pestaña "Unido" lista los modelos que te da cada sala, tu cupo diario y lo que usaste hoy, y tiene "Salir de la sala"; una sala en pausa, caducada o cerrada indica que no se puede usar ahora.
+- **Cuenta:** Las salas compartidas necesitan una cuenta de Breezell. Cuando caduca el inicio de sesión se renueva y las salas se vuelven a leer, así que las salas a las que te uniste no se vacían. La página "Privacidad" de la sala explica cómo se guardan las claves y cómo se tratan las conversaciones y los registros de uso.
+
+### Image Studio
+
+- **Edición por regiones:** Además de "Caja", las herramientas de máscara tienen "Pincel" y "Borrador", con un tamaño de pincel, deshacer (Ctrl+Z), rehacer (Ctrl+Y) y "Limpiar pincel".
+  - Una imagen de referencia del cuadro de mensaje se puede editar por regiones directamente: aparece marcada como "Zona", y las instrucciones adicionales se aplican solo a la imagen enmarcada.
+- **Ampliación de imagen:** "Outpaint" pide una proporción de destino, una escala del sujeto y una posición (centro, arriba, abajo, izquierda, derecha), o arrastra la imagen original a su sitio, y una descripción de lo que debe mostrar la zona ampliada.
+- **Ediciones rápidas:** "Quitar fondo" conserva la forma del original; "Variaciones" crea versiones distintas de la misma imagen.
+- **Comparación de varios modelos:** Activa "Comparar" en el compositor para enviar un mismo prompt a entre 2 y 4 modelos de imagen a la vez y verlos lado a lado (el botón dice "Comparar ×N").
+- **Antes y después:** Un resultado editado puede pasar a "Comparar" para verlo junto al original.
+- **Ajustes locales y exportación:** "Ajustar y exportar" funciona en este ordenador, sin llamar a ningún modelo.
+  - Ajustes: exposición, contraste, saturación, calidez, grano de película y viñeta.
+  - Filtros predefinidos: Original, Vívido, Cálido, Frío, Cine, B/N.
+  - "Recorte y transformación": recorte libre, girar 90° a la izquierda o a la derecha, voltear.
+  - "Exportar": calidad y ancho, o "Guardar en biblioteca"; mantén pulsado "Mantener original" para comparar.
+- **Ayuda con los prompts:** "Mejorar" hace que el modelo del chat pula y amplíe el prompt, y "Deshacer" lo devuelve atrás; "Describir" escribe un prompt a partir de una imagen de referencia. Ambos necesitan un modelo de chat configurado en Box. También hay estilos nuevos: Arquitectura, Póster editorial, Estudio producto, Figura 3D y más.
+- **Vídeo:** 13 modelos de vídeo en OpenRouter, con las imágenes y otras entradas que admiten.
+  - Un nuevo parámetro "Cámara": Plano fijo, Acercamiento lento, Alejamiento, Paneo horizontal, Órbita 360°, Seguimiento, Grúa ascendente, Dron aéreo, Cámara en mano.
+  - "Capturar fotograma" toma el fotograma actual de un vídeo, para añadirlo como imagen de referencia o "Usar como primer fotograma" y seguir con la toma siguiente.
+- **Biblioteca:** "Añadir a favoritos", filtrar por modelo, reunir varias obras en una "Colección" o "Quitar de la colección", y exportar muchas a la vez ("Exportar (N)"). Los favoritos y las colecciones son más fiables, y una exportación por lotes ya no congela el editor.
+
+### Conversaciones
+
+- **Títulos de las conversaciones:** Al enviar un mensaje nuevo, el título se ajusta a partir del título actual y del mensaje más reciente: un tema nuevo lo cambia, un seguimiento corto mantiene el tema, y una conversación que renombraste a mano nunca se sobrescribe.
+  - El interruptor es "Actualizar título con cada mensaje nuevo" en Box ▸ Opciones de funciones ▸ Título de conversación; desactivado, el título se crea una sola vez, a partir del primer mensaje.
+  - Box ▸ Modelos tiene un nuevo "Chat · Título automático": "Seguir el modelo del chat" o un "Modelo dedicado".
+  - Una conversación traída de otra ventana o importada conserva su título; los subagentes y los compañeros de equipo reciben su nombre al crearse y nunca se renombran; el título del líder de un equipo de Teams también se actualiza. Los títulos del historial ya no tienen aviso al pasar el puntero.
+- **La tarjeta de cambios de cada turno:** La tarjeta "N archivos modificados" al final de cada turno mejora en estos aspectos.
+  - También lista los archivos que cambiaron los subagentes, con "Todos", "Principal" y "Subagente" para alternar; el nombre de un subagente tiene "Abrir conversación del subagente", y "Abrir archivos" abre los archivos.
+  - Los archivos que el agente cambió con run_script se listan como las ediciones directas, en la tarjeta, en la revisión de código y en las líneas añadidas y quitadas de cada archivo, y la tarjeta salta a donde cambiaron; las carpetas eliminadas también se listan.
+  - La tarjeta lista lo que cuenta la barra del turno y lo que confirma Git; los recuentos de líneas del cuadro de commit de Git son lo que aún no está confirmado, sus tonos y casillas coinciden con el Git de la página Agents, y la tarjeta habla en el idioma de tu interfaz.
+  - En una barra lateral estrecha los botones de la tarjeta pasan a ser iconos; cambiar el tamaño del panel ya no rompe su fila; al expandirla se desplaza hasta quedar a la vista.
+- **Conversaciones largas:** Una conversación larga se abre con sus 100 mensajes más recientes y nunca espera a que se guarde otra conversación; las conversaciones de otro proyecto se leen del mismo modo. Los nombres de código en los que se puede hacer clic en las respuestas se buscan una sola vez, así que las conversaciones largas se desplazan con más fluidez.
+- **Respuestas escritas en segundo plano:** Lo que una respuesta escribió mientras su conversación no estaba en pantalla se muestra de inmediato al abrirla, en lugar de reproducirse; solo las palabras que llegan después aparecen con un fundido.
+- **La línea de espera:** También se muestra mientras se comprueba si una edición tiene problemas y antes de que empiece a ejecutarse una herramienta, en lugar de un espacio en blanco.
+- **Moderación de contenido:** Cuando la moderación de contenido de un servicio de API rechaza una solicitud, Breezell reintenta por sí solo y dice que el motivo es "un rechazo de la moderación de contenido"; la tarjeta de error dice que es moderación de contenido, no la red ni una solicitud mal formada, para que puedas cambiar el contenido o el modelo y volver a intentarlo.
+- **Listas de conversaciones:** El historial del IDE, la página Agents y el teléfono ordenan las conversaciones por cuándo enviaste un mensaje en ellas por última vez, así que dos agentes trabajando ya no cambian de lugar sin parar.
+- **El tiempo total de un turno:** Se corrigieron dos casos en los que se contaba de menos, y el ordenador y el teléfono muestran el mismo tiempo.
+- **La tarjeta de créditos agotados:** Solo aparece cuando un turno que usa los créditos de Breezell se quedó realmente sin ellos, no en cuanto se abre una conversación, y nunca en la conversación de un agente de plugin.
+- **Archivos eliminados:** Al hacer clic en un archivo de una tarjeta de edición o escritura que ya no existe, una tarjeta de aviso dice "El archivo ya no está", en lugar de no hacer nada.
+- **Dónde aparece el chat:** Al volver desde la página de un subagente, con "Add to Chat" del terminal, con Ctrl+L o cuando otra ventana trae el chat al frente, este aparece donde estás, en lugar de llevarte de la página Agents de vuelta al IDE.
+
+### Terminal y proyectos
+
+- **Confirmar los borrados:** Que un comando de borrado sea peligroso ahora se juzga según la carpeta en la que el comando realmente se ejecuta, y se te vuelve a preguntar cuando hace falta.
+- **fish:** Las carpetas con nombres poco habituales se entrecomillan correctamente.
+- **Comandos y salidas largos:** Un comando o una salida muy largos ya no congelan la ventana.
+- **Los terminales de la página Agents:** En una ventana con varias carpetas, un terminal nuevo en la página Agents empieza en la carpeta de enfoque de la conversación; si no hay ninguna, pregunta la carpeta, como hace el IDE.
+- **Proyectos abiertos en segundo plano:** "Open in IDE" trae al frente la ventana de un proyecto en segundo plano, y los proyectos en segundo plano en WSL se cierran correctamente.
+
+### Agentes de plugin (Claude Code, Antigravity CLI)
+
+- **Detener al instante:** Detener se muestra como detenido al instante, y el turno siguiente espera hasta que el anterior haya terminado de verdad.
+- **Las conversaciones largas continúan:** En una conversación larga de un agente de plugin, cuando las respuestas anteriores salen de la memoria, sigue adelante en su sesión en lugar de empezar de nuevo.
+- **Trabajo en segundo plano:** Los títulos y el demás trabajo en segundo plano de las conversaciones de agentes de plugin se ejecutan de forma ligera con el modelo del propio plugin y no dejan ninguna conversación de más.
+- **Con Agent Bridge 1.2.4:** Agent Bridge en el mercado de plugins ya es la 1.2.4; una vez actualizado, obtienes lo siguiente.
+  - Claude Code y Antigravity CLI pueden usar run_script de Breezell, borrar y renombrar archivos, actualizar memorias, buscar ajustes, leer tus terminales, el navegador integrado (las capturas de pantalla llegan al agente como imágenes) y las herramientas de base de datos; sus cambios se revisan como las ediciones del propio Breezell.
+  - Un modo que añadió un plugin llega al agente con sus instrucciones.
+  - Un mensaje nuevo mientras el agente trabaja ya no detiene a sus subagentes; al Detener, decide "Detener los subagentes con el agente principal" en Box ▸ Opciones de funciones ▸ Subagentes.
+  - Las propias llamadas MCP de Antigravity CLI se consultan en Breezell.
+
+### Git
+
+- **Se respetan tus ajustes de Git:** El panel de Git de la página Agents, el cuadro de commit de Git de cada turno, y los commits, las fusiones y los push desde el teléfono siguen tus ajustes de Git del editor, con los mismos resultados que la vista de control de código fuente.
+- **Push forzado:** El push de Git de la página Agents tiene "Push forzado", que pregunta primero; sin git.allowForcePush en los ajustes, dice que no se permite el push forzado.
+- **Mensajes de commit con IA:** Allí donde se escriban, ya no contienen el razonamiento del modelo, comillas de más ni bloques de código.
+- **Proyectos en WSL y SSH:** Los comandos de Git se ejecutan donde está el proyecto, y una carpeta de WSL o SSH se abre con su propia grafía; el Git de la página Agents ya no cuenta como parte del repositorio los archivos de otra unidad.
+
+### Memorias
+
+- **Dormir y despertar:** Las memorias se duermen solo por tiempo y resultados: contando desde su último uso, P0 nunca, P1 tras 30 días y P2 tras 7 días sin usarse; cuántas hay ya no importa. Las memorias dormidas se siguen recordando, y cualquier uso, incluidas las respuestas de los agentes de plugin, las despierta. Una memoria automática se elimina solo tras un año dormida y sin usar (medio año para P2).
+- **Ajustes de memoria:** "Presupuesto y mantenimiento" ahora es "Duración y mantenimiento": dice cuánto tiempo se guardan las memorias y muestra cuántas memorias, habilidades y lecciones están en uso; la biblioteca marca el estado de cada memoria.
+
+### Modelos y proveedores
+
+- **Modelos nuevos:** MiniMax-M4, Qwen4-35B-A3B, Amazon Ergo-1.0 (con el icono de AWS, su razonamiento conservado entre solicitudes y su propio límite de salida) y Hy4-flash de AMD Radeon Cloud.
+- **Listas de modelos:** Las listas de modelos de AMD Radeon Cloud y de OpenCode Go están al día; el control de razonamiento de un modelo de AMD ofrece solo lo que sus solicitudes realmente envían.
+- **Proveedor nuevo:** OpenDesign API, en varios formatos de conexión, con su icono oficial.
+- **Direcciones en formato Anthropic:** AMD, DeepSeek, Kimi, MiMo, Zhipu y OpenCode en el formato Anthropic, incluidas las ranuras de API personalizada, envían sus solicitudes a la dirección correcta y ya no fallan con 404, 403 o 405.
+- **Inicio de sesión de Gemini eliminado:** Iniciar sesión en Gemini con una cuenta de Google puede hacer que la cuenta de Google se suspenda, así que Box, el selector de modelos, la página de imágenes y el teléfono ya no lo ofrecen. Los inicios de sesión anteriores cuentan como cerrados, las conversaciones que lo usaban pasan a otro modelo y ya no se envía nada a través de él. Gemini con una clave de API de Google no se ve afectado.
+- **Versiones de cliente en los inicios de sesión:** Los inicios de sesión de cuenta de GitHub Copilot, Kimi Code, Grok y DeepSeek usan las versiones de cliente más recientes.
+
+### Notificaciones
+
+- **Una sola baraja de tarjetas:** Cada notificación emergente es una tarjeta de una misma baraja en la esquina, y las notificaciones propias de VS Code ya no aparecen.
+  - Se muestra el texto completo, sin recortes; los botones, los menús y las barras de progreso están en la tarjeta.
+  - La cuenta atrás que cierra una tarjeta se pausa mientras el puntero está sobre ella, mientras está abierta o mientras la ventana no tiene el foco.
+  - Muchas notificaciones se apilan con "+N más", que puedes "Contraer" o "Limpiar todo".
+- **La lista de notificaciones de la campana:** Las mismas tarjetas que las emergentes; "No molestar" y "Ocultar notificaciones" funcionan como antes.
+- **Tarjetas de conversaciones en segundo plano:** Cuando una conversación termina en segundo plano ("Chat listo", con "Ir al chat"), falla ("Error en chat", con "Ver chat"), o una ventana se cerró inesperadamente la última vez ("Sesión guardada", con "Abrir conversación"), aparece una tarjeta en la esquina, que también puedes dejar para "Más tarde"; el historial y la página Agents marcan los estados sin leer con puntos de los mismos colores.
+- **Otras notificaciones:** Los inicios y cierres de sesión de cuenta fallidos, los resultados de exportar e importar, las restauraciones fallidas, el límite de adjuntos de Gemini, unirse a un grupo y otras son también las mismas tarjetas.
+
+### Interfaz y editor
+
+- **VS Code 1.150:** El editor ahora se basa en VS Code 1.150 y funciona con Electron 45.6.0.
+  - El editor de ajustes ya no muestra el grupo Chat propio de VS Code; todos los ajustes de IA de Breezell están en Box.
+  - Los iconos de archivo de las pestañas del editor vuelven a estar centrados; el título de la barra lateral del chat ocupa el ancho libre, con Nuevo chat, Reglas, habilidades y memoria e Historial de chats a la derecha, y sin un botón de maximizar de más.
+  - Los archivos .ts en las migas de pan ya no ofrecen "Video Preview"; los cuadros de código de Breezell ya no muestran avisos al pasar el puntero.
+- **La página de inicio del navegador integrado:** Rediseñada.
+  - Escribe una dirección, ":puerto" o una ruta de HTML local, "Elegir archivo HTML local" para previsualizar, o suelta un archivo sobre ella para previsualizarlo.
+  - Lista "Pestañas abiertas", "Vista rápida" (el archivo HTML del editor, el HTML del espacio de trabajo y los servidores que se ejecutan en este ordenador) y "Recientes", donde puedes recargar una pestaña, copiar su dirección o quitar un registro; los archivos tienen los iconos del Explorador.
+  - El panel del chat, la barra de direcciones y el teléfono leen una dirección escrita con la misma regla.
+- **Diagramas:** Un diagrama Mermaid en una respuesta tiene "Ver más grande", que se ajusta a la ventana; haz zoom con la rueda, arrastra para mover, haz doble clic para ampliar o ajustar, y "Copiar el código del diagrama".
+- **Colores de sintaxis:** Un esquema elegido con un tema oscuro ya no deja texto casi blanco e ilegible en un tema claro.
+- **Paquetes de Linux:** Los componentes nativos correctos para la arquitectura de destino, y una lista de dependencias actualizada.
+
+### Archivos y búsqueda
+
+- **Resultados en un solo archivo:** Una búsqueda en un solo archivo lista sus líneas bajo ese archivo, en lugar de cada número de línea como un archivo aparte.
+- **Archivos grandes:** La búsqueda omite los archivos de más de 16 MB en lugar de leerlos enteros.
+- **Archivos de WSL:** En Windows, se detectan los cambios externos en un archivo abierto mediante una ruta `\\wsl.localhost`; un archivo de una unidad de Windows montada en WSL se abre como la ruta de esa unidad.
+
+### App del teléfono 1.0.9 (pruebas internas)
+
+- **Viene con la 1.4.7:** Cuando el ordenador está en la 1.4.7, a los teléfonos conectados a él se les ofrece la 1.0.9.
+- **Varios ordenadores:** Un teléfono puede añadir varios ordenadores (red local, tu propio túnel, remoto de Breezell), listados lado a lado para cambiar entre ellos en cualquier momento; uno nuevo nunca ocupa el lugar del que está en uso.
+- **Tus propios servidores:** En el ordenador o en el teléfono, Box ▸ Teléfono ▸ Tus propios servidores ▸ "Añadir un servidor" pide la dirección del servidor, el puerto SSH, el usuario y una contraseña o clave privada; "Desplegar" lo deja todo configurado de una vez.
+  - Añade varios y elige "Cuál usar": el más rápido desde este ordenador, el que tenga menos conexiones, o el primero que funcione, en el orden de la lista.
+  - Cada uno muestra CPU, memoria, disco, conexiones y tiempo en marcha, y se puede pausar, actualizar, renombrar, darle un dominio (su certificado de cifrado se obtiene y se renueva automáticamente) o quitar.
+  - Cuando el servidor ya ejecuta un puente remoto, tómalo, o compártelo con otras cuentas sin estorbarse entre sí. Tus propios servidores no usan horas de remoto.
+- **Horas de remoto de Breezell:** Se cuentan por teléfono conectado (dos a la vez cuentan el doble); un ordenador que solo está en línea no cuenta ninguna. Se te pregunta antes de que un segundo teléfono empiece a contar, y cuando se acaban las horas el teléfono lo dice al instante, con tus horas de remoto y tu saldo.
+- **Lectura y visualización:** Las imágenes se abren a pantalla completa y se amplían con dos dedos; las fórmulas y los diagramas Mermaid de las respuestas se ven como en el ordenador; con el lector de PDF del mercado de plugins instalado, los PDF se abren en el teléfono.
+- **Conversaciones:** El informe de un subagente es una tarjeta propia; un mensaje largo pegado llega al ordenador, y uno demasiado largo lo dice con claridad; el menú de modo y modelo pregunta a otras ventanas y lo intenta de nuevo cuando no carga, y ya no llena la pantalla en los WebViews de sistemas más antiguos.
+- **Git y proyectos:** La página Git pregunta antes de un push forzado según los ajustes de Git del ordenador; una pulsación larga sobre un proyecto en segundo plano abre su panel, donde puedes cerrarlo (clic derecho en un ordenador).
+
 ## 1.4.6991 · Hot Update · 2026-12-01
 
 Una actualización en caliente para 1.4.6, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
