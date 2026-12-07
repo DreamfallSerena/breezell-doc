@@ -1,6 +1,6 @@
 ---
 title: Aplicativo para celular e servidor próprio
-description: Ative a conexão do celular pelo Box, use a rede local, o acesso remoto do Breezell, um servidor próprio ou seu próprio túnel e saiba como usar o celular, a versão web, os hosts dedicados e as opções de solução de problemas.
+description: Ative a conexão do celular pelo Box, use a rede local, o acesso remoto do Breezell, um servidor próprio ou seu próprio túnel e saiba como usar o celular, a versão web e as opções de solução de problemas.
 outline: [2, 3]
 ---
 
@@ -8,7 +8,7 @@ outline: [2, 3]
 
 O aplicativo do Breezell para celular permite trabalhar pelo telefone com os projetos da máquina à qual você se conecta. Ao se conectar a um computador, os arquivos, o terminal e o Agent continuam sendo executados naquele computador; o celular serve para consultar conteúdo, enviar mensagens e realizar operações. Você pode adicionar vários computadores e gerenciar separadamente os projetos e as conversas de cada um.
 
-Se quiser usar seu próprio VPS, consulte primeiro [Servidor próprio](#own-server): ele encaminha a conexão do celular para um computador que você já tem. Se quiser gerenciar arquivos remotos e Git depois de desligar seu computador, consulte [Host dedicado](#dedicated-host). Esses dois usos exigem configurações diferentes.
+Se quiser usar seu próprio VPS, consulte primeiro [Servidor próprio](#own-server): ele encaminha a conexão do celular para um computador que você já tem, por isso o computador original precisa continuar ligado com o Breezell em execução.
 
 ## Onde ficam as configurações do celular no Box? {#box}
 
@@ -28,7 +28,6 @@ Mais abaixo na mesma página, você encontra as configurações a seguir. Os car
 | <BzWenben jian="box.phone.web" /> | Usar a interface do celular no navegador e consultar as URLs disponíveis |
 | <BzWenben jian="box.phone.secrets" /> | Definir se o celular pode solicitar a exibição e a cópia das chaves armazenadas no computador |
 | <BzWenben jian="box.phone.account.title" /> | Horas de acesso remoto, saldo, pacotes de horas e consumo |
-| <BzWenben jian="box.phone.dedicated.title" /> | Consultar e alugar os hosts dedicados oferecidos pela plataforma |
 | <BzWenben jian="box.phone.devices" /> | Celulares conectados, suas versões e botões para desconectá-los |
 | <BzWenben jian="box.phone.port" />, <BzWenben jian="box.phone.external" /> | Alterar a porta local ou informar o endereço da sua VPN ou do seu túnel |
 
@@ -87,7 +86,6 @@ A conexão local leva as operações do projeto diretamente ao computador, mas o
 | Acesso remoto do Breezell | Você quer se conectar diretamente ao computador de fora da rede | Sim | Depende da elegibilidade da conta, dos preços e das horas de acesso remoto vigentes |
 | Servidor próprio | Você já tem um VPS Linux e quer gerenciar seu próprio nó de retransmissão | Sim | Não consome horas de acesso remoto do Breezell; o VPS é cobrado à parte |
 | VPN ou túnel próprio | Você já tem Tailscale, frp ou um túnel HTTPS | Sim | Depende do serviço de rede utilizado; não consome horas de acesso remoto do Breezell |
-| Host dedicado | Você quer gerenciar arquivos e Git sem depender do seu computador | Não | Cobrado pelo período de aluguel indicado na tela; não oferece conversas com o Agent |
 
 ### Usar o acesso remoto do Breezell {#breezell-remote}
 
@@ -186,22 +184,6 @@ O túnel precisa oferecer suporte a WebSocket e encaminhar o tráfego das págin
 
 `host:port` não oferece criptografia por si só; ao usar uma VPN, é ela que protege a conexão. Endereços HTTPS usam transporte criptografado. Essas conexões não consomem horas de acesso remoto do Breezell, mas o serviço de VPN ou túnel pode ter sua própria cobrança. Para remover o endereço externo, deixe o campo vazio e aplique a alteração.
 
-## Se você não quer deixar seu computador ligado: host dedicado {#dedicated-host}
-
-<BzWenben jian="box.phone.dedicated.title" /> é um servidor independente fornecido pela plataforma e cobrado por período de aluguel. Ele oferece por conta própria projetos, arquivos, Git, login no GitHub, terminal e backup de configurações. Ao se conectar a ele, o computador original não precisa continuar em execução.
-
-**Atualmente, os hosts dedicados não oferecem Agent nem conversas.** Se quiser continuar pelo celular uma conversa de IA do computador original, use um dos métodos de conexão ao computador apresentados acima.
-
-1. No computador, em **Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.phone" />**, encontre <BzWenben jian="box.phone.dedicated.title" />.
-2. Confira a região, o sistema, a CPU, a memória, o disco e o preço dos hosts disponíveis e escolha um dos períodos mensais, trimestrais ou anuais oferecidos na tela.
-3. Confirme novamente a compra e o débito e aguarde a conclusão da configuração.
-4. Entre na mesma conta no celular e selecione o novo host na lista de computadores.
-5. Para renovar depois, volte ao cartão do host, escolha um período e confirme a renovação. Atualmente não há uma opção de renovação automática.
-
-Se não houver hosts disponíveis para compra nem hosts já comprados, esse cartão pode não aparecer. Os preços e a disponibilidade são os indicados na tela. Se aparecer uma falha de configuração, entre em contato com o suporte do Breezell; não presuma que o sistema já fez um reembolso automático.
-
-Após o vencimento, as conexões são interrompidas e o host é mantido por 7 dias para permitir a renovação. Depois desse prazo, o host é retomado e os projetos, o estado, os dados de login no GitHub e outros dados são apagados. Renove antes do prazo exibido na tela ou salve os dados necessários em outro lugar primeiro.
-
 ## Usar a versão web no navegador {#web}
 
 1. No computador, ative primeiro <BzWenben jian="box.phone.allow" /> e depois <BzWenben jian="box.phone.web" />.
@@ -217,7 +199,7 @@ A versão web ainda depende do computador original em execução. Ao se conectar
 | Tarefa | Operações e local de execução |
 | --- | --- |
 | Gerenciar projetos | Selecionar os projetos da máquina conectada, navegar por suas pastas e abri-las; o conteúdo fica separado por máquina quando você troca de computador |
-| Conversas e Agent | Usar os modelos, modos e ferramentas do Breezell ao se conectar ao computador; o trabalho é executado nele e os hosts dedicados não oferecem essa função |
+| Conversas e Agent | Usar os modelos, modos e ferramentas do Breezell ao se conectar ao computador; o trabalho é executado nele |
 | Arquivos e código | Navegar pelos arquivos da máquina conectada, abrir código e prévias compatíveis; as alterações são feitas nos arquivos daquela máquina |
 | Git | Consultar alterações, diffs e operações de Git disponíveis na máquina conectada; o login do Git e os repositórios pertencem àquela máquina |
 | Terminal | Abrir e usar o terminal da máquina conectada; os comandos são executados nela |
@@ -293,7 +275,7 @@ Se você optar por salvar as credenciais SSH, elas serão armazenadas com cripto
 | O domínio ou a criptografia não estão prontos | Verifique o DNS, o acesso externo à porta TCP 443, serviços que já ocupem a porta e os avisos da implantação; depois atualize o nó ou aplique o domínio novamente |
 | Aparece um aviso de alteração da chave de host SSH | Primeiro, confirme se o servidor foi reinstalado ou substituído; só depois informe as credenciais novamente |
 | A versão web não mostra uma URL | Aguarde a conclusão do download e do certificado; siga os avisos do cartão para verificar a versão, o DNS, a porta 443 e o status do nó remoto |
-| Para de funcionar ao desligar o computador | A retransmissão própria e os túneis ainda dependem do computador original; use um host dedicado se precisar de um ambiente independente de arquivos e Git |
+| Para de funcionar ao desligar o computador | A rede local, o acesso remoto do Breezell, a retransmissão própria e os túneis dependem de o computador original continuar ligado com o Breezell em execução |
 | Uma configuração não aparece no celular | O tipo de máquina, a versão do celular, a versão do computador e as capacidades oferecidas variam; verifique primeiro as atualizações |
 | Não sabe como tentar novamente após falhar a implantação | Para um servidor novo, corrija a causa e adicione novamente; em um nó existente, clique em <BzWenben jian="box.phone.servers.update" />. Fechar o cartão de resultado não desinstala o serviço |
 

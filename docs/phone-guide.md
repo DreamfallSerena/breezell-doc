@@ -1,6 +1,6 @@
 ---
 title: Phone app and self-hosted servers
-description: Enable phone connections in Box, connect over a local network, Breezell remote, a self-hosted server or your own tunnel, and learn about phone features, the web version, dedicated hosts and troubleshooting.
+description: Enable phone connections in Box, connect over a local network, Breezell remote, a self-hosted server or your own tunnel, and learn about phone features, the web version and troubleshooting.
 outline: [2, 3]
 ---
 
@@ -8,7 +8,7 @@ outline: [2, 3]
 
 The Breezell phone app lets you work with projects on a host from your phone. When you connect to a computer, files, terminals and the Agent still run on that computer; the phone lets you view content, send messages and control it. You can add multiple computers and manage each one's projects and conversations separately.
 
-If you want to use your own VPS, start with [self-hosted servers](#own-server): a VPS relays your phone's connection to an existing computer. To manage remote files and Git after shutting down your own computer, see [dedicated hosts](#dedicated-host). These two uses require different setups.
+If you want to use your own VPS, start with [self-hosted servers](#own-server): a VPS relays your phone's connection to an existing computer, so the original computer must stay on with Breezell running.
 
 ## Where are the phone settings in Box? {#box}
 
@@ -28,7 +28,6 @@ Further down the same page, you can find the following settings. Cards appear wh
 | <BzWenben jian="box.phone.web" /> | Use the phone interface in a browser and see the URLs you can open |
 | <BzWenben jian="box.phone.secrets" /> | Decide whether the phone can request to show and copy keys stored on the computer |
 | <BzWenben jian="box.phone.account.title" /> | Remote hours, balance, hour packs and usage |
-| <BzWenben jian="box.phone.dedicated.title" /> | View and rent dedicated hosts provided by the platform |
 | <BzWenben jian="box.phone.devices" /> | Currently connected phones, their versions and disconnect buttons |
 | <BzWenben jian="box.phone.port" /> and <BzWenben jian="box.phone.external" /> | Change the local port or enter your own VPN or tunnel address |
 
@@ -87,7 +86,6 @@ A local network connection sends project operations directly to the computer, bu
 | Breezell remote | Connecting directly back to your computer while away | Yes | Subject to your account's current eligibility, prices and remote hours |
 | Your own server | You have a Linux VPS and want to manage your own relay node | Yes | Does not use Breezell remote hours; VPS costs are separate |
 | Your own VPN or tunnel | You already have Tailscale, frp or an HTTPS tunnel | Yes | Depends on your network service; does not use Breezell remote hours |
-| Dedicated host | Managing files and Git without relying on your own computer | No | Charged for the term shown on screen; does not provide Agent conversations |
 
 ### Use Breezell remote {#breezell-remote}
 
@@ -186,22 +184,6 @@ The tunnel must support WebSocket and forward both web and connection traffic to
 
 `host:port` does not provide encryption by itself. A VPN protects the connection when you use one. HTTPS addresses use encrypted transport. These connections do not use Breezell remote hours, but your VPN or tunnel service may charge separately. To remove the external address, leave it blank and apply.
 
-## Dedicated hosts: work without leaving your own computer on {#dedicated-host}
-
-<BzWenben jian="box.phone.dedicated.title" /> are independent servers provided by the platform and charged by rental term. A dedicated host provides projects, files, Git, GitHub sign-in, terminals and settings backups on its own. Your original computer does not have to keep running while you connect to it.
-
-**Dedicated hosts currently do not provide Agent or chat features.** To continue AI conversations on your original computer from the phone, use one of the computer connection methods above.
-
-1. On the computer, go to **Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.phone" />** and find <BzWenben jian="box.phone.dedicated.title" />.
-2. Review the region, operating system, CPU, memory, disk and price of the hosts currently available, then select a monthly, quarterly or annual term offered on screen.
-3. Confirm the purchase and charge, then wait for setup to finish.
-4. Sign in to the same account on the phone and select the new host in the computer list.
-5. Later, return to the host card, choose a term and confirm renewal. There is currently no automatic renewal switch.
-
-This card may not appear when no hosts are available for purchase and you have not purchased any. Prices and availability are those shown on screen. If setup fails, contact Breezell support; do not assume the system has refunded you automatically.
-
-Connections stop when the term ends, and the host is retained for 7 days for renewal. After this retention period, the host is reclaimed and data such as projects, state and GitHub sign-in is cleared. Renew before the deadline shown on screen, or save the data you need elsewhere first.
-
 ## Use the web version in a browser {#web}
 
 1. On the computer, enable <BzWenben jian="box.phone.allow" />, then enable <BzWenben jian="box.phone.web" />.
@@ -217,7 +199,7 @@ The web version still requires the original computer to be running. Connecting f
 | Task | How it works and where it runs |
 | --- | --- |
 | Manage projects | Choose projects on the connected host and browse or open host folders; each host's content stays separate when you switch computers |
-| Chat and Agent | Use the desktop Breezell's models, modes and tools when connected to it; work runs on the computer, and dedicated hosts do not provide this feature |
+| Chat and Agent | Use the desktop Breezell's models, modes and tools when connected to it; work runs on the computer |
 | Files and code | Browse host files, open code and supported previews; edits change the files on the host |
 | Git | View changes, diffs and the Git operations available on the host; Git sign-in and repositories belong to that host |
 | Terminal | Open and use the host's terminal; commands run on the host |
@@ -293,7 +275,7 @@ If you choose to save SSH sign-in details, they are stored encrypted on the comp
 | Domain or encryption is not ready | Check DNS, public TCP port 443, conflicts with existing services and deployment messages, then update the node or reapply its domain |
 | SSH host key has changed | First verify whether the server was reinstalled or replaced, then re-enter the sign-in details once confirmed |
 | No URL appears for the web version | Wait for the download and certificate to finish; follow the card's instructions to check the version, DNS, port 443 and remote node status |
-| Cannot use it after shutting down the computer | Self-hosted relays and tunnels still depend on the original computer; use a dedicated host for an independent file and Git environment |
+| Cannot use it after shutting down the computer | Local network, Breezell remote, self-hosted relays and tunnels all depend on the original computer staying on with Breezell running |
 | A setting is missing on the phone | Host type, phone version, computer version and host capabilities differ; check for updates first |
 | Unsure how to retry after deployment fails | For a new server, correct the cause and add it again; for an existing node, click <BzWenben jian="box.phone.servers.update" />. Closing the result card does not uninstall it |
 
