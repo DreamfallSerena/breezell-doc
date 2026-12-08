@@ -5,6 +5,29 @@ next: false
 
 # Registro de cambios
 
+## 1.4.741 · Hot Update · 2026-12-08
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Destacados
+
+- **Los subagentes de los agentes de plugin ya no aparecen inactivos por error:** Al usar Claude Code, Antigravity CLI u otro agente de plugin con Agent Bridge, cambiar de conversación ya no muestra como Inactivo a sus subagentes que siguen trabajando.
+- **Las rutas de archivos de proyectos WSL se abren en cualquier ventana:** En una ventana local, una ventana de WSL y una ventana conectada a WSL por SSH, una ruta de archivo del chat abre la copia que esa ventana puede leer.
+
+### Agentes de plugin
+
+- **Los subagentes ya no vuelven a Inactivo:** Antes, mientras un subagente de un agente de plugin seguía trabajando, cambiar a otra conversación ponía su estado en la página Agents y en la barra lateral en Inactivo hasta su siguiente paso; durante un comando largo podía quedarse en Inactivo todo el tiempo. Ahora el subagente muestra Trabajando mientras trabaja.
+- **La página del subagente, los teléfonos y la versión web:** El mismo problema ocultaba por un momento la línea de progreso y el botón Detener en la página del subagente, y lo mostraba inactivo en su tarjeta de la conversación principal, en los teléfonos y en la versión web. Ahora todos muestran su estado real.
+
+### Archivos
+
+- **Abrir archivos de un proyecto WSL:** Las rutas de archivos en los mensajes del chat, las revisiones de código, los informes de análisis, los resultados de herramientas y el cuadro de mensaje podían apuntar, entre ventanas de WSL, ventanas locales y ventanas conectadas a WSL por SSH, a un lugar al que la ventana no llegaba, y no se abrían. Ahora una ventana local abre el archivo como Windows lee WSL, y una ventana remota abre la copia de su propia conexión.
+- **Conversaciones abiertas en otra ventana:** Cuando una conversación se abre en otro tipo de ventana (por ejemplo, escrita en una ventana de WSL y leída en una local), sus archivos también pasan a lugares que esa ventana puede abrir.
+
+### Rendimiento
+
+- **La memoria del host remoto se muestra bien:** En una ventana remota de WSL o SSH, Box ▸ Rendimiento ▸ Resumen mostraba Memoria del host remoto y la memoria de cada proceso como cientos de millones de GB, y el diagnóstico decía que un proceso usaba eso mismo. Ahora muestra el uso real.
+
 ## 1.4.74 · Hot Update · 2026-12-07
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

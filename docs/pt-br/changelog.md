@@ -5,6 +5,29 @@ next: false
 
 # Registro de alterações
 
+## 1.4.741 · Hot Update · 2026-12-08
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Destaques
+
+- **Os subagentes dos agentes de plugin não aparecem mais como ociosos por engano:** Ao usar Claude Code, Antigravity CLI ou outro agente de plugin pelo Agent Bridge, trocar de conversa não mostra mais como Ocioso os subagentes que ainda estão trabalhando.
+- **Caminhos de arquivos de projetos WSL abrem em qualquer janela:** Em uma janela local, uma janela do WSL e uma janela conectada ao WSL por SSH, um caminho de arquivo no chat abre a cópia que essa janela consegue ler.
+
+### Agentes de plugin
+
+- **Os subagentes não voltam mais para Ocioso:** Antes, enquanto um subagente de um agente de plugin ainda trabalhava, trocar para outra conversa mudava o status dele na página Agents e na barra lateral para Ocioso até o próximo passo; durante um comando longo, ele podia ficar Ocioso o tempo todo. Agora o subagente mostra Trabalhando enquanto trabalha.
+- **A página do subagente, os celulares e a versão web:** O mesmo problema escondia por um momento a linha de andamento e o botão Parar na página do subagente, e o mostrava ocioso no cartão da conversa principal, nos celulares e na versão web. Agora todos mostram o estado real dele.
+
+### Arquivos
+
+- **Abrir arquivos de um projeto WSL:** Caminhos de arquivos nas mensagens do chat, revisões de código, relatórios de análise, resultados de ferramentas e na caixa de mensagem podiam apontar, entre janelas do WSL, janelas locais e janelas conectadas ao WSL por SSH, para um lugar que a janela não alcançava, e não abriam. Agora uma janela local abre o arquivo do jeito que o Windows lê o WSL, e uma janela remota abre a cópia na própria conexão.
+- **Conversas abertas em outra janela:** Quando uma conversa é aberta em outro tipo de janela (por exemplo, escrita em uma janela do WSL e lida em uma local), os arquivos dela também passam para lugares que essa janela consegue abrir.
+
+### Desempenho
+
+- **Memória do host remoto mostrada corretamente:** Em uma janela remota do WSL ou SSH, Box ▸ Desempenho ▸ Visão geral mostrava Memória do host remoto e a memória de cada processo como centenas de milhões de GB, e o diagnóstico dizia que um processo usava isso. Agora mostra o uso real.
+
 ## 1.4.74 · Hot Update · 2026-12-07
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.

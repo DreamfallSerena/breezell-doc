@@ -5,6 +5,29 @@ next: false
 
 # Changelog
 
+## 1.4.741 · Hot Update · 2026-12-08
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Highlights
+
+- **Plugin agents' subagents no longer shown as idle by mistake:** When you use Claude Code, Antigravity CLI or another plugin agent through Agent Bridge, switching conversations no longer shows its subagents that are still working as Idle.
+- **File paths of WSL projects open everywhere:** In a local window, a WSL window and a window connected to WSL over SSH, a file path in the chat opens the copy of the file that window can read.
+
+### Plugin agents
+
+- **Subagents no longer fall back to Idle:** Before, while a plugin agent's subagent was still working, switching to another conversation turned its status on the Agents page and in the sidebar to Idle until its next step; during a long command it could stay Idle the whole time. Now a subagent shows Working for as long as it works.
+- **The subagent's page, phones and the web version:** The same problem briefly hid the working line and the Stop button on the subagent's page, and showed it as idle in its card in the lead conversation, on phones and in the web version. All of them now show the subagent as it really is.
+
+### Files
+
+- **Opening files of a WSL project:** File paths in chat messages, code reviews, analysis reports, tool results and the message box could point, across WSL windows, local windows and windows connected to WSL over SSH, to a place the window could not reach, and then failed to open. Now a local window opens the file the way Windows reads WSL, and a remote window opens the copy on its own connection.
+- **Conversations opened in another window:** When a conversation is opened in another kind of window (for example written in a WSL window and read in a local one), its files move to places that window can open as well.
+
+### Performance
+
+- **Remote host memory shown correctly:** In a WSL or SSH remote window, Box ▸ Performance ▸ Overview showed Memory on the remote host and each process's memory as hundreds of millions of GB, and its findings said a process used that much. It now shows the real usage.
+
 ## 1.4.74 · Hot Update · 2026-12-07
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
