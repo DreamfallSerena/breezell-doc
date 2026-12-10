@@ -5,6 +5,56 @@ next: false
 
 # Changelog
 
+## 1.4.743 · Hot Update · 2026-12-09
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Highlights
+
+- **Long conversations no longer stutter:** Scrolling and typing in a very long conversation no longer makes the screen hitch.
+- **Conversations and subagents open faster from the Agents page:** Opening another project's long conversation or subagent no longer sends the whole conversation over again, so there is far less waiting and far less lag in that project's window.
+
+### Agents page and subagents
+
+- **Its own mode and model from the moment it opens:** On the Agents page the composer first showed Agent and the default model, so a message could go out in the wrong mode. It now shows the conversation's own mode and model as it opens and sends in them; conversations handed over from a window with no folder keep their model too.
+- **Subagent pages no longer blank or slow:** Opening a subagent could show a blank page first, or spin for about 6 seconds even for a short conversation. Its content and working line now show at once.
+- **A subagent of another window gets its own composer:** When you opened a subagent of another window from the lead conversation's card, the composer was at first the page's own, with a mode picker. It is now the subagent's own composer from the start.
+- **Subagent cards open the right subagent:** When the lead conversation is in another window, its subagent cards open that subagent itself, never another copy, and it no longer disappears right after opening.
+- **Subagents can be opened while a reply streams:** While the lead conversation is still writing, clicking a subagent row or expanding an earlier turn no longer gets pulled back to the bottom before the click lands; holding a subagent row pauses auto-scroll.
+- **The lead can answer a subagent's report once:** After a subagent reports, the lead can send it one more message, to answer its question or have it go on; before, it had to wait until you said something. When you press Try again to restart a subagent that failed, the lead's message goes in at its next step instead of being refused.
+- **Try again stays during an outage:** When a lost connection failed the lead and its subagents together, each subagent's error used to wake the lead again, hiding its Try again button for minutes and adding more error cards. Now the lead stays on its error and waits for your Try again or your next message.
+- **Waiting on a task that does not exist says so at once:** When the model waited on a background task that does not exist, it waited out the full time limit, up to a quarter of an hour, and then said it was done. It now reports at once that there is no such task.
+
+### Conversations and files
+
+- **File names listed in a reply open:** When a reply first writes a folder's full path and then lists file names in it, clicking a file name opens that file in that folder instead of failing to find it.
+- **Two words joined by a slash are no longer a file:** Two words joined by a slash in a reply, such as read/write, are no longer shown as a file you can click.
+- **A very large current file is not put into the request:** With a very large single-line file open in the editor (minified JSON, for example), it is no longer attached to the request in full: a current file over the size limit is skipped, and very long pasted text is saved as a file before sending.
+- **Switching models no longer fails on a too-long context:** After a long conversation switched from GPT to Claude or another model, the request could fail with "prompt is too long". The length is now estimated the way the new model counts it, and the conversation is compacted first when needed.
+
+### Memory and background work
+
+- **Less memory for long conversations and pictures:** A conversation you leave is released in full; while a conversation runs, tool pictures that will not be sent again leave memory; and the first request of each turn no longer sends earlier turns' pictures again.
+- **Background checks run once for all windows:** The sign-in check and other background work now run in one window on behalf of all of them, and windows you cannot see no longer check on a timer of their own. After the computer wakes from sleep, the windows no longer all reconnect at once.
+
+### Performance monitor
+
+- **Remote hosts of other windows are shown:** Box ▸ Performance now lists the WSL and SSH hosts every open window is connected to, so a window with no project also sees the processes on the WSL project's host; each host is listed once.
+- **Dev environment can pick a host:** Dev environment can show this computer or a host another window is connected to, stop toolchains there, or Keep closed them; a background process that is kept closed is stopped again sooner when it comes back.
+- **Agent host has its name:** The process that showed as "undefined" in the process list is now shown as Agent host.
+
+### Plugins
+
+- **Plugins can name the Breezell versions they support:** The plugin market reads the Breezell versions a plugin names before it installs: a version that needs a newer Breezell is not downloaded or installed, and its update notice asks you to update Breezell first, with a button that opens the Updates page.
+
+### Phone app and web version
+
+- **A picture can be sent on its own:** In the phone app or the web version, a picture or file with no words now goes to the Agent on the computer. Update both to 1.0.10.
+
+### Models
+
+- **GPT 6.1 Astra removed:** The model lists no longer offer GPT 6.1 Astra, which does not exist.
+
 ## 1.4.741 · Hot Update · 2026-12-08
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

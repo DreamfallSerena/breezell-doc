@@ -5,6 +5,56 @@ next: false
 
 # Registro de cambios
 
+## 1.4.743 · Hot Update · 2026-12-09
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Lo más destacado
+
+- **Las conversaciones largas ya no dan tirones:** Desplazarte o escribir en una conversación muy larga ya no hace que la pantalla se trabe.
+- **Conversaciones y subagentes se abren más rápido desde la página Agents:** Al abrir una conversación larga o un subagente de otro proyecto ya no se vuelve a enviar la conversación entera, así que se espera mucho menos y la ventana de ese proyecto apenas se ralentiza.
+
+### Página Agents y subagentes
+
+- **Su modo y su modelo desde que se abre:** En la página Agents el compositor mostraba primero Agent y el modelo predeterminado, y un mensaje podía salir en el modo equivocado. Ahora muestra desde el inicio el modo y el modelo de la conversación y envía con ellos.
+- **La página de un subagente ya no sale en blanco ni tarda:** Al abrir un subagente a veces salía primero una página en blanco o una conversación corta tardaba unos 6 segundos. Ahora su contenido y su línea de trabajo aparecen al instante.
+- **El subagente de otra ventana se abre con su propio compositor:** Abierto desde la tarjeta de la conversación principal, el subagente de otra ventana mostraba al principio el compositor de la página, con selector de modo. Ahora muestra desde el inicio el suyo.
+- **Las tarjetas de subagente abren el subagente correcto:** Con la conversación principal en otra ventana, sus tarjetas abren ese subagente, nunca otra copia, y ya no desaparece al abrirse.
+- **Los subagentes se pueden abrir mientras se escribe la respuesta:** Mientras la principal sigue escribiendo, hacer clic en una fila de subagente o desplegar un turno anterior ya no se pierde por volver al final; mantener pulsada la fila pausa el desplazamiento automático.
+- **La conversación principal puede responder una vez al informe de un subagente:** Tras el informe de un subagente, la principal puede enviarle un mensaje más (responder a su pregunta o pedirle que siga) sin esperar a que tú escribas. Tras pulsar Reintentar en un subagente que falló, su mensaje entra en el siguiente paso en vez de ser rechazado.
+- **Reintentar no desaparece durante un corte:** Cuando un corte hacía fallar a la principal y a sus subagentes, cada error de subagente volvía a despertarla, escondiendo Reintentar durante minutos y sumando tarjetas de error. Ahora la principal se queda en su error y espera a que pulses Reintentar o escribas.
+- **Esperar una tarea que no existe lo dice al momento:** Si el modelo esperaba una tarea en segundo plano inexistente, agotaba el tiempo límite y decía que había terminado. Ahora avisa al momento de que no existe.
+
+### Conversaciones y archivos
+
+- **Los nombres de archivo de una respuesta se abren:** Si una respuesta escribe primero la ruta completa de una carpeta y luego enumera archivos de ella, hacer clic en un nombre abre ese archivo en vez de no encontrarlo.
+- **Dos palabras unidas por una barra ya no son un archivo:** Dos palabras unidas por una barra, como lectura/escritura, ya no se muestran como un archivo en el que hacer clic.
+- **Un archivo actual muy grande no se mete en la petición:** Un archivo de una sola línea muy grande abierto en el editor (un JSON minificado, por ejemplo) ya no se adjunta entero: el archivo actual que supera el límite se omite, y un texto pegado muy largo se guarda como archivo antes de enviarse.
+- **Cambiar de modelo ya no falla por un contexto demasiado largo:** Tras cambiar una conversación larga de GPT a Claude u otro modelo, la petición podía fallar con «prompt is too long». Ahora la longitud se estima como la cuenta el nuevo modelo y se compacta antes si hace falta.
+
+### Memoria y trabajo en segundo plano
+
+- **Menos memoria para conversaciones largas e imágenes:** Una conversación que dejas se libera por completo; mientras una conversación se ejecuta, las imágenes de herramientas que no se volverán a enviar salen de la memoria, y la primera petición de cada turno ya no reenvía las de turnos anteriores.
+- **Las comprobaciones en segundo plano se hacen una vez para todas las ventanas:** La comprobación de la sesión y otro trabajo en segundo plano se hacen en una sola ventana por todas; las ventanas ocultas ya no comprueban por su cuenta, y al salir de la suspensión no se reconectan todas a la vez.
+
+### Monitor de rendimiento
+
+- **Se ven los hosts remotos de otras ventanas:** Box ▸ Rendimiento muestra ahora los hosts WSL y SSH de todas las ventanas abiertas, así que una ventana sin proyecto también ve los procesos del host del proyecto WSL; cada host aparece una vez.
+- **Entorno de desarrollo puede elegir host:** Entorno de desarrollo puede mostrar este equipo o el host de otra ventana, detener allí cadenas de herramientas o dejarlas en Mantener cerrado.
+- **El host de agentes tiene nombre:** El proceso que aparecía como «undefined» se muestra ahora como Host de agentes.
+
+### Plugins
+
+- **Los plugins pueden indicar las versiones de Breezell que admiten:** El mercado de plugins respeta las versiones de Breezell que indica cada plugin: una versión que necesita un Breezell más nuevo no se descarga ni se instala, y su aviso pide actualizar Breezell primero, con un botón a la página de actualizaciones.
+
+### App y versión web
+
+- **Se puede enviar solo una imagen:** En la app o la versión web, una imagen o un archivo sin texto llega ya al agente del equipo. Actualiza ambas a 1.0.10.
+
+### Modelos
+
+- **GPT 6.1 Astra eliminado:** Las listas de modelos ya no ofrecen GPT 6.1 Astra, que no existe.
+
 ## 1.4.741 · Hot Update · 2026-12-08
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
