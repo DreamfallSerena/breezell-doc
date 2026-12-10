@@ -55,6 +55,10 @@ Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell
 
 - **GPT 6.1 Astra eliminado:** Las listas de modelos ya no ofrecen GPT 6.1 Astra, que no existe.
 
+## 1.4.742 · Hot Update · 2026-12-09
+
+Este número de versión se usó para pruebas internas y no se publicó. Los cambios posteriores a 1.4.741 están en 1.4.743.
+
 ## 1.4.741 · Hot Update · 2026-12-08
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
