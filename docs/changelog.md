@@ -5,6 +5,33 @@ next: false
 
 # Changelog
 
+## 1.4.751 · Hot Update · 2026-12-11
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Highlights
+
+- **GPT-6.3 Astra:** OpenAI's newest flagship model, available among Breezell's models, with an OpenAI API key, with ChatGPT (Codex) sign-in and on OpenRouter.
+- **Several accounts per sign-in:** A Sign in card under Box ▸ Models ▸ Providers can hold more accounts, and one click switches between them; when the account in use runs out, requests go on with the next one.
+
+### Models
+
+- **GPT-6.3 Astra:** Added to the model lists of Breezell's models, OpenAI, ChatGPT (Codex) sign-in and OpenRouter, ahead of GPT-6.2. Its list price is the same as GPT-6.2 Astra's.
+- **Thinking levels:** GPT-6.3 Astra always thinks, from Low to Max, Medium by default. It has no Pro mode, so the model menu no longer shows the Standard / Pro switch for it.
+- **Context and Fast:** It starts at 272K, and the model menu can raise it to 1.05M. Fast is available at twice the standard price; GPT-6.3 Astra has no Ultrafast.
+- **Other providers:** Once GitHub Copilot, AIHubMix or OpenDesign offer GPT-6.3 Astra, adding it by name is enough: its thinking levels, price and tool calls follow its own specification.
+
+### Box ▸ Models
+
+- **Several accounts:** The + button on a Sign in card ("Sign in another account") signs in one more account, for Codex, GitHub Copilot, Kimi, Grok, DeepSeek, MiniMax, Muse and OpenRouter. The card shows which account is in use and how many there are.
+- **Switching and removing:** The Accounts list shows each account and when it signed in. "Use" switches to another one, the one marked "In use" is the current one, and an account you no longer want can be removed.
+- **Moving on when an account runs out:** When the account in use reaches its usage limit or is rate-limited, the request goes on with the next account, and a notice says which account took over.
+- **Codex shows the account and plan:** Codex sign-in shows the signed-in email and ChatGPT plan; two workspaces of one email count as two accounts.
+
+### Chat
+
+- **Cross-Check stops at once:** Pressing "Skip" or Stop while Cross-Check is still reading files or getting ready now ends it at once, and the turn no longer waits for it.
+
 ## 1.4.750 · Hot Update · 2026-12-10
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

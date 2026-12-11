@@ -5,6 +5,33 @@ next: false
 
 # Registro de alterações
 
+## 1.4.751 · Hot Update · 2026-12-11
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Destaques
+
+- **GPT-6.3 Astra:** O modelo carro-chefe mais novo da OpenAI, disponível entre os modelos do Breezell, com uma chave da API da OpenAI, com o login do ChatGPT (Codex) e no OpenRouter.
+- **Várias contas por login:** Um cartão de Entrar em Box ▸ Modelos ▸ Provedores aceita mais contas, e um clique alterna entre elas; quando a conta em uso se esgota, as solicitações seguem com a próxima.
+
+### Modelos
+
+- **GPT-6.3 Astra:** Adicionado às listas de modelos do Breezell, da OpenAI, do login do ChatGPT (Codex) e do OpenRouter, antes do GPT-6.2. O preço oficial é o mesmo do GPT-6.2 Astra.
+- **Níveis de raciocínio:** O GPT-6.3 Astra sempre raciocina, de Low a Max, com Medium por padrão. Ele não tem modo Pro, então o menu do modelo não mostra mais a troca Standard / Pro.
+- **Contexto e Fast:** Começa em 272K, e o menu do modelo pode subir para 1.05M. O Fast está disponível pelo dobro do preço padrão; o GPT-6.3 Astra não tem Ultrafast.
+- **Outros provedores:** Quando GitHub Copilot, AIHubMix ou OpenDesign oferecerem o GPT-6.3 Astra, basta adicioná-lo pelo nome: os níveis de raciocínio, o preço e as chamadas de ferramenta seguem a especificação dele.
+
+### Box ▸ Modelos
+
+- **Várias contas:** O botão + de um cartão de Entrar («Entrar com outra conta») adiciona mais uma conta, para Codex, GitHub Copilot, Kimi, Grok, DeepSeek, MiniMax, Muse e OpenRouter. O cartão mostra qual conta está em uso e quantas existem.
+- **Alternar e remover:** A lista Contas mostra cada conta e quando ela entrou. «Usar» troca para outra, a marcada «Em uso» é a atual, e uma conta que você não quer mais pode ser removida.
+- **Seguir quando uma conta se esgota:** Quando a conta em uso atinge o limite de uso ou de taxa, a solicitação segue com a próxima conta, e um aviso diz qual conta assumiu.
+- **O Codex mostra a conta e o plano:** O login do Codex mostra o e-mail e o plano do ChatGPT; dois espaços de trabalho do mesmo e-mail contam como duas contas.
+
+### Chat
+
+- **O Cross-Check para na hora:** Apertar «Pular» ou Parar enquanto o Cross-Check ainda lê arquivos ou se prepara agora o encerra na hora, e o turno não fica mais esperando por ele.
+
 ## 1.4.750 · Hot Update · 2026-12-10
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
