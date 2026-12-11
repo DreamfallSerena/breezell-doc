@@ -5,6 +5,76 @@ next: false
 
 # Registro de cambios
 
+## 1.4.750 · Hot Update · 2026-12-10
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Lo más destacado
+
+- **El modo Mito está abierto:** Con un plan de suscripción, elige Mito en el menú de modos: antes del trabajo busca el código que el proyecto ya tiene, antes de la respuesta comprueba que el código siguió el plan y un modelo independiente revisa los cambios.
+- **Skynet:** Box ▸ Skynet dibuja como un grafo de conocimiento las capacidades reutilizables que Mito ha registrado: el código al que apunta cada una, quién la usa y cómo se relacionan. Puedes referenciarlo en el chat.
+- **Nuevos modelos de imagen y vídeo:** Image Studio admite Nano Banana 3 (hasta 8K, con fondo transparente) y FLUX 3.1 Video.
+- **Una pestaña Modelos en Box:** Arriba de Box se cambia entre Box y Modelos. Todas las páginas sobre modelos están ahora en Modelos, con una página nueva de Resumen.
+- **Ya no aparece «That window is not open.» tras actualizar o reiniciar:** Abrir la conversación de otro proyecto en la página Agents ya no falla con este error durante cerca de un minuto.
+
+### Modo Mito
+
+- **Quién puede usarlo:** El modo Mito está abierto a los planes de suscripción. En una cuenta gratuita aparece en el menú de modos con Requiere un plan de suscripción.
+- **Comprobación de reutilización antes del trabajo:** Antes de trabajar en un mensaje se identifican las funciones que pide, se busca en el proyecto código igual o parecido y se decide reutilizarlo o escribir código nuevo. Quién decide se elige en Box ▸ Opciones de funciones ▸ Mito, en Quién decide la reutilización: Reglas del proyecto, Preguntarme o Automático. Cada paso se ve bajo la línea de espera y el análisis se abre en su propia página.
+- **Auditoría de reutilización antes de la respuesta:** Antes de responder, Breezell compara el código del turno con el plan y devuelve una vez a la IA lo que no lo sigue. La tarjeta bajo el turno muestra el plan, los resultados y los documentos de reutilización usados.
+- **Documentos de reutilización y memoria de la conversación:** Qué implementación usa el proyecto para cada capacidad se guarda en .breezell/myth/reuse-docs/ y se actualiza con el código. Lo que vale la pena recordar de la conversación se guarda como notas (.breezell/myth/memory/) y vuelve a la IA tras un plegado.
+- **Cross-Check antes de la respuesta:** Un modelo independiente que puede leer el proyecto revisa los cambios de un turno de Mito frente a la petición, diga lo que diga el interruptor propio de Cross-Check.
+- **Claude Code y Antigravity CLI:** Con estos agentes de plugin también se hacen la auditoría y Cross-Check antes de la respuesta, y lo que encuentran vuelve al agente para que lo corrija. Con Agent Bridge 1.2.8 también tienen la memoria de la conversación de Mito.
+- **Un interruptor para cada paso:** En Box ▸ Opciones de funciones ▸ Mito se activan o desactivan por separado la comprobación antes del trabajo, que el análisis use la caché de la conversación, la auditoría antes de la respuesta, mantener los documentos de reutilización, la memoria de la conversación y Cross-Check antes de la respuesta.
+- **Skynet:** El Grafo de conocimiento se puede buscar y filtrar; al abrir un nodo se ve dónde se usa ahora su código, y Referenciar en el chat se lo pasa a la IA. Problemas enumera documentos duplicados, fusiones sin terminar y documentos cuyo código cambió. Mostrar en Skynet en la tarjeta de un turno abre su capacidad.
+- **Teléfono y web:** La app 1.0.11 y la versión web pueden elegir el modo Mito (en una cuenta gratuita, marcado como que requiere plan), muestran la tarjeta de Mito bajo un turno y abren Skynet en Box.
+
+### Chat
+
+- **Editar un mensaje no deja notas ni plan de los turnos posteriores:** Cuando se edita un mensaje anterior y los archivos no se restauran (editado desde otra ventana o sin punto de control antes), también se retiran las notas y el plan que dejaron los turnos posteriores.
+- **El modo de notas recuerda tu corrección tras plegar:** Después de que el modo de notas pliega el contexto, lo que dijiste después de las notas, como una petición cambiada, sigue llegando a la IA, marcado como más reciente que las notas.
+- **La línea de espera y el razonamiento muestran el tiempo del turno:** Mientras corre un turno, la línea de espera y la de razonamiento muestran cuánto lleva, contando solo su trabajo y no la espera de tu respuesta, y terminan en el tiempo de trabajo que registra el turno. Se quitó la pequeña figura de la línea de espera y de la tarjeta de error.
+
+### Modelos
+
+- **Añadir una API personalizada con un enlace:** Un servicio de modelos puede ofrecer un enlace breezell://custom-api/add: Breezell pregunta primero y, si aceptas, guarda la dirección, la clave y los modelos como una API personalizada nueva, sin cambiar las que tienes.
+- **Un saldo agotado ya no se muestra como clave rechazada:** Cuando no se puede leer la lista de modelos, una cuenta sin saldo ni cuota ya no se presenta como clave rechazada y se muestran las palabras del propio servicio.
+- **Amazon Ergo-1.0:** Amazon Ergo-1.0 en OpenRouter, Bedrock y Hugging Face se reconoce y recibe solicitudes acordes con su razonamiento siempre activo.
+
+### Image Studio
+
+- **Nano Banana 3:** 1K, 2K, 4K y 8K, hasta 14 imágenes de referencia; a través de OpenRouter puedes elegir fondo transparente u opaco.
+- **FLUX 3.1 Video:** Hasta 8 referencias de imagen, vídeo y audio en total, primer fotograma, calidad alta o baja, de 5 a 20 segundos, hasta 4K y las proporciones 2:1 y 9:21.
+- **FLUX 3 Video a través de OpenRouter:** Se envía con las resoluciones que admite (de 720p a 4K), con primer y último fotograma y un vídeo de referencia.
+
+### Box ▸ Modelos
+
+- **La pestaña Modelos:** Arriba de Box hay un selector Box | Modelos, con cuántos proveedores están conectados y el modelo que usa la conversación actual. Modelos tiene su propia barra lateral: Resumen, Proveedores, Pool de cuentas, Monitor de modelos, Generación de imágenes, Uso de tokens, Aciertos de caché y Uso de Breezell.
+- **Resumen:** Una página con los proveedores conectados, el estado de sesión y el saldo de las cuentas de suscripción y los extremos que no responden.
+- **Proveedores en tarjetas:** Los proveedores aparecen como tarjetas, en pestañas por tipo, con búsqueda, Comprobar conectividad y Añadir proveedor compatible. Un proveedor se abre en la página, o desde abajo, desde el borde de la barra lateral o desde la derecha, como prefieras.
+- **Listas de modelos más claras:** Los modelos de un proveedor se agrupan por fabricante, en dos líneas con sus capacidades, y los detalles se abren en el sitio. Se pueden ordenar, activar u ocultar en bloque o por grupo; se muestran 60 por página.
+- **Iconos de marca para proveedores compatibles con OpenAI:** El icono sigue la URL base y reconoce 42 marcas. Una dirección que no conoce mantiene el icono de OpenAI, y Cambiar icono permite elegir uno a mano.
+- **Ventanas estrechas:** Con menos de 980 píxeles de ancho, la barra lateral de Modelos se reduce a una franja de iconos y se abre sobre la página.
+
+### Página Agents
+
+- **Sin «That window is not open.» por error:** Tras actualizar o reiniciar, y después de que una ventana de proyecto abierta en segundo plano por la página Agents se cerrara sola por inactividad, trabajar en las conversaciones de ese proyecto mostraba «That window is not open.» durante cerca de un minuto. Ahora la página Agents encuentra la ventana del proyecto o la vuelve a abrir enseguida.
+
+### Interfaz
+
+- **Vuelven los botones de la barra lateral secundaria:** Al ocultar y volver a mostrar la barra lateral secundaria, los botones de su fila de título vuelven a su sitio en lugar de quedarse en el menú "…".
+- **Texto de botones legible:** El texto de un botón siempre va sobre el color del propio botón: ya no hay estados al pasar el ratón que solo cambian el color del texto ni texto sobre un fondo pálido.
+- **La página del chat en temas claros:** La página del chat toma el color del editor, y las tablas del chat conservan líneas, encabezado y esquinas con trazos más suaves; los colores de tabla de un plugin siguen mandando.
+- **Filas plegadas al tamaño del texto:** La línea de espera, el razonamiento, las filas de herramientas y los turnos plegados usan el mismo tamaño que el texto; un razonamiento abierto sigue siendo más pequeño.
+- **Tarjetas de esquina en temas oscuros:** La tarjeta de actualización en caliente, la limpieza de almacenamiento, las tarjetas de aviso y la lista de la campana toman el color de la barra lateral en temas oscuros.
+- **Bordes del panel de proveedor:** Un panel de proveedor que entra desde abajo o un lado dibuja solo el borde hacia la página y sus dos esquinas redondeadas, sin duplicar las líneas del panel.
+- **Los tiradores de los divisores no se desvanecen:** El tirador para arrastrar un divisor ya no se desvanece tras dos segundos sin uso, lo que parecía un parpadeo.
+- **Tarjetas de la esquina más anchas:** Las tarjetas de la esquina, como los avisos, la lista de la campana y la tarjeta de actualización en caliente, tienen ahora el mismo ancho que las notificaciones de VS Code.
+
+## 1.4.744 · Hot Update · 2026-12-10
+
+Esta versión no se publicó. Sus cambios están en 1.4.750.
+
 ## 1.4.743 · Hot Update · 2026-12-09
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

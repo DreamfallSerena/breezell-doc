@@ -5,6 +5,76 @@ next: false
 
 # Changelog
 
+## 1.4.750 · Hot Update · 2026-12-10
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Highlights
+
+- **Myth mode is open:** On a subscription plan, pick Myth in the mode menu: before the work it looks for code the project already has, before the answer it checks that the code followed the plan, and an independent model reviews the changes.
+- **Skynet:** Box ▸ Skynet draws the reusable capabilities Myth has recorded as a knowledge graph: the code each one points to, who uses it and how they relate. You can reference it in the chat.
+- **New image and video models:** Image Studio supports Nano Banana 3 (up to 8K, with a transparent background) and FLUX 3.1 Video.
+- **A Models tab in Box:** The top of Box switches between Box and Models. Every page about models is now under Models, with a new Overview page.
+- **No more "That window is not open." after an update or a restart:** Opening another project's conversation on the Agents page no longer fails with this error for about a minute.
+
+### Myth mode
+
+- **Who can use it:** Myth mode is open to subscription plans. A free account sees it in the mode menu marked Needs a subscription plan.
+- **Reuse check before the work:** Before a message is worked on, the features it asks for are found and the project is searched for the same or similar code, then reuse or new code is decided. Who decides is set in Box ▸ Feature Options ▸ Myth under Who decides on reuse: Project rules, Ask me or Automatic. Each step shows under the wait line, and the analysis opens on a page of its own.
+- **Reuse audit before the answer:** Before the answer, Breezell checks the turn's code against the plan and hands what does not follow it back to the AI once. The card under the turn shows the plan, the results and the reuse docs used.
+- **Reuse docs and conversation memory:** Which implementation the project uses for each capability is kept in .breezell/myth/reuse-docs/ and updated as the code changes. What is worth remembering in the conversation is kept as notes (.breezell/myth/memory/) and handed to the AI again after a fold.
+- **Cross-Check before the answer:** A Myth turn's changes are checked against the request by an independent model that can read the project, whatever Cross-Check's own switch says.
+- **Claude Code and Antigravity CLI:** With these plugin agents, the reuse audit and Cross-Check run before the answer too, and what they find goes back to the agent to fix. With Agent Bridge 1.2.8 they also have Myth's conversation memory.
+- **Every step has a switch:** Box ▸ Feature Options ▸ Myth turns each one on or off: the reuse check before the work, the analysis reading the conversation's cache, the reuse audit before the answer, keeping reuse docs up to date, conversation memory and Cross-Check before the answer.
+- **Skynet:** The Knowledge Graph can be searched and filtered, its nodes opened to show where each piece of code is used now, and Reference in chat hands one to the AI. Issues lists duplicate docs, unfinished merges and docs whose code has changed. Show in Skynet on a turn's card opens its capability.
+- **Phone and web:** Phone app 1.0.11 and the web version can pick Myth mode (marked as needing a subscription plan on a free account), show the Myth card under a turn, and open Skynet in Box.
+
+### Chat
+
+- **Editing a message leaves no notes or plan of the turns after it:** When an earlier message is edited and the files are not put back (edited from another window, or with no checkpoint before it), the notes and the plan those later turns left are withdrawn too.
+- **Notes mode remembers your correction after a fold:** After notes mode folds the context, what you said after the notes, such as a changed request, still reaches the AI, marked as newer than the notes.
+- **The wait line and Thinking show the turn's time:** While a turn runs, the wait line and the Thinking line show how long it has gone on, counting only its work and not the wait for your answer, and end on the work time the turn records. The small figure on the wait line and the error card is gone.
+
+### Models
+
+- **Add a custom API with one link:** A model service can offer a breezell://custom-api/add link: Breezell asks first, and once you agree it saves the address, key and models as a new custom API, leaving the ones you have unchanged.
+- **An empty balance is no longer called a refused key:** When a model list cannot be read, an account with no balance or quota left is no longer reported as a refused key, and the service's own words are shown.
+- **Amazon Ergo-1.0:** Amazon Ergo-1.0 on OpenRouter, Bedrock and Hugging Face is recognized and sent requests that fit its always-on thinking.
+
+### Image Studio
+
+- **Nano Banana 3:** 1K, 2K, 4K and 8K, up to 14 reference images; through OpenRouter you can pick a transparent or opaque background.
+- **FLUX 3.1 Video:** Up to 8 image, video and audio references in all, a first frame, high or low quality, 5 to 20 seconds, up to 4K, and the 2:1 and 9:21 ratios.
+- **FLUX 3 Video through OpenRouter:** Sent with the resolutions it takes (720p to 4K), with a first frame, a last frame and one reference video.
+
+### Box ▸ Models
+
+- **The Models tab:** The top of Box has a Box | Models switch, with how many providers are connected and the model the current conversation uses. Models has its own sidebar: Overview, Providers, Account pool, Model monitor, Image generation, Token usage, Cache hits and Breezell usage.
+- **Overview:** One page with your connected providers, the sign-in state and balance of subscription accounts, and endpoints that do not answer.
+- **Providers as cards:** Providers are listed as cards, in tabs by kind, with search, Check connectivity and Add compatible provider. A provider opens in the page, or from the bottom, the sidebar's edge or the right, as you choose.
+- **Model lists that are easier to read:** A provider's models are grouped by vendor, two lines each with their capabilities, and their details open in place. Sort them, enable or hide them in bulk or by group; 60 show per page.
+- **Brand icons for OpenAI-compatible providers:** The icon follows the base URL and knows 42 brands. An address it does not know keeps the OpenAI icon, and Change icon picks one by hand.
+- **Narrow windows:** Below 980 pixels wide, the Models sidebar folds into a narrow strip of icons and opens over the page.
+
+### Agents page
+
+- **No false "That window is not open.":** After an update or a restart, and after a project window the Agents page had opened in the background closed itself when idle, working on that project's conversations showed "That window is not open." for about a minute. The Agents page now finds or reopens the project's window right away.
+
+### Interface
+
+- **The secondary side bar's buttons come back:** After the secondary side bar is hidden and shown again, its title row's buttons return to their places instead of staying in the "…" menu.
+- **Readable button text:** Button text always sits on its button's own colour: no more hovers that change only the text colour, or text over a pale wash.
+- **The chat page in light themes:** The chat page takes the editor's colour, and tables in the chat keep their rules, header and corners with quieter lines; a plugin's table colours still win.
+- **Folded rows at the body's size:** The wait line, Thinking, tool rows and folded turns use the same text size as the body; an opened thought stays smaller.
+- **Corner cards in dark themes:** The hot update card, storage cleanup, the notice cards and the bell's list take the side bar's colour in dark themes.
+- **Provider sheet edges:** A provider sheet that slides in from the bottom or a side draws only the edge facing the page and its two round corners, instead of doubling the pane's own lines.
+- **Sash grips stay:** The grip for dragging a divider no longer fades after two idle seconds, which read as blinking.
+- **Wider corner cards:** The cards in the corner, such as notices, the bell's list and the hot update card, are now as wide as VS Code's notifications.
+
+## 1.4.744 · Hot Update · 2026-12-10
+
+This version was not released. Its changes are in 1.4.750.
+
 ## 1.4.743 · Hot Update · 2026-12-09
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
