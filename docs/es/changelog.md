@@ -5,6 +5,20 @@ next: false
 
 # Registro de cambios
 
+## 1.4.752 · Hot Update · 2026-12-11
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Lo más destacado
+
+- **Varias cuentas en el teléfono y en la web:** Box ▸ Modelos de la app 1.0.12 y de la versión web 1.0.12 muestra las cuentas de un inicio de sesión, cambia entre ellas, quita una y añade otra desde el teléfono (Añadir cuenta).
+
+### Teléfono y web
+
+- **Lista y cambio:** Abre en el teléfono o en la web un proveedor con sesión: Cuentas muestra cada cuenta con sesión en este equipo, y la marcada En uso es la actual. Usar cambia a otra y Quitar elimina la que ya no quieras.
+- **Añadir una cuenta desde el teléfono:** Añadir cuenta inicia sesión con una cuenta más con los mismos pasos que la primera vez (introduce el código o pega la dirección a la que volvió la página), y la cuenta en uso se mantiene. Si la cuenta ya estaba, se indica que no se añadió ninguna.
+- **Versiones necesarias:** La app o la versión web 1.0.12, y Breezell 1.4.752 en el equipo. Las apps anteriores siguen funcionando, sin la lista de cuentas.
+
 ## 1.4.751 · Hot Update · 2026-12-11
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

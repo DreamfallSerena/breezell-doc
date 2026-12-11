@@ -5,6 +5,20 @@ next: false
 
 # Registro de alterações
 
+## 1.4.752 · Hot Update · 2026-12-11
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Destaques
+
+- **Várias contas no celular e na web:** Box ▸ Modelos do app 1.0.12 e da versão web 1.0.12 mostra as contas de um login, troca entre elas, remove uma e adiciona outra pelo celular (Adicionar conta).
+
+### Celular e web
+
+- **Lista e troca:** Abra no celular ou na web um provedor em que você entrou: Contas mostra cada conta conectada neste computador, e a marcada Em uso é a atual. Usar troca para outra e Remover tira a que você não quer mais.
+- **Adicionar uma conta pelo celular:** Adicionar conta entra com mais uma conta com os mesmos passos da primeira vez (digite o código ou cole o endereço para onde a página voltou), e a conta em uso continua. Se a conta já estava lá, o app avisa que nenhuma foi adicionada.
+- **Versões necessárias:** O app ou a versão web 1.0.12, e o Breezell 1.4.752 no computador. Apps mais antigos continuam funcionando, sem a lista de contas.
+
 ## 1.4.751 · Hot Update · 2026-12-11
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.

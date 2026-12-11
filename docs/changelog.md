@@ -5,6 +5,20 @@ next: false
 
 # Changelog
 
+## 1.4.752 · Hot Update · 2026-12-11
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Highlights
+
+- **Several accounts on the phone and the web:** Box ▸ Models in phone app 1.0.12 and web version 1.0.12 lists a sign-in's accounts, switches between them, removes one, and adds another from the phone (Add account).
+
+### Phone and web
+
+- **Listing and switching:** Open a provider you signed in to on the phone or the web: Accounts lists every account signed in on this computer, and the one marked In use is the current one. Use switches to another, and Remove drops one you no longer want.
+- **Adding an account from the phone:** Add account signs in one more account with the same steps as the first sign-in (enter the code, or paste back the address the page went to), and the account in use stays. Signing in an account that is already there says that no account was added.
+- **Versions needed:** The phone app or web version 1.0.12, and Breezell 1.4.752 on the computer. Older phone apps keep working, without the list of accounts.
+
 ## 1.4.751 · Hot Update · 2026-12-11
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
