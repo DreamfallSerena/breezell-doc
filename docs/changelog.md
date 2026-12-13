@@ -5,6 +5,58 @@ next: false
 
 # Changelog
 
+## 1.4.753 · Hot Update · 2026-12-12
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Highlights
+
+- **Faster start-up:** Breezell is ready to use much sooner after it opens: under 1 second instead of about 6 on our test computer, with less memory.
+- **Pictures right in the reply:** The Agent's screenshots and picture files of your project show in the reply, and a click opens them full size. Phone app and web version 1.0.13 show them too.
+- **Path links open the right file:** A path in a reply opens the file it names, not one of the same name in another folder, and Windows and WSL paths no longer lead to each other by mistake.
+- **Browser tabs use less memory:** The Agent's browser tabs give their memory back after a while without use, and have their page again when you open them.
+
+### Browser
+
+- **Browser display:** Under Box ▸ Feature Options ▸ Code Behavior, choose Smart (shows the page when needed), Background (you open the page from the chat) or Follow (shows the Agent tab as it works). Your earlier choice is kept.
+- **When it needs you:** The Agent waits. Finish the step on the page, choose Resume, and it goes on.
+- **Tabs left alone:** The three tabs used last stay loaded. Any other gives its memory back after 10 minutes without use, while the tab, its address and its links in the chat stay; opening it loads the page again where it was. A tab that is shown, worked on or typed in is never touched.
+- **Page checks in the terminal:** When the Agent checks a page with Playwright in the terminal, its screenshots appear in the reply. A project on this computer does not need Playwright installed; a WSL or SSH project does.
+
+### Paths and pictures in replies
+
+- **Files of the same name:** A path written with its folder always opens the file in that folder. A bare name opens the file that reply is about.
+- **Windows and WSL:** A WSL path never opens a Windows file whose path looks alike, nor the other way round. E:\ and /mnt/e count as one place.
+- **More ways to write a path:** Folders in any language, line numbers (a.ts:42, a.ts#L42) and paths that start with ~/ open correctly, and a file that was just created opens when clicked.
+- **Several screenshots:** Screenshots that follow each other in a reply are grouped into one preview.
+
+### Chat
+
+- **Waiting times:** A model that reasons or writes at length is no longer cut off early. Every provider follows one set of waits, set under Box ▸ Performance ▸ Network & chat ▸ Waits after the reply starts, for reasoning, the reply's text and tool arguments.
+- **Interrupted replies:** When a reply fails partway, what was shown stays, and Continue reply goes on from there.
+- **Error cards:** When a model you signed in to with a subscription fails, the card says that service had the problem, instead of saying Breezell could not send your message.
+- **Steps in a reply:** Browser steps no longer jump while a reply streams, and folded steps and their times read more simply.
+
+### Accounts
+
+- **Models overview:** The overview under Box ▸ Models lists a provider's accounts with their picture, plan and usage, and switches between them there.
+- **Room sharing:** Accounts point out that their models can be shared with room members. Memory no longer keeps growing while a shared room is idle.
+
+### Translating and copying
+
+- **Code stays as it is:** Translating or copying a message no longer takes characters out of its code, and steps keep their numbers.
+- **Language of the translation:** If the model answers in English when you asked for Chinese, Breezell tries once more by itself, and Retranslate asks again. Long translations no longer slow the page down.
+
+### More
+
+- **Myth mode:** The reuse check says why a turn needs no check, its header reads the same while it runs and when done, and Skip sits beside the timer.
+- **Dark themes:** The built-in dark themes have new colors: panels and inputs match the side bar.
+- **Titles and commit messages:** Conversation titles and commit messages no longer come back empty with some models.
+- **Box pages:** Coming back to a Box page from the Models tab or another space finds it where you left it; Skynet ▸ Issues no longer scrolls to the earlier issue again or replays its cards.
+- **Skynet:** Skynet's code registry no longer freezes the window or holds hundreds of MB of memory.
+- **Built-in skills:** The built-in Superpowers Skills are removed; the other built-in skills now update with hot updates.
+- **Notifications panel:** The notifications panel dims the window behind it without blurring it, so scrolling is smoother.
+
 ## 1.4.752 · Hot Update · 2026-12-11
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

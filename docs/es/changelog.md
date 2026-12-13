@@ -5,6 +5,58 @@ next: false
 
 # Registro de cambios
 
+## 1.4.753 · Hot Update · 2026-12-12
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Lo más destacado
+
+- **Arranque más rápido:** Breezell está listo para usar mucho antes después de abrirse: menos de 1 segundo en lugar de unos 6 en nuestro equipo de prueba, y con menos memoria.
+- **Imágenes en la propia respuesta:** Las capturas del agente y los archivos de imagen del proyecto se ven en la respuesta, y un clic las abre a tamaño completo. La app y la versión web 1.0.13 también las muestran.
+- **Los enlaces de rutas abren el archivo correcto:** Una ruta en una respuesta abre el archivo que nombra, no otro del mismo nombre en otra carpeta, y las rutas de Windows y WSL ya no se confunden entre sí.
+- **Las pestañas del navegador usan menos memoria:** Las pestañas que abre el agente liberan su memoria tras un rato sin uso y recuperan su página al abrirlas.
+
+### Navegador
+
+- **Vista del navegador:** En Box ▸ Opciones de funciones ▸ Comportamiento del código, elige Automático (muestra la página cuando hace falta), En segundo plano (abres la página desde el chat) o Seguir (muestra la pestaña del agente mientras trabaja). Se conserva lo que tenías elegido.
+- **Cuando te necesita:** El agente espera. Termina el paso en la página, pulsa Reanudar y sigue.
+- **Pestañas sin uso:** Las tres últimas pestañas usadas siguen cargadas. Las demás liberan su memoria tras 10 minutos sin uso, pero la pestaña, su dirección y sus enlaces en el chat se mantienen; al abrirla, la página se carga de nuevo donde estaba. No afecta a una pestaña visible, en uso o en la que escribes.
+- **Comprobación de páginas en la terminal:** Cuando el agente comprueba una página con Playwright en la terminal, sus capturas aparecen en la respuesta. Un proyecto de este equipo no necesita Playwright; uno de WSL o SSH sí.
+
+### Rutas e imágenes en las respuestas
+
+- **Archivos con el mismo nombre:** Una ruta con su carpeta siempre abre el archivo de esa carpeta. Un nombre solo abre el archivo del que trata esa respuesta.
+- **Windows y WSL:** Una ruta de WSL nunca abre un archivo de Windows de ruta parecida, ni al revés. E:\ y /mnt/e cuentan como el mismo lugar.
+- **Más formas de escribir una ruta:** Las carpetas en cualquier idioma, los números de línea (a.ts:42, a.ts#L42) y las rutas que empiezan por ~/ se abren bien, y un archivo recién creado se abre al hacer clic.
+- **Varias capturas:** Las capturas seguidas en una respuesta se agrupan en una sola vista previa.
+
+### Chat
+
+- **Tiempos de espera:** Un modelo que razona o escribe mucho ya no se corta antes de tiempo. Todos los proveedores siguen las mismas esperas, que se ajustan en Box ▸ Rendimiento ▸ Red y chat ▸ «Espera tras iniciar la respuesta» para el razonamiento, el texto de la respuesta y los argumentos de herramientas.
+- **Respuestas interrumpidas:** Si una respuesta falla a mitad, lo que ya se mostró se queda y «Continuar respuesta» sigue desde ahí.
+- **Tarjetas de error:** Cuando falla un modelo en el que iniciaste sesión con una suscripción, la tarjeta indica que el problema fue de ese servicio, en vez de decir que Breezell no pudo enviar tu mensaje.
+- **Pasos en una respuesta:** Los pasos del navegador ya no saltan mientras se escribe la respuesta, y los pasos plegados y sus tiempos se leen más fácil.
+
+### Cuentas
+
+- **Resumen de modelos:** El resumen de Box ▸ Modelos muestra las cuentas de un proveedor con su imagen, plan y uso, y permite cambiar entre ellas allí mismo.
+- **Salas compartidas:** Las cuentas indican que sus modelos se pueden compartir con los miembros de una sala. La memoria ya no crece sin parar mientras una sala compartida está inactiva.
+
+### Traducir y copiar
+
+- **El código queda igual:** Al traducir o copiar un mensaje ya no se pierden caracteres del código, y los pasos conservan su número.
+- **Idioma de la traducción:** Si pides chino y el modelo responde en inglés, Breezell lo intenta otra vez por sí solo, y «Volver a traducir» lo pide de nuevo. Las traducciones largas ya no ralentizan la página.
+
+### Más
+
+- **Modo Mito:** La comprobación de reutilización explica por qué un turno no la necesita, su encabezado es el mismo mientras corre y al terminar, y «Omitir» está junto al temporizador.
+- **Temas oscuros:** Los temas oscuros incluidos tienen nuevos colores: los paneles y los campos coinciden con la barra lateral.
+- **Títulos y mensajes de commit:** Con algunos modelos, los títulos de las conversaciones y los mensajes de commit ya no quedan vacíos.
+- **Páginas de Box:** Al volver a una página de Box desde la pestaña Modelos o desde otro espacio, está donde la dejaste; Skynet ▸ Problemas ya no vuelve a desplazarse al problema anterior ni repite la animación de las tarjetas.
+- **Skynet:** El registro de código de Skynet ya no congela la ventana ni ocupa cientos de MB de memoria.
+- **Skills integradas:** Se quitaron las Superpowers Skills integradas; las demás skills integradas ahora se actualizan con las actualizaciones en caliente.
+- **Panel de notificaciones:** El panel de notificaciones oscurece la ventana de fondo sin desenfocarla, así que el desplazamiento es más fluido.
+
 ## 1.4.752 · Hot Update · 2026-12-11
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
