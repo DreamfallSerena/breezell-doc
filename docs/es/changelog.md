@@ -5,6 +5,16 @@ next: false
 
 # Registro de cambios
 
+## 1.4.754 · Hot Update · 2026-12-14
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### En esta actualización
+
+- **Modo Mito:** La revisión de reutilización tarda menos: si un mensaje tiene varias funciones que revisar, hasta tres análisis las buscan a la vez, y cada uno aparece en el chat para abrirlo por separado. Los textos de la revisión también se leen mejor.
+- **DeepSeek-V4.1-Flash-1214:** Compatible con la nueva versión de Flash de DeepSeek. En la API oficial de DeepSeek y el inicio de sesión con cuenta de DeepSeek, Flash aparece como «DeepSeek-V4.1-Flash-1214 (deepseek-flash)» y se encuentra por cualquiera de los dos nombres; el modelo que ya elegiste sigue elegido. Con «Formato de API» en «OpenAI Compatible · /chat/completions», la «Intensidad de razonamiento» que elijas ahora se aplica.
+- **Varias ventanas:** Al cambiar entre ventanas, la barra de título (menús, centro de comandos, el selector Box | Agents | IDE) ya no se atenúa; en Windows y Linux los botones de la ventana arriba a la derecha ya no muestran un bloque gris ni quedan atenuados tras recargar la ventana con un diálogo abierto.
+
 ## 1.4.753 · Hot Update · 2026-12-12
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

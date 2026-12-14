@@ -5,6 +5,16 @@ next: false
 
 # Changelog
 
+## 1.4.754 · Hot Update · 2026-12-14
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### In this update
+
+- **Myth mode:** The reuse check takes less time: when a message has several things to check, up to three analyses look for them side by side, each listed in the chat so you can open it. The check's steps also read more clearly.
+- **DeepSeek-V4.1-Flash-1214:** DeepSeek's new Flash release is supported. On DeepSeek's official API and DeepSeek account sign-in, Flash is listed as DeepSeek-V4.1-Flash-1214 (deepseek-flash) and found by either name; a model you already picked stays picked. With API Format set to OpenAI Compatible · /chat/completions, the Reasoning intensity you set now takes effect.
+- **Several windows:** When you switch between open windows, the title bar (menus, command center, the Box | Agents | IDE switch) no longer fades; on Windows and Linux the window buttons at the top right no longer show a grey block, and no longer stay dimmed after the window reloads while a dialog was open.
+
 ## 1.4.753 · Hot Update · 2026-12-12
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
