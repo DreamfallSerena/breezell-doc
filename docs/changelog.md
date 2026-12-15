@@ -5,6 +5,16 @@ next: false
 
 # Changelog
 
+## 1.4.756 · Hot Update · 2026-12-15
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Fixed in this update
+
+- **Box pages:** In 1.4.755 most Box pages did not open ("Failed to fetch dynamically imported module"); they open again. Formatted text in the chat and a few file-saving actions could fail the same way, and are fixed too.
+
+1.4.755 was withdrawn; everything else it brought is included in this version, see 1.4.755 below.
+
 ## 1.4.755 · Hot Update · 2026-12-15
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

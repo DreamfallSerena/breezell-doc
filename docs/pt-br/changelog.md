@@ -5,6 +5,16 @@ next: false
 
 # Registro de alterações
 
+## 1.4.756 · Hot Update · 2026-12-15
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Corrigido nesta atualização
+
+- **Páginas do Box:** Na 1.4.755 a maioria das páginas do Box não abria (aparecia «Failed to fetch dynamically imported module»); nesta versão elas voltam a abrir. O texto formatado do chat e algumas ações de salvar arquivos podiam falhar do mesmo jeito e também foram corrigidos.
+
+A 1.4.755 foi retirada; todo o resto que ela trazia está incluído nesta versão, veja a 1.4.755 abaixo.
+
 ## 1.4.755 · Hot Update · 2026-12-15
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
