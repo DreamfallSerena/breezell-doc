@@ -5,6 +5,79 @@ next: false
 
 # Registro de cambios
 
+## 1.4.755 · Hot Update · 2026-12-15
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Lo más destacado
+
+- **El pool de cuentas funciona completo sin plugin:** «Conectar agentes» y «Compartir API», en Box ▸ Modelos ▸ Pool de cuentas, funcionan tal cual. Si quieres que el pool de cuentas siga funcionando con Breezell cerrado, instala además el plugin «Breezell Model Gateway»: se convierte en una aplicación propia en tu escritorio.
+- **Se acabaron los bloqueos que obligaban a reiniciar:** Con varias ventanas abiertas, a veces todo se bloqueaba, «Box ▸ Plugins ▸ Instalados» se quedaba cargando y los mensajes no se enviaban. Ahora se recupera solo.
+- **Modo Mito:** Cada página de análisis tiene su gráfico de relaciones y su decisión.
+
+### Pool de cuentas y Compartir API
+
+- **Sin plugin:** «Conectar agentes» y «Compartir API» funcionan directamente en Breezell, sin instalar ningún plugin.
+- **Compartir API:** La nueva pestaña «Compartir API» emite una clave con un clic. Cada clave tiene sus propios modelos, límites y fecha de fin, se puede pausar y también funciona a través de un túnel.
+- **Grupos de enrutamiento:** El pool de cuentas incorpora grupos de enrutamiento, puede servir como puerta de enlace de modelos para otros agentes y admite más tipos de inicio de sesión.
+- **Páginas:** Las páginas del pool de cuentas son más sencillas y comparten un mismo estilo.
+- **Inicio de sesión:** El inicio de sesión sigue las versiones más recientes de los clientes oficiales de cada servicio, así que la sesión deja de funcionar con menos frecuencia.
+
+### Estabilidad
+
+- **Varias ventanas:** Con varias ventanas abiertas, la memoria del equipo ya no se agota ni las ventanas se bloquean todas a la vez (lo más completo es usarlo con Breezell IME 1.2.3).
+- **Se recupera solo:** Si un servicio en segundo plano se detiene, vuelve a arrancar: «Box ▸ Plugins ▸ Instalados», los interruptores de los plugins y los servidores MCP compartidos siguen funcionando sin reiniciar Breezell, y si algo no carga se muestra el motivo y «Reintentar».
+- **Primer mensaje:** El primer mensaje que envías al abrir una ventana ya no la deja bloqueada un momento.
+- **Conversaciones largas:** La página del chat va más fluida en conversaciones largas y con varios paneles abiertos.
+- **Subagentes:** Un subagente que deja de responder a mitad de camino ahora termina el trabajo, en lugar de quedarse en un error que nadie atiende.
+- **Retirar un mensaje:** Al retirar un mensaje en una conversación que se volvió a cargar desde el disco, los archivos también se restauran correctamente.
+- **Windows:** Tras aplicar una actualización en caliente, «Buscar actualizaciones» en la aplicación vuelve a encontrar las versiones completas, y las actualizaciones en caliente se instalan en la unidad donde está Breezell.
+- **Servidores remotos Linux:** Si los componentes del servidor no cargan porque el sistema remoto es antiguo o de otra arquitectura, Breezell los reinstala una vez por sí solo; si aun así no funcionan, explica por qué el terminal está en blanco.
+
+### Modo Mito
+
+- **Páginas de análisis:** Cada página de análisis termina con la tarjeta «Resultado del análisis», el gráfico de relaciones y la decisión (antes, al analizar varias funciones a la vez, la página que terminaba primero podía quedar vacía).
+- **Menos consumo:** Solo los mensajes que pueden cambiar código llevan la información de reutilización.
+- **Documentos de reutilización:** Los documentos de reutilización conservan títulos y comentarios correctos, también se encuentra el código duplicado con otro nombre, y los agentes de plugins (como Claude Code) también escriben reglas de reutilización.
+- **Al responder preguntas:** Primero consulta los documentos de reutilización y después escribe código que se pueda compartir.
+- **Skynet:** Skynet llama al modo Mito por el nombre propio de cada idioma.
+
+### Modelos y chat
+
+- **Conversaciones demasiado largas:** Si no queda espacio suficiente para la respuesta, la conversación se comprime primero y luego continúa, en lugar de reintentar dos veces en vano y detenerse; si de verdad no hay espacio, Breezell indica que la conversación es demasiado larga en vez de pedirte que cambies de modelo.
+- **Nivel de contexto del chat:** Un nivel corto que configures tú solo cambia el tamaño de ese nivel y ya no decide con qué nivel empieza un chat.
+- **API personalizada:** Con una API personalizada, los prompts propios de un modelo se aplican aunque su nombre esté escrito de otra forma.
+- **Skills:** Una skill adjunta tiene prioridad sobre el enfoque habitual y los subagentes también la siguen; una skill trae su propia carpeta y sus archivos; escribir «/nombre-de-la-skill» la adjunta.
+- **HyperFrames:** Las skills de HyperFrames quedan fijadas en la versión 0.10.44, ya no muestran mensajes de más cuando un agente las ejecuta y funcionan en proyectos WSL y SSH.
+
+### Navegador
+
+- **Tabbit y pestañas compartidas:** Breezell puede controlar directamente Tabbit y las pestañas compartidas del navegador.
+- **Navegador externo:** La app del teléfono y la versión web también pueden usar el navegador externo, con aprobaciones y protecciones; el chat muestra qué se está escribiendo en lugar de solo «El modelo sigue pensando».
+- **Tarjetas de conexión:** Las tarjetas de conexión del navegador son más claras, y las acciones seguidas del navegador se muestran juntas.
+- **Pestañas del agente:** Las pestañas que abre el agente se muestran a su tamaño natural, y la vista previa interactiva es un enlace en el que se puede hacer clic.
+- **WSL y SSH:** La automatización del navegador también funciona en proyectos WSL y SSH.
+- **Cloudflare:** Box se integra con Cloudflare (Box ▸ Plugins ▸ Aplicaciones): se autoriza desde el chat e incluye skills para usarlo.
+
+### Plugins
+
+- **Líneas de estado:** Los plugins pueden mostrar una línea de estado sobre el cuadro de chat, como el progreso de Persistent.
+- **Páginas de plugins:** Una página de plugin (como Isla de actividad) que a veces se quedaba en blanco por un error al cargar la vista web ahora vuelve a mostrarse sola, sin actualizar el plugin.
+- **Mercado de plugins:** Actualizados a la vez: Breezell Model Gateway 1.1.0 (nuevo: el pool de cuentas como aplicación de escritorio), Breezell IME 1.2.3, Agent Bridge 1.2.9 y Persistent 1.2.0 (antes Objetivo).
+
+### Interfaz
+
+- **Menús desplegables:** Todos los menús desplegables de Box son ahora iguales y se pueden usar con el teclado.
+- **Primer inicio:** La pantalla de configuración del primer inicio se lee bien con cualquier tema.
+- **Barra de actividad y pestañas:** El resaltado al pasar el puntero por la barra de actividad horizontal queda centrado, y las pestañas conectadas recuperan sus bordes.
+
+### App del teléfono y versión web 1.0.14 (con 1.4.755)
+
+- **Líneas de estado:** Las líneas de estado de los plugins se muestran sobre el cuadro de chat, y un mensaje que un plugin envió por sí solo indica quién lo envió.
+- **Vídeos:** Los vídeos se reproducen directamente en la vista de archivos y en las respuestas.
+- **Nombres de los modos:** Los modos de chat y el modo Mito aparecen con su nombre en el idioma del teléfono.
+- **Navegador externo:** Se admite el navegador externo.
+
 ## 1.4.754 · Hot Update · 2026-12-14
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

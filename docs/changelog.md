@@ -5,6 +5,79 @@ next: false
 
 # Changelog
 
+## 1.4.755 · Hot Update · 2026-12-15
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Highlights
+
+- **The account pool works in full without a plugin:** Connect agents and Share API under Box ▸ Models ▸ Account pool work as they are. To keep the account pool running after Breezell is closed, you can also install the Breezell Model Gateway plugin, which puts it on your desktop as an app of its own.
+- **No more freezes that need a restart:** With several windows open, Breezell could now and then freeze as a whole, Box ▸ Plugins ▸ Installed kept spinning and messages would not send. It now recovers by itself.
+- **Myth mode:** Every analysis page has its relationship graph and decision.
+
+### Account pool and Share API
+
+- **No plugin needed:** Connect agents and Share API work right in Breezell, with no plugin to install.
+- **Share API:** The new Share API tab issues a key in one click. Each key gets its own models, limits and end date, can be paused, and also works through a tunnel.
+- **Routing groups:** The account pool has routing groups, can serve as a model gateway for other agents, and supports more kinds of sign-in.
+- **Pages:** The account pool's pages are simpler and share one look.
+- **Sign-ins:** Sign-ins keep up with the latest versions of each provider's official apps, so they stop working less often.
+
+### Stability
+
+- **Several windows:** With several windows open, the computer's memory no longer runs out and the windows no longer freeze together (most complete with Breezell IME 1.2.3).
+- **Recovers by itself:** When a background service stops, it starts again: Box ▸ Plugins ▸ Installed, plugin switches and the shared MCP servers go on working without restarting Breezell, and a failed load shows why, with Try again.
+- **First message:** The first message sent after a window opens no longer makes it hang for a moment.
+- **Long conversations:** The chat page is smoother in long conversations and with several panels open.
+- **Subagents:** A subagent that stops responding partway now goes on to finish, instead of ending on an error nobody deals with.
+- **Withdrawing a message:** Withdrawing a message in a conversation loaded again from disk now restores its files correctly too.
+- **Windows:** After a hot update, Check for updates in the app finds full releases again, and hot updates install on the drive Breezell is on.
+- **Linux remote servers:** When the server parts cannot load because the remote system is older or of another architecture, Breezell reinstalls them once by itself; if that does not help, it says why the terminal is blank.
+
+### Myth mode
+
+- **Analysis pages:** Every analysis page ends with its Analysis result card, relationship graph and decision (when several features were analyzed at once, a page that finished first could be empty).
+- **Less usage:** Only messages that may change code carry the reuse information.
+- **Reuse docs:** Reuse docs keep correct titles and comments, duplicate code under another name is found too, and plugin agents (such as Claude Code) also write reuse rules.
+- **Answering questions:** It looks up the reuse docs first, then writes code that can be shared.
+- **Skynet:** Skynet calls Myth mode by each language's own name for it.
+
+### Models and chat
+
+- **Conversations that run long:** When a reply has too little room left, the conversation is compressed first and then goes on, instead of retrying twice for nothing and stopping; when there truly is not enough room, Breezell says the conversation is too long instead of telling you to switch models.
+- **Chat context tier:** A shorter tier you set yourself only changes that tier's size, and no longer decides which tier a chat starts on.
+- **Custom API:** With a custom API, a model's own prompts apply even when its name is written differently.
+- **Skills:** An attached skill takes priority over the usual approach and subagents follow it too; a skill brings its own folder and files; typing /skill-name attaches it.
+- **HyperFrames:** The HyperFrames skills are pinned to version 0.10.44, agents running them no longer show extra messages, and they work in WSL and SSH projects too.
+
+### Browser
+
+- **Tabbit and shared tabs:** Breezell can control Tabbit and shared browser tabs directly.
+- **External browser:** The phone app and the web version can use the external browser too, with approvals and protections; the chat shows what is being written instead of only "Still thinking".
+- **Connection cards:** Browser connection cards are clearer, and browser actions in a row are shown together.
+- **The Agent's tabs:** Browser tabs the Agent opens show at their natural size, and the interactive preview is a link you can click.
+- **WSL and SSH:** Browser automation works in WSL and SSH projects too.
+- **Cloudflare:** Box connects to Cloudflare (Box ▸ Plugins ▸ Apps): you authorize it in the chat, and skills for it come along.
+
+### Plugins
+
+- **Status lines:** Plugins can show a status line above the chat box, such as Persistent's progress.
+- **Plugin pages:** A plugin page (such as Activity Island) that now and then stayed blank with "Error loading webview provided by …" now shows again by itself, with no plugin update needed.
+- **Plugin market:** Updated at the same time: Breezell Model Gateway 1.1.0 (new: the account pool as a desktop app), Breezell IME 1.2.3, Agent Bridge 1.2.9 and Persistent 1.2.0 (formerly Goal).
+
+### Interface
+
+- **Dropdowns:** Every dropdown in Box opens the same menu now, and works from the keyboard.
+- **First start:** The setup screen on first start is legible in every theme.
+- **Activity bar and tabs:** Hover fills on the horizontal activity bar are centered, and connected tabs have their borders back.
+
+### Phone app and web version 1.0.14 (with 1.4.755)
+
+- **Status lines:** Plugins' status lines show above the chat box, and a message a plugin sent by itself says who sent it.
+- **Videos:** Videos play right in the file view and in replies.
+- **Mode names:** Chat modes and Myth mode go by their names in the phone's language.
+- **External browser:** The external browser is supported.
+
 ## 1.4.754 · Hot Update · 2026-12-14
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
