@@ -5,6 +5,14 @@ next: false
 
 # Changelog
 
+## 1.4.757 · Hot Update · 2026-12-16
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Fixed in this update
+
+- **Errors for empty replies:** When a model sends back an empty reply, the error no longer just says "Check backend logs for details". It says what happened: the API counted output tokens but sent no content, the model only reasoned and wrote no answer, the request was held open and then closed, or nothing came at all. It is followed by the shape of the response (field names and sizes only, never its content), so with your own API key it is easier to tell on which side the reply was lost. When it still fails after the automatic retries, the error also says how many times it was sent.
+
 ## 1.4.756 · Hot Update · 2026-12-15
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

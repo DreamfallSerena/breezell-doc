@@ -5,6 +5,14 @@ next: false
 
 # Registro de alterações
 
+## 1.4.757 · Hot Update · 2026-12-16
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Corrigido nesta atualização
+
+- **Erros de respostas vazias:** Quando um modelo devolve uma resposta vazia, o erro não diz mais apenas «Check backend logs for details». Ele explica o que aconteceu: a API contou tokens de saída mas não enviou conteúdo, o modelo só raciocinou e não escreveu a resposta, a solicitação ficou aberta por um tempo e depois foi fechada, ou nada chegou. Em seguida mostra a estrutura da resposta (só nomes de campos e tamanhos, nunca o conteúdo), então com sua própria chave de API fica mais fácil saber de que lado a resposta se perdeu. Se ainda falhar depois das novas tentativas automáticas, o erro também informa quantas vezes ela foi enviada.
+
 ## 1.4.756 · Hot Update · 2026-12-15
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
