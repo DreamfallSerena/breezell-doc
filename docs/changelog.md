@@ -5,6 +5,16 @@ next: false
 
 # Changelog
 
+## 1.4.758 · Hot Update · 2026-12-16
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Improved in this update
+
+- **Steadier long tasks with your own API:** Thinking models connected with your own API keep their earlier line of thought from one tool step to the next, and their thinking settings work with more services.
+- **More thorough code checks:** After it edits JavaScript files in a local project, the Agent finds places that no longer match another file, such as a name or a parameter, and fixes them before it moves on, so fewer pages turn out blank at the end.
+- **New projects are run before they are handed over:** When it builds a project in an empty folder, the Agent installs the packages it needs and runs the result; web pages and small games are opened and checked for errors first.
+
 ## 1.4.757 · Hot Update · 2026-12-16
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

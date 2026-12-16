@@ -5,6 +5,16 @@ next: false
 
 # Registro de cambios
 
+## 1.4.758 · Hot Update · 2026-12-16
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Mejorado en esta actualización
+
+- **Tareas largas más estables con su propia API:** Los modelos de razonamiento conectados con su propia API conservan su línea de razonamiento de un paso con herramientas al siguiente, y sus ajustes de razonamiento funcionan con más servicios.
+- **Revisión de código más completa:** Después de editar archivos JavaScript de un proyecto local, el Agent encuentra los puntos que ya no coinciden con otro archivo, como un nombre o un parámetro, y los corrige antes de seguir, de modo que menos páginas acaban en blanco al final.
+- **Los proyectos nuevos se ejecutan antes de entregarse:** Al crear un proyecto en una carpeta vacía, el Agent instala los paquetes necesarios y ejecuta el resultado; las páginas web y los juegos pequeños se abren primero para comprobar que no tengan errores.
+
 ## 1.4.757 · Hot Update · 2026-12-16
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
