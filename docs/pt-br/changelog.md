@@ -5,6 +5,16 @@ next: false
 
 # Registro de alterações
 
+## 1.4.761 · Hot Update · 2026-12-17
+
+Esta atualização para a versão 1.4.7 dispensa a reinstalação. Você também pode verificá-la em «Atualizações», na parte inferior da barra lateral do Box.
+
+### Melhorado nesta atualização
+
+- **Verificação da assinatura** Se a conexão estiver instável, o editor tentará outra rota. Se o tempo de espera se esgotar, tente novamente quando a conexão voltar. Em geral, não será preciso entrar na conta de novo.
+- **Solicitações simultâneas** Quando várias solicitações compartilham uma verificação da assinatura, cancelar uma delas não interrompe mais a verificação das outras.
+- **Controle da área de trabalho do Windows** O assistente de controle da área de trabalho agora é atualizado junto com o editor para evitar que uma versão antiga impeça o início do controle.
+
 ## 1.4.760 · Hot Update · 2026-12-17
 
 Esta atualização para a versão 1.4.7 dispensa a reinstalação. Você também pode verificá-la em «Atualizações», na parte inferior da barra lateral do Box.

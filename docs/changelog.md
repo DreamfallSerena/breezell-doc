@@ -5,6 +5,16 @@ next: false
 
 # Changelog
 
+## 1.4.761 · Hot Update · 2026-12-17
+
+This hot update for 1.4.7 requires no reinstall. To check manually, open Updates at the bottom of the Box sidebar.
+
+### Improved in this update
+
+- **Subscription checks** If your connection is unstable, the editor tries another route. If the check still times out, try again once you’re back online. You usually won’t need to sign in again.
+- **Concurrent requests** When several requests share a subscription check, cancelling one request no longer interrupts the check for the others.
+- **Windows desktop control** The desktop control helper now updates with the editor so an outdated helper won’t prevent desktop control from starting.
+
 ## 1.4.760 · Hot Update · 2026-12-17
 
 This hot update for 1.4.7 requires no reinstall. To check manually, open Updates at the bottom of the Box sidebar.

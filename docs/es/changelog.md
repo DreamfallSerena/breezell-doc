@@ -5,6 +5,16 @@ next: false
 
 # Registro de cambios
 
+## 1.4.761 · Hot Update · 2026-12-17
+
+Esta actualización para la versión 1.4.7 no requiere reinstalación. También puedes buscarla en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Mejorado en esta actualización
+
+- **Verificación de la suscripción** Si la conexión es inestable, el editor prueba otra ruta. Si aun así se agota el tiempo de espera, vuelve a intentarlo cuando recuperes la conexión. Normalmente no tendrás que volver a iniciar sesión.
+- **Solicitudes simultáneas** Cuando varias solicitudes comparten una verificación de la suscripción, cancelar una ya no interrumpe la verificación de las demás.
+- **Control del escritorio de Windows** El asistente de control del escritorio ahora se actualiza con el editor para evitar que una versión antigua impida iniciar el control.
+
 ## 1.4.760 · Hot Update · 2026-12-17
 
 Esta actualización para la versión 1.4.7 no requiere reinstalación. También puedes buscarla en «Actualizaciones», al pie de la barra lateral de Box.
