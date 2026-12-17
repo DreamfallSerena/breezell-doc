@@ -5,6 +5,25 @@ next: false
 
 # Registro de cambios
 
+## 1.4.760 · Hot Update · 2026-12-17
+
+Esta actualización para la versión 1.4.7 no requiere reinstalación. También puedes buscarla en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Chat y edición
+
+- **Vista previa de Markdown** Alterna entre edición y vista previa en la misma pestaña sin perder el historial de acciones que puedes deshacer. Los enlaces del chat a una línea concreta abren el código fuente.
+- **Conversaciones largas** Los resúmenes dan prioridad a las últimas instrucciones, correcciones y archivos adjuntos pertinentes. Si se interrumpe el proceso, se conserva el último resumen completo. Si el contenido imprescindible supera el límite, recibes un aviso y conservas el mensaje original.
+- **Modo Mito** Puedes omitir la comprobación de reutilización en cualquier momento y revisar los pasos completados. Pasa el puntero sobre un nodo para destacar sus conexiones. Al copiar el gráfico se conserva el código Mermaid.
+- **Capturas y selección** Las capturas mantienen sus proporciones y las de comandos en segundo plano aparecen con los resultados. La barra de selección evita tapar los botones para aceptar o rechazar cambios.
+
+### Ajustes, grupos y herramientas
+
+- **Guardado en varias ventanas** Se reduce el riesgo de que datos antiguos sobrescriban los cambios en los ajustes de Box o los grupos de proyectos. Antes de reiniciar, Breezell espera a que termine el guardado. Si falla o tarda demasiado, avisa y deja la ventana abierta.
+- **Carpeta de datos de Windows** Si la carpeta seleccionada no contiene la base de datos de ajustes ni una copia de seguridad y se detectan datos anteriores, puedes volver a la carpeta anterior, empezar aquí o salir. Se conservan ambas carpetas.
+- **Ajustes de Box** Describe el comportamiento que quieres cambiar. El asistente busca las opciones, pide tu confirmación e indica qué cambios ha guardado.
+- **Modelos y pool de cuentas** Los plugins compatibles muestran los límites del modelo bajo el cuadro de entrada. El saldo cero ya no genera un aviso de créditos agotados en modelos con promoción gratuita. Los ejemplos se adaptan al modelo elegido y la pasarela integrada vuelve a intentar arrancar si falla.
+- **Escritorio y navegador** Configura por separado las aprobaciones automáticas. Al devolver el control, el asistente vuelve a comprobar la ventana y la pantalla. Si una acción repetida no da resultado, se detiene.
+
 ## 1.4.759 · Hot Update · 2026-12-16
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

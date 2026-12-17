@@ -5,6 +5,25 @@ next: false
 
 # Changelog
 
+## 1.4.760 · Hot Update · 2026-12-17
+
+This hot update for 1.4.7 requires no reinstall. To check manually, open Updates at the bottom of the Box sidebar.
+
+### Chat and editing
+
+- **Markdown preview** Switch between editing and preview in one tab without losing your undo history. Links to a specific line from chat open the source directly.
+- **Long chats** When summarizing a conversation, Breezell prioritizes recent instructions, corrections and related attachments. If interrupted, it keeps the last complete summary. If essential content still won’t fit, you get a warning and keep your original message.
+- **Myth mode** Skip a reuse check at any time and review the steps that finished. Hover over a graph node to highlight its connections. Copying the graph preserves the Mermaid source.
+- **Screenshots and selections** Chat keeps the original aspect ratio of screenshots. Background commands show screenshots with their results. The selection toolbar moves out of the way of the Accept and Reject buttons.
+
+### Settings, groups and tools
+
+- **Saving across windows** Older data is less likely to overwrite recent changes to Box settings or project groups. Before restarting, Breezell waits for saves to finish. If a save fails or times out, it keeps the window open and explains why.
+- **Windows data folders** If the selected folder has no settings database or backup and Breezell finds your previous data, choose whether to switch back, start fresh here or quit. Both folders are kept.
+- **Box settings skill** Describe the behavior you want to change. The assistant finds the relevant options, asks for confirmation and reports which changes it saved.
+- **Models and account pool** Supported plugins show the selected model’s limits below the chat input. A zero balance no longer triggers an out-of-credits warning for eligible free models. Account pool examples follow the selected model, and the built-in gateway retries failed starts.
+- **Desktop and browser** Set automatic approval separately for each. When you hand control back, the assistant checks the window and screen again. It stops repeating actions that make no progress.
+
 ## 1.4.759 · Hot Update · 2026-12-16
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

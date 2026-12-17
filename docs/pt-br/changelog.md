@@ -5,6 +5,25 @@ next: false
 
 # Registro de alterações
 
+## 1.4.760 · Hot Update · 2026-12-17
+
+Esta atualização para a versão 1.4.7 dispensa a reinstalação. Você também pode verificá-la em «Atualizações», na parte inferior da barra lateral do Box.
+
+### Conversa e edição
+
+- **Prévia do Markdown** Alterne entre edição e prévia na mesma aba sem perder o histórico de ações que podem ser desfeitas. Os links para uma linha específica no chat abrem o código-fonte.
+- **Conversas longas** O resumo prioriza as instruções recentes, as correções e os anexos relevantes. Em caso de interrupção, o último resumo completo é mantido. Se o conteúdo essencial ultrapassar o limite, o Breezell avisa e preserva a mensagem original.
+- **Modo Mito** Pule a verificação de reutilização a qualquer momento e consulte as etapas concluídas. Passe o mouse sobre um nó para destacar suas conexões. Ao copiar o gráfico, o código Mermaid é preservado.
+- **Capturas de tela e seleção** As capturas mantêm as proporções originais. As de comandos em segundo plano aparecem com os resultados. A barra de seleção evita cobrir os botões para aceitar e rejeitar alterações.
+
+### Configurações, grupos e ferramentas
+
+- **Salvamento em várias janelas** Dados antigos têm menos chance de sobrescrever alterações nas configurações do Box ou nos grupos de projetos. Antes de reiniciar, o Breezell aguarda o salvamento. Se houver falha ou o tempo se esgotar, ele avisa e mantém a janela aberta.
+- **Pasta de dados no Windows** Se a pasta escolhida não tiver banco de configurações nem backup e o Breezell encontrar os dados anteriores, você poderá voltar à pasta antiga, começar do zero na atual ou sair. As duas pastas serão mantidas.
+- **Configurações do Box** Descreva o comportamento que deseja mudar. O assistente encontra as opções, pede sua confirmação e informa quais alterações foram salvas.
+- **Modelos e pool de contas** Plugins compatíveis mostram os limites do modelo abaixo do campo de mensagem. O saldo zero deixa de gerar alertas indevidos nos modelos em promoção gratuita. Os exemplos acompanham o modelo selecionado e o gateway integrado tenta iniciar de novo se houver falha.
+- **Área de trabalho e navegador** Configure a aprovação automática separadamente. Quando você devolve o controle, o assistente confere a janela e a tela novamente e para de repetir ações sem resultado.
+
 ## 1.4.759 · Hot Update · 2026-12-16
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
