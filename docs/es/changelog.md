@@ -5,6 +5,14 @@ next: false
 
 # Registro de cambios
 
+## 1.4.759 · Hot Update · 2026-12-16
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Mejorado en esta actualización
+
+- **Menor consumo con su propia API:** Más modelos conectados con su propia API pueden reutilizar lo que ya procesaron antes en la misma tarea, así que las tareas largas con muchos pasos con herramientas consumen notablemente menos tokens y las respuestas suelen llegar antes.
+
 ## 1.4.758 · Hot Update · 2026-12-16
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

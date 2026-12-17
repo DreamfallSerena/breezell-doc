@@ -5,6 +5,14 @@ next: false
 
 # Changelog
 
+## 1.4.759 · Hot Update · 2026-12-16
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Improved in this update
+
+- **Lower usage with your own API:** More models connected with your own API can reuse what they already processed earlier in the same task, so long tasks with many tool steps use noticeably fewer tokens, and replies usually come sooner.
+
 ## 1.4.758 · Hot Update · 2026-12-16
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
