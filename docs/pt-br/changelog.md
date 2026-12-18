@@ -5,6 +5,15 @@ next: false
 
 # Registro de alterações
 
+## 1.4.762 · Hot Update · 2026-12-18
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Melhorado nesta atualização
+
+- **Verificação da assinatura:** Em uma rede lenta, a verificação agora espera a resposta em vez de indicar uma falha.
+- **API personalizada:** Maior compatibilidade com servidores de terceiros e menos erros de requisição no modo de raciocínio ou ao enviar imagens.
+
 ## 1.4.761 · Hot Update · 2026-12-17
 
 Esta atualização para a versão 1.4.7 dispensa a reinstalação. Você também pode verificá-la em «Atualizações», na parte inferior da barra lateral do Box.

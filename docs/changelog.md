@@ -5,6 +5,15 @@ next: false
 
 # Changelog
 
+## 1.4.762 · Hot Update · 2026-12-18
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Improved in this update
+
+- **Subscription checks:** On a slow network, the check now waits for the answer instead of reporting a failure.
+- **Custom API:** Works with more third-party servers, with fewer request errors when thinking is on or when you send pictures.
+
 ## 1.4.761 · Hot Update · 2026-12-17
 
 This hot update for 1.4.7 requires no reinstall. To check manually, open Updates at the bottom of the Box sidebar.
