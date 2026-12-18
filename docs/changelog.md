@@ -5,6 +5,25 @@ next: false
 
 # Changelog
 
+## 1.4.763 · Hot Update · 2026-12-18
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### New in this update
+
+- **Markdown view:** Source, preview and editing beside the preview are in one menu, and the view keeps its place while you edit.
+- **Gemini Helium:** Available through a custom API, with adjustable thinking.
+- **Number of subagents:** Ask the AI to change how many subagents run at once (1 to 50). The setting is also easier to find in Box.
+
+### Fixed in this update
+
+- **Long conversations:** With Claude models, a conversation that still had room was compressed early or could not go on.
+- **Several windows:** MCP, the browser, terminals and the AI now work separately in each window. Reloading or closing one no longer interrupts the others.
+- **Saving settings:** Changes made in different windows no longer overwrite each other.
+- **Files outside the project:** When access is turned off, every way of reading files follows the setting.
+- **Myth questions:** Your answer, or skipping a question, reaches the AI once instead of repeatedly.
+- **Phone connection:** When remote access is available again, the computer reconnects by itself without restarting Breezell.
+
 ## 1.4.762 · Hot Update · 2026-12-18
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

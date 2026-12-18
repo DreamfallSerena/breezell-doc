@@ -5,6 +5,25 @@ next: false
 
 # Registro de alterações
 
+## 1.4.763 · Hot Update · 2026-12-18
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Novidades
+
+- **Visualização de Markdown:** Código, prévia e edição ao lado da prévia ficam em um só menu, e a posição é mantida durante a edição.
+- **Gemini Helium:** Disponível por uma API personalizada, com raciocínio ajustável.
+- **Número de subagentes:** Peça à IA para mudar quantos subagentes trabalham ao mesmo tempo (de 1 a 50). A configuração também ficou mais fácil de encontrar no Box.
+
+### Correções
+
+- **Conversas longas:** Com os modelos Claude, uma conversa que ainda tinha espaço era compactada cedo demais ou não podia continuar.
+- **Várias janelas:** MCP, navegador, terminais e IA trabalham separadamente em cada janela. Recarregar ou fechar uma não interrompe mais as outras.
+- **Salvamento das configurações:** As mudanças feitas em janelas diferentes não se sobrescrevem mais.
+- **Arquivos fora do projeto:** Com o acesso desativado, todas as formas de leitura respeitam a configuração.
+- **Perguntas do Myth:** Sua resposta, ou o fato de pular uma pergunta, chega à IA uma única vez.
+- **Conexão do celular:** Quando o acesso remoto volta a funcionar, o computador se conecta sozinho, sem reiniciar o Breezell.
+
 ## 1.4.762 · Hot Update · 2026-12-18
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
