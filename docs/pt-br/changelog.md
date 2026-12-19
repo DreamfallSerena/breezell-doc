@@ -14,6 +14,7 @@ Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a of
 - **Menu de modos de chat:** Ao lado da lista, cada modo explica quando usá-lo e o que você recebe. Também funciona pelo teclado.
 - **OpenCode Go e Zen:** Cada plano mostra seus próprios modelos, limites e preços.
 - **APIs personalizadas:** Não há mais limite de 50: quando todas estão em uso, outra é adicionada.
+- **Subagentes para Claude Code e Gemini:** As conversas deles podem iniciar subagentes do Breezell com o modelo que você escolher. Precisa do Agent Bridge 1.2.14.
 
 ### Correções
 

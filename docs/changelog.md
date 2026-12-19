@@ -14,6 +14,7 @@ This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offer
 - **Chat mode menu:** Each mode now says when to use it and what you get, right beside the list. It works from the keyboard too.
 - **OpenCode Go and Zen:** Each plan shows its own models, limits and prices.
 - **Custom APIs:** No longer limited to 50: another is added when all are in use.
+- **Subagents for Claude Code and Gemini:** Their conversations can start Breezell's own subagents, on the model you choose. Needs Agent Bridge 1.2.14.
 
 ### Fixed in this update
 
