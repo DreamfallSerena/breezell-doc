@@ -5,6 +5,26 @@ next: false
 
 # Changelog
 
+## 1.4.764 · Hot Update · 2026-12-19
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### New in this update
+
+- **Chat mode menu:** Each mode now says when to use it and what you get, right beside the list. It works from the keyboard too.
+- **OpenCode Go and Zen:** Each plan shows its own models, limits and prices.
+- **Custom APIs:** No longer limited to 50: another is added when all are in use.
+
+### Fixed in this update
+
+- **Long conversations:** Easier to carry on after compression, a restart or a restore: results of files read and commands run earlier are kept.
+- **Stop messages:** The AI no longer says you stopped a command that it ended itself.
+- **Myth mode:** It no longer keeps searching and taking notes once the work is done, and its check for reusable code has a limit.
+- **Chat box:** On macOS and Linux, Enter sends a message that contains a file path.
+- **Projects on the phone:** After the first message in a new project, the phone stays in the conversation instead of returning to the project list.
+- **Mode switch hint:** It shows only when you change the mode yourself.
+- **Finished notices:** Opening one returns you to the page you sent the message from, the Agents page or the editor.
+
 ## 1.4.763 · Hot Update · 2026-12-18
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

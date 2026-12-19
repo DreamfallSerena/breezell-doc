@@ -5,6 +5,26 @@ next: false
 
 # Registro de cambios
 
+## 1.4.764 · Hot Update · 2026-12-19
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Novedades
+
+- **Menú de modos de chat:** Junto a la lista se explica cuándo conviene cada modo y qué obtendrás. También funciona con el teclado.
+- **OpenCode Go y Zen:** Cada plan muestra sus propios modelos, límites y precios.
+- **API personalizadas:** Ya no hay un límite de 50: si todas están en uso, se añade otra.
+
+### Correcciones
+
+- **Conversaciones largas:** Es más fácil continuar tras comprimir, reiniciar o restaurar: se conservan los resultados de los archivos leídos y los comandos ejecutados.
+- **Avisos de detención:** La IA ya no dice que detuviste un comando que terminó ella misma.
+- **Modo Mito:** Ya no sigue buscando y tomando notas cuando el trabajo está hecho, y su revisión de código reutilizable tiene un límite.
+- **Cuadro de chat:** En macOS y Linux, Enter envía un mensaje que contiene la ruta de un archivo.
+- **Proyectos en el teléfono:** Tras el primer mensaje en un proyecto nuevo, el teléfono se queda en la conversación en lugar de volver a la lista de proyectos.
+- **Aviso de cambio de modo:** Solo aparece cuando cambias el modo tú.
+- **Avisos de finalización:** Al abrirlos vuelves a la página desde la que enviaste el mensaje: la página Agents o el editor.
+
 ## 1.4.763 · Hot Update · 2026-12-18
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
