@@ -5,6 +5,16 @@ next: false
 
 # Registro de cambios
 
+## 1.4.766 · Hot Update · 2026-12-20
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Correcciones
+
+- **Sesiones largas:** Trabajar durante horas, editar muchas veces un archivo grande o leer muchas imágenes usa mucha menos memoria, y la ventana ya no se cierra por eso.
+- **Compresión de la conversación:** La conversación se comprime cuando está casi llena, no antes, ni otra vez justo después.
+- **Modelos GPT:** En trabajos largos ya no se comprime antes de tiempo ni se pierden resultados anteriores de las herramientas.
+
 ## 1.4.765 · Hot Update · 2026-12-19
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

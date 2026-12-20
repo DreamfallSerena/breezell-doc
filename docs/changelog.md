@@ -5,6 +5,16 @@ next: false
 
 # Changelog
 
+## 1.4.766 · Hot Update · 2026-12-20
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Fixed in this update
+
+- **Long sessions:** Hours of work, many edits to a large file or many pictures use far less memory, and the window no longer crashes because of it.
+- **Conversation compression:** A conversation is compressed when it is nearly full, not earlier, and not again right after.
+- **GPT models:** Long work is no longer compressed early, and earlier tool results are not lost.
+
 ## 1.4.765 · Hot Update · 2026-12-19
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
