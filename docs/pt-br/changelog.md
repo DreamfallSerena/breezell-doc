@@ -5,6 +5,16 @@ next: false
 
 # Registro de alterações
 
+## 1.4.765 · Hot Update · 2026-12-19
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Correções
+
+- **Conversas longas:** Com uma API personalizada, a IA lembra as etapas que acabou de concluir e os resultados, e não repete mais a mesma etapa.
+- **Compressão:** As conversas não são mais comprimidas cedo demais nem com frequência excessiva.
+- **Reverter:** Depois de reverter para uma mensagem e enviar uma nova, a IA continua normalmente.
+
 ## 1.4.764 · Hot Update · 2026-12-19
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.

@@ -5,6 +5,16 @@ next: false
 
 # Changelog
 
+## 1.4.765 · Hot Update · 2026-12-19
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Fixed in this update
+
+- **Long conversations:** With a custom API, the AI remembers the steps it just took and their results, and no longer repeats the same step.
+- **Compression:** Conversations are no longer compressed too early or too often.
+- **Revert:** After you revert to a message and send a new one, the AI carries on normally.
+
 ## 1.4.764 · Hot Update · 2026-12-19
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
