@@ -5,6 +5,16 @@ next: false
 
 # Changelog
 
+## 1.4.767 · Hot Update · 2026-12-21
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Fixed in this update
+
+- **Adding a request midway:** When you stop a reply half way through its to-do list, or simply send something new, the AI knows the reply was cut short and which items are still open, and can go on with your new request in mind.
+- **Other interruptions:** A reply cut short while waiting for approval, compressing the conversation or reconnecting, or by closing Breezell, is picked up from where it was.
+- **Claude Code and Gemini:** Used through the plugin, they also go on with earlier work when you send a message after an interruption.
+
 ## 1.4.766 · Hot Update · 2026-12-20
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

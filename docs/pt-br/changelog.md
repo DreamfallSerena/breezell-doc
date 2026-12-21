@@ -5,6 +5,16 @@ next: false
 
 # Registro de alterações
 
+## 1.4.767 · Hot Update · 2026-12-21
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Correções
+
+- **Pedidos no meio do trabalho:** Se você parar uma resposta no meio da lista de tarefas, ou simplesmente enviar algo novo, a IA sabe que ela foi interrompida e quais itens faltam, e pode continuar levando em conta o novo pedido.
+- **Outras interrupções:** Uma resposta interrompida enquanto aguardava aprovação, compactava a conversa ou se reconectava, ou porque o Breezell foi fechado, é retomada de onde estava.
+- **Claude Code e Gemini:** Usados pelo plugin, eles também continuam o trabalho anterior quando você envia uma mensagem após uma interrupção.
+
 ## 1.4.766 · Hot Update · 2026-12-20
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.

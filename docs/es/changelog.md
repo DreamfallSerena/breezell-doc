@@ -5,6 +5,16 @@ next: false
 
 # Registro de cambios
 
+## 1.4.767 · Hot Update · 2026-12-21
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Correcciones
+
+- **Añadir algo a mitad del trabajo:** Si detienes una respuesta a mitad de su lista de tareas, o simplemente envías algo nuevo, la IA sabe que quedó interrumpida y qué tareas siguen pendientes, y puede continuar teniendo en cuenta lo nuevo.
+- **Otras interrupciones:** Si una respuesta se corta mientras espera una aprobación, comprime la conversación o se vuelve a conectar, o porque cierras Breezell, se retoma desde donde estaba.
+- **Claude Code y Gemini:** Usados con el complemento, también continúan el trabajo anterior cuando envías un mensaje después de una interrupción.
+
 ## 1.4.766 · Hot Update · 2026-12-20
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
