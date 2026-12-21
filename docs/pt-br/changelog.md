@@ -5,6 +5,25 @@ next: false
 
 # Registro de alterações
 
+## 1.4.769 · Hot Update · 2026-12-21
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Claude Opus 5.6 e Sonnet 5.6
+
+- **Dois modelos novos:** Use-os com Breezell, Anthropic, OpenRouter, OpenCode Zen e Microsoft Foundry; chaves de API personalizadas também os reconhecem. Se não aparecerem na lista, ative-os no Box, na página de modelos.
+- **Raciocínios longos não são mais interrompidos:** Esses dois modelos não mostram nada enquanto pensam. Agora o Breezell espera até terminarem, em vez de recomeçar no meio.
+
+### Gemini
+
+- **Gemini Helium e Gemini 4 Carbon:** Os dois podem ser escolhidos nas listas do OpenRouter e do Vertex AI, e o AIHubMix agora tem o Gemini Helium.
+- **Custos corretos:** O custo do Gemini 4 Carbon e do Gemini 4 Argon segue os preços atuais do Google. Antes aparecia só a metade.
+
+### Terminal
+
+- **Tarefas longas rodam separadas:** O modelo dá a cada tarefa longa um comando próprio: o que termina antes pode ser usado antes e o progresso fica visível.
+- **Tempo de espera mais claro:** Enquanto um comando é aguardado, aparece quanto ele ainda pode demorar no máximo, e não parece mais travado.
+
 ## 1.4.768 · Hot Update · 2026-12-21
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.

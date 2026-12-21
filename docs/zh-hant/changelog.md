@@ -5,6 +5,25 @@ next: false
 
 # 更新日誌
 
+## 1.4.769 · 熱更新 · 2026-12-21
+
+這是 1.4.7 的熱更新，不需要重新安裝：Breezell 會自動提示下載，也可以到 Box 側欄底部的「版本更新」手動檢查。
+
+### Claude Opus 5.6 與 Sonnet 5.6
+
+- **新增兩個模型：** 可以在 Breezell、Anthropic、OpenRouter、OpenCode Zen 和 Microsoft Foundry 選用，自訂 API 金鑰也認得它們。清單裡沒看到時，到 Box 的模型頁打開。
+- **長時間思考不再中斷：** 這兩個模型思考時不會顯示文字，現在會等它想完再回答，不會中途重來。
+
+### Gemini
+
+- **Gemini Helium 與 Gemini 4 Carbon：** OpenRouter 與 Vertex AI 的清單裡可以直接選用，AIHubMix 也加入了 Gemini Helium。
+- **花費顯示正確：** Gemini 4 Carbon 與 Gemini 4 Argon 的花費改用 Google 現在的價格計算，先前只顯示一半。
+
+### 終端
+
+- **耗時的工作分開執行：** 模型會把需要很久的工作分成不同指令，先完成的可以先接著用，也看得到進度。
+- **等待時間更清楚：** 等待指令時會標示「最多再等」多久，不再像是卡住了。
+
 ## 1.4.768 · 熱更新 · 2026-12-21
 
 這是 1.4.7 的熱更新，不需要重新安裝：Breezell 會自動提示下載，也可以到 Box 側欄底部的「版本更新」手動檢查。
