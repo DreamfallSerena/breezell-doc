@@ -5,6 +5,33 @@ next: false
 
 # Registro de cambios
 
+## 1.4.768 · Hot Update · 2026-12-21
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Cuentas con sesión iniciada
+
+- **Importar y exportar:** El pool de cuentas de Box incluye «Importar cuentas…» y «Exportar cuentas…». Admiten varias cuentas a la vez, y el archivo exportado se puede proteger con una frase de contraseña. Se pueden leer el auth.json de Codex y los archivos exportados de varias herramientas habituales. Al importar una cuenta de ChatGPT, se cierra la sesión en la herramienta de origen; para evitarlo, marca «Solo token de acceso». Las cuentas de Claude no se pueden importar ni exportar.
+- **Ajustes de cada cuenta:** Puedes darle un nombre a cada cuenta, elegir su red y los modelos que ofrece, y limitar cuántas cuentas trabajan a la vez. Si una cuenta pierde la sesión, se te avisa una vez.
+- **Una clave ligada a una cuenta:** La clave que das a otra herramienta puede usar siempre la misma cuenta, sin pasar nunca a otra.
+- **Usar en Codex:** Elige una cuenta de ChatGPT del pool y pásala a Codex. Antes se hace una copia del archivo de sesión que tenía Codex.
+
+### Modo Mito
+
+- **Encuentra mejor el código que ya existe:** Antes de escribir, Mito compara tu mensaje con las funciones y los tipos del proyecto. También encuentra el código cuyo nombre no dice para qué sirve, y así se escribe menos por duplicado.
+- **Sus archivos no se mezclan con tus cambios de Git:** Los documentos y reglas que escribe Mito se guardan en una rama propia, breezell-myth. Ya no aparecen entre tus cambios ni se suben solos; tú decides en la página «Documentos» de Skynet.
+- **Archivos confirmados antes:** Si el historial de Git del proyecto ya contiene archivos de Mito, se te pregunta una vez si quieres moverlos. Sin tu respuesta no se tocan. La rama propia se puede desactivar en Box, en las opciones de funciones.
+- **La búsqueda sigue tras un corte de conexión:** Si la conexión se corta mientras Mito busca código existente, lo vuelve a intentar por sí solo, sin quedarse parado hasta que pulses reintentar.
+
+### Se elimina el inicio de sesión de Google para Gemini
+
+- **Usa una clave de API:** Las dos formas de entrar en Gemini con una cuenta de Google ya no existen. Gemini con clave de API funciona como antes. En las conversaciones que usaban la cuenta de Google, vuelve a elegir el modelo.
+
+### Uso y correcciones
+
+- **De dónde sale la cifra de uso:** El panel de uso indica si el total viene de la API o es una estimación local.
+- **Respuestas que fallaban por completo:** Si a la respuesta de un servicio le falta algo, se muestra con normalidad en lugar de convertirse en un error. Si de verdad no se puede leer, el error explica el motivo en pocas palabras.
+
 ## 1.4.767 · Hot Update · 2026-12-21
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

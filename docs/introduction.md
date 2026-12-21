@@ -48,7 +48,7 @@ Entanglement and Teams unlock after five friends assist you or with any paid pla
 Breezell groups models into four kinds of providers:
 
 - **Breezell**: the official Breezell models, billed to your Breezell quota.
-- **Sign in**: accounts you already have, such as ChatGPT (Codex), GitHub Copilot, Kimi, Grok, Gemini, DeepSeek, MiniMax or OpenRouter.
+- **Sign in**: accounts you already have, such as ChatGPT (Codex), GitHub Copilot, Kimi, Grok, DeepSeek, MiniMax or OpenRouter.
 - **API providers**: official vendor APIs with your own key, such as Anthropic, OpenAI, Gemini or DeepSeek.
 - **OpenAI-compatible**: up to 50 slots for relays, gateways and self-hosted proxies.
 

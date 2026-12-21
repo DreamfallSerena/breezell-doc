@@ -48,7 +48,7 @@ Entanglement e Teams são liberados quando cinco amigos ajudam você ou com qual
 O Breezell agrupa os modelos em quatro tipos de provedores:
 
 - **Breezell**: os modelos oficiais do Breezell, cobrados da sua cota do Breezell.
-- **Entrar**: contas que você já tem, como ChatGPT (Codex), GitHub Copilot, Kimi, Grok, Gemini, DeepSeek, MiniMax ou OpenRouter.
+- **Entrar**: contas que você já tem, como ChatGPT (Codex), GitHub Copilot, Kimi, Grok, DeepSeek, MiniMax ou OpenRouter.
 - **Provedores de API**: APIs oficiais de fornecedores com a sua própria chave, como Anthropic, OpenAI, Gemini ou DeepSeek.
 - **Compatível com OpenAI**: até 50 slots para relays, gateways e proxies auto-hospedados.
 

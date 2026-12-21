@@ -48,7 +48,7 @@ Entanglement와 Teams는 친구 5명의 도움을 받거나 어떤 유료 플랜
 Breezell은 모델을 네 종류의 공급자로 나눕니다.
 
 - **Breezell**: Breezell 할당량으로 청구되는 공식 Breezell 모델입니다.
-- **로그인**: ChatGPT(Codex), GitHub Copilot, Kimi, Grok, Gemini, DeepSeek, MiniMax, OpenRouter처럼 이미 가지고 있는 계정입니다.
+- **로그인**: ChatGPT(Codex), GitHub Copilot, Kimi, Grok, DeepSeek, MiniMax, OpenRouter처럼 이미 가지고 있는 계정입니다.
 - **API 공급자**: Anthropic, OpenAI, Gemini, DeepSeek처럼 본인 키로 쓰는 각 업체의 공식 API입니다.
 - **OpenAI 호환**: 중계 서버, 게이트웨이, 자체 호스팅 프록시용 슬롯으로, 최대 50개까지 둘 수 있습니다.
 

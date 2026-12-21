@@ -48,7 +48,7 @@ Entanglement と Teams は、友達 5 人の協力を得るか、いずれかの
 Breezell では、モデルが 4 種類のプロバイダーに分けられています。
 
 - **Breezell**：Breezell の公式モデルです。利用分は Breezell のクォータから差し引かれます。
-- **サインイン**：ChatGPT（Codex）、GitHub Copilot、Kimi、Grok、Gemini、DeepSeek、MiniMax、OpenRouter など、すでに持っているアカウントで使います。
+- **サインイン**：ChatGPT（Codex）、GitHub Copilot、Kimi、Grok、DeepSeek、MiniMax、OpenRouter など、すでに持っているアカウントで使います。
 - **API プロバイダー**：Anthropic、OpenAI、Gemini、DeepSeek など、各ベンダーの公式 API を自分のキーで使います。
 - **OpenAI 互換**：中継サーバー、ゲートウェイ、セルフホストのプロキシ用に、最大 50 個のスロットを使えます。
 

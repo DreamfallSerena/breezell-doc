@@ -48,7 +48,7 @@ Entanglement 和 Teams 需要 5 位好友助力才會解鎖，購買任何付費
 Breezell 把模型分成四類提供者：
 
 - **Breezell**：Breezell 官方模型，費用從你的 Breezell 額度扣除。
-- **帳號登入**：你已經擁有的帳號，例如 ChatGPT（Codex）、GitHub Copilot、Kimi、Grok、Gemini、DeepSeek、MiniMax 或 OpenRouter。
+- **帳號登入**：你已經擁有的帳號，例如 ChatGPT（Codex）、GitHub Copilot、Kimi、Grok、DeepSeek、MiniMax 或 OpenRouter。
 - **API 提供者**：使用你自己金鑰的各廠商官方 API，例如 Anthropic、OpenAI、Gemini 或 DeepSeek。
 - **OpenAI 相容**：最多 50 個槽位，用於中轉站、閘道和自架代理。
 

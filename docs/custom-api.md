@@ -289,7 +289,7 @@ If you already pay for **ChatGPT Plus / Pro** or **GitHub Copilot**, you can use
 
 ### 1. Open Sign in
 
-On the Models page, click <BzWenben jian="box.models.group.signin" />. It lists every provider that signs in with an account: Codex (ChatGPT), Kimi, Grok, Copilot, Gemini (Google account), DeepSeek, MiniMax, Muse Code and OpenRouter.
+On the Models page, click <BzWenben jian="box.models.group.signin" />. It lists every provider that signs in with an account: Codex (ChatGPT), Kimi, Grok, Copilot, DeepSeek, MiniMax, Muse Code and OpenRouter.
 
 <BzJietu ming="signin-tiles" />
 

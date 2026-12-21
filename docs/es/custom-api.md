@@ -289,7 +289,7 @@ Si ya pagas **ChatGPT Plus / Pro** o **GitHub Copilot**, puedes usar esas suscri
 
 ### 1. Abre Inicio de sesión
 
-En la página de modelos, haz clic en <BzWenben jian="box.models.group.signin" />. Ahí aparecen todos los proveedores que se usan con una cuenta: Codex (ChatGPT), Kimi, Grok, Copilot, Gemini (cuenta de Google), DeepSeek, MiniMax, Muse Code y OpenRouter.
+En la página de modelos, haz clic en <BzWenben jian="box.models.group.signin" />. Ahí aparecen todos los proveedores que se usan con una cuenta: Codex (ChatGPT), Kimi, Grok, Copilot, DeepSeek, MiniMax, Muse Code y OpenRouter.
 
 <BzJietu ming="signin-tiles" />
 

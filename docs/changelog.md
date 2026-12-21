@@ -5,6 +5,33 @@ next: false
 
 # Changelog
 
+## 1.4.768 · Hot Update · 2026-12-21
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Sign-in accounts
+
+- **Import and export:** The account pool in Box has "Import accounts…" and "Export accounts…". They take several accounts at once, and an exported file can be protected with a passphrase. Codex's auth.json and the export files of several common tools can be read. Importing a ChatGPT account signs out the tool it came from; tick "Access token only" to avoid that. Claude accounts can be neither imported nor exported.
+- **Settings for each account:** Give an account a name, choose the network it uses and which models it offers, and limit how many accounts work at once. When an account's sign-in is lost, you are told once.
+- **A key tied to one account:** A key you give to another tool can be set to use one account only, and never moves to another.
+- **Use in Codex:** Pick a ChatGPT account from the pool and hand it to Codex. The sign-in file Codex had is backed up first.
+
+### Myth mode
+
+- **Existing code is found more easily:** Before it writes anything, Myth compares your message with the functions and types of the project, so code whose name does not say what it does is found too, and less is written twice.
+- **Its files stay out of your Git changes:** The docs and rules Myth writes are saved to a branch of their own, breezell-myth. They no longer show among your changes and are never pushed by themselves; you decide on the Docs page of Skynet.
+- **Files committed before:** If the Git history of a project already holds Myth's files, you are asked once whether to move them out. Nothing happens to them without your answer. The separate branch can be turned off in Box under Feature Options.
+- **The check goes on after a broken connection:** If the connection breaks while Myth is looking for existing code, it tries again by itself instead of stopping until you press Try again.
+
+### Google sign-in for Gemini removed
+
+- **Use an API key instead:** Both ways to sign in to Gemini with a Google account are gone. Gemini with an API key works as before. In conversations that used a Google sign-in, choose the model again.
+
+### Usage and fixes
+
+- **Where the usage figure comes from:** The usage panel says whether the total comes from the API or is a local estimate.
+- **Replies that failed as a whole:** When a service leaves something out of its reply, the reply is shown as usual instead of turning into an error. If one really cannot be read, the error now says why in a few words.
+
 ## 1.4.767 · Hot Update · 2026-12-21
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

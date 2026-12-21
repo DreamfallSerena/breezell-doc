@@ -289,7 +289,7 @@ Breezell распознаёт все ID моделей Claude из этого р
 
 ### 1. Откройте вход через аккаунт
 
-На странице моделей нажмите <BzWenben jian="box.models.group.signin" />. Там собраны все провайдеры, к которым подключаются через аккаунт: Codex (ChatGPT), Kimi, Grok, Copilot, Gemini (аккаунт Google), DeepSeek, MiniMax, Muse Code и OpenRouter.
+На странице моделей нажмите <BzWenben jian="box.models.group.signin" />. Там собраны все провайдеры, к которым подключаются через аккаунт: Codex (ChatGPT), Kimi, Grok, Copilot, DeepSeek, MiniMax, Muse Code и OpenRouter.
 
 <BzJietu ming="signin-tiles" />
 

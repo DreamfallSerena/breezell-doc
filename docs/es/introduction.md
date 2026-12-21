@@ -48,7 +48,7 @@ Entanglement y Teams se desbloquean cuando cinco amigos te ayudan o con cualquie
 Breezell agrupa los modelos en cuatro tipos de proveedores:
 
 - **Breezell**: los modelos oficiales de Breezell, con cargo a tu cuota de Breezell.
-- **Iniciar sesión**: cuentas que ya tienes, como ChatGPT (Codex), GitHub Copilot, Kimi, Grok, Gemini, DeepSeek, MiniMax u OpenRouter.
+- **Iniciar sesión**: cuentas que ya tienes, como ChatGPT (Codex), GitHub Copilot, Kimi, Grok, DeepSeek, MiniMax u OpenRouter.
 - **Proveedores API**: APIs oficiales de los fabricantes con tu propia clave, como Anthropic, OpenAI, Gemini o DeepSeek.
 - **Compatible con OpenAI**: hasta 50 ranuras para relays, pasarelas y proxies autoalojados.
 

@@ -48,7 +48,7 @@ Entanglement и Teams открываются после того, как вам 
 Breezell делит модели на четыре вида провайдеров:
 
 - **Breezell**: официальные модели Breezell, расход списывается с вашей квоты Breezell.
-- **Вход**: аккаунты, которые у вас уже есть, например ChatGPT (Codex), GitHub Copilot, Kimi, Grok, Gemini, DeepSeek, MiniMax или OpenRouter.
+- **Вход**: аккаунты, которые у вас уже есть, например ChatGPT (Codex), GitHub Copilot, Kimi, Grok, DeepSeek, MiniMax или OpenRouter.
 - **API-провайдеры**: официальные API вендоров на вашем собственном ключе, например Anthropic, OpenAI, Gemini или DeepSeek.
 - **Совместимые с OpenAI**: до 50 слотов для ретрансляторов, шлюзов и собственных прокси.
 

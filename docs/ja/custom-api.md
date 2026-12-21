@@ -289,7 +289,7 @@ Breezell が Claude 5 のモデルに使う値は次のとおりです。
 
 ### 1. アカウントログインを開く
 
-モデルページで <BzWenben jian="box.models.group.signin" /> をクリックします。アカウントでサインインするサービスが一覧表示されます：Codex（ChatGPT）、Kimi、Grok、Copilot、Gemini（Google アカウント）、DeepSeek、MiniMax、Muse Code、OpenRouter。
+モデルページで <BzWenben jian="box.models.group.signin" /> をクリックします。アカウントでサインインするサービスが一覧表示されます：Codex（ChatGPT）、Kimi、Grok、Copilot、DeepSeek、MiniMax、Muse Code、OpenRouter。
 
 <BzJietu ming="signin-tiles" />
 

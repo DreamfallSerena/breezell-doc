@@ -289,7 +289,7 @@ Breezell 對 Claude 5 模型使用的數值如下：
 
 ### 1. 開啟帳號登入
 
-在模型頁面點選 <BzWenben jian="box.models.group.signin" />。這裡列出所有用帳號登入的服務商：Codex（ChatGPT）、Kimi、Grok、Copilot、Gemini（Google 帳號）、DeepSeek、MiniMax、Muse Code 和 OpenRouter。
+在模型頁面點選 <BzWenben jian="box.models.group.signin" />。這裡列出所有用帳號登入的服務商：Codex（ChatGPT）、Kimi、Grok、Copilot、DeepSeek、MiniMax、Muse Code 和 OpenRouter。
 
 <BzJietu ming="signin-tiles" />
 
