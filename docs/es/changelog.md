@@ -5,6 +5,38 @@ next: false
 
 # Registro de cambios
 
+## 1.4.771 · Hot Update · 2026-12-23
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Revisar cambios (modo Analizar)
+
+- **Revisa tu propio trabajo:** En el modo Analizar, pulsa «Revisar cambios» y elige los cambios sin confirmar, la rama actual, un commit o los cambios de esta conversación. Muestra cada problema con su lugar en el código y lo comprueba otra vez. También sirve en conversaciones antiguas.
+- **Pasa los problemas a otro modo:** Elige los que quieras corregir y pásalos directamente a Agent, Entanglement o Mito.
+- **Revisión a fondo:** Actívala en el menú de «Revisar cambios». Varios revisores se reparten el trabajo y encuentran más, con un consumo de tres a cuatro veces mayor.
+
+### Uso de las cuentas
+
+- **Cuánto ha usado cada cuenta:** En Box ▸ Modelos, abre un inicio de sesión como OpenAI Codex o GitHub Copilot para ver cuánto ha usado cada cuenta y cuándo se restablece, y cambiar entre ellas.
+- **Cambia de cuenta en el chat:** Pulsa el uso junto al cuadro de mensaje para ver todas tus cuentas. Cuando a la actual le queda poco, Breezell sugiere cuál usar.
+
+### Control del equipo (Computer Use)
+
+- **Mac:** Los clics y la escritura vuelven a funcionar, y ya está disponible el control de pantalla en tiempo real (experimental).
+- **Linux:** Corregido: Computer Use no funcionaba.
+
+### Correcciones
+
+- **Terminal sin salida:** La primera vez que se usa un terminal en una carpeta nueva, la pregunta de confianza aparece delante de ti y el comando ya no se queda esperando.
+- **Memoria:** Breezell usa menos memoria en sesiones largas.
+- **Descartar cambios:** Un archivo de plan reescrito vuelve a su contenido anterior en lugar de eliminarse. Si un archivo no se puede restaurar, los demás se restauran igualmente.
+- **Razonamiento de Claude:** Los modelos Claude más recientes ya no dejan de razonar a mitad de una conversación que usa herramientas.
+
+### App del teléfono y versión web 1.0.18
+
+- **Revisar cambios:** Revisa tus cambios desde el teléfono y pasa los problemas a otro modo.
+- **Rechazar todo:** Al terminar, muestra qué archivos no se pudieron restaurar y por qué.
+
 ## 1.4.770 · Hot Update · 2026-12-22
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

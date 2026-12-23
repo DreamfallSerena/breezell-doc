@@ -5,6 +5,38 @@ next: false
 
 # Changelog
 
+## 1.4.771 · Hot Update · 2026-12-23
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Review changes (Analyze mode)
+
+- **Review your own work:** In Analyze mode, press "Review changes" and pick uncommitted changes, the current branch, a commit or this conversation's changes. It lists each problem with its place in the code, then checks every one again. It works in old conversations too.
+- **Hand problems over:** Choose the problems you want fixed and hand them straight to Agent, Entanglement or Myth.
+- **Deep review:** Turn it on in the "Review changes" menu. Several reviewers share the work and find more, for about three to four times the usage.
+
+### Account usage
+
+- **What each account has used:** Under Box ▸ Models, open a sign-in such as OpenAI Codex or GitHub Copilot to see what each account has used and when it resets, and switch between them.
+- **Switch accounts in the chat:** Press the usage beside the message box to see all your accounts. When the current one is running low, Breezell suggests which to use next.
+
+### Computer Use
+
+- **Mac:** Clicking and typing work again, and live screen control (experimental) is now available on Mac.
+- **Linux:** Fixed Computer Use not working on Linux.
+
+### Fixes
+
+- **Terminal without output:** The first time a terminal is used in a new folder, the trust question now appears in front of you, so the command no longer keeps waiting.
+- **Memory:** Breezell uses less memory in long sessions.
+- **Discarding changes:** A plan file that was rewritten goes back to its earlier content instead of being deleted. If one file cannot be restored, the others still are.
+- **Claude thinking:** The newest Claude models no longer stop thinking partway through a conversation that uses tools.
+
+### Phone app and web version 1.0.18
+
+- **Review changes:** Review your changes from the phone and hand the problems to another mode.
+- **Reject all:** Afterwards it lists the files that could not be restored, and why.
+
 ## 1.4.770 · Hot Update · 2026-12-22
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
