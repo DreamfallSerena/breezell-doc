@@ -5,6 +5,37 @@ next: false
 
 # Changelog
 
+## 1.4.770 · Hot Update · 2026-12-22
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Discard and keep
+
+- **Discard all leaves what you kept:** It now takes back only the changes you have not decided on. Everything you kept earlier stays.
+- **Single changes are exact:** Discarding, keeping or restoring one change touches that change alone. Renamed, deleted and re-created files and pictures come back correctly too.
+- **The same everywhere:** The editor, Code Review and the phone now agree on what was kept and what was discarded.
+
+### Experimental features (Box ▸ Experimental, off by default)
+
+- **Live screen control:** Turn it on under Computer Use. The model does several actions in one go, works faster and can keep up with moving screens such as games. Move the mouse and it waits for you.
+- **Voice input:** Press the microphone in the message box and what you say is typed into it. By default your voice is recognized on your computer only.
+- **Faster checks:** After changing code, the model runs only the tests its change can affect, and says which ran and which were skipped.
+- **Phone control:** The model can use your Android phone for you. It needs phone app 1.0.17 with This phone ▸ Screen control turned on.
+
+### Chat
+
+- **File links in replies:** Files named in a reply open more reliably, including those on your desktop.
+- **Referenced conversations:** A conversation you reference is shown by its title, so you can tell which one it is.
+- **"Do not control my screen" is understood:** Once you say so, the model leaves your screen alone.
+- **Many subagents at once:** When the window runs low on memory, fewer of them run at the same time, so long jobs are less likely to be cut off.
+- **Terminal:** A command cut short by a new message is no longer shown as stopped by you, and Chinese output has no extra spaces.
+
+### Phone app and web version 1.0.17
+
+- **Voice input:** You can now speak your messages on the phone.
+- **Sign-in accounts:** Set each account's name, network and models from the phone, and see when a sign-in was lost.
+- **Myth docs:** See which branch Myth's docs are saved on, and push it.
+
 ## 1.4.769 · Hot Update · 2026-12-21
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

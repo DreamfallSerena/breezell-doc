@@ -5,6 +5,37 @@ next: false
 
 # Registro de cambios
 
+## 1.4.770 · Hot Update · 2026-12-22
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Descartar y conservar
+
+- **Descartar todo respeta lo que conservaste:** Ahora solo deshace los cambios que aún no has decidido. Todo lo que conservaste antes se queda.
+- **Cambios sueltos, con precisión:** Descartar, conservar o restaurar un cambio afecta solo a ese cambio. Los archivos e imágenes renombrados, eliminados o creados de nuevo también vuelven bien.
+- **Igual en todas partes:** El editor, la revisión de código y el teléfono coinciden en lo que se conservó y lo que se descartó.
+
+### Funciones experimentales (Box ▸ Experimental, desactivadas por defecto)
+
+- **Control de pantalla en tiempo real:** Actívalo en Computer Use. El modelo hace varias acciones de una vez, va más rápido y sigue pantallas en movimiento, como los juegos. Si mueves el ratón, te espera.
+- **Entrada de voz:** Pulsa el micrófono del cuadro de mensaje y lo que digas se escribe en él. Por defecto, tu voz se reconoce solo en tu equipo.
+- **Comprobaciones más rápidas:** Tras cambiar código, el modelo ejecuta solo las pruebas a las que puede afectar el cambio y dice cuáles ejecutó y cuáles omitió.
+- **Control del teléfono:** El modelo puede usar tu teléfono Android por ti. Necesita la app 1.0.17 y, en el teléfono, activar Este teléfono ▸ Control de pantalla.
+
+### Chat
+
+- **Enlaces a archivos en las respuestas:** Los archivos que menciona una respuesta se abren mejor, también los del escritorio.
+- **Conversaciones referenciadas:** La conversación que referencias se muestra por su título, así sabes cuál es.
+- **Entiende «no controles mi pantalla»:** Si se lo pides, el modelo deja tu pantalla en paz.
+- **Muchos subagentes a la vez:** Cuando la ventana tiene poca memoria, se ejecutan menos al mismo tiempo, y los trabajos largos se interrumpen menos.
+- **Terminal:** Un comando interrumpido por un mensaje nuevo ya no aparece como detenido por ti, y la salida en chino no tiene espacios de más.
+
+### App del teléfono y versión web 1.0.17
+
+- **Entrada de voz:** Ya puedes dictar tus mensajes en el teléfono.
+- **Cuentas con sesión iniciada:** Configura desde el teléfono el nombre, la red y los modelos de cada cuenta, y ve si se perdió la sesión.
+- **Documentos de Mito:** Consulta en qué rama están guardados y súbela desde ahí.
+
 ## 1.4.769 · Hot Update · 2026-12-21
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

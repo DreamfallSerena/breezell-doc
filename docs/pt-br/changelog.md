@@ -5,6 +5,37 @@ next: false
 
 # Registro de alterações
 
+## 1.4.770 · Hot Update · 2026-12-22
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Descartar e manter
+
+- **Descartar tudo preserva o que você manteve:** Agora só desfaz as mudanças que você ainda não decidiu. Tudo o que você manteve antes continua lá.
+- **Mudanças isoladas com precisão:** Descartar, manter ou restaurar uma mudança afeta só ela. Arquivos e imagens renomeados, excluídos ou recriados também voltam corretamente.
+- **Igual em todo lugar:** O editor, a revisão de código e o celular mostram o mesmo resultado do que foi mantido e descartado.
+
+### Recursos experimentais (Box ▸ Experimental, desligados por padrão)
+
+- **Controle de tela em tempo real:** Ative em Computer Use. O modelo faz várias ações de uma vez, fica mais rápido e acompanha telas em movimento, como jogos. Se você mexer o mouse, ele espera.
+- **Entrada de voz:** Toque no microfone da caixa de mensagem e o que você disser é digitado nela. Por padrão, sua voz é reconhecida só no seu computador.
+- **Verificações mais rápidas:** Depois de alterar código, o modelo executa só os testes que a mudança pode afetar e diz quais rodou e quais pulou.
+- **Controle do celular:** O modelo pode usar seu celular Android por você. Precisa do app 1.0.17 e, no celular, de Este celular ▸ Controle da tela ativado.
+
+### Chat
+
+- **Links de arquivos nas respostas:** Os arquivos citados em uma resposta abrem melhor, inclusive os da área de trabalho.
+- **Conversas referenciadas:** A conversa que você referencia aparece pelo título, e fica claro qual é.
+- **Entende "não controle minha tela":** Se você pedir, o modelo não mexe na sua tela.
+- **Muitos subagentes ao mesmo tempo:** Quando a janela fica com pouca memória, menos deles rodam juntos, e trabalhos longos são menos interrompidos.
+- **Terminal:** Um comando interrompido por uma nova mensagem não aparece mais como parado por você, e a saída em chinês não tem espaços a mais.
+
+### App do celular e versão web 1.0.17
+
+- **Entrada de voz:** Agora dá para ditar suas mensagens no celular.
+- **Contas conectadas:** Defina pelo celular o nome, a rede e os modelos de cada conta e veja quando o login foi perdido.
+- **Documentos do Mito:** Veja em qual branch eles estão salvos e envie-a dali mesmo.
+
 ## 1.4.769 · Hot Update · 2026-12-21
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
