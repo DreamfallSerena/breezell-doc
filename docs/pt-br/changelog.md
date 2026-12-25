@@ -5,6 +5,36 @@ next: false
 
 # Registro de alterações
 
+## 1.4.772 · Hot Update · 2026-12-24
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+**Esta versão refaz parte do código central. Se algo der errado, volte para a 1.4.771: abra Box ▸ Atualizações, verifique as atualizações e escolha 1.4.771 em «Mudar para outra versão». Se a atualização for oferecida de novo, clique em «Agora não».**
+
+### Controle da tela do celular (app 1.0.19)
+
+- **Escolha a tela:** Ao lado da caixa de mensagem no celular, escolha este celular, o computador ou nenhuma tela. Só a escolhida é usada.
+- **Abrir apps:** Diga qual app você quer: ele abre e o trabalho continua ali, em tela cheia ou em uma janela pequena. No iPhone só é possível abrir apps.
+- **Pergunta antes:** Pergunta antes de pagar, apagar ou enviar, por cima do app em uso.
+- **O que ele vê:** Só enquanto trabalha, vê a tela com os nomes dos botões e campos. As senhas são sempre digitadas por você.
+
+### App do celular
+
+- **Continua em segundo plano:** A conexão e os avisos de conclusão não param mais ao trocar de app ou apagar a tela.
+- **Enviar imagens:** Se o modelo escolhido não consegue ver imagens, você é avisado. Imagens maiores enviadas antes voltam a aparecer na conversa.
+
+### Mais fluido e leve
+
+- **Interface:** Box, menus, terminal e conversas longas abrem e rolam com mais fluidez.
+- **Energia:** Menos trabalho para o processador durante as respostas e em repouso.
+- **Memória:** Arquivos fechados liberam memória, e vários subagentes ao mesmo tempo usam menos.
+
+### Modelos
+
+- **Kimi K3.2 Flash:** Disponível, com imagens e vídeo.
+- **Step 5:** Cinco níveis de raciocínio, e disponível no AIHubMix e no Together.
+- **GLM-5.4:** Disponível no OpenRouter e no AIHubMix, com o preço correto.
+
 ## 1.4.771 · Hot Update · 2026-12-23
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.

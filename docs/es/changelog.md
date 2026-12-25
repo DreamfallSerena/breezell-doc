@@ -5,6 +5,36 @@ next: false
 
 # Registro de cambios
 
+## 1.4.772 · Hot Update · 2026-12-24
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+**Esta versión rehace parte del código central. Si algo falla, vuelve a la 1.4.771: abre Box ▸ Actualizaciones, busca actualizaciones y elige 1.4.771 en «Cambiar a otra versión». Si se ofrece de nuevo la actualización, pulsa «Ahora no».**
+
+### Control de la pantalla del teléfono (app 1.0.19)
+
+- **Elige la pantalla:** Junto al cuadro de mensaje del teléfono, elige este teléfono, el equipo o ninguna pantalla. Solo se toca la que elijas.
+- **Abrir apps:** Di qué app quieres: se abre y el trabajo sigue ahí, a pantalla completa o en una ventana pequeña. En iPhone solo puede abrir apps.
+- **Pregunta antes:** Pregunta antes de pagar, borrar o enviar, encima de la app que se está usando.
+- **Qué ve:** Solo mientras trabaja, ve la pantalla con los nombres de sus botones y campos. Las contraseñas las escribes siempre tú.
+
+### App del teléfono
+
+- **Sigue en segundo plano:** La conexión y los avisos de fin ya no se detienen al cambiar de app o apagar la pantalla.
+- **Enviar imágenes:** Si el modelo elegido no puede ver imágenes, se te avisa. Las imágenes grandes que enviaste antes vuelven a verse en la conversación.
+
+### Más fluido y ligero
+
+- **Interfaz:** Box, los menús, el terminal y las conversaciones largas se abren y se desplazan con más fluidez.
+- **Energía:** Menos trabajo para el procesador mientras llegan las respuestas y en reposo.
+- **Memoria:** Los archivos cerrados liberan su memoria, y varios subagentes a la vez usan menos.
+
+### Modelos
+
+- **Kimi K3.2 Flash:** Disponible, con imágenes y vídeo.
+- **Step 5:** Cinco niveles de razonamiento, y disponible en AIHubMix y Together.
+- **GLM-5.4:** Disponible en OpenRouter y AIHubMix, con el precio correcto.
+
 ## 1.4.771 · Hot Update · 2026-12-23
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

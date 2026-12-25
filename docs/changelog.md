@@ -5,6 +5,36 @@ next: false
 
 # Changelog
 
+## 1.4.772 · Hot Update · 2026-12-24
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+**This version rebuilds part of Breezell's core code. If something goes wrong, go back to 1.4.771: open Box ▸ Updates, check for updates, then pick 1.4.771 under "Switch to another version". If the update is offered again afterwards, press "Not now".**
+
+### Screen control on your phone (phone app 1.0.19)
+
+- **Pick the screen:** Beside the message box on the phone, choose "This phone", "The computer" or "No screen". Only the one you pick is touched.
+- **Open apps:** Say which app you want; it opens and the work goes on there, full screen or in a small window. On iPhone it can only open apps for you.
+- **Asks first:** It asks before paying, deleting or sending, right over the app in use.
+- **What it sees:** Only while it works, it sees the screen with the names of its buttons and fields. You always type passwords yourself.
+
+### Phone app
+
+- **Keeps going in the background:** The connection and finished notices no longer stop after you switch apps or turn the screen off.
+- **Sending pictures:** If the chosen model cannot see pictures, you are told to pick another. Larger pictures you sent before show in the conversation again.
+
+### Smoother and lighter
+
+- **Interface:** Box, menus, the terminal and long conversations open and scroll more smoothly.
+- **Power:** Less processor work while replies arrive and while idle.
+- **Memory:** Closed files give their memory back, and several subagents at once use less.
+
+### Models
+
+- **Kimi K3.2 Flash:** Available, with images and video.
+- **Step 5:** Five thinking levels, and available on AIHubMix and Together.
+- **GLM-5.4:** Available on OpenRouter and AIHubMix, with the right price shown.
+
 ## 1.4.771 · Hot Update · 2026-12-23
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
