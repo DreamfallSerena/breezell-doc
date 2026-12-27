@@ -5,6 +5,41 @@ next: false
 
 # Changelog
 
+## 1.4.773 · Hot Update · 2026-12-26
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+**This version updates most of Breezell's core code to keep everything as smooth as possible, and thorough testing found no problems. If something goes wrong, please tell us and go back to the previous version for now: open Box ▸ Updates, check for updates, then pick 1.4.772 under "Switch to another version". If the update is offered again afterwards, press "Not now".**
+
+### Conversations
+
+- **No more freezes with many conversations:** Saving the conversation list no longer stops the window for seconds, and it takes far less memory.
+- **Harder to lose:** New messages are stored sooner. If they cannot be stored for several minutes, you are told.
+- **A conversation that does not open:** You see whether it just could not be read or its messages are gone, and can try again or remove it from the list.
+- **Chinese input:** Fixed: after Breezell had been busy, the input method typed plain letters only. The end of a reply no longer interrupts what you are typing in another field.
+
+### Model services you set up yourself
+
+- **Wrongly "too long":** With thinking models such as DeepSeek, Kimi, GLM and Qwen, thinking is no longer counted twice, which stopped messages with "Request not sent".
+- **Settings a service refuses:** When a service does not take the output limit or the thinking settings, Breezell adjusts them and sends again. You are told when your thinking setting changed.
+
+### Your keys and the phone
+
+- **Keys stay on the computer:** With "Send keys to the phone" off, changing a service's address from the phone needs the key typed again, and saved keys never go to the new address. A settings backup needs that switch on too.
+- **Signed out means disconnected:** A connected phone is disconnected once its sign-in ends or the computer changes account.
+
+### Stability
+
+- **Saving settings:** With several windows open, settings and the conversation list are no longer left unsaved when the database is busy.
+- **Closing Breezell:** Fixed an occasional crash on Windows when closing.
+
+### Phone app 1.0.20
+
+- **In the background:** The app no longer closes by itself while it stays connected for a long time.
+- **Slide to pay:** When your phone's screen is controlled, sliding to pay or to confirm asks you first.
+- **Unsaved text:** It stays when you open more files, and closing a tab asks whether to save.
+- **Older Android:** A reply no longer empties the page.
+
 ## 1.4.772 · Hot Update · 2026-12-24
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

@@ -5,6 +5,41 @@ next: false
 
 # Registro de alterações
 
+## 1.4.773 · Hot Update · 2026-12-26
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+**Esta versão atualiza a maior parte do código central para que tudo fique o mais fluido possível, e testes completos não encontraram problemas. Se algo der errado, avise-nos e volte por enquanto para a versão anterior: abra Box ▸ Atualizações, verifique as atualizações e escolha 1.4.772 em «Mudar para outra versão». Se a atualização for oferecida de novo, clique em «Agora não».**
+
+### Conversas
+
+- **Sem travar com muitas conversas:** Salvar a lista de conversas não para mais a janela por segundos e usa muito menos memória.
+- **Mais difíceis de perder:** Mensagens novas são salvas mais cedo. Se não for possível salvá-las por vários minutos, você é avisado.
+- **Uma conversa que não abre:** Você vê se ela apenas não pôde ser lida ou se as mensagens não existem mais, e pode tentar de novo ou removê-la da lista.
+- **Digitação em chinês:** Corrigido: depois que o Breezell ficava ocupado, o método de entrada só digitava letras latinas. O fim de uma resposta não interrompe mais o que você digita em outro campo.
+
+### Serviços de modelos configurados por você
+
+- **«Longo demais» por engano:** Com modelos que raciocinam, como DeepSeek, Kimi, GLM e Qwen, o raciocínio não é mais contado duas vezes, o que barrava mensagens com «Request not sent».
+- **Ajustes que um serviço recusa:** Quando um serviço não aceita o limite de saída ou os ajustes de raciocínio, o Breezell os adapta e envia de novo. Você é avisado se o seu ajuste de raciocínio mudou.
+
+### Suas chaves e o celular
+
+- **As chaves ficam no computador:** Com «Enviar chaves ao celular» desativado, mudar o endereço de um serviço pelo celular exige digitar a chave de novo, e as chaves salvas nunca vão para o novo endereço. O backup das configurações também precisa dessa opção.
+- **Sem login, sem conexão:** O celular conectado é desconectado quando o login dele termina ou o computador muda de conta.
+
+### Estabilidade
+
+- **Salvar as configurações:** Com várias janelas abertas, as configurações e a lista de conversas não ficam mais sem salvar quando o banco de dados está ocupado.
+- **Fechar o Breezell:** Corrigida uma falha ocasional no Windows ao fechar.
+
+### App do celular 1.0.20
+
+- **Em segundo plano:** O app não fecha mais sozinho quando fica conectado por muito tempo.
+- **Deslizar para pagar:** No controle da tela do celular, deslizar para pagar ou confirmar pergunta a você antes.
+- **Texto não salvo:** Ele continua lá ao abrir mais arquivos, e fechar uma aba pergunta se você quer salvar.
+- **Android antigo:** Uma resposta não deixa mais a tela em branco.
+
 ## 1.4.772 · Hot Update · 2026-12-24
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.

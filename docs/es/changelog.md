@@ -5,6 +5,41 @@ next: false
 
 # Registro de cambios
 
+## 1.4.773 · Hot Update · 2026-12-26
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+**Esta versión actualiza la mayor parte del código central para que todo vaya lo más fluido posible, y las pruebas a fondo no encontraron problemas. Si algo falla, avísanos y vuelve por ahora a la versión anterior: abre Box ▸ Actualizaciones, busca actualizaciones y elige 1.4.772 en «Cambiar a otra versión». Si se ofrece de nuevo la actualización, pulsa «Ahora no».**
+
+### Conversaciones
+
+- **Sin bloqueos con muchas conversaciones:** Guardar la lista de conversaciones ya no detiene la ventana varios segundos y usa mucha menos memoria.
+- **Más difíciles de perder:** Los mensajes nuevos se guardan antes. Si no se pueden guardar durante varios minutos, se te avisa.
+- **Una conversación que no se abre:** Ves si solo no se pudo leer o si sus mensajes ya no están, y puedes reintentar o quitarla de la lista.
+- **Escritura en chino:** Corregido: después de que Breezell estuviera ocupado, el método de entrada solo escribía letras latinas. El final de una respuesta ya no interrumpe lo que escribes en otro campo.
+
+### Servicios de modelos que configuras tú
+
+- **«Demasiado largo» por error:** Con modelos que razonan, como DeepSeek, Kimi, GLM y Qwen, el razonamiento ya no se cuenta dos veces, lo que detenía los mensajes con «Request not sent».
+- **Ajustes que un servicio rechaza:** Si un servicio no acepta el límite de salida o los ajustes de razonamiento, Breezell los adapta y envía de nuevo. Se te avisa si cambió tu ajuste de razonamiento.
+
+### Tus claves y el teléfono
+
+- **Las claves se quedan en el ordenador:** Con «Enviar claves al teléfono» desactivado, cambiar la dirección de un servicio desde el teléfono requiere escribir la clave de nuevo, y las guardadas nunca van a la nueva dirección. La copia de los ajustes también necesita esa opción.
+- **Sin sesión, sin conexión:** El teléfono conectado se desconecta cuando termina su sesión o el ordenador cambia de cuenta.
+
+### Estabilidad
+
+- **Guardar los ajustes:** Con varias ventanas abiertas, los ajustes y la lista de conversaciones ya no quedan sin guardar cuando la base de datos está ocupada.
+- **Cerrar Breezell:** Corregido un fallo ocasional en Windows al cerrar.
+
+### App del teléfono 1.0.20
+
+- **En segundo plano:** La app ya no se cierra sola cuando sigue conectada mucho tiempo.
+- **Deslizar para pagar:** Al controlar la pantalla del teléfono, deslizar para pagar o confirmar te pregunta antes.
+- **Texto sin guardar:** Se conserva al abrir más archivos, y al cerrar una pestaña se te pregunta si quieres guardar.
+- **Android antiguo:** Una respuesta ya no deja la pantalla en blanco.
+
 ## 1.4.772 · Hot Update · 2026-12-24
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
