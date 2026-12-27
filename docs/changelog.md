@@ -5,6 +5,25 @@ next: false
 
 # Changelog
 
+## 1.4.774 · Hot Update · 2026-12-27
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Conversations
+
+- **Conversations with many pictures:** A long run, the same conversation open in two windows, or a plugin that reads conversations no longer uses up the memory and closes the window.
+- **Opening a very large conversation:** Opened from another project, it no longer stays on loading.
+- **Tidying up a long conversation:** What the model has just received and not read yet is kept whole where possible, so it reads fewer things twice.
+
+### Usage limits
+
+- **See when it is back:** When the account you signed in with has used up its limit, you see about when it resets, and Breezell stops trying again and again. If it resets within two minutes, it waits and goes on by itself.
+
+### Reviewing changes
+
+- **A repeated review knows the earlier ones:** It knows what was reported, what was handed to the Agent to fix, and which files changed since.
+- **Know when to stop:** When a repeated review finds nothing serious, the report says that you can stop once these are fixed.
+
 ## 1.4.773 · Hot Update · 2026-12-26
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

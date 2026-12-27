@@ -5,6 +5,25 @@ next: false
 
 # Registro de alterações
 
+## 1.4.774 · Hot Update · 2026-12-27
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Conversas
+
+- **Conversas com muitas imagens:** Uma execução longa, a mesma conversa aberta em duas janelas ou um plugin que lê conversas não esgotam mais a memória nem fecham a janela.
+- **Abrir uma conversa muito grande:** Aberta a partir de outro projeto, ela não fica mais parada no carregamento.
+- **Resumo automático da conversa:** O que o modelo acabou de receber e ainda não leu é mantido inteiro sempre que possível, então ele lê menos coisas duas vezes.
+
+### Limites de uso
+
+- **Você vê quando volta:** Quando a conta com que você entrou esgota o limite, você vê o horário aproximado em que ele é renovado, e o Breezell para de tentar repetidamente. Se faltarem menos de dois minutos, ele espera e continua sozinho.
+
+### Revisão de mudanças
+
+- **Uma nova revisão conhece as anteriores:** Ela sabe o que foi relatado, o que foi entregue ao Agent para corrigir e quais arquivos mudaram depois.
+- **Você sabe quando parar:** Se uma nova revisão não encontra nada grave, o relatório diz que você pode parar quando estes problemas forem corrigidos.
+
 ## 1.4.773 · Hot Update · 2026-12-26
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
