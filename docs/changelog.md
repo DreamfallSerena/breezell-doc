@@ -5,6 +5,25 @@ next: false
 
 # Changelog
 
+## 1.4.775 · Hot Update · 2026-12-28
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Office files
+
+- **The Breezell Office plugin:** New in the plugin market: open and edit spreadsheets, documents, presentations, PDF and pictures in Breezell. Ask about what you select in the chat, or let the Agent change it.
+- **Open files straight from your computer:** With the plugin installed, pick the kinds of files in the toolbar menu of an open file. A double click then opens such a file in a small window of its own, without starting the editor.
+
+### Conversations
+
+- **Refer to pictures and PDF:** Press Ctrl+L (Cmd+L on Mac) on a picture or a PDF to add the file to the message box.
+- **When a balance is used up:** If the provider says that the balance or quota is used up, you are told so, instead of reading that the key was refused.
+- **Projects in WSL:** Changes that the Agent makes with a script and that wait for your decision can now be kept or undone as usual.
+
+### Plugins
+
+- **Plugin icons:** The plugin page in Box shows the own icon of each installed plugin.
+
 ## 1.4.774 · Hot Update · 2026-12-27
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

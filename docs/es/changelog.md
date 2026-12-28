@@ -5,6 +5,25 @@ next: false
 
 # Registro de cambios
 
+## 1.4.775 · Hot Update · 2026-12-28
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Archivos de oficina
+
+- **El plugin Breezell Office:** Nuevo en el mercado de plugins: abre y edita hojas de cálculo, documentos, presentaciones, PDF e imágenes en Breezell. Pregunta en la conversación por lo que selecciones o deja que el Agent lo cambie.
+- **Abrir archivos desde el ordenador:** Con el plugin instalado, elige los tipos de archivo en el menú de la barra de un archivo abierto. Después, un doble clic lo abre en una pequeña ventana propia, sin iniciar el editor.
+
+### Conversaciones
+
+- **Citar imágenes y PDF:** Pulsa Ctrl+L (Cmd+L en Mac) en una imagen o un PDF para añadir el archivo al cuadro de mensaje.
+- **Cuando se agota el saldo:** Si el proveedor dice que se agotó el saldo o la cuota, se muestra tal cual, y no como una clave rechazada.
+- **Proyectos en WSL:** Los cambios que el Agent hace con un script y esperan tu decisión ya se pueden conservar o deshacer con normalidad.
+
+### Plugins
+
+- **Iconos de los plugins:** La página de plugins de Box muestra el icono propio de cada plugin instalado.
+
 ## 1.4.774 · Hot Update · 2026-12-27
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
