@@ -5,6 +5,19 @@ next: false
 
 # Changelog
 
+## 1.4.777 · Hot Update · 2026-12-28
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### A workspace on your phone (Android phone app 1.0.30)
+
+- **Write code on the phone itself:** The start page of the phone app now offers "This phone". Projects, files and conversations are kept on the phone: read files, edit code, use a terminal and Git, or let the Agent do the work.
+- **With the models of your computer:** Once the phone is connected to this computer, the Agent on the phone uses the models set up here, and no key is sent to the phone. Turn "Use this computer's models on the phone" on or off on the phone page in Box.
+
+### Screen control on your phone
+
+- **Live control:** The Agent can keep up with what moves on the phone's screen, such as a small game. It needs Android 11 or newer, and the phone asks first whether its screen may be recorded. Touch the screen or press Stop and it lets go.
+
 ## 1.4.776 · Hot Update · 2026-12-28
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

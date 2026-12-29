@@ -5,6 +5,19 @@ next: false
 
 # Registro de cambios
 
+## 1.4.777 · Hot Update · 2026-12-28
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Un espacio de trabajo en el teléfono (app para Android 1.0.30)
+
+- **Programar en el propio teléfono:** La pantalla de inicio de la app ofrece ahora «Este teléfono». Los proyectos, archivos y conversaciones se guardan en él: lee archivos, edita código, usa una terminal y Git, o deja que el Agent haga el trabajo.
+- **Con los modelos de tu ordenador:** Con el teléfono conectado a este equipo, el Agent del teléfono usa los modelos configurados aquí y ninguna clave se envía al teléfono. Activa o desactiva «Usar los modelos de este equipo en el teléfono» en la página del teléfono de Box.
+
+### Control de la pantalla del teléfono
+
+- **Control en directo:** El Agent puede seguir lo que se mueve en la pantalla del teléfono, como un juego sencillo. Necesita Android 11 o posterior y el teléfono pregunta antes si se puede grabar la pantalla. Toca la pantalla o pulsa Detener y la suelta.
+
 ## 1.4.776 · Hot Update · 2026-12-28
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

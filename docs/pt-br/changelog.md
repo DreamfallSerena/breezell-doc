@@ -5,6 +5,19 @@ next: false
 
 # Registro de alterações
 
+## 1.4.777 · Hot Update · 2026-12-28
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Um espaço de trabalho no celular (app para Android 1.0.30)
+
+- **Programar no próprio celular:** A tela inicial do app agora oferece "Este celular". Projetos, arquivos e conversas ficam guardados nele: leia arquivos, edite código, use um terminal e o Git, ou deixe o Agent fazer o trabalho.
+- **Com os modelos do seu computador:** Com o celular conectado a este computador, o Agent do celular usa os modelos configurados aqui e nenhuma chave é enviada ao celular. Ative ou desative "Usar os modelos deste computador no celular" na página do celular no Box.
+
+### Controle da tela do celular
+
+- **Controle ao vivo:** O Agent consegue acompanhar o que se move na tela do celular, como um jogo simples. É preciso ter o Android 11 ou mais recente, e o celular pergunta antes se a tela pode ser gravada. Toque na tela ou aperte Parar e ele solta.
+
 ## 1.4.776 · Hot Update · 2026-12-28
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
