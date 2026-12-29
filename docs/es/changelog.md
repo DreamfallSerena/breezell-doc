@@ -5,6 +5,21 @@ next: false
 
 # Registro de cambios
 
+## 1.4.776 · Hot Update · 2026-12-28
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Pantalla de inicio
+
+- **Pantalla de inicio en Mac:** En algunos Mac, un recuadro claro tapaba cada letra de BREEZELL durante el inicio. Está corregido.
+
+### App para teléfono y versión web 1.0.28
+
+- **Archivos de oficina:** Abre, edita y guarda archivos de Excel, Word, PowerPoint, PDF e imágenes, del equipo y de GitHub.
+- **Control del teléfono (app):** La IA abre una app sin configurar nada antes; para lo demás, el teléfono te pregunta y sigue cuando lo permites.
+- **Edición de código:** El código conserva los colores al editarlo, y en archivos grandes se escribe con fluidez. Cada bloque de código de una respuesta tiene un botón para copiar.
+- **Conexión:** Si el equipo deja de responder o se pierde la red, se detecta y se vuelve a conectar, en lugar de mostrar «Conectado» para siempre.
+
 ## 1.4.775 · Hot Update · 2026-12-28
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

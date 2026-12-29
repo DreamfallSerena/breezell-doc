@@ -5,6 +5,21 @@ next: false
 
 # Changelog
 
+## 1.4.776 · Hot Update · 2026-12-28
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Start screen
+
+- **Start screen on Mac:** On some Macs, a light box covered each letter of BREEZELL while the editor was starting. This is fixed.
+
+### Phone app and web version 1.0.28
+
+- **Office files:** Open, edit and save Excel, Word, PowerPoint, PDF and picture files, on your computer and on GitHub.
+- **Control of the phone (phone app):** The AI opens an app with nothing to set up first; for more, the phone asks you by itself and goes on once you allow it.
+- **Editing code:** Code stays coloured while you edit it, and large files are smooth to type in. Every code block in an answer has a copy button.
+- **Connection:** When the computer stops answering or the network is gone, this is noticed and it connects again, instead of showing "Connected" for good.
+
 ## 1.4.775 · Hot Update · 2026-12-28
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
