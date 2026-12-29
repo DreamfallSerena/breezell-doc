@@ -15,14 +15,14 @@ Breezell хранит четыре вида постоянных инструк�
 | **Commit** | Как должны выглядеть сообщения коммитов Git, созданные ИИ | Когда вы генерируете сообщение коммита |
 
 ::: tip Об экранах на этой странице
-Экраны Breezell ниже воссозданы на HTML по исходному коду Breezell. Текст на них следует языку этой страницы. Навигация в панели интерактивна. Подписи вроде Rules, Memories, Skills и Commit в Breezell тоже на английском.
+Изображения Breezell ниже — снимки настоящего интерфейса (версия 1.4.777). Они следуют языку этой страницы и светлому или тёмному оформлению сайта. Подписи вроде Rules, Memories, Skills и Commit в Breezell тоже на английском.
 :::
 
 ## Открытие панели
 
-Нажмите кнопку **Skills & Memory** (значок блокнота) в верхней части панели чата, между **New Chat** (+) и **Chat History**.
+Нажмите кнопку **Rules & Skills & Memory** (значок блокнота) в верхней части панели чата, между **New Chat** (+) и **Chat History**.
 
-<BzLiaotian biaotilan gaoliang="jiyi" biaoji="1" />
+<BzJietu ming="ui-rules-button" />
 
 Панель также можно открыть через Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.mcp" />: первая карточка на этой странице — <BzWenben jian="box.mcp.openSkillsMemory" />.
 
@@ -35,7 +35,7 @@ Breezell хранит четыре вида постоянных инструк�
 
 Слева выберите область действия и тип настроек. Заголовок показывает, что именно вы редактируете, а путь внизу — файл, в котором это хранится.
 
-<BzGuize />
+<BzJietu ming="ui-rules" />
 
 Панель сохраняет изменения, когда вы переключаете страницы, уходите из редактора или закрываете панель. Кнопка <BzWenben jian="rulesMemories.clear" /> в правом верхнем углу очищает текущую страницу; нажмите её дважды, чтобы подтвердить.
 
@@ -67,7 +67,7 @@ Breezell хранит четыре вида постоянных инструк�
 
 Breezell считает записи памяти заметками, а не правилами. Если запись расходится с вашим последним запросом или с текущим кодом, ИИ следует запросу и коду и предлагает обновить запись. Всё, что должно соблюдаться всегда, помещайте в Rules.
 
-<BzGuize fenye="memories" gaoliang="tianjiajiyi" biaoji="1" />
+<BzJietu ming="ui-memories" />
 
 1. Откройте <BzWenben jian="common.workspace" /> ▸ Memories (или <BzWenben jian="common.global" /> ▸ Memories).
 2. Нажмите <BzWenben jian="rulesMemories.addMemory" />.
@@ -80,7 +80,7 @@ Breezell считает записи памяти заметками, а не п
 | <BzWenben jian="common.workspace" /> | `{workspace}/.breezell/memories/workspace_memories.md` |
 | <BzWenben jian="common.global" /> | `~/.breezell/memories/global_memories.md` |
 
-Для записей памяти нужен тариф с Super Memory. Без него на странице появляется сообщение <BzWenben jian="superMemory.proRequired" />. О записях памяти, которые ИИ собирает самостоятельно, см. [Super Memory](/super-memory).
+Для записей памяти нужен тариф с Super Memory. Без него на странице появляется сообщение <BzWenben jian="superMemory.proRequired" />. О записях памяти, которые ИИ собирает самостоятельно, см. [Super Memory](./super-memory).
 
 ## Навыки
 
@@ -94,7 +94,7 @@ Breezell считает записи памяти заметками, а не п
 4. Напишите инструкции: шаги, правила и ожидаемый результат.
 5. Нажмите <BzWenben jian="skills.createSkill" />.
 
-<BzGuize fenye="xinjineng" />
+<BzJietu ming="ui-skill-new" />
 
 | Область | Папка |
 | --- | --- |
@@ -111,9 +111,9 @@ Breezell считает записи памяти заметками, а не п
 
 Нажмите кнопку **Skills** (значок слоёв) в строке под полем ввода чата:
 
-<BzLiaotian jinengpan gaoliang="jineng" biaoji="1" />
+<BzJietu ming="ui-skills" />
 
-- <BzWenben jian="skills.builtinTab" />: навыки, которые поставляются вместе с Breezell, например `brainstorming` или `requesting-code-review`. Они подчиняются переключателю **Superpowers Skills** в <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />. Изначально все они выключены — включите нужные. Ваши собственные навыки изначально включены.
+- <BzWenben jian="skills.builtinTab" />: навыки, которые поставляются вместе с Breezell, у каждого свой переключатель. Изначально включены `office-documents` (документы Office и PDF), `breezell-settings`, `phone-control`, основные навыки HyperFrames для создания видео и навыки, связанные с Cloudflare; остальные (например, `grill-me`, `code-security-audit`) нужно включить самим. Ваши собственные навыки изначально включены.
 - <BzWenben jian="skills.myTab" />: ваши навыки рабочей области и глобальные навыки.
 - Переключатель включает или выключает навык. Выключенный навык не предлагается ИИ.
 - Кнопка со стрелкой (<BzWenben jian="inputToolbar.referenceSkill" />) добавляет навык в ваше сообщение, чтобы ИИ использовал его в этом запросе.
@@ -126,7 +126,7 @@ Breezell считает записи памяти заметками, а не п
 
 Раздел Commit определяет, как Breezell пишет сообщения коммитов Git, когда вы их генерируете.
 
-<BzGuize fenye="commit" />
+<BzJietu ming="ui-commit" />
 
 - Если страница пуста, используется встроенный промпт Breezell в стиле Conventional Commits.
 - Текст на странице **заменяет** встроенный промпт полностью. Breezell по-прежнему передаёт модели diff, ветку и последние коммиты, поэтому описывайте только стиль: язык, формат, длину.

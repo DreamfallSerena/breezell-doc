@@ -18,7 +18,7 @@ description: "依目前 Breezell 程式碼介紹功能選項，包含子代理�
 1. 開啟 Box（點選標題列切換器中的 **Box** 那一側，或從命令選擇區執行 **Breezell: Open Settings**）。
 2. 在左側的 <BzWenben jian="box.title" /> 群組中，點選 <BzWenben jian="tab.featureOptions" />。
 
-<BzHezi ye="tab.featureOptions" gaoliang="ye" biaoji="1"><BzGongneng qianru yetou zu="models" /></BzHezi>
+<BzJietu ming="ui-box-features" />
 
 大部分內建選項會立即儲存，並套用到所有工作區。命令允許清單則按專案分開。Windows 精準模式在輔助程式安裝成功後才儲存；插件欄位可能在確認輸入、失焦或放開滑桿時儲存。在 Box 側邊欄頂端搜尋選項名稱的一部分，即可跳到對應設定。
 
@@ -35,7 +35,7 @@ Teams、提交訊息、對話標題、後續建議、Cross-Check、提示詞優�
 
 ### 專用模型
 
-<BzGongneng zu="models" zhuanyong="scmModel" gaoliang="scmModel" biaoji="1" />
+<BzJietu ming="ui-features-commit" />
 
 | 選項 | 預設值 | 作用 |
 | --- | --- | --- |
@@ -75,6 +75,10 @@ Teams、提交訊息、對話標題、後續建議、Cross-Check、提示詞優�
 | <BzWenben jian="featureOptions.crossCheck.enable" /> | 關閉 | <BzWenben jian="featureOptions.crossCheck.enableDesc" /> |
 | <BzWenben jian="models.crossCheckModel.title" /> | <BzWenben jian="models.crossCheckModel.followChat" /> | <BzWenben jian="models.crossCheckModel.desc" /> |
 
+### 神話
+
+神話的回合可以設定復用檢查、審查和復用文檔等步驟，模型和「<BzWenben jian="featureOptions.myth.decisionMode" />」也在這張卡片上。各項說明請見[神話模式](./myth-mode)。神話模式通常需要付費方案，實際以軟體顯示為準。
+
 ### 優化提示詞
 
 <BzWenben jian="featureOptions.promptOptimize.desc" /> 這張卡片只有一個模型列：<BzWenben jian="models.promptOptimizeModel.title" />。
@@ -96,7 +100,7 @@ Teams、提交訊息、對話標題、後續建議、Cross-Check、提示詞優�
 
 <BzWenben jian="featureOptions.toolPermissions.desc" /> 開關關閉時，Agent 會在執行該類動作前停下來，等你在對話中核准或拒絕。只會讀取的工具（例如讀取檔案、搜尋程式碼或網頁搜尋）永遠不需要等待核准。
 
-<BzGongneng zu="execution" />
+<BzJietu ming="ui-features-execution" />
 
 | 開關 | 預設值 | 涵蓋範圍 |
 | --- | --- | --- |
@@ -104,7 +108,8 @@ Teams、提交訊息、對話標題、後續建議、Cross-Check、提示詞優�
 | <BzWenben jian="featureOptions.toolPermissions.terminal" /> | 開啟 | 終端機命令及其暫存 shell 指令碼；純讀取的工具批次不使用這項核准 |
 | <BzWenben jian="featureOptions.toolPermissions.database" /> | 開啟 | 使用 Breezell 的資料庫工具執行陳述式，以及建立連線或資料庫 |
 | <BzWenben jian="featureOptions.toolPermissions.media" /> | 關閉 | 產生圖片 |
-| <BzWenben jian="featureOptions.toolPermissions.desktop" /> | 關閉 | Computer Use 的點擊、輸入、按鍵、拖曳及開啟應用程式；僅觀察畫面的工具不屬於此類 |
+| <BzWenben jian="featureOptions.toolPermissions.desktop" /> | 開啟 | Computer Use 的點擊、輸入、按鍵、拖曳及開啟應用程式；僅觀察畫面的工具不屬於此類。請參閱[電腦操控](./computer-control) |
+| <BzWenben jian="featureOptions.toolPermissions.externalBrowser" /> | 開啟 | 在你已分享給 Agent 的外部瀏覽器分頁中輸入、按鍵、切換網站等 |
 | <BzWenben jian="featureOptions.toolPermissions.mcpTools" /> | 開啟 | 來自你所新增 MCP 伺服器的工具 |
 | <BzWenben jian="featureOptions.toolPermissions.teams" /> | 關閉 | 在 Teams 模式中 <BzWenben jian="featureOptions.toolPermissions.teamsDesc" /> |
 
@@ -129,10 +134,11 @@ Teams、提交訊息、對話標題、後續建議、Cross-Check、提示詞優�
 | 選項 | 預設值 | 作用 |
 | --- | --- | --- |
 | <BzWenben jian="featureOptions.subagents.stopWithLead" /> | 關閉 | <BzWenben jian="featureOptions.subagents.stopWithLeadDesc" /> |
+| <BzWenben jian="featureOptions.subagents.maxRunning" /> | 5 | <BzWenben jian="featureOptions.subagents.maxRunningDesc" /> 可以選 5、10、20，也可以自己填 1 到 50 的任意數字。 |
 
 ## 編輯器
 
-<BzGongneng zu="editor" />
+<BzJietu ming="ui-features-editor" />
 
 ### 程式碼行為
 
@@ -141,12 +147,17 @@ Teams、提交訊息、對話標題、後續建議、Cross-Check、提示詞優�
 | <BzWenben jian="featureOptions.codeBehavior.autoFixLint" /> | 開啟 | 每次編輯後，該次編輯引入的 lint 錯誤會隨結果一起回傳給 AI，讓它在同一輪中修正。 |
 | <BzWenben jian="featureOptions.codeBehavior.autoAcceptChanges" /> | 關閉 | AI 的編輯會立即保留，編輯器中不會出現接受／拒絕的步驟。 |
 | <BzWenben jian="featureOptions.codeBehavior.autoOpenFile" /> | 關閉 | AI 編輯某個檔案時，在編輯器中開啟該檔案。 |
-| <BzWenben jian="featureOptions.codeBehavior.browserHeadless" /> | 開啟 | <BzWenben jian="featureOptions.codeBehavior.browserHeadlessDesc" /> |
-| <BzWenben jian="featureOptions.codeBehavior.browserFollowAgent" /> | 關閉 | 開啟後使用可見的 Agent 專屬分頁，並優先於無頭模式。 |
+| <BzWenben jian="featureOptions.codeBehavior.markdownPreviewByDefault" /> | 開啟 | <BzWenben jian="featureOptions.codeBehavior.markdownPreviewByDefaultDesc" /> |
+| <BzWenben jian="featureOptions.codeBehavior.browserDisplay" /> | <BzWenben jian="featureOptions.codeBehavior.browserAuto" /> | Agent 瀏覽網頁時頁面如何顯示，見下表。 |
 | <BzWenben jian="featureOptions.codeBehavior.expandEditOnComplete" /> | 關閉 | <BzWenben jian="featureOptions.codeBehavior.expandEditOnCompleteDesc" /> |
+| <BzWenben jian="featureOptions.codeBehavior.pathCardEveryPath" /> | 關閉 | <BzWenben jian="featureOptions.codeBehavior.pathCardEveryPathDesc" /> |
 | <BzWenben jian="featureOptions.codeBehavior.showInlineSuggestions" /> | 開啟 | 在編輯器中選取程式碼時，旁邊會出現小按鈕，可將程式碼加入對話或進行編輯。 |
 
-「Agent 跟隨」使用帶有「Agent」標示的可見專屬分頁，並優先於無頭模式。關閉跟隨後，是否顯示頁面仍取決於無頭設定與目前的瀏覽器狀態。
+| <BzWenben jian="featureOptions.codeBehavior.browserDisplay" /> | 效果 |
+| --- | --- |
+| <BzWenben jian="featureOptions.codeBehavior.browserAuto" /> | 需要時才顯示預覽，或讓你接手。 |
+| <BzWenben jian="featureOptions.codeBehavior.browserBackground" /> | 頁面留在背景，可以從對話開啟。 |
+| <BzWenben jian="featureOptions.codeBehavior.browserFollow" /> | 自動顯示 Agent 專屬分頁。 |
 
 ### 通知
 
@@ -164,7 +175,7 @@ Teams、提交訊息、對話標題、後續建議、Cross-Check、提示詞優�
 
 ## 智能
 
-<BzGongneng zu="intelligence" />
+<BzJietu ming="ui-features-intelligence" />
 
 ### 上下文管理
 
@@ -182,18 +193,19 @@ Teams、提交訊息、對話標題、後續建議、Cross-Check、提示詞優�
 | <BzWenben jian="featureOptions.nativeWebSearch.always" /> | 每個請求都附加支援的提供者搜尋，與 Breezell 的工具並用。 |
 | <BzWenben jian="featureOptions.nativeWebSearch.off" /> | 不附加由 Breezell 控制的原生搜尋。這不會關閉 Perplexity 本身內建的搜尋。 |
 
-支援的模型來自 Anthropic、OpenAI（含 Codex）、Gemini API、xAI、Perplexity、OpenRouter（含帳號登入）、Qwen 與 Zhipu。Gemini 的 Google 帳號登入、xAI code-fast、名稱含 open 的 Qwen，以及媒體生成模型不適用；Qwen 使用 Anthropic 格式接入時也不會附加原生搜尋。
+支援的模型來自 Anthropic、OpenAI（含 Codex）、Gemini API、xAI、Perplexity、OpenRouter（含帳號登入）、Qwen 與 Zhipu。xAI code-fast、名稱含 open 的 Qwen，以及媒體生成模型不適用；Qwen 使用 Anthropic 格式接入時也不會附加原生搜尋。
 
-### 模式與技能
+### 模式面板
 
 | 開關 | 預設值 | 作用 |
 | --- | --- | --- |
-| <BzWenben jian="featureOptions.superpowers.enable" /> | 開啟 | <BzWenben jian="featureOptions.superpowers.desc" /> 這些就是[提示詞和技能設定](./prompt-settings#use-skills-in-a-chat)中列出的內建技能。 |
 | <BzWenben jian="featureOptions.entanglement.enable" /> | 開啟 | <BzWenben jian="featureOptions.entanglement.enableDesc" /> 請參閱 [Entanglement 模式](./entanglement-mode-overview)。 |
+
+技能的開關不在這個頁面上，請在對話的 Skills 面板中逐一開啟或關閉，見[在對話中使用技能](./prompt-settings#use-skills-in-a-chat)。
 
 ## 系統
 
-<BzGongneng zu="system" />
+<BzJietu ming="ui-features-system" />
 
 ### 外部檔案存取
 
@@ -218,4 +230,4 @@ Teams、提交訊息、對話標題、後續建議、Cross-Check、提示詞優�
 - Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />: 大部分內建設定會立即儲存，例外如上方說明。
 - <BzWenben jian="featureOptions.group.models" />: 附加功能預設跟隨對話模型；子代理另有自動選擇開關。
 - <BzWenben jian="featureOptions.group.execution" />: Agent 不必詢問就能做哪些事。終端機自動核准預設開啟；關閉後可逐條審查命令。
-- <BzWenben jian="featureOptions.group.editor" />、<BzWenben jian="featureOptions.group.intelligence" />、<BzWenben jian="featureOptions.group.system" />：lint 修正、通知、計畫卡片、網頁搜尋、Superpowers 技能，以及工作區以外的檔案存取。
+- <BzWenben jian="featureOptions.group.editor" />、<BzWenben jian="featureOptions.group.intelligence" />、<BzWenben jian="featureOptions.group.system" />：lint 修正、通知、計畫卡片、網頁搜尋，以及工作區以外的檔案存取。

@@ -5,6 +5,14 @@ next: false
 
 # Changelog
 
+## Phone app 1.0.31 · 2026-12-28
+
+- Working on "This phone", a message to the Agent now connects to your computer by itself, through Breezell remote too. There is no need to switch to the computer first.
+- With no models yet, on first use, the app connects to get those of your computer, and says "Connecting to the computer" meanwhile.
+- A Breezell remote connection made this way ends after about a minute without use, so its time does not keep counting.
+- Breezell Office: slides no longer shake while something on them is moved, and long drop-down lists have the same look as the rest.
+- The workspace on the phone needs Android 8 or newer, and Breezell 1.4.777 or newer on the computer.
+
 ## 1.4.777 · Hot Update · 2026-12-28
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

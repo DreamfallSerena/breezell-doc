@@ -8,7 +8,7 @@ description: A step-by-step series for unlocking Entanglement and Teams with fiv
 Entanglement and Teams are included in every paid plan. On the Free plan you can unlock them **permanently**: five Breezell users assist you through your personal invite link. This page walks you through the whole process as a series of short tutorials, from signing in to using the modes.
 
 ::: tip About the screens on this page
-The screens are rebuilt in HTML from the source code of Breezell and breezell.com, and some of their buttons can be clicked. breezell.com is only available in English, so its screens are in English in every language of this guide, while the Breezell screens follow the language of this page. The bar at the top of each website screen shows the address you are on. Names, email addresses, links and codes in the screens are examples.
+The pictures are screenshots of the real interface: Breezell (version 1.4.777) in the language of this page, and breezell.com, which is available in English only. Names, email addresses, links and codes in them are examples.
 :::
 
 ## The tutorials at a glance {#overview}
@@ -40,21 +40,21 @@ The editor checks your unlock with the Breezell account it is signed in to. Whil
 
 ### Step 1: Open the account card {#sign-in-card}
 
-Open Box, the page of Breezell Settings: click **Box** in the switch at the left of the title bar (more ways are listed in [Custom API (BYOK)](/custom-api)). At the bottom of the sidebar, the account card says <BzWenben jian="box.account.notSignedIn" />. Click it.
+Open Box, the page of Breezell Settings: click **Box** in the switch at the left of the title bar (more ways are listed in [Custom API (BYOK)](./custom-api)). At the bottom of the sidebar, the account card says <BzWenben jian="box.account.notSignedIn" />. Click it.
 
-<BzHezi zu="none" zhanghu="weidenglu" zhanghugaoliang="ka" biaoji="1" />
+<BzJietu ming="ui-account-out" />
 
 ### Step 2: Click Sign in {#sign-in-button}
 
 The account panel opens above the card. Click <BzWenben jian="box.account.signIn" />. Breezell opens the breezell.com sign-in page in your default browser.
 
-<BzHezi zu="none" zhanghu="weidenglu" zhanghukai zhanghugaoliang="denglu" biaoji="2" />
+<BzJietu ming="ui-account-sign-in" />
 
 ### Step 3: Sign in on the website {#sign-in-website}
 
 If this browser is not signed in to breezell.com yet, the sign-in page appears. Enter your email and password and click **Sign In**, or use **Continue with GitHub**. If you do not have an account yet, click **Sign Up** at the bottom and create one in three steps (see [Create an account](#assist-register)).
 
-<BzWangzhan ye="denglu" laiyuan="bianjiqi" gaoliang="denglu" biaoji="3" />
+<BzJietu ming="web-login" />
 
 If the browser is already signed in, the website skips this step and goes straight to the confirmation.
 
@@ -62,7 +62,7 @@ If the browser is already signed in, the website skips this step and goes straig
 
 The website asks you to confirm that Breezell may sign in with your account. Check the name and email on the card, then click **Sign in**. To use a different account, click **or sign in with another account** instead.
 
-<BzWangzhan ye="zhuomian" gaoliang="queren" biaoji="4" />
+<BzJietu ming="web-confirm" />
 
 Your browser then asks whether it may open Breezell. Choose **Open**. Only confirm this page if you just started the sign-in from Breezell yourself.
 
@@ -70,13 +70,13 @@ Your browser then asks whether it may open Breezell. Choose **Open**. Only confi
 
 The page confirms the sign-in, and you can close the tab:
 
-<BzWangzhan ye="zhuomian" zhuangtai="wancheng" />
+<BzJietu ming="web-confirmed" />
 
 If Breezell does not continue on its own, copy the code shown on the page and paste it on Breezell's sign-in page, as the page says.
 
 Back in Breezell, the account card now shows your name, your plan and your email. Click it to see your plan and balance:
 
-<BzHezi zu="none" zhanghu="yidenglu" zhanghukai />
+<BzJietu ming="ui-account" />
 
 Breezell waits up to five minutes for the sign-in to finish. If it takes longer, click <BzWenben jian="box.account.signIn" /> again.
 
@@ -86,15 +86,15 @@ The unlock card lives in your account settings on breezell.com.
 
 1. Open [breezell.com](https://breezell.com) and sign in with the **same account** as in the editor. Click your avatar at the top right, then **Profile**.
 
-<BzWangzhan ye="caidan" gaoliang="profile" biaoji="1" />
+<BzJietu ming="web-account-menu" />
 
 2. In your account, click **Settings** in the left sidebar. You can also open the menu with your name at the bottom of the sidebar and click **Account settings**:
 
-<BzWangzhan ye="yonghucaidan" gaoliang="zhanghushezhi" biaoji="2" />
+<BzJietu ming="web-profile-menu" />
 
 3. Settings shows your account details, your team, the unlock card **Unlock Entanglement and Teams Modes** and the sign-out option. The card shows how many assists you have:
 
-<BzWangzhan ye="shezhi" :jindu="0" gaoliang="ka" biaoji="3" />
+<BzJietu ming="web-unlock" />
 
 If you have a paid plan, the card says **Entanglement and Teams modes are included in your plan** instead, and there is nothing to do. Go on to [Tutorial 7](#use).
 
@@ -102,11 +102,11 @@ If you have a paid plan, the card says **Entanglement and Teams modes are includ
 
 1. On the unlock card, click **Generate invite link**.
 
-<BzWangzhan ye="shezhi" :jindu="0" gaoliang="shengcheng" biaoji="1" />
+<BzJietu ming="web-unlock-generate" />
 
-2. Your link appears below the buttons. The first button changes to **Regenerate**, and **Copy link** appears next to it. Click **Copy link**; the button shows **Copied** for a moment. Try it here:
+2. Your link appears below the buttons. The first button changes to **Regenerate**, and **Copy link** appears next to it. Click **Copy link**; the button shows **Copied** for a moment.
 
-<BzWangzhan ye="shezhi" :jindu="0" lianjie gaoliang="fuzhi" biaoji="2" />
+<BzJietu ming="web-unlock-link" />
 
 3. The clipboard now holds a short message and your link:
 
@@ -138,7 +138,7 @@ This tutorial is for the friends you invite: it shows what they see after openin
 
 The invite page names the person who invited you. If you are not signed in to breezell.com, it asks you to sign in or register first:
 
-<BzWangzhan ye="yaoqing" zhuangtai="weidenglu" gaoliang="zhuce" biaoji="1" />
+<BzJietu ming="web-invite-signed-out" />
 
 - **Register** if you do not have a Breezell account yet, and continue with step 2.
 - **Sign in** if you do. Sign in with your email and password or with GitHub, and continue with step 3.
@@ -146,9 +146,9 @@ The invite page names the person who invited you. If you are not signed in to br
 
 ### Step 2: Create an account {#assist-register}
 
-**Register** opens **Create Account**. Registration takes three steps, shown by the numbers at the top. Click **Next** and **Previous** to go through them here:
+**Register** opens **Create Account**. Registration takes three steps, and the top of the form shows which one you are on. Click **Next** and **Previous** to go through them:
 
-<BzWangzhan ye="denglu" zhuangtai="zhuce" laiyuan="yaoqing" gaoliang="xiayibu" biaoji="2" />
+<BzJietu ming="web-signup" />
 
 1. **Username**: choose a username, then click **Next**.
 2. **Email** and **Verification Code**: enter your email and click **Get Code**. Enter the code from the email you receive, then click **Next**.
@@ -160,13 +160,13 @@ You can also skip the form with **Continue with GitHub**. After signing in or re
 
 Back on the invite page, click **Assist**:
 
-<BzWangzhan ye="yaoqing" gaoliang="zhuli" biaoji="3" />
+<BzJietu ming="web-invite" />
 
 ### Step 4: Done {#assist-done}
 
 The page confirms the assist and shows the new progress of the person who invited you, here 3 of 5:
 
-<BzWangzhan ye="yaoqing" zhuangtai="chenggong" :jindu="3" />
+<BzJietu ming="web-invite-done" />
 
 **View my account** opens your own account page. If you open the link again later, the page says **You already completed this assist**.
 
@@ -176,13 +176,13 @@ The page confirms the assist and shows the new progress of the person who invite
 
 The unlock card updates itself every 15 seconds and whenever you come back to the browser tab. To check right away, click the refresh button at the top right of the card.
 
-<BzWangzhan ye="shezhi" :jindu="3" gaoliang="jindu" biaoji="1" />
+<BzJietu ming="web-unlock-progress" />
 
 ### In the editor {#progress-editor}
 
-Open the mode menu under the chat input and hover **Entanglement** or **Teams**. Next to the menu you see <BzWenben jian="chatMode.entanglementUnlockTitle" /> and your progress, here <BzWenben jian="chatMode.entanglementUnlockProgress" canshu="3|5" />.
+Open the mode menu under the chat input and hover **Entanglement** or **Teams**. The description next to the menu shows a lock and your progress, here <BzWenben jian="chatMode.entanglementUnlockProgress" canshu="3;5" />, with the <BzWenben jian="chatMode.invite" /> and <BzWenben jian="chatMode.join" /> buttons below.
 
-<BzLiaotian tanchu="moshi" moshi="agent" suoding :jiesuojindu="3" />
+<BzJietu ming="ui-mode-locked-3" />
 
 Every time you open the mode menu, Breezell checks your unlock status again.
 
@@ -190,16 +190,16 @@ Every time you open the mode menu, Breezell checks your unlock status again.
 
 The card shows a green check and **Entanglement and Teams modes are unlocked**. The progress bar and the invite buttons disappear.
 
-<BzWangzhan ye="shezhi" :jindu="5" />
+<BzJietu ming="web-unlock-done" />
 
 ## Tutorial 7: Use Entanglement and Teams {#use}
 
 1. In Breezell, open the mode menu under the chat input. Opening it checks your unlock status, and the locks disappear.
 2. Choose **Entanglement** or **Teams**.
 
-<BzLiaotian tanchu="moshi" moshi="entanglement" />
+<BzJietu ming="ui-mode-entanglement" />
 
-To learn how the modes work, see [Entanglement Mode](/entanglement-mode-overview) and [Teams](/mode-selection#teams). If the modes are still locked, check the account card at the bottom of the Box sidebar: it must show the account you unlocked them with (see [Tutorial 1](#sign-in-editor)). Then close the mode menu and open it again.
+To learn how the modes work, see [Entanglement Mode](./entanglement-mode-overview) and [Teams](./mode-selection#teams). If the modes are still locked, check the account card at the bottom of the Box sidebar: it must show the account you unlocked them with (see [Tutorial 1](#sign-in-editor)). Then close the mode menu and open it again.
 
 ## Messages and fixes {#messages}
 
@@ -217,15 +217,15 @@ To learn how the modes work, see [Entanglement Mode](/entanglement-mode-overview
 
 An invalid or expired link:
 
-<BzWangzhan ye="yaoqing" zhuangtai="wuxiao" />
+<BzJietu ming="web-invite-invalid" />
 
 An account that has already assisted someone else:
 
-<BzWangzhan ye="yaoqing" zhuangtai="taren" />
+<BzJietu ming="web-invite-other" />
 
 A device that has already been used for an assist. The message appears under the button after clicking **Assist**:
 
-<BzWangzhan ye="yaoqing" zhuangtai="shebei" />
+<BzJietu ming="web-invite-device" />
 
 ### On the unlock card {#messages-card}
 
@@ -236,7 +236,7 @@ A device that has already been used for an assist. The message appears under the
 | **Entanglement and Teams modes are included in your plan** | Your paid plan includes both modes. | Nothing. |
 | **Your Entanglement and Teams modes are unlocked. Welcome!** | The Breezell team has unlocked both modes for your account. | Nothing. |
 
-<BzWangzhan ye="shezhi" zhuangtai="bukeyong" gaoliang="chongshi" biaoji="1" />
+<BzJietu ming="web-unlock-error" />
 
 ### In the editor {#messages-editor}
 
@@ -249,4 +249,4 @@ A device that has already been used for an assist. The message appears under the
 
 ## Why invitations {#why}
 
-Breezell needs ongoing funding for its infrastructure, maintenance and development. Inviting friends is a way to unlock the advanced modes without a plan while helping Breezell grow. Thank you for your support. For what changed in version 1.2.8, see [Version 1.2.8 Access Update](/version-1-2-8-access-update).
+Breezell needs ongoing funding for its infrastructure, maintenance and development. Inviting friends is a way to unlock the advanced modes without a plan while helping Breezell grow. Thank you for your support. For what changed in version 1.2.8, see [Version 1.2.8 Access Update](./version-1-2-8-access-update).

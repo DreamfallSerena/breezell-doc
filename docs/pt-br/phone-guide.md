@@ -1,12 +1,15 @@
 ---
 title: Aplicativo para celular e servidor próprio
-description: Ative a conexão do celular pelo Box, use a rede local, o acesso remoto do Breezell, um servidor próprio ou seu próprio túnel e saiba como usar o celular, a versão web e as opções de solução de problemas.
+description: Ative a conexão do celular pelo Box, use a rede local, o acesso remoto do Breezell, um servidor próprio ou seu próprio túnel, trabalhe direto no celular, deixe a IA operar o celular e conheça a versão web e as opções de solução de problemas.
 outline: [2, 3]
 ---
 
 # Aplicativo para celular e servidor próprio
 
-O aplicativo do Breezell para celular permite trabalhar pelo telefone com os projetos da máquina à qual você se conecta. Ao se conectar a um computador, os arquivos, o terminal e o Agent continuam sendo executados naquele computador; o celular serve para consultar conteúdo, enviar mensagens e realizar operações. Você pode adicionar vários computadores e gerenciar separadamente os projetos e as conversas de cada um.
+O aplicativo do Breezell para celular pode ser usado de duas formas:
+
+- **Operar os projetos do computador:** os arquivos, o terminal e o Agent rodam naquele computador; o celular serve para consultar conteúdo, enviar mensagens e realizar operações. Você pode adicionar vários computadores e gerenciar separadamente os projetos e as conversas de cada um.
+- **[Trabalhar direto no celular](#on-phone) (aplicativo Android):** os projetos, os arquivos e as conversas ficam no celular, o Agent trabalha no próprio aparelho e os modelos vêm do seu computador.
 
 Se quiser usar seu próprio VPS, consulte primeiro [Servidor próprio](#own-server): ele encaminha a conexão do celular para um computador que você já tem, por isso o computador original precisa continuar ligado com o Breezell em execução.
 
@@ -46,15 +49,64 @@ A interface do celular oferece atualmente English, 繁體中文, 简体中文, �
 1. Ao abrir o aplicativo pela primeira vez, escolha a aparência e o idioma e toque em “Continue”.
 2. Toque em “Sign in with browser”, faça login no site do Breezell que se abre e volte ao aplicativo do celular.
 3. Se o navegador não voltar automaticamente, escolha “Reopen sign-in page” ou informe o código de login fornecido pelo site. O código tem 8 letras ou números, no formato `XXXX-XXXX`; ele não é o PIN de pareamento do computador. Se expirar, inicie o processo de login novamente.
-4. Depois de entrar, toque em “Get started”, escolha “Remote device mode” e toque em “Continue”. Marque “Remember my choice” para pular a seleção de modo na próxima vez.
+4. Depois de entrar, toque em “Get started”, escolha uma opção na página de modo (no aplicativo Android, o título é **Where do you want to work?** (onde você quer trabalhar)) e toque em “Continue”. Marque “Remember my choice” para pular a seleção de modo na próxima vez.
 
-O outro modo, “GitHub mode”, permite navegar pelos repositórios e alterá-los usando seu próprio token do GitHub, além de operar o GitHub Actions. Ele não se conecta ao seu computador nem oferece o terminal do computador ou um Agent local. Para seguir as instruções de conexão ao computador abaixo, escolha “Remote device mode”.
+Para se conectar a um computador, escolha “Remote device mode”; para manter os projetos no celular, escolha “[**This phone** (este celular)](#on-phone)”.
+
+O outro modo, “GitHub mode”, permite navegar pelos repositórios e alterá-los usando seu próprio token do GitHub, além de operar o GitHub Actions. Ele não se conecta ao seu computador nem oferece o terminal do computador ou um Agent local.
 
 ### Atualizar o aplicativo Android
 
 Depois de se conectar, abra “Computer settings ▸ Updates” na barra lateral do celular. Verifique as atualizações em “This phone” e siga as instruções para baixar o APK e concluir o instalador do Android. Se a nova versão do aplicativo exigir uma atualização do computador, atualize o computador primeiro. Se as permissões nativas forem negadas, ajuste-as nas configurações do sistema.
 
 Uma versão de teste e uma versão oficial com assinaturas diferentes não podem ser instaladas diretamente uma sobre a outra. Não desinstale o aplicativo apenas para tentar o download novamente: a desinstalação apaga o login e as configurações do celular. As versões oficiais disponíveis e os arquivos de instalação são os oferecidos pelo Breezell no momento.
+
+## Trabalhar direto no celular {#on-phone}
+
+O próprio celular vira o espaço de trabalho: você pode ver arquivos, alterar código, usar o terminal e o Git, e também pedir que o Agent cuide das coisas. Os projetos, os arquivos e as conversas ficam salvos no celular.
+
+| O que é preciso | Condição |
+| --- | --- |
+| Celular | Aplicativo do Breezell em Android 8 ou mais recente (a partir da 1.0.30). A versão web e o iPhone não têm este recurso |
+| Computador | Breezell 1.4.777 ou mais recente, para fornecer os modelos |
+| Opção | No computador, **Box ▸ <BzWenben jian="tab.phone" /> ▸ <BzWenben jian="box.phone.models" />**, ativada por padrão |
+
+### Começar a usar {#on-phone-start}
+
+1. Depois do login, em **Where do you want to work?**, escolha **This phone** (este celular). Se você já está operando um computador, pode escolher **This phone** na lista de computadores da barra lateral.
+2. Crie um projeto ou abra uma pasta existente.
+3. Na conversa, diga ao Agent o que fazer.
+
+O Agent usa os modelos configurados no computador, incluindo as suas chaves de API, as contas conectadas e os modelos do Breezell. As solicitações são enviadas pelo computador, o uso é registrado no computador e as chaves não vão para o celular. Por isso, para o Agent trabalhar, o computador precisa estar online.
+
+A partir do aplicativo 1.0.31, não é preciso mudar antes para o computador: ao enviar uma mensagem, o celular se conecta sozinho ao computador, inclusive pelo acesso remoto do Breezell. Quando o celular ainda não tem nenhum modelo, no primeiro uso ele também se conecta sozinho para obtê-los e mostra **Connecting to the computer…** (conectando ao computador). Uma conexão remota do Breezell criada assim termina depois de cerca de um minuto sem uso e não fica contando tempo.
+
+Nestes casos, você ainda precisa agir:
+
+- Você nunca escolheu um computador: conecte-se uma vez a um computador.
+- O computador está offline: ligue o computador e o Breezell.
+- As horas de acesso remoto acabaram: veja [Usar o acesso remoto do Breezell](#breezell-remote).
+- Outro celular está conectado no momento: siga as instruções da tela.
+
+### Onde os projetos ficam? {#on-phone-files}
+
+| Forma | Descrição |
+| --- | --- |
+| Criado dentro do Breezell | Outros aplicativos não o veem. Desinstalar o Breezell apaga o projeto junto |
+| **Phone storage** (armazenamento do celular) | Abra ou crie um projeto em pastas como downloads e documentos, lendo e gravando direto os arquivos originais. É preciso permitir, nas configurações do Android, que o Breezell acesse todos os arquivos |
+| **Import a folder…** (importar uma pasta) / **Import files…** (importar arquivos) | Usa arquivos copiados para dentro; os originais não mudam |
+
+::: warning Antes de desinstalar
+Os projetos guardados dentro do Breezell existem só neste celular. Antes de desinstalar, copie-os para o computador ou salve-os fora com **Save a copy…** (salvar uma cópia), no menu do arquivo.
+:::
+
+### Copiar entre o celular e o computador {#on-phone-copy}
+
+- No menu do arquivo, você pode escolher **Copy to this phone** (copiar para este celular) ou **Copy to** (copiar para) um computador.
+- No menu da conversa, você pode escolher **Continue on this phone** (continuar neste celular) ou continuar em um computador.
+- Arquivos com mais de 20 MB, que não podem ser lidos ou que acabaram de ser alterados no destino não são copiados, e a tela lista os nomes.
+
+Em **Box ▸ This phone ▸ Phone workspace** (espaço de trabalho do celular), você pode ver os modelos e o espaço usado, recuperar arquivos excluídos há pouco e apagar todos os projetos e conversas. A opção **Work while the app is out of view** (trabalhar com o aplicativo fora da tela) define se o Agent continua depois que você muda para outro aplicativo; enquanto ele trabalha, uma notificação é exibida.
 
 ## Primeira conexão: confirme primeiro o funcionamento na mesma rede {#first-connection}
 
@@ -196,6 +248,8 @@ A versão web ainda depende do computador original em execução. Ao se conectar
 
 ## O que você pode fazer pelo celular? {#using-phone}
 
+A tabela abaixo descreve a situação quando você está conectado a um computador. No espaço de trabalho do próprio celular, o trabalho acontece no celular; veja [Trabalhar direto no celular](#on-phone).
+
 | Tarefa | Operações e local de execução |
 | --- | --- |
 | Gerenciar projetos | Selecionar os projetos da máquina conectada, navegar por suas pastas e abri-las; o conteúdo fica separado por máquina quando você troca de computador |
@@ -213,6 +267,16 @@ Depois de se conectar, escolha um projeto primeiro. Na barra lateral, você pode
 Em “Chat”, crie uma conversa ou abra uma existente para continuar. As opções de modo e modelo na caixa de entrada vêm do computador; os parâmetros compatíveis e os modos de plugins também dependem da versão do computador. Quando o Agent solicitar aprovação de uma ferramenta ou uma resposta, você pode agir diretamente no cartão do celular. Para interromper, use o botão de parada da conversa.
 
 O clipe permite adicionar fotos, tirar uma foto ou anexar arquivos, e você também pode mencionar arquivos do projeto. Os anexos são enviados primeiro ao computador e o envio precisa terminar antes de você mandar a mensagem. Atualmente, cada mensagem aceita no máximo 10 anexos, com limite de 20 MiB por arquivo.
+
+### Entrada por voz e contas {#voice-accounts}
+
+Toque no microfone da caixa de entrada (**Voice input**, entrada por voz) para digitar falando; o seu computador transforma a fala em texto. Na primeira vez, pode ser preciso esperar o computador baixar o modelo de voz. No navegador, só páginas abertas com `https` podem usar o microfone.
+
+A página de provedores em “Computer settings ▸ Models” lista as várias contas conectadas no computador; você pode tocar em **Use** (usar), **Remove** (remover) ou **Add account** (adicionar conta) e também definir o nome, a rede e os modelos de cada conta. Contas com o login expirado são sinalizadas.
+
+### Arquivos de escritório, PDF e imagens {#office-files}
+
+O aplicativo do celular e a versão web (a partir da 1.0.28) abrem, editam e salvam diretamente Excel, Word, PowerPoint, PDF e imagens, tanto os arquivos do computador quanto os do GitHub. Para ter o mesmo no computador, veja o Breezell Office no mercado de plugins.
 
 ### Editar arquivos, usar Git e operar o terminal
 
@@ -240,6 +304,39 @@ As notificações de conclusão dependem do recebimento contínuo de eventos da 
 
 Apagar a tela do celular, alternar para outro aplicativo, mudar de rede ou suspender o computador pode interromper a conexão. Ao abrir o aplicativo novamente, confira primeiro a máquina selecionada e o status da conexão. O celular desconectar não significa que o Agent da máquina conectada tenha parado.
 
+## Deixar a IA operar a tela do celular {#screen-control}
+
+Basta dizer na conversa o que fazer, e a IA abre aplicativos, toca, desliza e digita no celular por você.
+
+### Versão e permissões {#screen-control-setup}
+
+- **Android:** requer o aplicativo do Breezell em Android 11 ou mais recente. Não funciona no navegador.
+- **iPhone:** a IA só pode abrir aplicativos para você; depois disso, é você quem opera.
+- Quando uma permissão é necessária, o celular pergunta por conta própria. Você também pode ir a **This phone ▸ Screen control** (este celular ▸ controle da tela) para ver os passos que ainda faltam.
+- O principal é ativar, nas configurações do Android, o **Breezell screen control** (controle de tela do Breezell). Quando o aplicativo não foi instalado por uma loja de aplicativos, pode ser preciso antes **Allow restricted settings** (permitir configurações restritas). Em algumas versões do Android, também é preciso ativar o teclado **Breezell typing** (digitação do Breezell).
+
+### Escolher qual tela operar {#screen-target}
+
+Escolha ao lado da caixa de entrada do celular; a IA só mexe na tela que você escolheu:
+
+| Opção | Resultado |
+| --- | --- |
+| **This phone** (este celular) | Opera os aplicativos do celular e não mexe no computador |
+| **The computer** (o computador) | Opera com o mouse e o teclado do computador e não mexe no celular; o “Computer control” é ativado junto no computador |
+| **No screen** (nenhuma tela) | Responde e trabalha no projeto normalmente |
+
+Ao abrir aplicativos, em **How apps open** (como os aplicativos abrem) você pode escolher **Full screen** (tela cheia) ou **Small window** (janela pequena). Quando a janela pequena não é compatível, é usada a tela cheia.
+
+### Controle em tempo real {#live-control}
+
+A partir do aplicativo 1.0.30 e do computador 1.4.777, o Agent consegue acompanhar conteúdo que se move na tela, como um pequeno jogo. Requer Android 11 ou mais recente; antes de começar, o celular pergunta se você permite a captura da tela. Se você tocar na tela ou em parar, ele solta o controle.
+
+::: warning Atenção ao usar
+- Antes de pagar, excluir ou enviar (incluindo deslizar para pagar ou deslizar para confirmar), ele pergunta a você.
+- Enquanto trabalha, a imagem da tela e os nomes de botões e campos são enviados ao modelo que você escolheu; um aviso fica o tempo todo no alto da tela, e você pode tocar em **Stop** (parar) a qualquer momento.
+- As senhas são sempre digitadas por você.
+:::
+
 ## Configurações comuns e como interromper as conexões {#settings}
 
 | Configuração | Padrão | Descrição |
@@ -250,8 +347,11 @@ Apagar a tela do celular, alternar para outro aplicativo, mudar de rede ou suspe
 | <BzWenben jian="box.phone.port" /> | `7421` | Pode ser alterado para um número inteiro entre `1024–65535`; clique em <BzWenben jian="box.phone.apply" /> para salvar |
 | <BzWenben jian="box.phone.external" /> | Vazio | Endereço da sua VPN ou do seu túnel; não é o endereço da API de um modelo |
 | <BzWenben jian="box.phone.secrets" /> | Desativado | Permite que o celular solicite, a cada vez, a exibição ou cópia das chaves armazenadas no computador; o computador mostra uma notificação a cada envio |
+| <BzWenben jian="box.phone.models" /> | Ativado | Define se os projetos no celular podem usar os modelos deste computador; desativar não afeta o trabalho pelo celular nos projetos do computador |
 
-Em <BzWenben jian="box.phone.devices" />, você pode consultar o status de login e a versão dos celulares e clicar em <BzWenben jian="box.phone.disconnect" /> para desconectar um dispositivo específico.
+Com <BzWenben jian="box.phone.secrets" /> desativado, alterar pelo celular o endereço de um serviço de modelos exige digitar a chave de novo, e uma chave já salva não é enviada ao novo endereço; para fazer pelo celular um backup das configurações, também é preciso ativá-lo antes.
+
+Em <BzWenben jian="box.phone.devices" />, você pode consultar o status de login e a versão dos celulares e clicar em <BzWenben jian="box.phone.disconnect" /> para desconectar um dispositivo específico. Quando o login do celular termina, ou o computador sai da conta ou troca de conta, os celulares conectados são desconectados automaticamente.
 
 Desativar <BzWenben jian="box.phone.allow" /> interrompe o serviço de conexão do celular e fecha imediatamente os terminais iniciados pelo celular neste computador e as janelas abertas para ele. Você pode desativar quando não precisar dos recursos para celular, mas salve seu trabalho primeiro.
 
@@ -275,7 +375,8 @@ Se você optar por salvar as credenciais SSH, elas serão armazenadas com cripto
 | O domínio ou a criptografia não estão prontos | Verifique o DNS, o acesso externo à porta TCP 443, serviços que já ocupem a porta e os avisos da implantação; depois atualize o nó ou aplique o domínio novamente |
 | Aparece um aviso de alteração da chave de host SSH | Primeiro, confirme se o servidor foi reinstalado ou substituído; só depois informe as credenciais novamente |
 | A versão web não mostra uma URL | Aguarde a conclusão do download e do certificado; siga os avisos do cartão para verificar a versão, o DNS, a porta 443 e o status do nó remoto |
-| Para de funcionar ao desligar o computador | A rede local, o acesso remoto do Breezell, a retransmissão própria e os túneis dependem de o computador original continuar ligado com o Breezell em execução |
+| Para de funcionar ao desligar o computador | A rede local, o acesso remoto do Breezell, a retransmissão própria e os túneis dependem de o computador original continuar ligado com o Breezell em execução. No [espaço de trabalho do celular](#on-phone) ainda dá para ver arquivos e alterar código, mas o Agent precisa que o computador forneça o modelo |
+| O espaço de trabalho do celular está sem modelos | Atualize o computador para a 1.4.777 ou mais recente e deixe-o online, confirme que <BzWenben jian="box.phone.models" /> está ativado e que os dois lados usam a mesma conta |
 | Uma configuração não aparece no celular | O tipo de máquina, a versão do celular, a versão do computador e as capacidades oferecidas variam; verifique primeiro as atualizações |
 | Não sabe como tentar novamente após falhar a implantação | Para um servidor novo, corrija a causa e adicione novamente; em um nó existente, clique em <BzWenben jian="box.phone.servers.update" />. Fechar o cartão de resultado não desinstala o serviço |
 

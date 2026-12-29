@@ -1,6 +1,6 @@
 ---
 title: Mode Selection
-description: What each Breezell mode — Chat, Plan, Analyze, Entanglement, Agent, Teams and DarkSelene — may read, change and run, how Plan cards and mode switches work, and which mode to pick.
+description: What each Breezell mode — Chat, Plan, Analyze, Entanglement, Agent, Myth, Teams and DarkSelene — may read, change and run, how Plan cards and mode switches work, and which mode to pick.
 ---
 
 # Mode Selection
@@ -8,26 +8,27 @@ description: What each Breezell mode — Chat, Plan, Analyze, Entanglement, Agen
 The mode decides how the AI works on your next message: what it may read, what it may change and what it may run. Pick it in the mode capsule at the bottom left of the input box. **Agent** is the default and the right choice for most work.
 
 ::: tip About the screens on this page
-The Breezell screens below are rebuilt in HTML from the Breezell source code. Their text follows the language of this page. Hover the modes in the menu to read their descriptions; the cards' menus and switches can be clicked.
+The Breezell pictures below are screenshots of the real interface (version 1.4.777). They follow the language of this page and the light or dark look of this site.
 :::
 
-<BzLiaotian tanchu="moshi" moshi="agent" />
+<BzJietu ming="ui-mode-menu" />
 
-The menu shows the mode names in English in every language. The mode you pick applies from your next message; when you send in a different mode, a <BzWenben jian="chatMode.switchedTo" canshujian="chatMode.planLabel" /> line marks the change in the conversation. See [Choose a mode](/dialog-box-overview#mode) for the menu itself.
+The menu shows the mode names in English in every language. The mode you pick applies from your next message; when you send in a different mode, a <BzWenben jian="chatMode.switchedTo" canshujian="chatMode.planLabel" /> line marks the change in the conversation. See [Choose a mode](./dialog-box-overview#mode) for the menu itself.
 
 ## What each mode can do {#compare}
 
 | Mode | Reads the project | Changes files | Runs commands | MCP tools |
 | --- | --- | --- | --- | --- |
 | [Chat](#chat) | — | — | — | — |
-| [Plan](#plan) | ✓ | Only its own plan | — | — |
-| [Analyze](#analyze) | ✓ | — | — | ✓ |
-| [Entanglement](#entanglement) | ✓ | ✓ | ✓ | ✓ |
-| [Agent](#agent) | ✓ | ✓ | ✓ | ✓ |
-| [Teams](#teams) | ✓ | ✓ | ✓ | ✓ |
-| [DarkSelene](#darkselene) | ✓ | ✓ (step two, reviewed) | ✓ (step two) | step two |
+| [Plan](#plan) | Yes | Only its own plan | — | — |
+| [Analyze](#analyze) | Yes | — | — | Yes |
+| [Entanglement](#entanglement) | Yes | Yes | Yes | Yes |
+| [Agent](#agent) | Yes | Yes | Yes | Yes |
+| [Myth](#myth) | Yes | Yes | Yes | Yes |
+| [Teams](#teams) | Yes | Yes | Yes | Yes |
+| [DarkSelene](#darkselene) | Yes | Yes (step two, reviewed) | Yes (step two) | step two |
 
-The AI can use your skills in every mode. Whether file edits and commands need your approval is set under Tool Permissions in [Feature Options](/feature-options-overview).
+The AI can use your skills in every mode. Whether file edits and commands need your approval is set under Tool Permissions in [Feature Options](./feature-options-overview).
 
 ## Chat {#chat}
 
@@ -35,7 +36,7 @@ The AI can use your skills in every mode. Whether file edits and commands need y
 
 Use Chat for questions, explanations, comparing ideas or drafting text. The AI answers from the conversation and the context you attach; it does not open project files on its own or run anything. It can still save a memory when you ask it to remember something.
 
-<BzLiaotian moshi="normal" wen="What is the difference between a debounce and a throttle?" da="Both limit how often a function runs. A debounce waits until the calls stop for a moment and then runs once; a throttle runs at most once per interval while the calls continue. Use a debounce for search-as-you-type, a throttle for scroll or resize handlers." />
+<BzJietu ming="ui-answer" />
 
 ## Plan {#plan}
 
@@ -46,7 +47,7 @@ Use Chat for questions, explanations, comparing ideas or drafting text. The AI a
 3. Click <BzWenben jian="planCard.actions.viewPlan" /> to read and edit the plan. Ask for changes in the chat and the AI revises the same plan.
 4. Click <BzWenben jian="planCard.actions.execute" /> (`Ctrl+Enter`) to carry it out. The card then shows <BzWenben jian="planCard.actions.executed" />, and the to-dos are ticked off as the work progresses.
 
-<BzLiaotian moshi="plan" gaoliang="jihua" biaoji="1" wen="Add a dark mode toggle to the settings page." da="Here is a plan. It keeps the current theme logic and adds one setting." jihuabiaoti="Dark mode toggle for the settings page" jihuazhaiyao="Add a Dark mode switch to SettingsPage.vue, store the choice, apply it with a theme class on the root element, and follow the system setting until the user picks a mode." />
+<BzJietu ming="ui-plan-card" />
 
 <BzWenben jian="planCard.actions.skip" /> dismisses the plan. The <BzWenben jian="planCard.actions.auto" /> switch on the card is the same setting as <BzWenben jian="featureOptions.contextManagement.autoPlanExecution" /> in Feature Options: when it is on, new plans run without a click.
 
@@ -54,7 +55,7 @@ Use Chat for questions, explanations, comparing ideas or drafting text. The AI a
 
 In Agent mode, the AI may decide that a task needs a plan first. It then stops and shows a card with its reason:
 
-<BzLiaotian moshi="agent" gaoliang="qiehuanka" biaoji="1" wen="Rewrite the storage layer so it can sync to the server." da="This touches the storage format, every caller and the offline cache." qiehuanka="The change spans several modules and the data format; agreeing on a plan first avoids a risky rewrite." />
+<BzJietu ming="ui-plan-switch" />
 
 - <BzWenben jian="planSwitch.switch" /> (`Ctrl+Enter`) moves the conversation to Plan mode; <BzWenben jian="planSwitch.skip" /> lets the AI continue in Agent mode.
 - The menu at the bottom left sets what happens next time: <BzWenben jian="planSwitch.alwaysAsk" />, <BzWenben jian="planSwitch.never" /> or <BzWenben jian="planSwitch.alwaysRun" />. It is the same setting as <BzWenben jian="featureOptions.contextManagement.planSwitchPref" /> in Feature Options.
@@ -68,7 +69,7 @@ In Plan mode, the AI can offer the reverse switch with the same kind of card, ba
 
 Use Analyze to find the cause of a bug, review a design or understand unfamiliar code before you decide what to change. The AI searches and reads until it can answer, then stops; it can use MCP tools for information. If something needs fixing, it describes the fix in its answer instead of applying it.
 
-<BzLiaotian moshi="analyze" wen="Why does the task counter show the wrong number after deleting a task?" da="deleteTask() removes the item from a copy of the array, but renderCounters() reads the original tasks array, so the count never drops. Fix: let deleteTask() update the shared tasks array and call renderCounters() afterwards." />
+<BzJietu ming="ui-analyze" />
 
 ## Agent {#agent}
 
@@ -76,7 +77,7 @@ Use Analyze to find the cause of a bug, review a design or understand unfamiliar
 
 Agent is the default. It gathers the context it needs, edits files, runs commands and checks the result before it reports back. It can suggest a [switch to Plan](#plan-switch) when a task is large, and it can use MCP tools, the browser and your skills.
 
-On Windows and macOS, when desktop control is enabled, Agent and Entanglement are the only modes that may operate apps on your computer.
+When [computer control](./computer-control) is enabled, Agent, Entanglement and Myth are the only modes that may operate apps on your computer.
 
 ## Entanglement {#entanglement}
 
@@ -84,7 +85,13 @@ On Windows and macOS, when desktop control is enabled, Agent and Entanglement ar
 
 Entanglement has all of Agent's abilities and adds explicit, structured causal reasoning. The AI keeps track of its hypotheses, uses each tool call to confirm or rule one out, and can stop to confirm a step with you before it continues. A panel above the chat shows this state as it develops (<BzWenben jian="featureOptions.entanglement.enable" /> in Feature Options).
 
-Use it for hard bugs, architecture decisions, refactors, performance or security work. It uses more tokens than Agent. How it works in detail: [Entanglement Mode](/entanglement-mode-overview).
+Use it for hard bugs, architecture decisions, refactors, performance or security work. It uses more tokens than Agent. How it works in detail: [Entanglement Mode](./entanglement-mode-overview).
+
+## Myth {#myth}
+
+<BzWenben jian="chatMode.mythDetail" />.
+
+Myth uses the same tools as Agent, and also looks for reusable code in the project before writing and checks the changes before answering. It suits requests that touch several business flows and are finished over several turns. It usually needs a paid plan (for a while now it has been open to everyone; what the app shows applies), and takes more time and model requests than Agent. See [Myth mode](./myth-mode).
 
 ## Teams {#teams}
 
@@ -102,15 +109,20 @@ Use it for hard bugs, architecture decisions, refactors, performance or security
 DarkSelene works in two steps:
 
 1. **Take the question apart.** Read-only, like Analyze: the AI studies the request and the code and writes a brief of what must be done and what to expect.
+
+   Questions that the code or your request can answer, it answers itself; only what you have to decide is listed under <BzWenben jian="darkSelene.stage.ask" /> and asked. You can answer one by one, or click <BzWenben jian="darkSelene.proceedRecommended" />.
+
 2. **Carry it out under review.** The brief goes to Agent. While it works, independent model calls review its reads outside the expected files and every edit, and their findings come back to it as evidence. Risky edits are checked by three reviewers in parallel.
 
 During step two the AI does not switch modes, write plan cards or stop to ask questions. <BzWenben jian="chatMode.darkSeleneTokenWarning" />
 
 ## Locked modes {#locked}
 
-Entanglement and Teams are available once five friends have helped you unlock them, or with any plan. Until then they show a lock in the menu, and hovering them shows your progress, for example <BzWenben jian="chatMode.entanglementUnlockProgress" canshu="2|5" />. <BzWenben jian="chatMode.entanglementUnlockHint" /> See [Invite New Users](/invite-new-users).
+Entanglement and Teams are available once five friends have helped you unlock them, or with any plan. Until then they show a lock in the menu, and hovering them shows your progress, for example <BzWenben jian="chatMode.entanglementUnlockProgress" canshu="2|5" />. You can also <BzWenben jian="chatMode.invite" /> from the menu. See [Invite New Users](./invite-new-users).
 
-<BzLiaotian tanchu="moshi" moshi="agent" suoding />
+The lock on Myth depends on your plan, not on friend assists: without access, the menu shows <BzWenben jian="chatMode.mythLocked" />.
+
+<BzJietu ming="ui-mode-locked" />
 
 ## Choosing a mode {#choosing}
 
@@ -121,6 +133,7 @@ Entanglement and Teams are available once five friends have helped you unlock th
 | Understand code or find a cause, without changes | Analyze |
 | Get a task done: edit, run, verify | Agent |
 | Solve a hard problem step by step, with evidence | Entanglement |
+| Handle a complex request across modules without reimplementing things | Myth |
 | Move several independent parts of a large job forward at once | Teams |
 | Have the request taken apart first and every change reviewed | DarkSelene |
 

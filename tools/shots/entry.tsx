@@ -2,7 +2,8 @@
 import { AgentsPage } from '@b/browser/react/src2/sidebar-tsx/AgentsPage.tsx';
 import { mountFnGenerator } from '@b/browser/react/src2/util/mountFnGenerator.tsx';
 import { BreezellTooltip } from '@b/browser/react/src2/breezell-tooltip/BreezellTooltip.tsx';
-import { ChatThreadService } from '@b/browser/chatThreadService.ts';
+import { ChatThreadService } from '@b/browser/chatThread/chatThreadServiceImpl.ts';
+import { AccountSignIns } from '@b/browser/accountSignIns.ts';
 import { resolvePluginUi } from '@b/common/breezellPluginUi.ts';
 import { defaultGlobalSettings, defaultSettingsOfProvider } from '@b/common/breezellSettingsTypes.ts';
 import { SUBAGENT_KICKOFF_PREFIX } from '@b/common/subagentThread.ts';
@@ -19,10 +20,12 @@ import { CollabPreferenceCard } from '@b/browser/react/src2/breezell-settings-ts
 import { NewUserTourOverlay } from '@b/browser/newUserTourOverlay.ts';
 import { NEW_USER_TOUR_STEPS } from '@b/common/newUserTour.ts';
 import { BOX_REQUESTED_SECTION_KEY } from '@b/common/boxNavigation.ts';
-import { titleBar, sideEditor, menus, toast } from './chrome.ts';
+import { titleBar, sideEditor, CONFIG_FILE, chatTitle, menus, toast } from './chrome.ts';
 import { demo } from './demo.ts';
 import { fresh } from './fresh.ts';
 import { ep04, FILES, COMMAND } from './ep04.ts';
+import { docsServices, docsScenes, type DocsOpts } from './docs.ts';
+import { RulesMemories } from '@b/browser/react/src2/rules-memories-tsx/RulesMemories.tsx';
 import { BreezellOnboarding } from '@b/browser/react/src2/breezell-onboarding/BreezellOnboarding.tsx';
 
 type Lang = 'en' | 'zh' | 'zh-TW' | 'ja' | 'ko' | 'es' | 'pt-BR' | 'ru';
@@ -67,7 +70,7 @@ const MODEL_OPTIONS = [
 	...opt('openAI', ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-sol']), ...opt('microsoftAzure', ['gpt-6.2-astra', 'gpt-6.2-sol']), ...opt('openRouter', ['openai/gpt-6.2-sol', 'openai/gpt-6.2-astra', 'qwen/qwen4-max', 'tencent/hy4-flash']), ...opt('aihubmix', ['gpt-6.2-sol', 'gpt-6.2-astra']),
 ];
 const AUTO = { 'GPT 6.2 Sol': { modes: ['price', 'stable'], firstTokenSeconds: 60, price: { input: 0.1, output: 0.5 } }, 'GPT 6.2 Astra': { modes: ['price', 'stable'], firstTokenSeconds: 60, price: { input: 0.4, output: 2 } } };
-type Opts = { group?: string, chatOnly?: string, mount?: 'agents' | 'group' | 'box' | 'collab' | 'onboarding', section?: string, side?: boolean, sidebar?: number, collapsed?: boolean, scenario?: 'fresh' | 'demo' | 'byok' | 'project', wsl?: boolean, byok?: 'before' | 'after', pick?: 'anthropic' | 'relay', relay?: 'nick' | 'url' | 'filled' | 'anthropic' | 'tested' | 'models', plan?: string, theme?: 'light' | 'dark', chrome?: boolean, relayFormat?: 'openai' | 'anthropic', fetchList?: string[], failModel?: string, oauth?: 'out' | 'pending' | 'in' };
+type Opts = { chatTitle?: boolean, docs?: DocsOpts, scene?: string, stage?: string, textOnly?: boolean, group?: string, chatOnly?: string, mount?: 'agents' | 'group' | 'box' | 'collab' | 'onboarding' | 'rules', section?: string, side?: boolean, sidebar?: number, collapsed?: boolean, scenario?: 'fresh' | 'demo' | 'byok' | 'project', wsl?: boolean, byok?: 'before' | 'after', pick?: 'anthropic' | 'relay' | 'deepseek', relay?: 'nick' | 'url' | 'filled' | 'anthropic' | 'tested' | 'models', plan?: string, theme?: 'light' | 'dark', chrome?: boolean, relayFormat?: 'openai' | 'anthropic', fetchList?: string[], failModel?: string, oauth?: 'out' | 'pending' | 'in' };
 export const boot = (lang: Lang, opts: Opts = {}) => {
 	lenient = opts.mount === 'box';
 	iconStyles();
@@ -95,12 +98,13 @@ export const boot = (lang: Lang, opts: Opts = {}) => {
 	const isFresh = opts.scenario === 'fresh' || isByok || opts.mount === 'onboarding';
 	const SITE = URI.file('/work/my-website');
 	const SITE_FILES = ['index.html', 'style.css', 'script.js', 'about.html', 'README.md', 'images/logo.png', 'images/hero.jpg'];
-	const model = opts.pick === 'relay' ? { providerName: 'openAICompatible', modelName: 'claude-opus-5-5' } : opts.pick === 'anthropic' ? { providerName: 'anthropic', modelName: 'claude-opus-5-5' } : isFresh ? { providerName: 'breezell', modelName: 'Claude Opus 5.5' } : { providerName: 'breezell', modelName: 'GPT 6.2 Sol' };
+	const model = opts.pick === 'deepseek' ? { providerName: 'deepseek', modelName: 'deepseek-v4-pro' } : opts.pick === 'relay' ? { providerName: 'openAICompatible', modelName: 'claude-opus-5-5' } : opts.pick === 'anthropic' ? { providerName: 'anthropic', modelName: 'claude-opus-5-5' } : isFresh ? { providerName: 'breezell', modelName: 'Claude Opus 5.5' } : { providerName: 'breezell', modelName: 'GPT 6.2 Sol' };
 	const settingsOfProvider: any = structuredClone(defaultSettingsOfProvider);
 	settingsOfProvider.breezell = { ...settingsOfProvider.breezell, apiKey: 'demo', _didFillInProviderSettings: true };
 	if (isByok) settingsOfProvider.anthropic = byokOn
 		? { ...settingsOfProvider.anthropic, apiKey: 'sk-ant-api03-FILM-demo-key-not-real-0000000000', _didFillInProviderSettings: true, models: settingsOfProvider.anthropic.models.map((m: any, i: number) => ({ ...m, isHidden: i >= 5 && !['claude-sonnet-5-5', 'claude-haiku-5-5'].includes(m.modelName) })) }
 		: { ...settingsOfProvider.anthropic, apiKey: '', _didFillInProviderSettings: false };
+	if (opts.textOnly) settingsOfProvider.deepseek = { ...settingsOfProvider.deepseek, apiKey: 'sk-DOCS-example-key-not-real', _didFillInProviderSettings: true, models: settingsOfProvider.deepseek.models.map((m: any) => ({ ...m, isHidden: ['deepseek-chat', 'deepseek-reasoner'].includes(m.modelName) })) };
 	if (opts.oauth === 'in') { const on = (pn: string, n: number) => { settingsOfProvider[pn] = { ...settingsOfProvider[pn], _didFillInProviderSettings: true, models: settingsOfProvider[pn].models.map((m: any, i: number) => ({ ...m, isHidden: i >= n })) }; }; on('copilot', 3); on('openAiCodex', 2); }
 	const compatNow = Date.now();
 	const RELAY = { url: opts.relayFormat === 'openai' ? 'https://relay.example.com/v1' : 'https://relay.example.com', backup: 'https://hk.relay.example.com', key: 'sk-relay-DOCS-example-not-a-real-key-000000', name: 'Claude Relay' };
@@ -123,7 +127,7 @@ export const boot = (lang: Lang, opts: Opts = {}) => {
 	const settingsState: any = {
 		globalSettings: { ...defaultGlobalSettings, language: lang, isOnboardingComplete: opts.mount !== 'onboarding', showReLoginOnboarding: false }, settingsOfProvider,
 		modelSelectionOfFeature: { Chat: model, Analysis: model }, optionsOfModelSelection: { Chat: {}, Analysis: {}, 'Ctrl+K': {}, Apply: {}, Autocomplete: {}, SCM: {} },
-		overridesOfModel: {}, _modelOptions: isByok ? [...opt('breezell', ['Claude Opus 5.5', 'GPT 6.2 Sol', 'Gemini 4 Hydrogen', 'DeepSeek V4.1 Flash']), ...(byokOn ? opt('anthropic', ['claude-fable-5-2', 'claude-fable-5-1', 'claude-fable-5', 'claude-opus-5', 'claude-opus-5-5']) : []), ...(opts.relay === 'models' ? opt('openAICompatible', ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5']) : []), ...(opts.oauth === 'in' ? [...opt('copilot', settingsOfProvider.copilot.models.slice(0, 3).map((m: any) => m.modelName)), ...opt('openAiCodex', settingsOfProvider.openAiCodex.models.slice(0, 2).map((m: any) => m.modelName))] : [])] : MODEL_OPTIONS, mcpUserStateOfName: {},
+		overridesOfModel: {}, _modelOptions: isByok ? [...opt('breezell', ['Claude Opus 5.5', 'GPT 6.2 Sol', 'Gemini 4 Hydrogen', 'DeepSeek V4.1 Flash']), ...(byokOn ? opt('anthropic', settingsOfProvider.anthropic.models.filter((m: any) => !m.isHidden).map((m: any) => m.modelName)) : []), ...(opts.relay === 'models' ? opt('openAICompatible', ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5']) : []), ...(opts.oauth === 'in' ? [...opt('copilot', settingsOfProvider.copilot.models.slice(0, 3).map((m: any) => m.modelName)), ...opt('openAiCodex', settingsOfProvider.openAiCodex.models.slice(0, 2).map((m: any) => m.modelName))] : [])] : MODEL_OPTIONS, mcpUserStateOfName: {},
 	};
 	const settingsEvents = emitter();
 	const settingsOwn: any = {
@@ -145,11 +149,17 @@ export const boot = (lang: Lang, opts: Opts = {}) => {
 	const oauth = opts.oauth ?? 'out';
 	const EMAIL = 'you@example.com';
 	set('openAiCodexAuthService', inert({ getStatus: async () => (oauth === 'in' ? { signedIn: true, email: EMAIL } : { signedIn: false }), startSignIn: async () => 'https://auth.openai.com/oauth/authorize', signOut: async () => undefined, onDidChangeStatus: () => ({ dispose() { } }) }));
-	set('copilotAuthService', inert({ getStatus: async () => (oauth === 'in' ? { signedIn: true, login: 'your-github' } : oauth === 'pending' ? { signedIn: false, pending: true } : { signedIn: false }),
-		startSignIn: async () => ({ verificationUriComplete: 'https://github.com/login/device', verificationUri: 'https://github.com/login/device', userCode: 'WDJB-MJHT', expiresInSec: 900, intervalSec: 5 }),
-		signOut: async () => undefined, listModels: async () => [], getUsage: async () => undefined, onDidChangeStatus: () => ({ dispose() { } }) }));
+	let waiting = oauth === 'pending';
+	set('copilotAuthService', inert({ getStatus: async () => (oauth === 'in' ? { signedIn: true, login: 'your-github' } : waiting ? { signedIn: false, pending: true } : { signedIn: false }),
+		startSignIn: async () => (waiting = true, { verificationUriComplete: 'https://github.com/login/device', verificationUri: 'https://github.com/login/device', userCode: 'WDJB-MJHT', expiresInSec: 900, intervalSec: 5 }),
+		signOut: async () => undefined, listModels: async () => [], getUsage: async () => ({ plan: 'pro', premium: { label: 'Premium requests', used: 72, limit: 300, resetsAt: Date.now() + 12 * 86_400_000 }, rows: [], fetchedAt: Date.now() }), onDidChangeStatus: () => ({ dispose() { } }) }));
 	set('breezellAgentsOpenProjectsService', inert({ projects: [], refresh: async () => undefined, onDidChange: () => ({ dispose() { } }) }));
 	set('nativeHostService', inert({ openExternal: async () => true }));
+	// Box reads every sign-in through AccountSignIns: Codex and Copilot as faked above, the others signed out
+	const signedOut = () => inert({ getStatus: async () => ({ signedIn: false }), onDidChangeStatus: () => ({ dispose() { } }) });
+	const channels = inert({ getChannel: () => inert({ listen: () => () => ({ dispose() { } }), call: async () => ({ signedIn: false }) }) });
+	const signIns = () => new (AccountSignIns as any)(accessor.get('openAiCodexAuthService'), accessor.get('copilotAuthService'), ...Array.from({ length: 6 }, signedOut), channels);
+	set('breezellSignInAccountsService', inert({ list: async (provider: string) => oauth === 'in' && provider === 'copilot' ? [{ id: 'a1', label: 'your-github', active: true, addedAt: new Date(2026, 11, 28, 9, 30).getTime() }] : [], poolOn: async () => false, onDidChange: () => ({ dispose() { } }) }));
 	// what a relay answers: its model list, and a short reply to the slot check (one model can be made to fail)
 	set('llmMessageService', inert({
 		fetchModels: async (...a: any[]) => { await new Promise(r => setTimeout(r, 120)); return opts.fetchList ?? []; },
@@ -170,12 +180,14 @@ export const boot = (lang: Lang, opts: Opts = {}) => {
 	set('TerminalToolService', inert({ isCommandTracked: () => false, getLiveOutput: () => undefined, terminalAliasVersion: 0 }));
 	set('keybindingService', inert({ lookupKeybinding: () => undefined }));
 	set('mcpConfigService', inert({ state: { mcpServerOfName: {}, error: undefined } }));
-	set('instantiationService', inert({ createInstance: () => inert({ file: (folders: any[] = [], o: any = {}) => ({ type: 1, folderQueries: folders.map((f: any) => ({ folder: f.uri })), filePattern: o.filePattern, maxResults: o.maxResults, cacheKey: o.cacheKey }), text: () => ({ type: 2, folderQueries: [] }) }), invokeFunction: (fn: (a: unknown) => unknown) => fn(accessor) }));
+	set('instantiationService', inert({ createInstance: (ctor: unknown) => ctor === AccountSignIns ? signIns() : inert({ file: (folders: any[] = [], o: any = {}) => ({ type: 1, folderQueries: folders.map((f: any) => ({ folder: f.uri })), filePattern: o.filePattern, maxResults: o.maxResults, cacheKey: o.cacheKey }), text: () => ({ type: 2, folderQueries: [] }) }), invokeFunction: (fn: (a: unknown) => unknown) => fn(accessor) }));
 	// the @ menu reads open editors and editor history before it searches: none here
 	set('editorService', inert({ getEditors: () => [], editors: [], visibleEditors: [] }));
 	set('historyService', inert({ getHistory: () => [] }));
 	set('searchService', inert({ fileSearch: async (q: any) => ({ results: isProject ? SITE_FILES.filter(f => !q?.filePattern || f.toLowerCase().includes(String(q.filePattern).toLowerCase())).map(f => ({ resource: URI.joinPath(SITE, f) })) : [], limitHit: false, messages: [] }), textSearch: async () => ({ results: [], limitHit: false, messages: [] }) }));
-	set('breezellPluginUiService', inert({ state: resolvePluginUi([]) }));
+	set('breezellPluginUiService', inert({ state: resolvePluginUi([]), statusLines: () => [], onDidChangeStatusLines: () => ({ dispose() { } }) }));
+	// nothing is read again while a picture is taken
+	set('breezellPeriodicWorkService', inert({ register: () => ({ dispose() { } }) }));
 	// my-website (episodes 3 and 4) is in no project group: the group strip above the composer stays away
 	const ownState: any = { self: { key: '/work/my-website', name: 'my-website', env: 'Windows' }, otherGroups: [], openWindows: [], group: undefined };
 	set('breezellProjectGroupPageService', inert({ state: () => isProject ? ownState : groupState, mergeCheck: () => ({ ok: true }) }));
@@ -188,7 +200,7 @@ export const boot = (lang: Lang, opts: Opts = {}) => {
 	set('IAuthenticationService', inert(opts.mount === 'onboarding' ? { getSessions: async () => [], createSession: () => new Promise(() => { }), removeSession: async () => undefined } : { getSessions: async () => [{ id: 's', accessToken: 't', account: { label: 'Mika Lin' } }] }));
 	set('breezellQuotaService', inert({ getUserInfo: async () => ({ email: 'mika@lumen.example', plan: opts.plan ?? 'free', tokens: isFresh ? 0 : 42.6 }) }));
 	// nothing waiting to install, and own keys allowed: the film shows neither an update card nor a plan gate
-	set('BreezellHotUpdateService', inert({ getStatus: async () => ({ supported: true, state: 'idle', lastCheckAt: Date.now(), version: '1.4.699', baseVersion: '1.4.6' }), getProgress: async () => undefined, onDidChangeStatus: () => ({ dispose() { } }), onDidChangeProgress: () => ({ dispose() { } }) }));
+	set('BreezellHotUpdateService', inert({ getStatus: async () => ({ supported: true, state: 'idle', lastCheckAt: Date.now(), version: '1.4.777', baseVersion: '1.4.7' }), getProgress: async () => undefined, onDidChangeStatus: () => ({ dispose() { } }), onDidChangeProgress: () => ({ dispose() { } }) }));
 	set('capabilityService', inert({ gateCustomProvider: async () => ({ allowed: true, reason: 'ok', plan: opts.plan ?? 'free' }), onDidChange: () => ({ dispose() { } }) }));
 	set('productService', inert({ breezellApiEndpoint: 'http://backend.film', breezellBackendEndpoint: 'http://backend.film', nameShort: 'Breezell' }));
 	const names = (ctor: Function) => (/constructor\(([^)]*)\)/.exec(Function.prototype.toString.call(ctor))?.[1] ?? '').split(',').map(n => n.trim()).filter(Boolean);
@@ -208,7 +220,11 @@ export const boot = (lang: Lang, opts: Opts = {}) => {
 		_worktreeService: inert({ cleanupOrphanedWorktrees: async () => undefined }),
 	};
 	const chat: any = new (ChatThreadService as any)(...names(ChatThreadService).map(n => chatServices[n] ?? inert()));
-	chat._unloadIdleThreads = () => { }; chat._buildPreviewsAndUnload = () => { }; chat._conversationsShownOnPage = !opts.chatOnly;
+	chat.residency._unloadIdleThreads = () => { }; chat.previews._buildPreviewsAndUnload = () => { }; chat.loading._conversationsShownOnPage = !opts.chatOnly;
+	// the scenes set conversations up through these; the service keeps them on its parts
+	chat._loadedThreadIds = chat.loading._loadedThreadIds; chat._ephemeralThreadIds = chat.agentLoop._ephemeralThreadIds;
+	chat._addMessageToThread = (...a: any[]) => chat.messages._addMessageToThread(...a);
+	chat._setThreadState = (...a: any[]) => chat.threadFields._setThreadState(...a);
 	set('breezellChatThreadService', chat);
 	const events = { history: emitter(), statuses: emitter(), sidebar: emitter(), focus: emitter() };
 	const scene: any = isFresh ? fresh({ lang, chat, events, URI }) : demo({ lang, chat, URI, kickoff: SUBAGENT_KICKOFF_PREFIX, events });
@@ -229,17 +245,23 @@ export const boot = (lang: Lang, opts: Opts = {}) => {
 		openHistoryConversation: async (_p: unknown, row: { id: string }) => scene.openOther(row.id), threadInItsWindow: () => undefined, takeDraft: () => undefined,
 	}));
 	set('breezellAgentsGitService', inert({ local: () => scene.gitSource(), remote: () => scene.gitSource(), takePendingPanelRequest: () => undefined }));
+	if (opts.docs) docsServices({ lang, set, settings: settingsState, inert, URI, docs: opts.docs });
+	const docs = opts.docs ? docsScenes({ lang, chat, URI }) : undefined;
+	if (docs && !opts.chatOnly && opts.scene) (docs as any)[opts.scene](opts.stage);
 	const host = document.getElementById('host')!;
 	const mount = opts.mount ?? 'agents';
 	if (!opts.chatOnly && mount !== 'onboarding' && opts.chrome !== false) { titleBar(mount === 'box' ? 'box' : 'agents'); host.style.inset = '35px 0 0 0'; }
-	if (opts.side) { host.style.right = '44%'; sideEditor(); }
+	if (opts.chatTitle) { chatTitle(); host.style.inset = '35px 0 0 0'; }
+	if (opts.docs && opts.theme === 'light') document.body.classList.add('docs-light');
+	if (opts.side) { host.style.right = '44%'; sideEditor(opts.docs ? CONFIG_FILE : undefined); }
 	const scoped = (child: React.ReactNode, style: object = {}) => React.createElement('div', { className: dark ? 'breezell-scope dark' : 'breezell-scope', style: { position: 'absolute', inset: 0, background: 'var(--vscode-editor-background)', overflow: 'auto', ...style } }, child);
 	if (mount === 'onboarding') mountFnGenerator(BreezellOnboarding)(host, accessor, {});
 	else if (mount === 'group') mountFnGenerator(() => scoped(React.createElement(ProjectGroupPage)))(host, accessor, {});
 	else if (mount === 'box') mountFnGenerator(() => React.createElement(BoxSettingsPage, { visible: true }))(host, accessor, {});
 	else if (mount === 'collab') mountFnGenerator(() => scoped(React.createElement('div', { style: { width: 720, margin: '60px auto' } }, React.createElement(CollabPreferenceCard, { t: (k: any) => translate(k, lang) }))))(host, accessor, {});
+	else if (mount === 'rules') mountFnGenerator(() => scoped(React.createElement(RulesMemories, { onBack: () => { } })))(host, accessor, {});
 	else if (opts.chatOnly) {
-		const id = opts.chatOnly === 'sub' ? scene.crew[0].id : opts.chatOnly === 'lead' ? scene.lead : opts.chatOnly;
+		const id = opts.chatOnly === 'docs' ? (docs as any)[opts.scene ?? 'start'](opts.stage) : opts.chatOnly === 'sub' ? scene.crew[0].id : opts.chatOnly === 'lead' ? scene.lead : opts.chatOnly;
 		const Bound = () => React.createElement('div', { className: dark ? 'breezell-scope dark' : 'breezell-scope', style: { position: 'absolute', inset: 0, background: 'var(--vscode-editor-background)' } }, React.createElement(ChatThreadBindingContext.Provider, { value: id }, React.createElement(SidebarChat, { isActive: true })));
 		mountFnGenerator(Bound)(host, accessor, {});
 	} else mountFnGenerator(AgentsPage)(host, accessor, { visible: true });
@@ -254,6 +276,6 @@ export const boot = (lang: Lang, opts: Opts = {}) => {
 		const Bound = () => React.createElement('div', { className: dark ? 'breezell-scope dark' : 'breezell-scope', style: { position: 'absolute', inset: 0, background: 'var(--vscode-editor-background)' } }, React.createElement(ChatThreadBindingContext.Provider, { value: id }, React.createElement(SidebarChat, { isActive: true })));
 		mountFnGenerator(Bound)(pane.querySelector('#sidechat') as HTMLElement, accessor, {});
 	};
-	return { chat, scene, tour, steps: NEW_USER_TOUR_STEPS, toast, side };
+	return { chat, scene, docs, set, settings: settingsOwn, tour, steps: NEW_USER_TOUR_STEPS, toast, side };
 };
 (window as any).__studio = { boot, t: translate };

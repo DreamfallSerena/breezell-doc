@@ -8,7 +8,7 @@ description: Box에서 Breezell 인터페이스의 언어를 변경하고, 편�
 Breezell 인터페이스는 <BzWenben jian="general.language.en" />, <BzWenben jian="general.language.ja" />, <BzWenben jian="general.language.ko" />, <BzWenben jian="general.language.es" />, <BzWenben jian="general.language.ptBR" />, <BzWenben jian="general.language.ru" />, <BzWenben jian="general.language.zh" />, <BzWenben jian="general.language.zhTW" />의 8개 언어로 제공됩니다. Breezell을 설치할 때 언어를 선택할 수 있으며, 이후에도 언제든지 변경할 수 있습니다.
 
 ::: tip 이 페이지의 화면 안내
-아래의 Breezell 화면은 Breezell 소스 코드를 바탕으로 HTML로 다시 만든 것입니다. 화면의 텍스트는 이 페이지의 언어를 따릅니다. 이 페이지의 언어 메뉴는 직접 조작할 수 있으며, Breezell에서와 마찬가지로 해당 화면의 언어를 전환합니다.
+아래의 Breezell 그림은 실제 화면의 스크린샷입니다(버전 1.4.777). 이 페이지의 언어와 이 사이트의 밝은/어두운 모드에 맞춰 바뀝니다.
 :::
 
 ## 두 가지 언어 설정
@@ -28,19 +28,19 @@ Breezell 창은 두 개의 계층으로 이루어져 있으며, 계층마다 별
 
 제목 표시줄 왼쪽의 전환 버튼에서 **Box**를 클릭합니다. 오른쪽 위의 톱니바퀴 메뉴에서 **Breezell Settings**을 선택하거나, 명령 팔레트에서 `Breezell: Open Settings`를 실행해도 됩니다.
 
-<BzBiaotilan gaoliang="box" />
+<BzJietu ming="win-box" />
 
 ### 2. 일반 & 언어 열기
 
 Box 사이드바에서 <BzWenben jian="box.title" /> 그룹을 열고 <BzWenben jian="tab.general" />를 클릭합니다.
 
-<BzHezi ye="tab.general" gaoliang="ye" biaoji="2" />
+<BzJietu ming="ui-box-general" />
 
 ### 3. 언어 선택
 
-페이지의 첫 번째 카드는 <BzWenben jian="general.language.title" />입니다. 해당 행 오른쪽의 메뉴를 열고 언어를 선택합니다. 아래에서 직접 사용해 보세요.
+페이지의 첫 번째 카드는 <BzWenben jian="general.language.title" />입니다. 해당 행 오른쪽의 메뉴를 열고 언어를 선택합니다.
 
-<BzChangguiye gaoliang="yuyan" biaoji="3" />
+<BzJietu ming="ui-language" />
 
 선택한 뒤 어떻게 되는지는 카드 설명에 나와 있습니다. <BzWenben jian="general.language.desc" />
 

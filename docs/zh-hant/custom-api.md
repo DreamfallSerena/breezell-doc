@@ -1,172 +1,326 @@
 ---
 title: 自訂 API（BYOK）
-description: 在 Breezell 中使用自己的 API 金鑰，透過 Anthropic 官方 API 或任何相容的中轉站執行 Claude 模型。
+description: 把你自己的 AI 金鑰接到 Breezell：官方金鑰、中轉站，或直接用 ChatGPT、Copilot 帳號登入。照著圖一步一步做。
 ---
 
 # 自訂 API（BYOK）
 
-BYOK 是 **Bring Your Own Key**（自帶金鑰）的意思。Breezell 不使用官方額度，而是用你自己的 API 金鑰把請求送到模型提供者，由該提供者直接向你收費。
+你已經在別的地方買了 AI 服務，想在 Breezell 裡用？這一頁教你怎麼接上。
 
-本指南以 Claude 模型為例，帶你走完整個設定流程：`claude-opus-5-5`、`claude-sonnet-5-5`、`claude-haiku-5-5` 和 `claude-fable-5-1`。
+整件事只有三步：**貼上金鑰、選模型、開始對話**。接好之後，費用由那個服務向你收，不會用到 Breezell 的額度。這個功能免費，只要先登入 Breezell 帳號。
 
-## 開始之前
+BYOK 是 Bring Your Own Key 的縮寫，意思就是「自己帶金鑰」。
 
-你需要準備三樣東西：
+## 你手上有什麼？ {#which-way}
 
-1. **一個 Breezell 帳號。** 自訂 API 目前免費使用。如果尚未登入，提供者頁面不會顯示表單，而是顯示 <BzWenben jian="box.models.gate.signIn" />。
-2. **一把金鑰。** 可以是從 Anthropic Console 取得的 Anthropic API 金鑰（以 `sk-ant-` 開頭），也可以是中轉站、閘道或自架代理的 Base URL 與金鑰。
-3. **中轉站使用的通訊協定。** 請向提供者確認它提供的是 Anthropic Messages API（`/v1/messages`）、OpenAI Chat Completions API（`/v1/chat/completions`），還是兩者都有。
+先看你手上有哪一種，直接跳到那一節：
 
-## 步驟 1：開啟 Box（Breezell 設定）
+| 你手上有的 | 例子 | 看這裡 |
+| --- | --- | --- |
+| 在官方網站申請的金鑰 | Anthropic、OpenAI、DeepSeek、Gemini | [方法一](#official-key) |
+| 一個網址加一把金鑰 | 中轉站、公司的閘道、自己架的服務 | [方法二](#relay) |
+| 只有帳號，沒有金鑰 | ChatGPT Plus、GitHub Copilot | [方法三](#account-sign-in) |
+| 都沒有 | 還沒買任何服務 | 直接選 Breezell 自己的模型就能用，不必看這一頁 |
 
-Breezell 設定位於 **Box** 頁面。標題列左側的切換器有三個頁面：**Box**、**Agents**（對話清單，新視窗預設開在這一頁）和 **IDE**（編輯器，旁邊是對話）。點選 **Agents** 或 **IDE** 即可離開 Box。
+::: tip 別的工具已經設定過？不用重填
+這台電腦的 Claude Code、Codex、CC Switch 或 Magpie 如果已經設定好服務商，請打開 <BzWenben jian="tab.models" /> ▸ <BzWenben jian="settings.accountPool" />，按 <BzWenben jian="box.accountPool.import.open" />，勾選後加入即可。
 
-開啟方式有三種：
+有些中轉站的網站也提供「加入 Breezell」的連結。點下去後 Breezell 會先問你，你同意後才把網址、金鑰和模型一次填好。
+:::
 
-- 點選標題列左側切換器中的 **Box**。
-- 點選右上角的齒輪圖示，再選擇 **Breezell Settings**。
-- 開啟命令選擇區，執行 `Breezell: Open Settings`。
+## 六個常見的詞 {#words}
 
-<BzBiaotilan gaoliang="box" />
+後面會一直用到，看過一次就好：
 
-<BzBiaotilan gaoliang="chilun" caidan />
+| 詞 | 白話解釋 | 長什麼樣子 |
+| --- | --- | --- |
+| <BzWenben jian="settings.apiKey" /> | 服務發給你的一串密碼。拿到它的人就能花你的錢，所以不要傳給別人。 | `sk-ant-api03-...` |
+| <BzWenben jian="settings.baseUrl" />（Base URL） | 服務的網址，Breezell 會把你的訊息送到那裡。用官方金鑰時不必填。 | `https://relay.example.com` |
+| 模型 ID | 模型在那個服務裡的名字，差一個字都不行。 | `claude-opus-5-5` |
+| <BzWenben jian="settings.sectionProtocol" /> | 服務聽得懂的格式，就像語言一樣。選錯了，對方聽不懂，請求就會失敗。用官方金鑰時不必選。 | OpenAI、Anthropic |
+| 中轉站 | 幫你把請求轉給 Anthropic、OpenAI 等公司的第三方服務。 | 通常會給你一個網址和一把金鑰 |
+| token | 模型計算文字長短的單位，費用也照它計算。 | 200K 是 20 萬，1M 是 100 萬 |
 
-## 步驟 2：前往「模型」頁面
+## 先打開設定頁 {#open-settings}
 
-在 Box 側邊欄中，展開 <BzWenben jian="box.title" /> 群組，再點選 <BzWenben jian="tab.models" />。Box 開啟時通常就停在這一頁。
+三種方法都從這裡開始。
+
+**1. 點標題列左邊的 Box。**
+
+<BzJietu ming="win-box" />
+
+**2. 點上方的 <BzWenben jian="tab.models" />（圖中 1），再點左邊的 <BzWenben jian="box.models.nav.providers" />（圖中 2）。**
 
 <BzJietu ming="step2-models" />
 
-頁面頂端有四個檢視：<BzWenben jian="box.usage.tab.models" />、<BzWenben jian="box.usage.tab.cache" />、<BzWenben jian="box.usage.tab.tokens" /> 和 <BzWenben jian="box.usage.tab.breezell" />。請停留在第一個。
+這一頁有四個分頁，各自對應一種方法：
 
-下方的提供者分類把提供者分成四組：
-
-| 分類 | 內容 |
+| 分頁 | 用來做什麼 |
 | --- | --- |
-| <BzWenben jian="box.models.group.breezell" /> | Breezell 官方模型，使用你的 Breezell 額度，不需要金鑰。 |
-| <BzWenben jian="box.models.group.signin" /> | 以帳號登入的提供者，例如 Codex 或 Copilot。 |
-| <BzWenben jian="box.models.group.api" /> | 使用你自己金鑰的各廠商官方 API，包括 Anthropic。 |
-| <BzWenben jian="box.models.group.compat" /> | 最多 50 個自訂槽位，用於中轉站、閘道和自架代理。 |
+| <BzWenben jian="box.models.group.breezell" /> | Breezell 自己的模型，不用設定。 |
+| <BzWenben jian="box.models.group.signin" /> | [方法三](#account-sign-in)：用帳號登入。 |
+| <BzWenben jian="box.models.group.api" /> | [方法一](#official-key)：官方金鑰。 |
+| <BzWenben jian="box.models.group.compat" /> | [方法二](#relay)：中轉站。名字裡雖然有 OpenAI，但 Claude、Gemini、DeepSeek 等模型也是在這裡接。 |
 
-## 選擇路線
+如果頁面顯示 <BzWenben jian="box.models.gate.signIn" />，請先登入再繼續。
 
-| 路線 | 適用情況 | 在 Breezell 中的位置 | 通訊協定 |
-| --- | --- | --- | --- |
-| **A. Anthropic API** | 你有 Anthropic Console 發出的金鑰 | <BzWenben jian="box.models.group.api" /> › Anthropic | Anthropic Messages（內建） |
-| **B. 相容槽位 + Anthropic 通訊協定** | 你的中轉站提供 `/v1/messages` | <BzWenben jian="box.models.group.compat" /> › 任一槽位 | Anthropic |
-| **C. 相容槽位 + OpenAI 通訊協定** | 你的中轉站只提供 `/v1/chat/completions` | <BzWenben jian="box.models.group.compat" /> › 任一槽位 | OpenAI |
+::: details 找不到 Box，或左邊沒有文字？
+- 點右上角的齒輪，選擇 **Breezell Settings**，也會打開同一頁。
+- 或打開命令選擇區，執行 `Breezell: Open Settings`。
+- 視窗太窄時，左邊的清單只會顯示圖示。把視窗拉寬，文字就會出現。
 
-使用 Claude 時，建議優先選擇 **A** 或 **B**。Breezell 本身也在槽位表單中這樣建議：<BzWenben jian="settings.apiFormat.anthropicTip" />
+<BzJietu ming="win-gear" />
+:::
 
-## 路線 A：Anthropic API
+## 方法一：官方金鑰 {#official-key}
 
-### A1. 選擇 Anthropic
+下面用 Anthropic（Claude）示範。OpenAI、DeepSeek、Gemini 等其他服務商的做法一樣，只是點的卡片不同。
 
-1. 點選 <BzWenben jian="box.models.group.api" />。
-2. 在 <BzWenben jian="box.models.searchProvidersPlaceholder" /> 中輸入 `Anthropic`。
-3. 點選 **Anthropic** 卡片。選取的提供者會出現在下方，狀態為 <BzWenben jian="box.models.notConfigured" />。
-4. 點選 <BzWenben jian="box.models.editConfig" />，開啟它的設定。
+### 1. 找到服務商
+
+1. 點 <BzWenben jian="box.models.group.api" />（圖中 1）。
+2. 在搜尋欄輸入服務商的名字，例如 `Anthropic`（圖中 2）。
+3. 點它的卡片（圖中 3），它的頁面會從旁邊滑出來。
 
 <BzJietu ming="a1-anthropic" />
 
-### A2. 貼上 Anthropic 金鑰
+### 2. 貼上金鑰
 
-設定中只有一個欄位：API 金鑰。
-
-1. 點選 **Get your API Key** 卡片，瀏覽器會開啟 Anthropic Console（`console.anthropic.com/settings/keys`）。
-2. 建立一把金鑰並複製，格式類似 `sk-ant-api03-...`。
-3. 貼到欄位中。點選眼睛圖示可以顯示或隱藏金鑰。
+1. 點右上方的 <BzWenben jian="box.models.editConfig" />。
+2. 把金鑰貼到欄位裡（圖中 1）。
+3. 還沒有金鑰？點 **Get your API Key**（圖中 2），瀏覽器會打開官方網站。在那裡建立一把，複製回來貼上。
 
 <BzJietu ming="a2-key" />
 
-Breezell 使用金鑰前會先清理它：移除空白、前後的引號、開頭的 `Bearer `，以及複製時常被一併帶入的不可見字元。Anthropic 提供者沒有 Base URL 欄位；Breezell 一律使用 `https://api.anthropic.com`。
+這裡沒有儲存按鈕，貼上就會自動儲存，名稱旁邊的狀態會變成 <BzWenben jian="box.models.configured" />。複製時多出來的空白和引號，Breezell 會自動清掉。
 
-### A3. 開啟想用的 Claude 模型 {#a3}
-金鑰一儲存，狀態就會變成 <BzWenben jian="box.models.configured" />，清單中會列出 Breezell 內建的 Claude 模型，最新的排在最前面。
+有些服務商會多一個方案選項，例如智譜（Zhipu AI）、Moonshot AI、Qwen 和 OpenCode。選你買的那一種就好。
 
-預設只有前五個是啟用的：`claude-fable-5-1`、`claude-fable-5`、`claude-opus-5`、`claude-opus-5-5` 和 `claude-opus-4-8`。打開該列最右側的開關，即可把模型加入對話頁的模型選擇器，例如 `claude-sonnet-5-5` 和 `claude-haiku-5-5`。
+### 3. 打開想用的模型 {#a3}
+
+下面的清單是這個服務商的模型。把右邊的開關打開，這個模型就會出現在對話的模型選單裡；關掉就不會出現。一開始只有幾個最新的模型是打開的。
 
 <BzJietu ming="a3-models" />
 
-表格各欄的意思如下：
+每個模型的名稱下面有一行小字，依序是：
 
-| 欄位 | 說明 |
-| --- | --- |
-| <BzWenben jian="box.usage.colModel" /> | 送給 API 的模型 ID。綠點表示該模型已啟用。 |
-| <BzWenben jian="box.models.context" /> | 模型完整的上下文視窗。所有 Claude 5 模型都是 1M。 |
-| <BzWenben jian="box.models.capabilities" /> | 四個圖示：<BzWenben jian="box.models.filter.vision" />、<BzWenben jian="box.models.filter.tools" />、<BzWenben jian="box.models.filter.reasoning" />、<BzWenben jian="box.models.filter.web" />。圖示亮起表示模型具備該能力。 |
-| <BzWenben jian="models.pricing" /> | 以美元計、<BzWenben jian="box.models.price" /> 的輸入／輸出價格，取自 Breezell 內建的價目表。實際金額以 Anthropic 的帳單為準。 |
-| <BzWenben jian="box.mcp.colEnabled" /> | 在對話頁的模型選擇器中顯示或隱藏此模型。 |
+- **上下文**：一次最多能讀多長的內容，例如 1M。
+- **價格**：每百萬 token 的美元價格，分成輸入（你送出的）和輸出（模型回答的）。實際收費以服務商的帳單為準。
+- **圖示**：這個模型會做什麼，包括<BzWenben jian="box.models.filter.vision" />、<BzWenben jian="box.models.filter.tools" />、<BzWenben jian="box.models.filter.reasoning" />、<BzWenben jian="box.models.filter.web" />。
 
-表格變窄時，Breezell 會先隱藏 <BzWenben jian="box.models.context" /> 欄，再隱藏 <BzWenben jian="box.models.capabilities" /> 欄；這兩欄的數值會移到模型名稱的工具提示中。
+清單裡沒有你要的模型？點 <BzWenben jian="box.models.fetch" />，Breezell 會向服務商要最新的清單。
 
-如果 Anthropic 推出了清單中還沒有的模型，請點選 <BzWenben jian="box.models.fetch" />。Breezell 會用你的金鑰讀取 `https://api.anthropic.com/v1/models`，讓你新增新的 ID。你也可以在 <BzWenben jian="box.models.addModelPlaceholder" /> 中輸入 ID，再點選 <BzWenben jian="box.models.add" />。
+這樣就設定好了，接著看[在對話中使用](#use-claude-in-chat)。
 
-路線 A 到此完成，請接著閱讀[在對話中使用 Claude](#use-claude-in-chat)。
+## 方法二：中轉站、閘道或自己架的服務 {#relay}
 
-## 路線 B：使用 Anthropic 通訊協定的相容槽位
+開始之前，先準備好這三樣。通常寫在服務的說明文件或金鑰頁面裡：
 
-如果你的中轉站、API 閘道或自架代理是透過 Anthropic Messages API 提供 Claude，請走這條路線。
+- **網址**，例如 `https://relay.example.com`
+- **金鑰**，例如 `sk-...`
+- **它有哪些模型**，例如 Claude、GPT 或 DeepSeek
 
-### B1. 開啟相容槽位
+### 1. 新增一張卡片
 
-1. 點選 <BzWenben jian="box.models.group.compat" />。
-2. 點選槽位卡片。Slot 1 一定存在；新的槽位會在名稱下方顯示 <BzWenben jian="settings.noEndpoint" />。
-3. 如果要分開管理多個中轉站，請為每個中轉站各點一次 <BzWenben jian="box.models.addCompat" />。Breezell 共有 50 個槽位，每個槽位都是獨立的通道，各自擁有位址、金鑰、通訊協定和模型。
-4. 點選 <BzWenben jian="box.models.editConfig" />。
+1. 點 <BzWenben jian="box.models.group.compat" />（圖中 1）。
+2. 點 <BzWenben jian="box.models.addCompat" />（圖中 2），要填的表單會直接打開。
 
 <BzJietu ming="b1-compat" />
 
-### B2. 填寫槽位
+加過的服務會變成一張卡片（圖中 3）。以後要修改，點卡片，再點 <BzWenben jian="box.models.editConfig" />。一個服務一張卡片，最多 50 張。
 
-每個槽位的表單都一樣。預設下方的 <BzWenben jian="settings.requestUrl" /> 就是這個槽位實際呼叫的完整位址，修改 Base URL 或切換通訊協定時會立即更新。
+### 2. 照著圖上的數字填
 
 <BzJietu ming="b2-form" />
 
-**<BzWenben jian="settings.sectionConnection" />**
-
-- <BzWenben jian="settings.nickname" />：最多 30 個字元的名稱，例如 `Claude Relay`。它會成為「模型」頁面上的卡片標題，以及對話頁模型選擇器中的群組名稱。
-- <BzWenben jian="settings.baseUrl" />：提供者給你的位址，必須以 `http://` 或 `https://` 開頭，例如 `https://relay.example.com` 或 `http://127.0.0.1:8080`。
-
-**<BzWenben jian="settings.sectionAuthentication" />**
-
-- <BzWenben jian="settings.apiKey" />：中轉站的金鑰。輸入後會遮蔽顯示，點選眼睛圖示即可查看。
-
-**<BzWenben jian="settings.sectionProtocol" />**
-
-請選擇 **Anthropic**。這三個按鈕決定請求格式：
-
-| 按鈕 | 請求格式 | 適合 Claude 嗎？ |
+| 圖上 | 欄位 | 填什麼 |
 | --- | --- | --- |
-| OpenAI | OpenAI Chat Completions | 只在中轉站沒有 `/v1/messages` 時使用（路線 C）。 |
-| Responses | OpenAI Responses | 否。這是給 GPT 模型用的。 |
-| **Anthropic** | Anthropic Messages | **是。** Breezell 建議 Claude 使用這個選項。 |
+| 1 | <BzWenben jian="settings.nickname" /> | 取一個自己認得的名字，例如 `Claude Relay`，最多 30 個字元。 |
+| 2 | <BzWenben jian="settings.baseUrl" /> | 服務給你的網址，開頭要有 `https://` 或 `http://`。 |
+| 3 | <BzWenben jian="settings.apiKey" /> | 服務給你的金鑰。 |
+| 4 | <BzWenben jian="settings.sectionProtocol" /> | 看你要用哪一種模型，見下面的表。 |
+| 5 | <BzWenben jian="settings.requestUrl" /> | 不用填。這是 Breezell 實際會連過去的完整位址，下一步拿來核對。 |
 
-接著確認 <BzWenben jian="settings.endpointPreset" />。使用 Anthropic 通訊協定時有兩個預設：
+這裡也沒有儲存按鈕，填好就會自動儲存。<BzWenben jian="settings.endpointPreset" /> 保持原樣就好。
 
-| 預設 | 路徑 | 適用對象 |
+**<BzWenben jian="settings.sectionProtocol" />怎麼選？** 看你要用的模型：
+
+| 你要用的模型 | 先選這個 | 不能用再換 |
 | --- | --- | --- |
-| <BzWenben jian="settings.endpointPreset.anthropicMessages" /> | `/v1/messages` | 幾乎所有中轉站。保留這個即可。 |
-| <BzWenben jian="settings.endpointPreset.volcengineAgentPlan" /> | `/api/plan/v1/messages` | 僅適用於火山 Agent Plan。 |
+| Claude | **Anthropic** | OpenAI |
+| GPT | **Responses** | OpenAI |
+| Gemini | **Gemini** | OpenAI |
+| DeepSeek、Kimi、GLM、Qwen 和其他模型 | **OpenAI** | 服務說明文件寫的那一種 |
 
-### B3. 確認請求地址
+還是不確定的話，就選 **OpenAI**，支援它的服務最多。
 
-預設下方的 <BzWenben jian="settings.requestUrl" /> 就是 Breezell 實際會呼叫的完整位址。Breezell 會把 Base URL 與預設路徑接在一起，並移除重複的部分，所以常見的 Base URL 寫法都能正常運作：
+::: tip 同一個服務要同時用 Claude 和 GPT？
+新增兩張卡片，網址和金鑰填一樣的，<BzWenben jian="settings.sectionProtocol" />各選各的。
+:::
 
-| 你輸入的 Base URL | 預設 | 請求地址 |
+### 3. 核對請求地址
+
+看圖上的 5。它應該和服務說明文件裡寫的位址一樣。網址後面有沒有加 `/v1` 都可以，Breezell 會自動接好：
+
+| 你填的網址 | 請求地址（選 Anthropic 時） |
+| --- | --- |
+| `https://relay.example.com` | `https://relay.example.com/v1/messages` |
+| `https://relay.example.com/v1` | `https://relay.example.com/v1/messages` |
+| `https://relay.example.com/claude` | `https://relay.example.com/claude/v1/messages` |
+
+選 **OpenAI** 時道理一樣，只是結尾會變成 `/v1/chat/completions`。
+
+和文件寫的不一樣時，修改<BzWenben jian="settings.baseUrl" />，直到一樣為止。
+
+### 4. 加入模型
+
+新的卡片裡還沒有模型，要自己加：
+
+1. 點 <BzWenben jian="box.models.fetch" />（圖中 1），Breezell 會問服務有哪些模型。
+2. 勾選你要用的模型。
+3. 點 <BzWenben jian="box.models.addSelected" />（圖中 2）。
+
+<BzJietu ming="b5-fetch" />
+
+有些服務不提供清單。這時在左邊的搜尋欄輸入模型 ID，再點 <BzWenben jian="box.models.add" />。ID 要和服務寫的一模一樣，有些服務會在前面加上公司名，例如 `anthropic/claude-opus-5-5`。
+
+### 5. 測試能不能用
+
+點 <BzWenben jian="box.models.health.checkSlot" />（圖中 1）。Breezell 會向這張卡片裡的每個模型各送一個很短的請求。
+
+<BzJietu ming="b6-check" />
+
+- **沒有標記**：可以用。
+- **<BzWenben jian="box.models.health.ribbonFail" />**：不能用。把滑鼠移到標記上會看到原因，再對照[沒有成功？](#not-working)。
+- **<BzWenben jian="box.models.health.ribbonTimeout" />**：等了 60 秒都沒有回應。
+
+如果服務不提供模型清單，檢測會把全部模型都標成失敗，即使它們其實能用。這時直接到對話裡送一句話試試最準。
+
+這樣就設定好了，接著看[在對話中使用](#use-claude-in-chat)。
+
+## 方法三：用帳號登入，不需要金鑰 {#account-sign-in}
+
+已經有 ChatGPT Plus / Pro 或 GitHub Copilot 這類訂閱的話，登入帳號就能用。用量算在那個訂閱或帳號餘額裡。
+
+### 1. 選擇服務
+
+點 <BzWenben jian="box.models.group.signin" />（圖中 1），再點你有帳號的那一張卡片。
+
+<BzJietu ming="signin-tiles" />
+
+### 2. 登入
+
+點卡片後，先點右上方的 <BzWenben jian="box.models.editConfig" />，再點 <BzWenben jian="box.models.group.signin" />。接下來會看到這兩種情況之一：
+
+**打開網頁登入（例如 OpenAI Codex）。** 瀏覽器會打開 OpenAI 的登入頁。用 ChatGPT Plus 或 Pro 帳號登入，再回到 Breezell 就完成了。免費的 ChatGPT 帳號不能使用 Codex。
+
+<BzJietu ming="signin-codex" />
+
+**輸入驗證碼（例如 GitHub Copilot）。** Breezell 會打開 GitHub 的網頁，並顯示一組驗證碼。把驗證碼輸入到網頁裡，同意授權即可。瀏覽器沒有自動打開時，點 <BzWenben jian="box.subscription.reopen" />，或把驗證碼下面的網址貼到瀏覽器。
+
+<BzJietu ming="signin-copilot-code" />
+
+登入成功後，卡片會顯示你的帳號和用量。要登出，點帳號右邊的圖示；要再登入一個帳號，點 <BzWenben jian="box.accounts.add" />。
+
+<BzJietu ming="signin-copilot-done" />
+
+其他服務的做法也一樣。有好幾個帳號時，請看[帳號與用量](./accounts-and-usage)和[帳號池](./account-pool)。
+
+### 3. 打開想用的模型
+
+和[方法一的第 3 步](#a3)一樣，在模型清單裡把開關打開。
+
+## 在對話中使用 {#use-claude-in-chat}
+
+### 選模型
+
+1. 點標題列的 **Agents** 或 **IDE**，回到對話。
+2. 點輸入框下方的模型名稱，打開模型選單。
+3. 找到你的模型，點一下：
+
+| 你用的方法 | 在選單的哪裡 |
+| --- | --- |
+| 方法一：官方金鑰 | 上方的 <BzWenben jian="box.models.group.api" /> 分頁 |
+| 方法二：中轉站 | 先點最下面的 **OpenAI-Compatible**，再找你取的名字 |
+| 方法三：帳號登入 | 上方的 <BzWenben jian="settings.providersTabSignIn" /> 分頁 |
+
+官方金鑰的模型在這裡：
+
+<BzJietu ming="chat-picker-api" />
+
+中轉站的模型要先點最下面的 **OpenAI-Compatible**：
+
+<BzJietu ming="chat-picker-compat" />
+
+用帳號登入的模型在這裡：
+
+<BzJietu ming="signin-picker" />
+
+### 送出第一句話
+
+輸入「你好」並送出。收到回答，就代表全部設定好了。
+
+<BzJietu ming="chat-reply" />
+
+### Context、Reasoning 與 Fast {#context-reasoning-and-fast}
+
+把滑鼠移到選單裡的模型上，旁邊會出現幾個選項。**不確定就不用改**，預設值適合大多數情況。
+
+<BzJietu ming="chat-options" />
+
+| 選項 | 白話解釋 | 什麼時候改 |
 | --- | --- | --- |
-| `https://relay.example.com` | `/v1/messages` | `https://relay.example.com/v1/messages` |
-| `https://relay.example.com/v1` | `/v1/messages` | `https://relay.example.com/v1/messages` |
-| `https://relay.example.com/v1/messages` | `/v1/messages` | `https://relay.example.com/v1/messages` |
-| `https://relay.example.com/claude` | `/v1/messages` | `https://relay.example.com/claude/v1/messages` |
+| **Context** | 一次最多能讀多長的內容。Claude 預設 `200K`，可以改成 `1M`。 | 對話很長，或要讀很多檔案時選 `1M`。 |
+| **Reasoning** | 回答之前先思考。 | 想要更快的回答時關掉。有些模型一定會思考，不能關。 |
+| **Effort** | 想得多深。越靠近 **Faster** 越快，越靠近 **Smarter** 越仔細。 | 難題往 **Smarter** 拉，小事往 **Faster** 拉。 |
+| **Fast** | 回答更快，但費用更高。Claude 約快 2.5 倍，費用是 2 倍。 | 趕時間的時候。 |
 
-請將結果與提供者的文件比對。如果提供者把 API 放在特殊的路徑下，請調整 Base URL，讓請求地址的結尾與提供者文件所寫的完全一致。
+每個模型的選項不一樣，沒看到某一項，就是那個模型沒有。你的選擇會顯示在模型名稱後面，例如 `claude-opus-5-5 200K Medium`，而且每個模型會各自記住。
 
-### B4. 自訂請求標頭與 Claude 1M（選填）
+## 沒有成功？ {#not-working}
 
-<BzWenben jian="settings.customHeaders" /> 會在這個槽位的每個請求中加上 HTTP 標頭。除非提供者有特別要求，否則保持 `{}` 即可。
+先依序檢查這三件事，大部分問題都出在這裡：
 
-這個值必須是合法的 JSON：鍵和值都要用雙引號，不能有註解，也不能有尾隨逗號。
+1. **位址對嗎？** <BzWenben jian="settings.requestUrl" />要和服務說明文件寫的一樣。
+2. **金鑰對嗎？** 重新複製一次再貼上，並確認它沒有過期，帳號裡也還有餘額。
+3. **<BzWenben jian="settings.sectionProtocol" />和模型 ID 對嗎？** 換一種<BzWenben jian="settings.sectionProtocol" />，再按一次 <BzWenben jian="box.models.health.checkSlot" />。
+
+還是不行的話，照你看到的訊息找：
+
+| 你看到的 | 意思 | 怎麼辦 |
+| --- | --- | --- |
+| <BzWenben jian="box.models.fetchNeedsEndpoint" /> | 還沒填網址。 | 填寫<BzWenben jian="settings.baseUrl" />。 |
+| <BzWenben jian="box.models.fetchNeedsKey" /> | 還沒填金鑰。 | 貼上金鑰。 |
+| <BzWenben jian="box.models.fetchAuthFailed" /> | 服務不接受這把金鑰（401 或 403）。 | 重新複製金鑰，並確認它是這個服務發的。有些服務還會限制方案或 IP 位址。 |
+| <BzWenben jian="box.models.fetchFailed" /> … | 網址不對，或服務不提供模型清單。 | 先核對<BzWenben jian="settings.requestUrl" />。位址沒錯的話，自己輸入模型 ID。 |
+| <BzWenben jian="box.models.fetchAlreadyHaveAll" /> | 所有模型都已經加進來了。 | 不用做什麼。 |
+| <BzWenben jian="box.models.health.errTimeout" /> | 等太久沒有回應。 | 檢查網址、網路和代理。 |
+| <BzWenben jian="box.models.health.errConnect" /> | 連不到這個網址。 | 檢查網址有沒有打錯，再檢查網路和代理。 |
+| <BzWenben jian="box.models.health.errHttp" /> | 連上了，但服務回報錯誤。 | 多半是<BzWenben jian="settings.sectionProtocol" />選錯，或網址不對。 |
+| 等很久，回答才一次全部出現 | 服務沒有把回答逐字傳過來。 | 用[串流檢測](#streaming)確認，或把 **Effort** 調低。 |
+| 內容超過 200K 就失敗 | 服務不支援 1M，或需要特別的標頭。 | 把 **Context** 改回 `200K`，或看[自訂請求標頭](#headers)。 |
+
+## 進階：用得到再看 {#advanced}
+
+上面的步驟已經夠一般使用。以下內容需要時再回來看。
+
+### 模型的選單 {#model-menu}
+
+每個模型右邊都有 **⋯** 按鈕。在中轉站的卡片裡，可以<BzWenben jian="box.models.useInChat" />、<BzWenben jian="box.models.pin" />、<BzWenben jian="box.models.copyName" />、打開<BzWenben jian="box.models.advanced" />，或<BzWenben jian="box.models.remove" />。
+
+<BzJietu ming="menu" />
+
+### 設定價格 {#price}
+
+Breezell 顯示的是內建的參考價，你的中轉站可能收得不一樣。點模型名稱下面的價格（沒有價格時會顯示 <BzWenben jian="box.models.editPrice" />），填上中轉站每百萬 token 的美元價格。之後 <BzWenben jian="tab.models" /> ▸ <BzWenben jian="box.usage.tab.tokens" /> 就會照這個價格計算花費。
+
+### 自訂請求標頭與 Claude 1M {#headers}
+
+只有服務要求你多送一段標頭時才需要填，不然 <BzWenben jian="settings.customHeaders" /> 保持 `{}` 就好。
+
+<BzJietu ming="b4-headers" />
+
+有些中轉站要先收到下面這個標頭，才接受超過 200K 的內容。點圖中的 **Claude 1M** 就會自動填好：
 
 ```json
 {
@@ -174,97 +328,31 @@ Breezell 使用金鑰前會先清理它：移除空白、前後的引號、開�
 }
 ```
 
-<BzJietu ming="b4-headers" />
+自己填的時候，名稱和內容都要用雙引號，最後一行後面不能有逗號。填好後，還要在對話的模型選單裡把 **Context** 改成 `1M`。
 
-**Claude 1M** 按鈕填入的正是這個標頭。如果你的中轉站需要這個 beta 標頭才能接受超過 200K 的提示，就使用它。Breezell 的對話仍會讓每個 Claude 模型從 200K 開始；要改用 1M，請在對話頁的模型選擇器中逐一為模型切換（請參閱 [Context、Reasoning 與 Fast](#context-reasoning-and-fast)）。
+### 檢查回答是不是逐字傳來 {#streaming}
 
-在請求標頭下方，你會看到 <BzWenben jian="settings.accountPool" /> 卡片。帳號池可以在同一個槽位上輪替多把金鑰或多條線路。初次設定時用不到它。
+在 <BzWenben jian="box.models.group.compat" /> 分頁點 <BzWenben jian="box.models.checkConnectivity" />，可以一次檢查好幾張卡片。其中的 <BzWenben jian="box.models.health.checkStreaming" /> 會告訴你：
 
-### B5. 新增 Claude 模型
+| 結果 | 意思 |
+| --- | --- |
+| <BzWenben jian="box.models.health.stream.streaming" /> | 回答會一段一段出現。 |
+| <BzWenben jian="box.models.health.stream.heldThinking" /> | 思考時沒有動靜，之後才開始出現。把 **Effort** 調低可以縮短等待。 |
+| <BzWenben jian="box.models.health.stream.buffered" /> | 整段回答到最後才一次出現。這要由服務那邊改善。 |
 
-新的槽位沒有任何模型，你可以用以下兩種方式新增。
+### 模型的進階設定 {#model-settings}
 
-**擷取清單。** 點選 <BzWenben jian="box.models.fetch" />。Breezell 會向中轉站查詢有哪些模型，再以勾選清單列出。勾選 Claude 模型後，點選 <BzWenben jian="box.models.addSelected" />。
+Breezell 認得常見的模型，會自動填好限制，大多數人不需要改。只有這三種情況才需要打開：
 
-<BzJietu ming="b5-fetch" />
+- 中轉站替模型改了名字，例如 `my-claude`。
+- Breezell 顯示不認得這個模型。
+- 中轉站允許的長度比官方短。
 
-**輸入 ID。** 在 <BzWenben jian="box.models.addModelPlaceholder" /> 中輸入模型 ID，再點選 <BzWenben jian="box.models.add" />。ID 必須與中轉站的命名完全一致，例如 `claude-opus-5-5`。中轉站沒有提供模型清單時，就用這個方法。
-
-### B6. 檢測槽位
-
-點選 <BzWenben jian="box.models.health.checkSlot" />，對這個槽位送出一個簡短的請求。失敗的模型會標上 <BzWenben jian="box.models.health.ribbonFail" />，回應太慢的會標上 <BzWenben jian="box.models.health.ribbonTimeout" />；完全連不上的槽位，則會在卡片上標示 <BzWenben jian="box.models.health.ribbonDown" />。
-
-<BzJietu ming="b6-check" />
-
-如果想更仔細地檢查，請點選槽位卡片上方的 <BzWenben jian="box.models.checkConnectivity" />。它可以一次檢測多個槽位和模型，而 <BzWenben jian="box.models.health.checkStreaming" /> 會告訴你中轉站是逐段串流回覆（<BzWenben jian="box.models.health.stream.streaming" />）、壓住了推理過程（<BzWenben jian="box.models.health.stream.heldThinking" />），還是等到最後才一次送出全部內容（<BzWenben jian="box.models.health.stream.buffered" />）。
-
-## 路線 C：使用 OpenAI 通訊協定的相容槽位
-
-有些中轉站只透過 OpenAI Chat Completions 格式提供 Claude。請依照路線 B 設定槽位，但有以下不同：
-
-1. 在 <BzWenben jian="settings.sectionProtocol" /> 中選擇 **OpenAI**。
-2. 保留預設 <BzWenben jian="settings.endpointPreset.openaiSiliconFlowChat" />（`/v1/chat/completions`）。
-3. 以中轉站使用的 ID 新增模型。許多中轉站使用 `claude-opus-5-5`，有些則會加上廠商前綴，例如 `anthropic/claude-opus-5-5`。
-
-<BzJietu ming="c-form" />
-
-Breezell 會依名稱辨識 Claude 模型，所以 `anthropic/claude-opus-5-5` 或 `claude-opus-5.5` 都會套用和 `claude-opus-5-5` 相同的限制。請留意表單本身的提示：「<BzWenben jian="settings.apiFormat.openaiTip3" />」。此外，在 OpenAI 通訊協定下，Breezell 也無法為 Claude Opus 提供 **Fast**。如果你的中轉站同時提供 `/v1/messages`，請把槽位切換成 **Anthropic**。
-
-## 在對話中使用 Claude {#use-claude-in-chat}
-
-### 選擇模型
-
-對話會在 Box 旁邊保持開啟；如果也想叫回編輯器，請點選標題列中的 **IDE**。在對話輸入框下方點選模型名稱，即可開啟模型選擇器。
-
-- <BzWenben jian="box.models.group.api" /> 分頁會列出你在 Anthropic 提供者（路線 A）上啟用的 Claude 模型，並附上定價。
-- 切換到選擇器底部的 **OpenAI-Compatible**，就能看到相容槽位（路線 B 和 C）。每個槽位都是一個群組，以它的暱稱作為標題。
-
-<BzJietu ming="chat-picker-api" />
-
-<BzJietu ming="chat-picker-compat" />
-
-### Context、Reasoning 與 Fast {#context-reasoning-and-fast}
-
-將滑鼠游標移到選擇器中的模型上，就會開啟它的選項。面板會出現在選擇器旁邊：
-
-<BzJietu ming="chat-options" />
-
-- **Context**：`200K`（標示為 <BzWenben jian="inputToolbar.contextDefault" />）或 `1M`。Breezell 會讓每個 Claude 模型從 200K 開始，只有在你選擇 `1M` 之後，才會改用較大的上下文額度。
-- **Reasoning**：Claude Fable、Opus 和 Sonnet 5.x 一律會推理，所以這個開關鎖定為開啟。`claude-haiku-5-5` 則可以關閉推理，換取更快的回答。
-- **Effort**：`Low`、`Medium`、`High`、`Extra High` 和 `Max`，從 **Faster** 到 **Smarter**。滑桿拉到 `Max` 時會變成紫色。
-- **Fast**：只在 `claude-opus-5-5`（以及 Opus 5／Opus 4.8）上提供。費用為 2 倍，回答速度約快 2.5 倍。
-
-你的選擇會顯示在輸入框下方的模型名稱旁，例如 `claude-opus-5-5 200K Medium` 或 `claude-opus-5-5 1M High Fast`。每個模型都會各自記住設定。
-
-### 傳送訊息
-
-輸入訊息並送出。如果一切都設定正確，回覆就會透過你自己的金鑰傳回來。
-
-<BzJietu ming="chat-reply" />
-
-BYOK 設定到此全部完成。
-
-## 管理你的 Claude 模型
-
-### 列選單
-
-每個模型列都有一個 **⋯** 按鈕。對相容槽位上的 Claude 模型，它提供 <BzWenben jian="box.models.pin" />、<BzWenben jian="box.models.advanced" /> 和 <BzWenben jian="box.models.remove" />。將滑鼠游標移到某一列上，模型名稱旁就會出現複製圖示。
-
-<BzJietu ming="menu" />
-
-### 設定價格
-
-Breezell 知道 Anthropic 官方 API 的定價，但不知道你的中轉站怎麼收費。在相容槽位上，價格欄會顯示 <BzWenben jian="box.models.editPrice" />。點選後，輸入中轉站每百萬 token 的美元價格：輸入、輸出、快取命中，以及 Claude 會用到的 5 分鐘與 1 小時快取建立。之後 <BzWenben jian="box.usage.tab.tokens" /> 檢視除了 token 數，也會顯示費用。沒有填寫價格時，Breezell 仍會統計 token，只是不計算金額。
-
-### 進階設定
-
-本指南中的每個 Claude 模型 ID，Breezell 都能辨識並自動填入限制，所以大多數人根本不需要開啟這個對話框。只有在中轉站把模型改了名（例如 `my-claude`）、Breezell 顯示無法辨識該模型，或中轉站的限制比較嚴格時，才需要開啟它。
-
-請先開啟 <BzWenben jian="models.enableCustomSettings" />；在那之前，所有卡片都是灰色的唯讀狀態。
+從模型的 **⋯** 選單打開<BzWenben jian="box.models.advanced" />，先開啟 <BzWenben jian="models.enableCustomSettings" />，下面的設定才能修改。
 
 <BzJietu ming="advanced" />
 
-Breezell 對 Claude 5 模型使用的數值如下：
+替改了名字的 Claude 模型填寫時，可以照抄這張表：
 
 | 設定 | `claude-fable-5-1` | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
 | --- | --- | --- | --- | --- |
@@ -277,70 +365,20 @@ Breezell 對 Claude 5 模型使用的數值如下：
 | <BzWenben jian="models.systemMessage" /> | system-role | system-role | system-role | system-role |
 | <BzWenben jian="models.toolFormat" /> | Anthropic Style | Anthropic Style | Anthropic Style | Anthropic Style |
 
-上表是使用 Anthropic 通訊協定的相容槽位。在 Anthropic 提供者（路線 A）上，系統訊息改為 `separated`；兩種方式 Claude 都能正常運作。**Fast** 只在 Anthropic 提供者，以及使用 Anthropic 通訊協定的槽位上提供。
+這張表適用於<BzWenben jian="settings.sectionProtocol" />選 **Anthropic** 的卡片。選 **OpenAI** 時，<BzWenben jian="models.toolFormat" />請保持 `OpenAI Style`，而且沒有 **Fast**。
 
-接受 token 數量的欄位可以加上 `k` 或 `m` 後綴：`128k` 會變成 `128000`，`1m` 會變成 `1000000`。上下文或輸出大小不要設得比中轉站允許的還大，否則請求會失敗。
-
-在使用 **OpenAI** 通訊協定的槽位上，<BzWenben jian="models.systemMessage" /> 可選 `system-role` 或 `developer-role`，<BzWenben jian="models.toolFormat" /> 可選 `OpenAI Style` 或 `None (XML)`。使用 Claude 時請保持 `OpenAI Style`，工具呼叫才能正常運作。
-
-## 帳號直登（不需要 API 金鑰）
-
-如果你已經訂閱了 **ChatGPT Plus / Pro** 或 **GitHub Copilot**，可以直接在 Breezell 中使用這些訂閱，不需要任何 API 金鑰。請求會送到服務商的官方端點，計入你的訂閱額度，不會另外產生 API 帳單。
-
-### 1. 開啟帳號登入
-
-在模型頁面點選 <BzWenben jian="box.models.group.signin" />。這裡列出所有用帳號登入的服務商：Codex（ChatGPT）、Kimi、Grok、Copilot、DeepSeek、MiniMax、Muse Code 和 OpenRouter。
-
-<BzJietu ming="signin-tiles" />
-
-### 2. Codex：用 ChatGPT 帳號登入
-
-點選 **Codex**，再點選 <BzWenben jian="box.models.editConfig" />。卡片顯示 **Not signed in**。點選 **Sign in to OpenAI Codex**，瀏覽器會開啟 OpenAI 的登入頁面。用 ChatGPT Plus 或 Pro 帳號登入（免費帳號無法使用 Codex），然後回到 Breezell，卡片會變成 **Signed in as** 你的電子郵件。
-
-<BzJietu ming="signin-codex" />
-
-### 3. Copilot：用裝置驗證碼登入
-
-點選 **Copilot**，再點選 <BzWenben jian="box.models.editConfig" /> 和 **Sign in to GitHub**。Breezell 會開啟 `github.com/login/device`，並顯示一組驗證碼。在 GitHub 頁面輸入這組驗證碼並授權。如果瀏覽器沒有自動開啟，把驗證碼下方顯示的網址貼到瀏覽器中即可。
-
-<BzJietu ming="signin-copilot-code" />
-
-GitHub 授權後，卡片會顯示 **Signed in as** 你的 GitHub 使用者名稱。在同一張卡片上點選 **Sign out**，即可從 Breezell 移除這個帳號。
-
-<BzJietu ming="signin-copilot-done" />
-
-<BzWenben jian="box.models.group.signin" /> 中的其他服務商用法相同：點選卡片，再點選它設定中的登入按鈕。
-
-### 4. 在對話中選擇模型
-
-在服務商的模型清單中開啟需要的模型，方法和 [A3](#a3) 相同。在對話頁的模型選擇器中，它們位於 **<BzWenben jian="settings.providersTabSignIn" />** 分頁下，依服務商分組。
-
-<BzJietu ming="signin-picker" />
-
-## 疑難排解
-
-| 你看到的狀況 | 代表的意思 | 處理方式 |
-| --- | --- | --- |
-| <BzWenben jian="box.models.fetchNeedsEndpoint" /> | 這個槽位還沒有 Base URL。 | 填寫 <BzWenben jian="settings.baseUrl" />。 |
-| <BzWenben jian="box.models.fetchNeedsKey" /> | 金鑰欄位是空的。 | 貼上金鑰。 |
-| <BzWenben jian="box.models.fetchAuthFailed" /> | 提供者回傳了 401 / 403。 | 重新複製金鑰，確認它屬於這個提供者，並檢查它的方案和 IP 白名單。 |
-| <BzWenben jian="box.models.fetchFailed" /> … | 中轉站沒有模型清單，或位址有誤。 | 檢查 <BzWenben jian="settings.requestUrl" />，或手動新增模型 ID。 |
-| <BzWenben jian="box.models.fetchAlreadyHaveAll" /> | 中轉站回傳的所有模型都已經在這個槽位中。 | 不需要做任何處理。 |
-| <BzWenben jian="box.models.health.errTimeout" /> | 請求逾時。 | 檢查位址、代理和網路線路。 |
-| <BzWenben jian="box.models.health.errConnect" /> | 無法連上主機。 | 檢查位址、DNS 和代理。 |
-| <BzWenben jian="box.models.health.errHttp" /> | 中轉站回應了 HTTP 錯誤。 | 最常見的原因是路徑或通訊協定錯誤：請將 <BzWenben jian="settings.requestUrl" /> 和通訊協定與提供者的文件比對。 |
-| 請求地址中出現 `/v1/v1`，或少了 `/v1` | Base URL 和預設搭配不起來。 | 修正 Base URL，直到 <BzWenben jian="settings.requestUrl" /> 正確為止。 |
-| 等了很久之後，回覆才一次全部出現 | 中轉站緩衝了串流。 | 執行 <BzWenben jian="box.models.health.checkStreaming" />。如果結果是 <BzWenben jian="box.models.health.stream.heldThinking" />，調低強度可以縮短等待時間。 |
-| 超過 200K 的請求失敗 | 中轉站需要 1M beta 標頭，或不支援 1M 上下文。 | 在 <BzWenben jian="settings.customHeaders" /> 中按下 **Claude 1M**，或讓模型維持在 `200K`。 |
-| 擷取後模型清單仍然是空的 | 清單沒有載入。 | 重新啟動 Breezell 後再擷取一次，或手動新增 ID。 |
+數字可以寫成 `128k` 或 `1m`。不要填得比中轉站允許的還大，否則請求會失敗。
 
 ## 常見問題
 
-**可以同時使用 Anthropic 官方金鑰和中轉站嗎？**
-可以。路線 A 和每個相容槽位都彼此獨立。對話頁的模型選擇器會把它們並列顯示，你可以在每個對話中個別切換。
+**可以同時用官方金鑰和中轉站嗎？**
+可以。它們互不影響，都會出現在模型選單裡，每個對話可以選不同的模型。
 
-**可以儲存多個中轉站和金鑰嗎？**
-可以。每個中轉站使用一個槽位（最多 50 個）。如果要在同一個中轉站上輪替多把金鑰，請使用該槽位的 <BzWenben jian="settings.accountPool" />。Box 側邊欄中的 <BzWenben jian="box.vault.group" /> 會把中轉站位址和金鑰保存在系統鑰匙圈中，也能幫你自動填入槽位。
+**可以加好幾個中轉站嗎？**
+可以，一個中轉站一張卡片，最多 50 張。同一個中轉站有好幾把金鑰，想輪流使用時，請看[帳號池](./account-pool)。
 
-**由誰向我收費？**
-由你所使用金鑰的那個提供者收費。這些請求不會扣除你的 Breezell 額度。<BzWenben jian="box.usage.tab.tokens" /> 檢視會顯示你用了多少 token；在相容槽位上設定價格後，也能看到費用。
+**錢是付給誰？**
+付給發金鑰給你的那個服務，不會扣 Breezell 的額度。用了多少 token，可以在 <BzWenben jian="tab.models" /> ▸ <BzWenben jian="box.usage.tab.tokens" /> 查看。
+
+**想把金鑰收在安全的地方？**
+<BzWenben jian="box.tabs.box" /> 分頁左邊的 <BzWenben jian="box.vault.group" /> 會把網址和金鑰存進系統的鑰匙圈，之後也能自動填入卡片。

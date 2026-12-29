@@ -18,7 +18,7 @@ description: "현재 Breezell 기능 옵션과 기본값을 설명합니다. 서
 1. Box를 엽니다. 제목 표시줄 전환 버튼에서 **Box** 쪽을 클릭하거나, 명령 팔레트에서 **Breezell: Open Settings**를 실행합니다.
 2. 왼쪽의 <BzWenben jian="box.title" /> 그룹에서 <BzWenben jian="tab.featureOptions" />을 클릭합니다.
 
-<BzHezi ye="tab.featureOptions" gaoliang="ye" biaoji="1"><BzGongneng qianru yetou zu="models" /></BzHezi>
+<BzJietu ming="ui-box-features" />
 
 대부분의 기본 옵션은 즉시 저장되어 모든 워크스페이스에 적용됩니다. 명령 허용 목록은 프로젝트별로 구분됩니다. Windows 정밀 모드는 보조 프로그램 설치에 성공한 뒤 저장되며, 플러그인 입력은 확인, 포커스 해제 또는 슬라이더를 놓을 때 저장될 수 있습니다. Box 사이드바 위에서 이름 일부를 검색하면 해당 설정으로 이동합니다.
 
@@ -35,7 +35,7 @@ Teams, 커밋 메시지, 제목, 후속 제안, Cross-Check, 프롬프트 최적
 
 ### 전용 모델
 
-<BzGongneng zu="models" zhuanyong="scmModel" gaoliang="scmModel" biaoji="1" />
+<BzJietu ming="ui-features-commit" />
 
 | 옵션 | 기본값 | 동작 |
 | --- | --- | --- |
@@ -75,6 +75,10 @@ Cross-Check는 최종 답변 전에 큰 변경을 요청과 계획에 대조하�
 | <BzWenben jian="featureOptions.crossCheck.enable" /> | 꺼짐 | <BzWenben jian="featureOptions.crossCheck.enableDesc" /> |
 | <BzWenben jian="models.crossCheckModel.title" /> | <BzWenben jian="models.crossCheckModel.followChat" /> | <BzWenben jian="models.crossCheckModel.desc" /> |
 
+### 신화
+
+신화 모드의 턴에는 재사용 점검, 리뷰, 재사용 문서 같은 단계를 설정할 수 있으며, 모델과 "<BzWenben jian="featureOptions.myth.decisionMode" />"도 이 카드에 있습니다. 각 항목의 설명은 [신화 모드](./myth-mode)를 참고하세요. 신화 모드는 보통 유료 플랜이 필요하며, 실제로는 소프트웨어에 표시되는 내용을 따릅니다.
+
 ### 프롬프트 최적화
 
 <BzWenben jian="featureOptions.promptOptimize.desc" /> 이 카드에는 모델 행인 <BzWenben jian="models.promptOptimizeModel.title" />만 있습니다.
@@ -96,7 +100,7 @@ Cross-Check는 최종 답변 전에 큰 변경을 요청과 계획에 대조하�
 
 <BzWenben jian="featureOptions.toolPermissions.desc" /> 스위치가 꺼져 있으면 에이전트는 해당 종류의 작업 앞에서 멈추고, 채팅에서 승인하거나 거부할 때까지 기다립니다. 파일 읽기, 코드 검색, 웹 검색처럼 읽기만 하는 도구는 승인을 기다리지 않습니다.
 
-<BzGongneng zu="execution" />
+<BzJietu ming="ui-features-execution" />
 
 | 스위치 | 기본값 | 대상 |
 | --- | --- | --- |
@@ -104,7 +108,8 @@ Cross-Check는 최종 답변 전에 큰 변경을 요청과 계획에 대조하�
 | <BzWenben jian="featureOptions.toolPermissions.terminal" /> | 켜짐 | 터미널 명령과 임시 shell 스크립트. 읽기 전용 도구 일괄 호출은 이 승인을 사용하지 않습니다 |
 | <BzWenben jian="featureOptions.toolPermissions.database" /> | 켜짐 | Breezell 데이터베이스 도구로 구문을 실행하고 연결이나 데이터베이스를 만드는 작업 |
 | <BzWenben jian="featureOptions.toolPermissions.media" /> | 꺼짐 | 이미지 생성 |
-| <BzWenben jian="featureOptions.toolPermissions.desktop" /> | 꺼짐 | Computer Use 클릭, 입력, 키 누르기, 드래그 및 앱 열기. 화면 관찰만 하는 도구는 제외됩니다 |
+| <BzWenben jian="featureOptions.toolPermissions.desktop" /> | 켜짐 | Computer Use 클릭, 입력, 키 누르기, 드래그 및 앱 열기. 화면 관찰만 하는 도구는 제외됩니다. [컴퓨터 조작](./computer-control)을 참고하세요 |
+| <BzWenben jian="featureOptions.toolPermissions.externalBrowser" /> | 켜짐 | Agent에게 공유한 외부 브라우저 탭에서의 입력, 키 누르기, 사이트 전환 등 |
 | <BzWenben jian="featureOptions.toolPermissions.mcpTools" /> | 켜짐 | 직접 추가한 MCP 서버의 도구 |
 | <BzWenben jian="featureOptions.toolPermissions.teams" /> | 꺼짐 | Teams 모드에서 <BzWenben jian="featureOptions.toolPermissions.teamsDesc" /> |
 
@@ -129,10 +134,11 @@ Cross-Check는 최종 답변 전에 큰 변경을 요청과 계획에 대조하�
 | 옵션 | 기본값 | 동작 |
 | --- | --- | --- |
 | <BzWenben jian="featureOptions.subagents.stopWithLead" /> | 꺼짐 | <BzWenben jian="featureOptions.subagents.stopWithLeadDesc" /> |
+| <BzWenben jian="featureOptions.subagents.maxRunning" /> | 5 | <BzWenben jian="featureOptions.subagents.maxRunningDesc" /> 5, 10, 20 중에서 고르거나 1부터 50까지의 숫자를 직접 입력할 수 있습니다. |
 
 ## 편집기
 
-<BzGongneng zu="editor" />
+<BzJietu ming="ui-features-editor" />
 
 ### 코드 동작
 
@@ -141,12 +147,17 @@ Cross-Check는 최종 답변 전에 큰 변경을 요청과 계획에 대조하�
 | <BzWenben jian="featureOptions.codeBehavior.autoFixLint" /> | 켜짐 | 편집할 때마다 그 편집으로 생긴 린트 오류를 결과와 함께 AI에 다시 보내므로, AI가 같은 턴에서 오류를 수정합니다. |
 | <BzWenben jian="featureOptions.codeBehavior.autoAcceptChanges" /> | 꺼짐 | AI의 편집이 편집기에서 수락 / 거부 단계 없이 바로 유지됩니다. |
 | <BzWenben jian="featureOptions.codeBehavior.autoOpenFile" /> | 꺼짐 | AI가 파일을 편집하면 해당 파일을 편집기에서 엽니다. |
-| <BzWenben jian="featureOptions.codeBehavior.browserHeadless" /> | 켜짐 | <BzWenben jian="featureOptions.codeBehavior.browserHeadlessDesc" /> |
-| <BzWenben jian="featureOptions.codeBehavior.browserFollowAgent" /> | 꺼짐 | 켜면 화면에 표시되는 Agent 전용 탭을 사용하며 헤드리스 설정보다 우선합니다. |
+| <BzWenben jian="featureOptions.codeBehavior.markdownPreviewByDefault" /> | 켜짐 | <BzWenben jian="featureOptions.codeBehavior.markdownPreviewByDefaultDesc" /> |
+| <BzWenben jian="featureOptions.codeBehavior.browserDisplay" /> | <BzWenben jian="featureOptions.codeBehavior.browserAuto" /> | Agent가 웹을 탐색할 때 페이지를 어떻게 보여 줄지 정합니다. 아래 표를 참고하세요. |
 | <BzWenben jian="featureOptions.codeBehavior.expandEditOnComplete" /> | 꺼짐 | <BzWenben jian="featureOptions.codeBehavior.expandEditOnCompleteDesc" /> |
+| <BzWenben jian="featureOptions.codeBehavior.pathCardEveryPath" /> | 꺼짐 | <BzWenben jian="featureOptions.codeBehavior.pathCardEveryPathDesc" /> |
 | <BzWenben jian="featureOptions.codeBehavior.showInlineSuggestions" /> | 켜짐 | 편집기에서 코드를 선택하면 옆에 작은 버튼이 나타나며, 이 버튼으로 코드를 채팅에 추가하거나 편집할 수 있습니다. |
 
-브라우저 에이전트 따라가기는 「Agent」 표시가 있는 전용 탭을 화면에 띄우며 헤드리스 설정보다 우선합니다. 따라가기를 끈 뒤의 표시 여부는 헤드리스 설정과 현재 브라우저 상태에 따라 달라집니다.
+| <BzWenben jian="featureOptions.codeBehavior.browserDisplay" /> | 효과 |
+| --- | --- |
+| <BzWenben jian="featureOptions.codeBehavior.browserAuto" /> | 필요할 때만 미리보기를 보여 주거나 직접 이어받을 수 있게 합니다. |
+| <BzWenben jian="featureOptions.codeBehavior.browserBackground" /> | 페이지를 백그라운드에 두며, 대화에서 열 수 있습니다. |
+| <BzWenben jian="featureOptions.codeBehavior.browserFollow" /> | Agent 전용 탭을 자동으로 보여 줍니다. |
 
 ### 알림
 
@@ -164,7 +175,7 @@ Cross-Check는 최종 답변 전에 큰 변경을 요청과 계획에 대조하�
 
 ## 지능
 
-<BzGongneng zu="intelligence" />
+<BzJietu ming="ui-features-intelligence" />
 
 ### 컨텍스트 관리
 
@@ -182,18 +193,19 @@ Cross-Check는 최종 답변 전에 큰 변경을 요청과 계획에 대조하�
 | <BzWenben jian="featureOptions.nativeWebSearch.always" /> | 지원되는 공급자 검색을 Breezell 도구와 함께 모든 요청에 추가합니다. |
 | <BzWenben jian="featureOptions.nativeWebSearch.off" /> | Breezell이 제어하는 내장 검색을 추가하지 않습니다. Perplexity 자체 검색이 꺼지는 것은 아닙니다. |
 
-지원 모델은 Anthropic, OpenAI(Codex 포함), Gemini API, xAI, Perplexity, OpenRouter(계정 로그인 포함), Qwen, Zhipu에 있습니다. Gemini Google 로그인, xAI code-fast, 이름에 open이 포함된 Qwen, 미디어 생성 모델은 제외됩니다. Anthropic 형식으로 연결한 Qwen에도 내장 검색을 추가하지 않습니다.
+지원 모델은 Anthropic, OpenAI(Codex 포함), Gemini API, xAI, Perplexity, OpenRouter(계정 로그인 포함), Qwen, Zhipu에 있습니다. xAI code-fast, 이름에 open이 포함된 Qwen, 미디어 생성 모델은 제외됩니다. Anthropic 형식으로 연결한 Qwen에도 내장 검색을 추가하지 않습니다.
 
-### 모드 및 스킬
+### 모드 패널
 
 | 스위치 | 기본값 | 동작 |
 | --- | --- | --- |
-| <BzWenben jian="featureOptions.superpowers.enable" /> | 켜짐 | <BzWenben jian="featureOptions.superpowers.desc" /> 이 스킬들은 [프롬프트 및 스킬 설정](./prompt-settings#use-skills-in-a-chat)에 나열된 내장 스킬입니다. |
 | <BzWenben jian="featureOptions.entanglement.enable" /> | 켜짐 | <BzWenben jian="featureOptions.entanglement.enableDesc" /> [Entanglement 모드](./entanglement-mode-overview)를 참고하세요. |
+
+스킬의 스위치는 이 페이지에 없습니다. 대화의 Skills 패널에서 하나씩 켜거나 끄세요. [채팅에서 스킬 사용하기](./prompt-settings#use-skills-in-a-chat)를 참고하세요.
 
 ## 시스템
 
-<BzGongneng zu="system" />
+<BzJietu ming="ui-features-system" />
 
 ### 외부 파일 접근
 
@@ -218,4 +230,4 @@ Cross-Check는 최종 답변 전에 큰 변경을 요청과 계획에 대조하�
 - Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />: 대부분의 기본 설정은 즉시 저장되며 예외는 위 설명을 참고하세요.
 - <BzWenben jian="featureOptions.group.models" />: 보조 기능은 기본적으로 채팅 모델을 따릅니다. 서브에이전트에는 별도의 자동 선택 스위치가 있습니다.
 - <BzWenben jian="featureOptions.group.execution" />: 에이전트가 묻지 않고 할 수 있는 작업을 정합니다. 터미널 자동 승인은 기본적으로 켜져 있으며, 명령을 개별 검토하려면 끄세요.
-- <BzWenben jian="featureOptions.group.editor" />, <BzWenben jian="featureOptions.group.intelligence" />, <BzWenben jian="featureOptions.group.system" />: 린트 오류 수정, 알림, 플랜 카드, 웹 검색, 슈퍼파워 스킬, 워크스페이스 밖의 파일 접근입니다.
+- <BzWenben jian="featureOptions.group.editor" />, <BzWenben jian="featureOptions.group.intelligence" />, <BzWenben jian="featureOptions.group.system" />: 린트 오류 수정, 알림, 플랜 카드, 웹 검색, 워크스페이스 밖의 파일 접근입니다.

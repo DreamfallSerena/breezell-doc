@@ -1,11 +1,11 @@
 ---
 title: Git
-description: "Breezell 1.4.59 的 Git：在 Agents 页和 IDE 里用 IntelliJ IDEA 风格的提交、日志、搁置区、分支菜单与推送。说明怎么打开、显示哪个项目、勾选要提交的文件和分块、AI 对话的更改分组、合并冲突、日志与交互式 Rebase、搁置区、推送、分支菜单、更新项目、IDE 的 Git 标签页与快捷键，以及目前的限制。"
+description: "Breezell 的 Git：在 Agents 页和 IDE 里用 IntelliJ IDEA 风格的提交、日志、搁置区、分支菜单与推送。说明怎么打开、显示哪个项目、勾选要提交的文件和分块、AI 对话的更改分组、合并冲突、日志与交互式 Rebase、搁置区、推送、分支菜单、更新项目、IDE 的 Git 标签页与快捷键，以及目前的限制。"
 ---
 
 # Git
 
-Breezell 1.4.59 加入了一套 IntelliJ IDEA 风格的 Git：勾选要提交的文件，甚至只提交文件的一部分；AI 对话改过的文件按对话分组；查看分支图、搁置更改、推送前先看要推送哪些提交、交互式 Rebase，还有一个能检出、比较、合并分支的分支菜单。在 [Agents 页面](/zh-hans/agents-page) 和 IDE 里都能用。
+Breezell 有一套 IntelliJ IDEA 风格的 Git（1.4.59 加入）：勾选要提交的文件，甚至只提交文件的一部分；AI 对话改过的文件按对话分组；查看分支图、搁置更改、推送前先看要推送哪些提交、交互式 Rebase，还有一个能检出、比较、合并分支的分支菜单。在 [Agents 页面](./agents-page) 和 IDE 里都能用。
 
 | 名词 | 意思 |
 | --- | --- |
@@ -57,7 +57,11 @@ Breezell 1.4.59 加入了一套 IntelliJ IDEA 风格的 Git：勾选要提交的
 - 输入框旁的两个按钮：**提交信息历史**（选一条以前用过的信息）和 **用 AI 写提交信息（根据勾选的更改）**。
 - **修改上次提交**：勾选后，勾选的更改会加进上一个提交，不另外创建新提交；输入框会带入那个提交的信息。
 - **搁置更改…**：把勾选的文件（没有勾选时是全部更改）收进[搁置区](#shelf)。
-- **让 AI 审查勾选的更改**：开一个新对话，输入框里已经写好审查的请求，你看过再发送。AI 只会指出问题，不会修改文件。
+- <BzWenben jian="agentsPage.git.ai.review" />（没有勾选时是 <BzWenben jian="agentsPage.git.ai.reviewAll" />）：再选 <BzWenben jian="agentsPage.git.ai.reviewHere" /> 或 <BzWenben jian="agentsPage.git.ai.reviewNew" />。在 Analyze 模式点 <BzWenben jian="review.entry.button" /> 也能审查未提交的更改、当前分支或某次提交，参见[模式选择](./mode-selection)。
+
+### 回合结束时的改动卡片 {#turn-card}
+
+每一轮对话结束时，“已修改 N 个文件”卡片会列出这一轮改过的文件（包括子代理改的），可以打开文件、审查改动，或直接 <BzWenben jian="turnStats.commit" />、<BzWenben jian="turnStats.commitAndPush" />。
 
 ### 合并冲突 {#conflicts}
 
@@ -106,7 +110,7 @@ Breezell 1.4.59 加入了一套 IntelliJ IDEA 风格的 Git：勾选要提交的
 
 - **推送…** 会先列出要推送的提交。当前分支还没有远程分支时，会标示 **新分支**。
 - 远程有这里没有的提交时会先提醒，因为推送可能会被拒绝；可以先点 **更新项目**。
-- 选项：**推送标签**，以及 **强制推送（with lease）**：只有远程还停在你上次看到的位置时才会强制推送，不会盖掉别人刚推上去的提交。
+- 选项：**推送标签**，以及 <BzWenben jian="agentsPage.git.push.force" />：执行前会再确认一次，因为它可能覆盖别人推上去的提交；需要先在设置里开启 `git.allowForcePush`。
 - 没有要推送的提交时，会显示“没有要推送的提交，分支和远程一致。”
 
 ## 分支菜单 {#branches}
@@ -145,6 +149,11 @@ Breezell 1.4.59 加入了一套 IntelliJ IDEA 风格的 Git：勾选要提交的
 | `Alt+0` | 提交 |
 
 macOS 上用 `Cmd` 取代 `Ctrl`，日志和提交是 `Cmd+9`、`Cmd+0`，**Git 操作** 菜单是 `Ctrl+V`。打开这些快捷键后，会取代 IDE 原有的以 `Ctrl+K` 开头的组合键和 `Ctrl+T`。`` Alt+` `` 不需要这个设置，一直都能用。
+
+## 需要注意的事 {#notes}
+
+- Git 页面和提交窗口按照编辑器里的 Git 设置运行，结果和 IDE 的源代码管理一致。
+- [神话模式](./myth-mode)写的文档与规则存在独立分支 `breezell-myth`，不会混进你的更改，也不会自动推送。项目的 Git 历史里已经有这类文件时，会先问你要不要移出。
 
 ## 目前的限制 {#limits}
 

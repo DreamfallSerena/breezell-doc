@@ -12,26 +12,26 @@ description: 介紹 Breezell 的超級記憶如何把對話提煉成記憶、技
 - 它儲存的所有內容，都可以在 Box ▸ <BzWenben jian="box.memory.group" /> 中瀏覽、修正和刪除。
 
 ::: tip 關於本頁的畫面
-下方的 Breezell 畫面是根據 Breezell 原始碼以 HTML 重新繪製而成，文字會跟著本頁的語言顯示；畫面中的記憶只是範例。在記憶庫中，你可以展開各列、變更優先級，以及設定常駐記憶。
+下方的 Breezell 圖片是真實介面的截圖（版本 1.4.777），會跟著本頁的語言和本站的深淺色外觀。其中的記憶只是範例。
 :::
 
 ## 運作方式 {#how-it-works}
 
 開啟 Box，在左側的 Console 群組中展開 <BzWenben jian="box.memory.group" />。它包含四個頁面：<BzWenben jian="box.memory.overview" />、<BzWenben jian="box.memory.library" />、<BzWenben jian="box.memory.context" /> 和 <BzWenben jian="box.memory.maintenance" />。
 
-<BzHezi zu="memory" ye="box.memory.overview" gaoliang="ye" biaoji="1" />
+<BzJietu ming="ui-memory-nav" />
 
 <BzWenben jian="box.memory.overview" /> 一開頭是這個循環的流程圖，上面的數字都是即時的：
 
-<BzJiyi ye="zonglan" />
+<BzJietu ming="ui-memory-overview" />
 
 1. **<BzWenben jian="box.memory.flow.conversation" />**：你和模型之間來回的每一輪。
 2. **<BzWenben jian="box.memory.flow.extract" />**：<BzWenben jian="box.memory.flow.extractSub1" />；<BzWenben jian="box.memory.flow.extractSub2" />。
 3. **<BzWenben jian="box.memory.flow.store" />**：條目存放的地方，包括啟用中和休眠中的條目。
-4. **<BzWenben jian="box.memory.flow.project" />**：從你的程式碼庫編譯出來的知識，例如進入點、命令和相依套件。
+4. **<BzWenben jian="box.memory.flow.checks" />**：<BzWenben jian="box.memory.flow.checksSub1" />；<BzWenben jian="box.memory.flow.checksSub2" />。通過時標為已驗證，失敗則扣分。
 5. 回到對話：常駐條目會注入每一次請求，相關條目則會在請求需要時被召回。
 
-流程圖下方的卡片會顯示條目總數、常駐條目數、精簡索引相較於完整載入每個條目省下了多少，以及最近一次注入了什麼。再往下則是各類型的構成、優先級分佈、條目的新鮮度、已編譯專案知識的健康度、最常使用的條目，以及即將過期的條目。
+流程圖下方的卡片會顯示條目總數、常駐條目數、精簡索引相較於完整載入每個條目省下了多少，以及最近一次注入了什麼。再往下則是各類型的構成、優先級分佈、條目的新鮮度、最常使用的條目，以及即將過期的條目。
 
 ## 五種記憶 {#kinds}
 
@@ -52,20 +52,21 @@ description: 介紹 Breezell 的超級記憶如何把對話提煉成記憶、技
 | 優先級 | 存續期間 |
 | --- | --- |
 | <BzWenben jian="superMemory.p0Permanent" /> | 永不過期。常駐條目一律為 P0。 |
-| <BzWenben jian="superMemory.p190Days" /> | 除非再次被確認，否則 30 天後過期。 |
-| <BzWenben jian="superMemory.p230Days" /> | 除非再次被確認，否則 7 天後過期。檔案編輯之類的短期細節會從這裡開始。 |
+| <BzWenben jian="superMemory.p190Days" /> | 30 天沒被用到就休眠。 |
+| <BzWenben jian="superMemory.p230Days" /> | 7 天沒被用到就休眠。檔案編輯之類的短期細節會從這裡開始。 |
 
-過期的條目不會被刪除，而是轉為 **<BzWenben jian="superMemory.dormant" />** 狀態。休眠的條目仍可搜尋，也可以恢復。當某個 P1 條目證明了自己的價值時，Breezell 會在它那一列上顯示 **↑P0** 按鈕，建議你把它設為永久。
+天數從最後一次被用到算起。到期的條目轉為 **<BzWenben jian="superMemory.dormant" />** 狀態，仍然可以搜尋、恢復和召回，一被用到就重新啟用。自動產生的記憶休眠滿一年（P2 為半年）都沒被用到，才會刪除。條目數量多少不影響期限。當某個 P1 條目證明了自己的價值時，Breezell 會在它那一列上顯示 **↑P0** 按鈕，建議你把它設為永久。
 
 ## 記憶庫 {#library}
 
 <BzWenben jian="box.memory.library" />：<BzWenben jian="box.memory.libraryDesc" />
 
-<BzJiyi ye="ku" yetou gaoliang="pchip" biaoji="1" />
+<BzJietu ming="ui-memory-library" />
 
 - **篩選**：先搜尋，再依優先級（P0 / P1 / P2）、類型，以及 <BzWenben jian="superMemory.active" /> 或 <BzWenben jian="superMemory.dormant" /> 縮小範圍。
 - **計數列**：已載入的條目數、常駐配額，以及每種類型的活躍預算。<BzWenben jian="superMemory.batchSelect" /> 可讓你勾選多個條目並一次刪除。
 - **列**：彩色圓點代表類型。標題後面接著優先級膠囊；常駐條目會顯示 **<BzWenben jian="superMemory.residentBadge" />**，過去 24 小時內的條目則會顯示 **NEW**。第二行顯示最後更新時間、類型、標籤數量和來源。
+- **專案與來源**：記憶庫可以選看各個有記憶的專案。來自同組其他專案的條目會標示「來自 專案名稱」；開啟共享時，可以用 <BzWenben jian="superMemory.sourceAll" />、<BzWenben jian="superMemory.sourceOwn" />、<BzWenben jian="superMemory.sourceShared" /> 篩選。
 - **展開某一列**，即可查看它的標籤、<BzWenben jian="superMemory.l1Overview" />、<BzWenben jian="superMemory.whyRemembered" />、被確認和使用的次數，以及到期時間。<BzWenben jian="box.memory.showFull" /> 會再加上 <BzWenben jian="superMemory.l2Full" />。
 - **優先級膠囊**（1）：點選它即可選擇 <BzWenben jian="superMemory.p0Permanent" />、<BzWenben jian="superMemory.p190Days" /> 或 <BzWenben jian="superMemory.p230Days" />。
 - 圖釘用來把條目設為常駐；垃圾桶則會刪除它。
@@ -79,7 +80,7 @@ Breezell 只會為每個條目傳給 AI 一行簡短的文字（L0），需要�
 1. 開啟 <BzWenben jian="box.memory.library" />，找到該條目。
 2. 點選該列上的圖釘（<BzWenben jian="superMemory.residentOn" />）。
 
-<BzJiyi ye="ku" zhankai="m1" gaoliang="pin" biaoji="1" />
+<BzJietu ming="ui-memory-pinned" />
 
 - 該條目會變成 P0 並加上 <BzWenben jian="superMemory.residentBadge" /> 徽章，計數列也會顯示新的總數，例如 <BzWenben jian="superMemory.residentCapacity" canshu="1|12" />。
 - 最多可以有 12 個常駐條目。達到上限時，Breezell 會顯示 <BzWenben jian="superMemory.residentLimitReached" />
@@ -91,11 +92,11 @@ Breezell 只會為每個條目傳給 AI 一行簡短的文字（L0），需要�
 
 當超級記憶將條目注入請求時，你的訊息下方會出現一行文字。點選它即可查看使用了哪些條目：
 
-<BzLiaotian zhuru="1|1|0" zhurukai zhuruwen="用繁體中文回答；程式碼和識別碼保持英文" gaoliang="zhuru" biaoji="1" wen="你好" da="你好！今天想處理什麼呢？" />
+<BzJietu ming="ui-recall-one" />
 
 在這個範例中，全新的對話裡只有一句「你好」，卻注入了一個條目，也就是那條常駐記憶。相關條目則會在請求需要時加入：
 
-<BzLiaotian zhuru="3|1|2" zhuruwen="用繁體中文回答；程式碼和識別碼保持英文|用加上防護的 JSON 解析還原損壞的 localStorage 狀態|任務、篩選和計數器同時壞掉時，先修正共用狀態" zhurukai wen="test2.html 中的閱讀清單在重新載入後書目就不見了，請修正。" da="這和任務管理工具的問題相同：清單是用 String() 而不是 JSON.stringify 儲存的。我會為解析加上防護、捨棄已損壞的值，並給每本書一個穩定的 id。" />
+<BzJietu ming="ui-recall-three" />
 
 只有在注入了內容時，才會出現這一行。如果檢索無法完成，這一輪會以可用的內容繼續進行，這一行也會註明這一點。
 
@@ -103,7 +104,7 @@ Breezell 只會為每個條目傳給 AI 一行簡短的文字（L0），需要�
 
 <BzWenben jian="box.memory.context" />：<BzWenben jian="box.memory.contextDesc" />
 
-<BzJiyi ye="shangxiawen" />
+<BzJietu ming="ui-memory-context" />
 
 | 卡片 | 顯示的內容 |
 | --- | --- |
@@ -111,14 +112,16 @@ Breezell 只會為每個條目傳給 AI 一行簡短的文字（L0），需要�
 | <BzWenben jian="superMemory.memoryIndexPreview" /> | 下一次請求會收到的精簡索引，依類型分組，並附上估算的 token 數。 |
 | <BzWenben jian="superMemory.convTurns" /> | 目前對話的各個輪次。點選其中一輪，即可檢查它的注入內容，並跳到對話中的該處。 |
 
-## 預算與維護 {#maintenance}
+## 期限與維護 {#maintenance}
 
 <BzWenben jian="box.memory.maintenance" />：<BzWenben jian="box.memory.maintenanceDesc" />
 
-<BzJiyi ye="weihu" />
+<BzJietu ming="ui-memory-maintenance" />
 
-- <BzWenben jian="box.memory.budgetTitle" />：<BzWenben jian="box.memory.budgetDesc" />
-- <BzWenben jian="box.memory.runLifecycle" />：<BzWenben jian="box.memory.runLifecycleDesc" />
+- <BzWenben jian="box.memory.keepTitle" />：列出各優先級的保留時間（見[上面](#priorities)），以及<BzWenben jian="box.memory.residentQuota" />用了多少。
+- <BzWenben jian="box.memory.semanticTitle" />：召回時也比對意思，同義詞、換句話說或另一種語言寫的記憶也找得到。它使用本機上的一個小模型（約 135 MB，第一次需要時下載一次）。卡片會顯示目前狀態；如果顯示要等完整安裝包，就只依字詞召回。
+- <BzWenben jian="collab.card.title" />：<BzWenben jian="collab.card.desc" />
+- <BzWenben jian="box.memory.runLifecycle" />：讓超過時限的 P1 / P2 記憶立即轉入休眠，不必等定時執行。
 - <BzWenben jian="box.memory.purge" />：<BzWenben jian="box.memory.purgeDesc" />
 - <BzWenben jian="box.memory.archiveExport" /> / <BzWenben jian="box.memory.archiveImport" />：以 `.zip` 將整個記憶庫搬到另一台電腦。<BzWenben jian="box.memory.archiveImportDesc" />
 
@@ -134,15 +137,15 @@ Breezell 只會為每個條目傳給 AI 一行簡短的文字（L0），需要�
 
 ## 每日額度用完時 {#quota}
 
-超級記憶有每日額度。額度用完時，每個超級記憶頁面都會顯示 <BzWenben jian="box.memory.quotaPausedTitle" />。在額度恢復之前，對話不會再自動建立新條目；既有的條目仍可檢視和刪除，而你在 [Rules, Memories & Skills](/prompt-settings) 中自行撰寫的規則和記憶也不受影響。
+超級記憶有每日額度。額度用完時，每個超級記憶頁面都會顯示 <BzWenben jian="box.memory.quotaPausedTitle" />。在額度恢復之前，對話不會再自動建立新條目；既有的條目仍可檢視和刪除，而你在 [Rules, Memories & Skills](./prompt-settings) 中自行撰寫的規則和記憶也不受影響。
 
 沒有包含超級記憶的方案時，頁面會顯示：
 
-<BzJiyi ye="suoding" />
+<BzJietu ming="ui-memory-locked" />
 
 ## 總結
 
 - 超級記憶會把對話提煉成記憶、技能、經驗、軌跡和資源，而且不會使用你模型的 token。
 - 相關條目會被召回到之後的請求中；常駐條目（最多 12 個，一律為 P0）則會進入每一次請求。
-- 除非再次被確認，P1 會保留 30 天、P2 保留 7 天；過期的條目會轉為休眠，並且可以恢復。
-- Box ▸ <BzWenben jian="box.memory.group" /> 包含總覽、記憶庫、上下文注入檢視和維護。
+- P1 在 30 天、P2 在 7 天沒被用到時轉為休眠；休眠的條目仍可召回和恢復。
+- Box ▸ <BzWenben jian="box.memory.group" /> 包含總覽、記憶庫、上下文注入檢視，以及期限與維護。

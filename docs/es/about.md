@@ -1,43 +1,31 @@
+---
+title: Acerca de Breezell
+description: Qué es Breezell, para quién es y qué página leer a continuación.
+---
+
 # Acerca de Breezell
 
-Breezell es una plataforma tecnológica y de servicios diseñada para ayudar a los usuarios a trabajar con herramientas de desarrollo modernas, flujos de trabajo asistidos por IA e integraciones de servicios configurables.
+Breezell es una plataforma tecnológica y de servicios diseñada para ayudar a los usuarios a trabajar con herramientas de desarrollo modernas, flujos de trabajo asistidos por IA e integraciones de servicios configurables. Su núcleo es un editor de código con IA basado en Code – OSS.
 
-Breezell Docs es el sitio oficial de documentación de Breezell. Ofrece información práctica para empezar, configurar la plataforma, comprender las funciones disponibles y seguir las actualizaciones del producto.
+## Para quién es {#who}
 
-## Resumen
+Está pensada para usuarios que necesitan un entorno estructurado para configurar herramientas, consultar documentación, gestionar integraciones y entender las capacidades de la plataforma. Nuestro objetivo es ofrecer herramientas claras, prácticas y fiables que te ayuden a completar el trabajo técnico de forma más eficiente.
 
-Breezell Docs reúne información clara y fiable sobre Breezell. La documentación se centra en el uso práctico, las guías de configuración, los detalles de configuración y los cambios continuos del producto.
+## Qué leer a continuación {#next}
 
-El sitio incluye:
+| Quieres | Página |
+| --- | --- |
+| Conocer el editor o usarlo por primera vez | [Introducción](./introduction) |
+| Entender cada modo | [Selección de modo](./mode-selection) |
+| Usar tus propias claves | [API personalizada (BYOK)](./custom-api) |
+| Configurar el idioma de la interfaz | [Configuración de idioma](./settings-page-language-settings) |
+| Ver las últimas actualizaciones | [Registro de cambios](./changelog) |
+| Resolver un problema | [Solución de problemas](./troubleshooting) |
 
-- Guías para empezar y usar las funciones principales
-- Referencias de configuración para ajustes y servicios compatibles
-- Registros de cambios con actualizaciones y mejoras recientes
-- Información de soporte para preguntas frecuentes y solución de problemas
+Breezell Docs es el sitio oficial de documentación. Ofrece guías para empezar, referencias de configuración de la plataforma y de los servicios, descripciones de las funciones, el registro de cambios e información de soporte.
 
-## Qué es Breezell
+## Sitio web y contacto {#contact}
 
-Breezell es una plataforma tecnológica y de servicios que admite flujos de desarrollo, configuración de servicios y productividad asistida por IA.
+Sitio web oficial: [https://breezell.com](https://breezell.com).
 
-Está diseñada para usuarios que necesitan un entorno estructurado para configurar herramientas, acceder a documentación, gestionar integraciones y entender las capacidades de la plataforma.
-
-## Nuestra misión
-
-Breezell busca ofrecer herramientas claras, prácticas y fiables que ayuden a completar el trabajo técnico de forma más eficiente.
-
-## Lo que ofrecemos
-
-- Introducción al producto y guías de uso
-- Instrucciones de configuración de la plataforma
-- Referencias de API personalizada y configuración de servicios
-- Configuración de idioma e interfaz
-- Notas de versión y registros de cambios
-- Orientación de soporte y contacto
-
-## Sitio web
-
-El sitio web oficial de Breezell es [https://breezell.com](https://breezell.com).
-
-## Contacto
-
-Para preguntas, comentarios o solicitudes de soporte, usa el sitio web oficial o el canal de soporte correspondiente indicado en la documentación. Incluye una descripción clara del problema, los pasos seguidos y los detalles de configuración pertinentes.
+Para preguntas, comentarios o solicitudes de soporte, usa el sitio web oficial o los canales indicados en [Contacto](./contact), e incluye una descripción clara del problema, los pasos seguidos y los detalles de configuración pertinentes.

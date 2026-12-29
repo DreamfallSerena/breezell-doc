@@ -18,7 +18,7 @@ The examples below follow the current settings and use the language of this page
 1. Open Box (the **Box** side of the switch in the title bar, or **Breezell: Open Settings** from the Command Palette).
 2. In the <BzWenben jian="box.title" /> group on the left, click <BzWenben jian="tab.featureOptions" />.
 
-<BzHezi ye="tab.featureOptions" gaoliang="ye" biaoji="1"><BzGongneng qianru yetou zu="models" /></BzHezi>
+<BzJietu ming="ui-box-features" />
 
 Most built-in options save immediately and apply to all workspaces. The command allowlist is separate for each project. Windows precise mode saves after its helper is installed successfully; plugin inputs may save on confirmation, blur or slider release. Search for part of an option's name at the top of the Box sidebar to jump to it.
 
@@ -35,7 +35,7 @@ If a dedicated model is removed or disabled, Breezell tries another available mo
 
 ### Dedicated models
 
-<BzGongneng zu="models" zhuanyong="scmModel" gaoliang="scmModel" biaoji="1" />
+<BzJietu ming="ui-features-commit" />
 
 | Option | Default | What it does |
 | --- | --- | --- |
@@ -75,6 +75,10 @@ Before a final answer, Cross-Check compares larger changes against the request a
 | <BzWenben jian="featureOptions.crossCheck.enable" /> | Off | <BzWenben jian="featureOptions.crossCheck.enableDesc" /> |
 | <BzWenben jian="models.crossCheckModel.title" /> | <BzWenben jian="models.crossCheckModel.followChat" /> | <BzWenben jian="models.crossCheckModel.desc" /> |
 
+### Myth
+
+Myth turns can be set up with steps such as the reuse check, review and reuse docs; the models and "<BzWenben jian="featureOptions.myth.decisionMode" />" are on this card too. Each item is explained in [Myth Mode](./myth-mode). Myth mode usually needs a paid plan; what the app shows applies.
+
 ### Optimize prompt
 
 <BzWenben jian="featureOptions.promptOptimize.desc" /> The card only has the model row: <BzWenben jian="models.promptOptimizeModel.title" />.
@@ -96,7 +100,7 @@ When you highlight text in a chat reply, a small pill appears with Quote and Cop
 
 <BzWenben jian="featureOptions.toolPermissions.desc" /> When a switch is off, the agent stops before that kind of action and waits for you to approve or reject it in the chat. Tools that only read, such as reading files, searching the code or web search, never wait for approval.
 
-<BzGongneng zu="execution" />
+<BzJietu ming="ui-features-execution" />
 
 | Switch | Default | Covers |
 | --- | --- | --- |
@@ -104,7 +108,8 @@ When you highlight text in a chat reply, a small pill appears with Quote and Cop
 | <BzWenben jian="featureOptions.toolPermissions.terminal" /> | On | Terminal commands and their temporary shell scripts; read-only batches of tool calls do not use this approval |
 | <BzWenben jian="featureOptions.toolPermissions.database" /> | On | Running statements and creating connections or databases with Breezell's database tools |
 | <BzWenben jian="featureOptions.toolPermissions.media" /> | Off | Generating images |
-| <BzWenben jian="featureOptions.toolPermissions.desktop" /> | Off | Computer Use clicks, typing, key presses, dragging and opening applications; observation-only tools are excluded |
+| <BzWenben jian="featureOptions.toolPermissions.desktop" /> | On | Computer Use clicks, typing, key presses, dragging and opening applications; observation-only tools are excluded. See [Computer control](./computer-control) |
+| <BzWenben jian="featureOptions.toolPermissions.externalBrowser" /> | On | Typing, key presses, navigating to other sites and so on in external browser tabs you have shared with the Agent |
 | <BzWenben jian="featureOptions.toolPermissions.mcpTools" /> | On | Tools from the MCP servers you added |
 | <BzWenben jian="featureOptions.toolPermissions.teams" /> | Off | <BzWenben jian="featureOptions.toolPermissions.teamsDesc" /> in Teams mode |
 
@@ -129,10 +134,11 @@ The list is empty by default and belongs to the current project. With terminal a
 | Option | Default | What it does |
 | --- | --- | --- |
 | <BzWenben jian="featureOptions.subagents.stopWithLead" /> | Off | <BzWenben jian="featureOptions.subagents.stopWithLeadDesc" /> |
+| <BzWenben jian="featureOptions.subagents.maxRunning" /> | 5 | <BzWenben jian="featureOptions.subagents.maxRunningDesc" /> Choose 5, 10 or 20, or type any number from 1 to 50. |
 
 ## Editor
 
-<BzGongneng zu="editor" />
+<BzJietu ming="ui-features-editor" />
 
 ### Code Behavior
 
@@ -141,12 +147,17 @@ The list is empty by default and belongs to the current project. With terminal a
 | <BzWenben jian="featureOptions.codeBehavior.autoFixLint" /> | On | After each edit, the lint errors that the edit introduced are sent back to the AI with the result, so it fixes them in the same turn. |
 | <BzWenben jian="featureOptions.codeBehavior.autoAcceptChanges" /> | Off | AI edits are kept right away, with no accept / reject step in the editor. |
 | <BzWenben jian="featureOptions.codeBehavior.autoOpenFile" /> | Off | Opens each file in the editor when the AI edits it. |
-| <BzWenben jian="featureOptions.codeBehavior.browserHeadless" /> | On | <BzWenben jian="featureOptions.codeBehavior.browserHeadlessDesc" /> |
-| <BzWenben jian="featureOptions.codeBehavior.browserFollowAgent" /> | Off | When enabled, uses a dedicated visible Agent tab and takes priority over headless mode. |
+| <BzWenben jian="featureOptions.codeBehavior.markdownPreviewByDefault" /> | On | <BzWenben jian="featureOptions.codeBehavior.markdownPreviewByDefaultDesc" /> |
+| <BzWenben jian="featureOptions.codeBehavior.browserDisplay" /> | <BzWenben jian="featureOptions.codeBehavior.browserAuto" /> | How pages are shown while the Agent browses, see the table below. |
 | <BzWenben jian="featureOptions.codeBehavior.expandEditOnComplete" /> | Off | <BzWenben jian="featureOptions.codeBehavior.expandEditOnCompleteDesc" /> |
+| <BzWenben jian="featureOptions.codeBehavior.pathCardEveryPath" /> | Off | <BzWenben jian="featureOptions.codeBehavior.pathCardEveryPathDesc" /> |
 | <BzWenben jian="featureOptions.codeBehavior.showInlineSuggestions" /> | On | When you select code in the editor, small buttons appear next to it for adding the code to the chat or editing it. |
 
-Agent follow uses a dedicated visible tab marked 「Agent」 and takes priority over headless mode. After turning follow off, visibility still depends on the headless setting and the current browser state.
+| <BzWenben jian="featureOptions.codeBehavior.browserDisplay" /> | Effect |
+| --- | --- |
+| <BzWenben jian="featureOptions.codeBehavior.browserAuto" /> | Shows a preview, or lets you take over, only when needed. |
+| <BzWenben jian="featureOptions.codeBehavior.browserBackground" /> | The page stays in the background; you can open it from the chat. |
+| <BzWenben jian="featureOptions.codeBehavior.browserFollow" /> | Shows the Agent's dedicated tab automatically. |
 
 ### Notifications
 
@@ -164,7 +175,7 @@ Choosing a sound plays it once, and so does turning on one of the sound switches
 
 ## Intelligence
 
-<BzGongneng zu="intelligence" />
+<BzJietu ming="ui-features-intelligence" />
 
 ### Context Management
 
@@ -182,18 +193,19 @@ For supported text models, this setting controls whether Breezell adds the provi
 | <BzWenben jian="featureOptions.nativeWebSearch.always" /> | Add supported provider search to every request alongside Breezell's tools. |
 | <BzWenben jian="featureOptions.nativeWebSearch.off" /> | Do not add the native search controlled by Breezell. This does not turn off search built into Perplexity itself. |
 
-Supported models include Anthropic, OpenAI (including Codex), Gemini with an API key, xAI, Perplexity, OpenRouter (including account sign-in), Qwen and Zhipu. This excludes Gemini Google sign-in, xAI code-fast, Qwen models whose names contain open, and media-generation models. Qwen connections using the Anthropic format do not receive native search either.
+Supported models include Anthropic, OpenAI (including Codex), Gemini with an API key, xAI, Perplexity, OpenRouter (including account sign-in), Qwen and Zhipu. This excludes xAI code-fast, Qwen models whose names contain open, and media-generation models. Qwen connections using the Anthropic format do not receive native search either.
 
-### Modes & skills
+### Modes panel
 
 | Switch | Default | What it does |
 | --- | --- | --- |
-| <BzWenben jian="featureOptions.superpowers.enable" /> | On | <BzWenben jian="featureOptions.superpowers.desc" /> These are the built-in skills listed in [Prompt & Skill Settings](./prompt-settings#use-skills-in-a-chat). |
 | <BzWenben jian="featureOptions.entanglement.enable" /> | On | <BzWenben jian="featureOptions.entanglement.enableDesc" /> See [Entanglement Mode](./entanglement-mode-overview). |
+
+Skills are not switched on or off on this page; turn each one on or off in the Skills panel of the chat, see [Use skills in a chat](./prompt-settings#use-skills-in-a-chat).
 
 ## System
 
-<BzGongneng zu="system" />
+<BzJietu ming="ui-features-system" />
 
 ### External File Access
 
@@ -218,4 +230,4 @@ This group appears only when an enabled plugin provides feature settings. Cards 
 - Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />: Most built-in settings save immediately; the exceptions are noted above.
 - <BzWenben jian="featureOptions.group.models" />: Side features follow the chat model by default. Subagent selection has its own automatic switch.
 - <BzWenben jian="featureOptions.group.execution" />: What the agent may do without asking. Terminal auto-approve is on by default; turn it off to review commands individually.
-- <BzWenben jian="featureOptions.group.editor" />, <BzWenben jian="featureOptions.group.intelligence" />, <BzWenben jian="featureOptions.group.system" />: lint fixes, notifications, plan cards, web search, Superpowers skills and file access outside the workspace.
+- <BzWenben jian="featureOptions.group.editor" />, <BzWenben jian="featureOptions.group.intelligence" />, <BzWenben jian="featureOptions.group.system" />: lint fixes, notifications, plan cards, web search, and file access outside the workspace.

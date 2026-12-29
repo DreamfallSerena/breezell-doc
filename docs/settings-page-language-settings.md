@@ -8,7 +8,7 @@ description: Change the language of the Breezell interface in Box, and the displ
 Breezell's interface is available in eight languages: <BzWenben jian="general.language.en" />, <BzWenben jian="general.language.ja" />, <BzWenben jian="general.language.ko" />, <BzWenben jian="general.language.es" />, <BzWenben jian="general.language.ptBR" />, <BzWenben jian="general.language.ru" />, <BzWenben jian="general.language.zh" /> and <BzWenben jian="general.language.zhTW" />. You can pick one while installing Breezell and change it at any time afterwards.
 
 ::: tip About the screens on this page
-The Breezell screens below are rebuilt in HTML from the Breezell source code. Their text follows the language of this page; the language menu on this page is interactive and switches the screen it belongs to, just like in Breezell.
+The Breezell pictures below are screenshots of the real interface (version 1.4.777). They follow the language of this page and the light or dark look of this site.
 :::
 
 ## Two kinds of language
@@ -28,19 +28,19 @@ Most of what you use every day is the Breezell interface, so the first setting i
 
 Click **Box** in the switch at the left of the title bar. You can also choose **Breezell Settings** from the gear menu at the top right, or run `Breezell: Open Settings` from the Command Palette.
 
-<BzBiaotilan gaoliang="box" />
+<BzJietu ming="win-box" />
 
 ### 2. Open General & Language
 
 In the Box sidebar, open the <BzWenben jian="box.title" /> group and click <BzWenben jian="tab.general" />.
 
-<BzHezi ye="tab.general" gaoliang="ye" biaoji="2" />
+<BzJietu ming="ui-box-general" />
 
 ### 3. Pick your language
 
-The first card on the page is <BzWenben jian="general.language.title" />. Open the menu on the right of its row and choose a language. Try it here:
+The first card on the page is <BzWenben jian="general.language.title" />. Open the menu on the right of its row and choose a language.
 
-<BzChangguiye gaoliang="yuyan" biaoji="3" />
+<BzJietu ming="ui-language" />
 
 The card's description says what happens next: <BzWenben jian="general.language.desc" />
 

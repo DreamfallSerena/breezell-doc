@@ -69,7 +69,7 @@ When the current project is not in a group yet, the group page shows a single se
 
 Click the book button to the right of **Current** and **All** above the Explorer (marked 1). It is there from either tab whenever the window has a project open. Its tooltip shows the group's name and which permissions are on, and its look changes when the project is in a group.
 
-<BzXiangmuliebiao gaoliang="book" biaoji="1" />
+<BzJietu ming="win-projects" />
 
 The page opens as a tab in the editor area, titled "Project Group and Shared Memories". There are three more ways in:
 
@@ -108,7 +108,7 @@ An open member has **Go to Window**, which brings its window to the front. A mem
 
 In a window whose project shares a group with at least one other project, a small capsule sits above the message box (marked 1). It is not shown for a group that holds only this project; that group's page is one click away in the Explorer.
 
-<BzJiaonang gaoliang="jiaonang" biaoji="1" />
+<BzJietu ming="ui-group-capsule" />
 
 Folded, the capsule shows the group's name, "*N* projects", four small icons for the four permissions (dimmed when the permission is off; hover one to see its name and whether it is on or off) and, when another window's AI is busy, a line such as "breezell-api: AI is changing code". For a merged group it also says "merged into one window".
 

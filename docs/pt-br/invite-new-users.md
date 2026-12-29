@@ -8,7 +8,7 @@ description: Uma série passo a passo para desbloquear Entanglement e Teams com 
 Entanglement e Teams estão incluídos em todos os planos pagos. No plano Free, você pode desbloqueá-los **permanentemente**: cinco usuários do Breezell ajudam você pelo seu link de convite pessoal. Esta página mostra todo o processo como uma série de tutoriais curtos, desde entrar na sua conta até usar os modos.
 
 ::: tip Sobre as telas desta página
-As telas foram recriadas em HTML a partir do código-fonte do Breezell e do breezell.com, e alguns dos botões delas podem ser clicados. O breezell.com só está disponível em inglês, por isso as telas dele aparecem em inglês em todos os idiomas deste guia, enquanto as telas do Breezell acompanham o idioma desta página. A barra no topo de cada tela do site mostra o endereço em que você está. Nomes, endereços de e-mail, links e códigos nas telas são exemplos.
+As imagens são capturas de tela da interface real: o Breezell (versão 1.4.777) no idioma desta página e o breezell.com, que está disponível apenas em inglês. Os nomes, e-mails, links e códigos mostrados são exemplos.
 :::
 
 ## Os tutoriais em resumo {#overview}
@@ -40,21 +40,21 @@ O editor verifica o seu desbloqueio pela conta Breezell em que ele está conecta
 
 ### Passo 1: abrir o cartão da conta {#sign-in-card}
 
-Abra o Box, a página das Configurações do Breezell: clique em **Box** no alternador à esquerda da barra de título (há outras formas em [API personalizada (BYOK)](/custom-api)). Na parte inferior da barra lateral, o cartão da conta mostra <BzWenben jian="box.account.notSignedIn" />. Clique nele.
+Abra o Box, a página das Configurações do Breezell: clique em **Box** no alternador à esquerda da barra de título (há outras formas em [API personalizada (BYOK)](./custom-api)). Na parte inferior da barra lateral, o cartão da conta mostra <BzWenben jian="box.account.notSignedIn" />. Clique nele.
 
-<BzHezi zu="none" zhanghu="weidenglu" zhanghugaoliang="ka" biaoji="1" />
+<BzJietu ming="ui-account-out" />
 
 ### Passo 2: clicar em Entrar {#sign-in-button}
 
 O painel da conta abre acima do cartão. Clique em <BzWenben jian="box.account.signIn" />. O Breezell abre a página de login do breezell.com no seu navegador padrão.
 
-<BzHezi zu="none" zhanghu="weidenglu" zhanghukai zhanghugaoliang="denglu" biaoji="2" />
+<BzJietu ming="ui-account-sign-in" />
 
 ### Passo 3: entrar no site {#sign-in-website}
 
 Se você ainda não entrou no breezell.com neste navegador, a página de login aparece. Digite o seu e-mail e a sua senha e clique em **Sign In**, ou use **Continue with GitHub**. Se você ainda não tem uma conta, clique em **Sign Up** na parte inferior e crie uma em três passos (veja [Criar uma conta](#assist-register)).
 
-<BzWangzhan ye="denglu" laiyuan="bianjiqi" gaoliang="denglu" biaoji="3" />
+<BzJietu ming="web-login" />
 
 Se você já entrou no site neste navegador, ele pula este passo e vai direto para a confirmação.
 
@@ -62,7 +62,7 @@ Se você já entrou no site neste navegador, ele pula este passo e vai direto pa
 
 O site pede que você confirme que o Breezell pode entrar com a sua conta. Confira o nome e o e-mail no cartão e clique em **Sign in**. Para usar outra conta, clique em **or sign in with another account**.
 
-<BzWangzhan ye="zhuomian" gaoliang="queren" biaoji="4" />
+<BzJietu ming="web-confirm" />
 
 Em seguida, o navegador pergunta se pode abrir o Breezell. Escolha **Open**. Só confirme esta página se foi você mesmo que acabou de iniciar o login pelo Breezell.
 
@@ -70,13 +70,13 @@ Em seguida, o navegador pergunta se pode abrir o Breezell. Escolha **Open**. Só
 
 A página confirma o login, e você pode fechar a guia:
 
-<BzWangzhan ye="zhuomian" zhuangtai="wancheng" />
+<BzJietu ming="web-confirmed" />
 
 Se o Breezell não continuar sozinho, copie o código mostrado na página e cole-o na página de login do Breezell, como a página indica.
 
 De volta ao Breezell, o cartão da conta agora mostra o seu nome, o seu plano e o seu e-mail. Clique nele para ver o seu plano e o seu saldo:
 
-<BzHezi zu="none" zhanghu="yidenglu" zhanghukai />
+<BzJietu ming="ui-account" />
 
 O Breezell espera até cinco minutos para que o login seja concluído. Se demorar mais, clique em <BzWenben jian="box.account.signIn" /> de novo.
 
@@ -86,15 +86,15 @@ O cartão de desbloqueio fica nas configurações da sua conta no breezell.com.
 
 1. Abra o [breezell.com](https://breezell.com) e entre com a **mesma conta** do editor. Clique no seu avatar no canto superior direito e depois em **Profile**.
 
-<BzWangzhan ye="caidan" gaoliang="profile" biaoji="1" />
+<BzJietu ming="web-account-menu" />
 
 2. Na sua conta, clique em **Settings** na barra lateral esquerda. Você também pode abrir o menu com o seu nome na parte inferior da barra lateral e clicar em **Account settings**:
 
-<BzWangzhan ye="yonghucaidan" gaoliang="zhanghushezhi" biaoji="2" />
+<BzJietu ming="web-profile-menu" />
 
 3. Settings mostra os dados da sua conta, a sua equipe, o cartão de desbloqueio **Unlock Entanglement and Teams Modes** e a opção de sair da conta. O cartão mostra quantas ajudas você tem:
 
-<BzWangzhan ye="shezhi" :jindu="0" gaoliang="ka" biaoji="3" />
+<BzJietu ming="web-unlock" />
 
 Se você tem um plano pago, o cartão mostra **Entanglement and Teams modes are included in your plan**, e não há nada a fazer. Siga para o [Tutorial 7](#use).
 
@@ -102,11 +102,11 @@ Se você tem um plano pago, o cartão mostra **Entanglement and Teams modes are 
 
 1. No cartão de desbloqueio, clique em **Generate invite link**.
 
-<BzWangzhan ye="shezhi" :jindu="0" gaoliang="shengcheng" biaoji="1" />
+<BzJietu ming="web-unlock-generate" />
 
-2. O seu link aparece abaixo dos botões. O primeiro botão muda para **Regenerate**, e **Copy link** aparece ao lado dele. Clique em **Copy link**; o botão mostra **Copied** por um instante. Experimente aqui:
+2. O seu link aparece abaixo dos botões. O primeiro botão muda para **Regenerate**, e **Copy link** aparece ao lado dele. Clique em **Copy link**; o botão mostra **Copied** por um instante.
 
-<BzWangzhan ye="shezhi" :jindu="0" lianjie gaoliang="fuzhi" biaoji="2" />
+<BzJietu ming="web-unlock-link" />
 
 3. A área de transferência agora contém uma mensagem curta e o seu link:
 
@@ -138,7 +138,7 @@ Este tutorial é para os amigos que você convida: ele mostra o que eles veem de
 
 A página de convite mostra o nome da pessoa que convidou você. Se você não entrou no breezell.com, ela pede que você entre ou se cadastre primeiro:
 
-<BzWangzhan ye="yaoqing" zhuangtai="weidenglu" gaoliang="zhuce" biaoji="1" />
+<BzJietu ming="web-invite-signed-out" />
 
 - Clique em **Register** se você ainda não tem uma conta Breezell e continue no passo 2.
 - Clique em **Sign in** se você já tem uma. Entre com o seu e-mail e a sua senha ou com o GitHub e continue no passo 3.
@@ -146,9 +146,9 @@ A página de convite mostra o nome da pessoa que convidou você. Se você não e
 
 ### Passo 2: criar uma conta {#assist-register}
 
-**Register** abre **Create Account**. O cadastro tem três passos, indicados pelos números no topo. Clique em **Next** e **Previous** para percorrê-los aqui:
+**Register** abre **Create Account**. O cadastro tem três passos, e o topo do formulário mostra em qual você está. Clique em **Next** e **Previous** para percorrê-los:
 
-<BzWangzhan ye="denglu" zhuangtai="zhuce" laiyuan="yaoqing" gaoliang="xiayibu" biaoji="2" />
+<BzJietu ming="web-signup" />
 
 1. **Username**: escolha um nome de usuário e clique em **Next**.
 2. **Email** e **Verification Code**: digite o seu e-mail e clique em **Get Code**. Digite o código do e-mail que você receber e clique em **Next**.
@@ -160,13 +160,13 @@ Você também pode pular o formulário com **Continue with GitHub**. Depois de e
 
 De volta à página de convite, clique em **Assist**:
 
-<BzWangzhan ye="yaoqing" gaoliang="zhuli" biaoji="3" />
+<BzJietu ming="web-invite" />
 
 ### Passo 4: pronto {#assist-done}
 
 A página confirma a ajuda e mostra o novo progresso da pessoa que convidou você, aqui 3 de 5:
 
-<BzWangzhan ye="yaoqing" zhuangtai="chenggong" :jindu="3" />
+<BzJietu ming="web-invite-done" />
 
 **View my account** abre a página da sua própria conta. Se você abrir o link de novo mais tarde, a página mostra **You already completed this assist**.
 
@@ -176,13 +176,13 @@ A página confirma a ajuda e mostra o novo progresso da pessoa que convidou voc�
 
 O cartão de desbloqueio se atualiza sozinho a cada 15 segundos e sempre que você volta à guia do navegador. Para verificar na hora, clique no botão de atualizar no canto superior direito do cartão.
 
-<BzWangzhan ye="shezhi" :jindu="3" gaoliang="jindu" biaoji="1" />
+<BzJietu ming="web-unlock-progress" />
 
 ### No editor {#progress-editor}
 
-Abra o menu de modos abaixo da caixa de entrada do chat e passe o mouse sobre **Entanglement** ou **Teams**. Ao lado do menu, você vê <BzWenben jian="chatMode.entanglementUnlockTitle" /> e o seu progresso, aqui <BzWenben jian="chatMode.entanglementUnlockProgress" canshu="3|5" />.
+Abra o menu de modos abaixo da caixa de entrada do chat e passe o mouse sobre **Entanglement** ou **Teams**. A descrição ao lado do menu mostra um cadeado e o seu progresso, aqui <BzWenben jian="chatMode.entanglementUnlockProgress" canshu="3;5" />, com os botões <BzWenben jian="chatMode.invite" /> e <BzWenben jian="chatMode.join" /> embaixo.
 
-<BzLiaotian tanchu="moshi" moshi="agent" suoding :jiesuojindu="3" />
+<BzJietu ming="ui-mode-locked-3" />
 
 Sempre que você abre o menu de modos, o Breezell verifica de novo o status do seu desbloqueio.
 
@@ -190,16 +190,16 @@ Sempre que você abre o menu de modos, o Breezell verifica de novo o status do s
 
 O cartão mostra uma marca de verificação verde e **Entanglement and Teams modes are unlocked**. A barra de progresso e os botões de convite desaparecem.
 
-<BzWangzhan ye="shezhi" :jindu="5" />
+<BzJietu ming="web-unlock-done" />
 
 ## Tutorial 7: usar Entanglement e Teams {#use}
 
 1. No Breezell, abra o menu de modos abaixo da caixa de entrada do chat. Ao abri-lo, o Breezell verifica o status do seu desbloqueio, e os cadeados desaparecem.
 2. Escolha **Entanglement** ou **Teams**.
 
-<BzLiaotian tanchu="moshi" moshi="entanglement" />
+<BzJietu ming="ui-mode-entanglement" />
 
-Para saber como os modos funcionam, veja [Modo Entanglement](/entanglement-mode-overview) e [Teams](/mode-selection#teams). Se os modos ainda estiverem bloqueados, confira o cartão da conta na parte inferior da barra lateral do Box: ele precisa mostrar a conta com a qual você os desbloqueou (veja o [Tutorial 1](#sign-in-editor)). Depois, feche o menu de modos e abra-o de novo.
+Para saber como os modos funcionam, veja [Modo Entanglement](./entanglement-mode-overview) e [Teams](./mode-selection#teams). Se os modos ainda estiverem bloqueados, confira o cartão da conta na parte inferior da barra lateral do Box: ele precisa mostrar a conta com a qual você os desbloqueou (veja o [Tutorial 1](#sign-in-editor)). Depois, feche o menu de modos e abra-o de novo.
 
 ## Mensagens e soluções {#messages}
 
@@ -217,15 +217,15 @@ Para saber como os modos funcionam, veja [Modo Entanglement](/entanglement-mode-
 
 Um link inválido ou expirado:
 
-<BzWangzhan ye="yaoqing" zhuangtai="wuxiao" />
+<BzJietu ming="web-invite-invalid" />
 
 Uma conta que já ajudou outra pessoa:
 
-<BzWangzhan ye="yaoqing" zhuangtai="taren" />
+<BzJietu ming="web-invite-other" />
 
 Um dispositivo que já foi usado para uma ajuda. A mensagem aparece abaixo do botão depois que você clica em **Assist**:
 
-<BzWangzhan ye="yaoqing" zhuangtai="shebei" />
+<BzJietu ming="web-invite-device" />
 
 ### No cartão de desbloqueio {#messages-card}
 
@@ -236,7 +236,7 @@ Um dispositivo que já foi usado para uma ajuda. A mensagem aparece abaixo do bo
 | **Entanglement and Teams modes are included in your plan** | O seu plano pago inclui os dois modos. | Nada a fazer. |
 | **Your Entanglement and Teams modes are unlocked. Welcome!** | A equipe do Breezell desbloqueou os dois modos para a sua conta. | Nada a fazer. |
 
-<BzWangzhan ye="shezhi" zhuangtai="bukeyong" gaoliang="chongshi" biaoji="1" />
+<BzJietu ming="web-unlock-error" />
 
 ### No editor {#messages-editor}
 
@@ -249,4 +249,4 @@ Um dispositivo que já foi usado para uma ajuda. A mensagem aparece abaixo do bo
 
 ## Por que os convites {#why}
 
-O Breezell precisa de financiamento contínuo para infraestrutura, manutenção e desenvolvimento. Convidar amigos é uma forma de desbloquear os modos avançados sem um plano e, ao mesmo tempo, ajudar o Breezell a crescer. Obrigado pelo seu apoio. Para saber o que mudou na versão 1.2.8, veja [Atualização de acesso da versão 1.2.8](/version-1-2-8-access-update).
+O Breezell precisa de financiamento contínuo para infraestrutura, manutenção e desenvolvimento. Convidar amigos é uma forma de desbloquear os modos avançados sem um plano e, ao mesmo tempo, ajudar o Breezell a crescer. Obrigado pelo seu apoio. Para saber o que mudou na versão 1.2.8, veja [Atualização de acesso da versão 1.2.8](./version-1-2-8-access-update).

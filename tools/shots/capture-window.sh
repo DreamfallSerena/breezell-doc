@@ -1,0 +1,5 @@
+#!/bin/bash
+# capture-window.sh: runs capture-window.mjs with the whole Breezell of BREEZELL_REPO on a virtual screen, in a container without network. LOOK=1: one picture and a list of what the window holds.
+here=$(cd "$(dirname "$0")" && pwd); repo=${BREEZELL_REPO:-$HOME/xiangmu/breezellkuozhan/breezell}; main=$HOME/xiangmu/breezellkuozhan/breezell; mkdir -p "$here/out/window"
+exec docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp --cpus 3 --memory 6g --shm-size 1g -v "$repo:$repo:ro" -v "$main:$main:ro" -v "$here:$here" -v /usr/share/fonts:/usr/share/fonts/host:ro -v /mnt/c/Windows/Fonts:/usr/share/fonts/win:ro \
+	-e REPO="$repo" -e LIB="$main/文檔/skills/platform-sim/sim/lib" -e OUT="$here/out/window" -e LOOK -e LANGS -e THEMES -v "$main/node_modules/@vscode/codicons/dist/codicon.ttf:/codicon.ttf:ro" -w "$here" --entrypoint sh "${IMAGE:-bz-desktop-steps:4}" -c 'Xvfb :99 -screen 0 2400x1500x24 -nolisten tcp >/dev/null 2>&1 & sleep 1; DISPLAY=:99 node capture-window.mjs'

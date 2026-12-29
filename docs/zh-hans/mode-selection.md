@@ -1,6 +1,6 @@
 ---
 title: 模式选择
-description: Breezell 各模式（Chat、Plan、Analyze、Entanglement、Agent、Teams 和 DarkSelene）分别可以读取、修改和运行什么，计划卡片和模式切换如何工作，以及应该选择哪种模式。
+description: Breezell 各模式（Chat、Plan、Analyze、Entanglement、Agent、Myth、Teams 和 DarkSelene）分别可以读取、修改和运行什么，计划卡片和模式切换如何工作，以及应该选择哪种模式。
 ---
 
 # 模式选择
@@ -8,26 +8,27 @@ description: Breezell 各模式（Chat、Plan、Analyze、Entanglement、Agent�
 模式决定了 AI 如何处理你的下一条消息：它可以读取什么、修改什么、运行什么。在输入框左下角的模式胶囊中选择模式。**Agent** 是默认模式，也适合大多数工作。
 
 ::: tip 关于本页的界面示意
-下面的 Breezell 界面都是依照 Breezell 源码用 HTML 重新搭建的，界面文字跟随本页语言。将鼠标悬停在菜单中的模式上，即可查看它们的说明；卡片上的菜单和开关都可以点击。
+下面的 Breezell 图片是真实界面的截图（版本 1.4.777），会跟随本页的语言和本站的深浅色外观。
 :::
 
-<BzLiaotian tanchu="moshi" moshi="agent" />
+<BzJietu ming="ui-mode-menu" />
 
-菜单中的模式名称在所有语言下都显示为英文。所选模式从你的下一条消息开始生效；当你用不同的模式发送消息时，对话中会出现一行 <BzWenben jian="chatMode.switchedTo" canshujian="chatMode.planLabel" />，标记这次切换。菜单本身的介绍参见[选择模式](/dialog-box-overview#mode)。
+菜单中的模式名称在所有语言下都显示为英文。所选模式从你的下一条消息开始生效；当你用不同的模式发送消息时，对话中会出现一行 <BzWenben jian="chatMode.switchedTo" canshujian="chatMode.planLabel" />，标记这次切换。菜单本身的介绍参见[选择模式](./dialog-box-overview#mode)。
 
 ## 各模式能做什么 {#compare}
 
 | 模式 | 读取项目 | 修改文件 | 运行命令 | MCP 工具 |
 | --- | --- | --- | --- | --- |
 | [Chat](#chat) | — | — | — | — |
-| [Plan](#plan) | ✓ | 仅限它自己的计划 | — | — |
-| [Analyze](#analyze) | ✓ | — | — | ✓ |
-| [Entanglement](#entanglement) | ✓ | ✓ | ✓ | ✓ |
-| [Agent](#agent) | ✓ | ✓ | ✓ | ✓ |
-| [Teams](#teams) | ✓ | ✓ | ✓ | ✓ |
-| [DarkSelene](#darkselene) | ✓ | ✓（第二步，经过审查） | ✓（第二步） | 第二步 |
+| [Plan](#plan) | 可 | 仅限它自己的计划 | — | — |
+| [Analyze](#analyze) | 可 | — | — | 可 |
+| [Entanglement](#entanglement) | 可 | 可 | 可 | 可 |
+| [Agent](#agent) | 可 | 可 | 可 | 可 |
+| [Myth](#myth) | 可 | 可 | 可 | 可 |
+| [Teams](#teams) | 可 | 可 | 可 | 可 |
+| [DarkSelene](#darkselene) | 可 | 可（第二步，经过审查） | 可（第二步） | 第二步 |
 
-在所有模式下，AI 都可以使用你的技能。文件编辑和命令是否需要你批准，在[功能选项](/feature-options-overview)的工具权限中设置。
+在所有模式下，AI 都可以使用你的技能。文件编辑和命令是否需要你批准，在[功能选项](./feature-options-overview)的工具权限中设置。
 
 ## Chat {#chat}
 
@@ -35,7 +36,7 @@ description: Breezell 各模式（Chat、Plan、Analyze、Entanglement、Agent�
 
 Chat 适合提问、解释概念、比较想法或起草文字。AI 根据对话内容和你附加的上下文作答；它不会自行打开项目文件，也不会运行任何东西。不过，当你让它记住某件事时，它仍然可以保存一条记忆。
 
-<BzLiaotian moshi="normal" wen="防抖和节流有什么区别？" da="两者都用来限制函数的执行频率。防抖会等调用停下片刻后再执行一次；节流则在调用持续期间，每个时间间隔内最多执行一次。边输入边搜索适合用防抖，滚动或窗口尺寸变化的处理函数适合用节流。" />
+<BzJietu ming="ui-answer" />
 
 ## Plan {#plan}
 
@@ -46,7 +47,7 @@ Chat 适合提问、解释概念、比较想法或起草文字。AI 根据对话
 3. 点击 <BzWenben jian="planCard.actions.viewPlan" /> 即可阅读和编辑计划。在对话中提出修改意见，AI 会修订同一份计划。
 4. 点击 <BzWenben jian="planCard.actions.execute" />（`Ctrl+Enter`）执行计划。随后卡片会显示 <BzWenben jian="planCard.actions.executed" />，待办事项会随着工作推进逐项勾选。
 
-<BzLiaotian moshi="plan" gaoliang="jihua" biaoji="1" wen="为设置页面添加一个深色模式开关。" da="这是一份计划。它保留现有的主题逻辑，只新增一项设置。" jihuabiaoti="设置页面的深色模式开关" jihuazhaiyao="在 SettingsPage.vue 中添加一个深色模式开关，保存用户的选择，通过根元素上的主题类来应用它，并在用户选择模式之前跟随系统设置。" />
+<BzJietu ming="ui-plan-card" />
 
 <BzWenben jian="planCard.actions.skip" /> 会忽略这份计划。卡片上的 <BzWenben jian="planCard.actions.auto" /> 开关与功能选项中的 <BzWenben jian="featureOptions.contextManagement.autoPlanExecution" /> 是同一项设置：开启后，新计划无需点击就会自动执行。
 
@@ -54,7 +55,7 @@ Chat 适合提问、解释概念、比较想法或起草文字。AI 根据对话
 
 在 Agent 模式下，AI 可能会判断某个任务需要先制定计划。此时它会停下来，显示一张说明理由的卡片：
 
-<BzLiaotian moshi="agent" gaoliang="qiehuanka" biaoji="1" wen="重写存储层，让它能够同步到服务器。" da="这会涉及存储格式、所有调用方以及离线缓存。" qiehuanka="这项改动横跨多个模块和数据格式；先就计划达成一致，可以避免一次高风险的重写。" />
+<BzJietu ming="ui-plan-switch" />
 
 - <BzWenben jian="planSwitch.switch" />（`Ctrl+Enter`）会把对话转到 Plan 模式；<BzWenben jian="planSwitch.skip" /> 则让 AI 继续以 Agent 模式工作。
 - 左下角的菜单决定下一次如何处理：<BzWenben jian="planSwitch.alwaysAsk" />、<BzWenben jian="planSwitch.never" /> 或 <BzWenben jian="planSwitch.alwaysRun" />。它与功能选项中的 <BzWenben jian="featureOptions.contextManagement.planSwitchPref" /> 是同一项设置。
@@ -68,7 +69,7 @@ Chat 适合提问、解释概念、比较想法或起草文字。AI 根据对话
 
 Analyze 适合查找 Bug 的原因、审查设计，或者在决定修改什么之前先理解陌生的代码。AI 会不断搜索和阅读，直到能够给出答案，然后停止；它可以使用 MCP 工具获取信息。如果有需要修复的地方，它会在回答中描述修复方法，而不会直接应用。
 
-<BzLiaotian moshi="analyze" wen="为什么删除任务后，任务计数器显示的数字不对？" da="deleteTask() 是从数组的一个副本中移除该项的，而 renderCounters() 读取的是原始的 tasks 数组，所以计数始终不会减少。修复方法：让 deleteTask() 更新共享的 tasks 数组，然后再调用 renderCounters()。" />
+<BzJietu ming="ui-analyze" />
 
 ## Agent {#agent}
 
@@ -76,7 +77,7 @@ Analyze 适合查找 Bug 的原因、审查设计，或者在决定修改什么�
 
 Agent 是默认模式。它会收集所需的上下文、编辑文件、运行命令，并在汇报之前检查结果。任务较大时，它可以建议[切换到 Plan](#plan-switch)；它还可以使用 MCP 工具、浏览器和你的技能。
 
-在 Windows 和 macOS 上，启用桌面控制后，只有 Agent 和 Entanglement 模式可以操作你电脑上的应用。
+启用[电脑操控](./computer-control)后，只有 Agent、Entanglement 和 Myth 模式可以操作你电脑上的应用。
 
 ## Entanglement {#entanglement}
 
@@ -84,7 +85,13 @@ Agent 是默认模式。它会收集所需的上下文、编辑文件、运行�
 
 Entanglement 具备 Agent 的全部能力，并加入了明确、结构化的因果推理。AI 会持续跟踪自己的假设，用每一次工具调用来证实或排除其中一个，并且可以在继续之前停下来与你确认某一步。对话上方的面板会随时展示这一状态的变化（功能选项中的 <BzWenben jian="featureOptions.entanglement.enable" />）。
 
-它适合处理棘手的 Bug、架构决策、重构、性能或安全相关的工作。它消耗的 token 比 Agent 更多。详细的工作原理参见 [Entanglement 模式](/entanglement-mode-overview)。
+它适合处理棘手的 Bug、架构决策、重构、性能或安全相关的工作。它消耗的 token 比 Agent 更多。详细的工作原理参见 [Entanglement 模式](./entanglement-mode-overview)。
+
+## Myth {#myth}
+
+<BzWenben jian="chatMode.mythDetail" />。
+
+Myth 使用和 Agent 相同的工具，另外在动手前先查找项目里可复用的代码，回答前检查改动。适合牵动多个业务流程、分几轮完成的需求。它通常需要付费套餐（目前有一段时间开放给所有人，以应用显示的为准），也比 Agent 花费更多时间和模型请求。详见 [Myth 模式](./myth-mode)。
 
 ## Teams {#teams}
 
@@ -102,15 +109,20 @@ Entanglement 具备 Agent 的全部能力，并加入了明确、结构化的因
 DarkSelene 分两步工作：
 
 1. **拆解问题。** 只读，与 Analyze 相同：AI 研究请求和代码，写出一份简报，说明需要做什么以及预期会得到什么结果。
+
+   能根据代码或你的需求回答的问题，它会自己回答；只有必须由你决定的事，才会列在<BzWenben jian="darkSelene.stage.ask" />下询问。你可以逐题回答，或点 <BzWenben jian="darkSelene.proceedRecommended" />。
+
 2. **在审查下执行。** 简报会交给 Agent。在它工作期间，独立的模型调用会审查它在预期文件之外的读取操作以及每一次编辑，审查结果会作为证据反馈给它。有风险的编辑会由三个审查者并行检查。
 
 在第二步中，AI 不会切换模式、编写计划卡片，也不会停下来提问。<BzWenben jian="chatMode.darkSeleneTokenWarning" />。
 
 ## 锁定的模式 {#locked}
 
-Entanglement 和 Teams 需要 5 位好友助力解锁，或者购买任意套餐后才能使用。在此之前，它们在菜单中会显示一把锁，将鼠标悬停在上面会显示你的进度，例如 <BzWenben jian="chatMode.entanglementUnlockProgress" canshu="2|5" />。<BzWenben jian="chatMode.entanglementUnlockHint" />参见[邀请新用户教程](/invite-new-users)。
+Entanglement 和 Teams 需要 5 位好友助力解锁，或者购买任意套餐后才能使用。在此之前，它们在菜单中会显示一把锁，将鼠标悬停在上面会显示你的进度，例如 <BzWenben jian="chatMode.entanglementUnlockProgress" canshu="2|5" />。也可以在菜单中<BzWenben jian="chatMode.invite" />。详情参见[邀请新用户教程](./invite-new-users)。
 
-<BzLiaotian tanchu="moshi" moshi="agent" suoding />
+Myth 的锁定按套餐判断，不靠好友助力：没有权限时，菜单显示 <BzWenben jian="chatMode.mythLocked" />。
+
+<BzJietu ming="ui-mode-locked" />
 
 ## 如何选择模式 {#choosing}
 
@@ -121,6 +133,7 @@ Entanglement 和 Teams 需要 5 位好友助力解锁，或者购买任意套餐
 | 理解代码或查找原因，但不做修改 | Analyze |
 | 完成一项任务：编辑、运行、验证 | Agent |
 | 依据证据，一步步解决棘手的问题 | Entanglement |
+| 跨模块的复杂需求，避免重复实现 | Myth |
 | 同时推进大型工作中几个相互独立的部分 | Teams |
 | 先把请求拆解清楚，并让每一处修改都经过审查 | DarkSelene |
 

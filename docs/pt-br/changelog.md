@@ -5,6 +5,14 @@ next: false
 
 # Registro de alterações
 
+## App do celular 1.0.31 · 2026-12-28
+
+- Ao trabalhar em "Este celular", uma mensagem ao Agent conecta ao seu computador automaticamente, também pelo Breezell remote. Não é mais preciso mudar antes para o computador.
+- Se ainda não há modelos, no primeiro uso o app se conecta para obter os do seu computador e, enquanto isso, avisa que está conectando.
+- Uma conexão do Breezell remote feita assim termina após cerca de um minuto sem uso, e o tempo não continua contando.
+- Breezell Office: os slides não tremem mais ao mover um objeto, e as listas suspensas longas têm a mesma aparência do restante.
+- O espaço de trabalho no celular requer o Android 8 ou mais recente e o Breezell 1.4.777 ou mais recente no computador.
+
 ## 1.4.777 · Hot Update · 2026-12-28
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.

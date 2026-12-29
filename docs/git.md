@@ -1,11 +1,11 @@
 ---
 title: Git
-description: "Git in Breezell 1.4.59: IntelliJ IDEA-style commit, log, shelf, branches popup and push, on the Agents page and in the IDE. How to open it, which project it shows, checking files and hunks to commit, changes grouped by AI conversation, merge conflicts, the log and interactive rebase, the shelf, pushing, the branches popup, Update Project, the IDE's Git tab and keys, and the current limits."
+description: "Git in Breezell: IntelliJ IDEA-style commit, log, shelf, branches popup and push, on the Agents page and in the IDE. How to open it, which project it shows, checking files and hunks to commit, changes grouped by AI conversation, merge conflicts, the log and interactive rebase, the shelf, pushing, the branches popup, Update Project, the IDE's Git tab and keys, and the current limits."
 ---
 
 # Git
 
-Breezell 1.4.59 adds Git in the style of IntelliJ IDEA: check the files to commit, or only parts of a file; files changed by AI conversations are grouped by conversation; see the branch graph, shelve changes, see what a push sends before it goes, rebase interactively, and use a branches popup to check out, compare and merge. It works on the [Agents page](/agents-page) and in the IDE.
+Breezell has Git in the style of IntelliJ IDEA (added in 1.4.59): check the files to commit, or only parts of a file; files changed by AI conversations are grouped by conversation; see the branch graph, shelve changes, see what a push sends before it goes, rebase interactively, and use a branches popup to check out, compare and merge. It works on the [Agents page](/agents-page) and in the IDE.
 
 | Term | Meaning |
 | --- | --- |
@@ -57,7 +57,11 @@ Below are three tabs: "Commit" (with the number of changes), "Log" and "Shelf".
 - The two buttons beside the box: "Commit message history" (pick a message you used before) and "Write the commit message with AI (from the checked changes)".
 - "Amend": when checked, the checked changes go into the last commit instead of a new one, and its message comes into the box.
 - "Shelve Changes…": puts the checked files (all changes when nothing is checked) on the [shelf](#shelf).
-- "AI review of the checked changes": opens a new conversation with the review request already in its message box, for you to read and send. The AI points out problems and does not change files.
+- <BzWenben jian="agentsPage.git.ai.review" /> (<BzWenben jian="agentsPage.git.ai.reviewAll" /> when nothing is checked): then choose <BzWenben jian="agentsPage.git.ai.reviewHere" /> or <BzWenben jian="agentsPage.git.ai.reviewNew" />. Clicking <BzWenben jian="review.entry.button" /> in Analyze mode also reviews uncommitted changes, the current branch or a particular commit; see [Mode Selection](./mode-selection).
+
+### The change card at the end of a turn {#turn-card}
+
+At the end of each turn, the "N files changed" card lists the files changed in that turn (including those changed by subagents). You can open the files, review the changes, or go straight to <BzWenben jian="turnStats.commit" /> or <BzWenben jian="turnStats.commitAndPush" />.
 
 ### Merge conflicts {#conflicts}
 
@@ -106,7 +110,7 @@ When you pick "Compare with" the current branch in the [branches popup](#branche
 
 - "Push…" first lists the commits that will be pushed. When the current branch has no remote branch yet, it is marked "new branch".
 - When the remote has commits that are not here, it warns that the push may be refused; you can click "Update Project" first.
-- Options: "Push tags", and "Force push (with lease)", which forces the push only while the remote is still where you last saw it, so it never overwrites commits someone else just pushed.
+- Options: "Push tags", and <BzWenben jian="agentsPage.git.push.force" />: it asks for confirmation once more before running, because it can overwrite commits that others pushed; you first have to turn on `git.allowForcePush` in the settings.
 - When there is nothing to push, it says "Nothing to push: the branch is up to date with its remote."
 
 ## Branches popup {#branches}
@@ -145,6 +149,11 @@ For IntelliJ IDEA's Git keys, search Settings for `breezell.git` and check Idea 
 | `Alt+0` | Commit |
 
 On macOS, `Cmd` takes the place of `Ctrl`; Log and Commit are `Cmd+9` and `Cmd+0`, and "Git operations" is `Ctrl+V`. With these keys on, they take the place of the IDE's own `Ctrl+K` chords and `Ctrl+T`. `` Alt+` `` needs no setting and always works.
+
+## Things to note {#notes}
+
+- The Git page and the commit window follow the Git settings of the editor, so the results match the IDE's Source Control.
+- The documents and rules written by [Myth Mode](./myth-mode) are stored on a separate branch, `breezell-myth`; they are not mixed into your changes and are not pushed automatically. If the project's Git history already contains such files, you are asked first whether to move them out.
 
 ## Current limits {#limits}
 

@@ -15,14 +15,14 @@ Breezell では、AI に常に与えておく 4 種類の指示を、**Rules, Me
 | **Commit** | AI が生成する Git コミットメッセージの書き方 | コミットメッセージを生成するとき |
 
 ::: tip このページの画面について
-以下の Breezell の画面は、Breezell のソースコードをもとに HTML で再現したものです。表示テキストはこのページの言語に従います。パネル内のナビゲーションは実際に操作できます。Rules、Memories、Skills、Commit などのラベルは、Breezell 本体でも英語で表示されます。
+以下の Breezell の画像は、実際の画面のスクリーンショットです（バージョン 1.4.777）。このページの言語と、このサイトのライト／ダーク表示に合わせて切り替わります。Rules、Memories、Skills、Commit などのラベルは、Breezell 本体でも英語で表示されます。
 :::
 
 ## パネルを開く
 
-チャットパネル上部の **New Chat**（+）と **Chat History** の間にある **Skills & Memory** ボタン（ノートのアイコン）をクリックします。
+チャットパネル上部の **New Chat**（+）と **Chat History** の間にある **Rules & Skills & Memory** ボタン（ノートのアイコン）をクリックします。
 
-<BzLiaotian biaotilan gaoliang="jiyi" biaoji="1" />
+<BzJietu ming="ui-rules-button" />
 
 Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.mcp" /> から開くこともできます。このページの最初のカードが <BzWenben jian="box.mcp.openSkillsMemory" /> です。
 
@@ -35,7 +35,7 @@ Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.mcp" /> から開�
 
 左側で範囲と種類を選びます。ヘッダーには編集中の項目が表示され、下部のパスには保存先のファイルが表示されます。
 
-<BzGuize />
+<BzJietu ming="ui-rules" />
 
 パネルの内容は、ページを切り替えたとき、エディターからフォーカスを外したとき、またはパネルを閉じたときに保存されます。右上の <BzWenben jian="rulesMemories.clear" /> は現在のページを空にします。確定するには 2 回クリックします。
 
@@ -67,7 +67,7 @@ Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.mcp" /> から開�
 
 Breezell はメモリーをルールではなくメモとして扱います。メモリーが最新のリクエストや現在のコードと食い違う場合、AI はリクエストとコードに従い、代わりにメモリーの更新を提案します。常に守らせたいことは Rules に書いてください。
 
-<BzGuize fenye="memories" gaoliang="tianjiajiyi" biaoji="1" />
+<BzJietu ming="ui-memories" />
 
 1. <BzWenben jian="common.workspace" /> ▸ Memories（または <BzWenben jian="common.global" /> ▸ Memories）を開きます。
 2. <BzWenben jian="rulesMemories.addMemory" /> をクリックします。
@@ -80,7 +80,7 @@ Breezell はメモリーをルールではなくメモとして扱います。�
 | <BzWenben jian="common.workspace" /> | `{workspace}/.breezell/memories/workspace_memories.md` |
 | <BzWenben jian="common.global" /> | `~/.breezell/memories/global_memories.md` |
 
-メモリーを使うには、Super Memory を含むプランが必要です。プランがない場合、ページには <BzWenben jian="superMemory.proRequired" /> と表示されます。AI が自動的に収集するメモリーについては、[Super Memory](/super-memory) を参照してください。
+メモリーを使うには、Super Memory を含むプランが必要です。プランがない場合、ページには <BzWenben jian="superMemory.proRequired" /> と表示されます。AI が自動的に収集するメモリーについては、[Super Memory](./super-memory) を参照してください。
 
 ## Skills
 
@@ -94,7 +94,7 @@ Breezell はメモリーをルールではなくメモとして扱います。�
 4. 指示を書きます。手順、ルール、期待する結果を含めます。
 5. <BzWenben jian="skills.createSkill" /> をクリックします。
 
-<BzGuize fenye="xinjineng" />
+<BzJietu ming="ui-skill-new" />
 
 | 範囲 | フォルダー |
 | --- | --- |
@@ -111,9 +111,9 @@ Breezell はメモリーをルールではなくメモとして扱います。�
 
 チャット入力欄の下の行にある **Skills** ボタン（レイヤーのアイコン）をクリックします。
 
-<BzLiaotian jinengpan gaoliang="jineng" biaoji="1" />
+<BzJietu ming="ui-skills" />
 
-- <BzWenben jian="skills.builtinTab" />：Breezell に付属するスキルです（`brainstorming` や `requesting-code-review` など）。これらは <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" /> の **Superpowers Skills** スイッチに従います。組み込みスキルは最初はすべてオフなので、使いたいものをオンにしてください。自分で作成したスキルは最初からオンです。
+- <BzWenben jian="skills.builtinTab" />：Breezell に付属するスキルで、それぞれにスイッチがあります。最初からオンなのは `office-documents`（Office 文書と PDF）、`breezell-settings`、`phone-control`、動画制作の HyperFrames の主要スキル、Cloudflare 関連のスキルです。ほかのスキル（`grill-me`、`code-security-audit` など）は自分でオンにする必要があります。自分で作成したスキルは最初からオンです。
 - <BzWenben jian="skills.myTab" />：ワークスペースとグローバルのスキルです。
 - スイッチでスキルのオン / オフを切り替えます。オフのスキルは AI に提示されません。
 - 矢印ボタン（<BzWenben jian="inputToolbar.referenceSkill" />）を押すとスキルがメッセージに追加され、AI はこのリクエストでそのスキルを使います。
@@ -126,7 +126,7 @@ Breezell はメモリーをルールではなくメモとして扱います。�
 
 Commit では、Git のコミットメッセージを生成するときに、Breezell がどのように書くかを変更できます。
 
-<BzGuize fenye="commit" />
+<BzJietu ming="ui-commit" />
 
 - ページが空の場合は、Breezell に組み込まれている Conventional Commits プロンプトが使われます。
 - ページにテキストを入力すると、組み込みプロンプトが完全に**置き換えられます**。Breezell は引き続き差分、ブランチ、最近のコミットをモデルに渡すので、言語、形式、長さといったスタイルだけを記述してください。

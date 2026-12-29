@@ -8,14 +8,14 @@ description: 이미지를 대신 읽어 주는 두 번째 모델인 비전 프�
 일부 모델은 텍스트만 읽을 수 있습니다. **비전 프록시**를 사용하면 이런 모델도 스크린샷 같은 이미지를 다룰 수 있습니다. 이미지를 볼 수 있는 두 번째 모델이 먼저 이미지를 읽고, Breezell이 그 모델이 작성한 설명을 텍스트 전용 모델에 전달합니다.
 
 ::: tip 이 페이지의 화면 안내
-아래의 Breezell 화면은 Breezell 소스 코드를 바탕으로 HTML로 다시 만든 것입니다. 화면의 텍스트는 이 페이지의 언어를 따릅니다. 비전 프록시 대화 상자의 모델 메뉴는 직접 조작해 볼 수 있습니다.
+아래의 Breezell 그림은 실제 화면의 스크린샷입니다(버전 1.4.777). 이 페이지의 언어와 이 사이트의 밝은/어두운 모드에 맞춰 바뀝니다.
 :::
 
 ## 필요한 경우
 
-Breezell은 어떤 모델이 이미지를 받을 수 없는지 알고 있습니다. Box ▸ <BzWenben jian="tab.models" />에서 이런 모델은 첫 번째 기능 아이콘(<BzWenben jian="box.models.filter.vision" />)이 회색으로 표시되며, 이런 모델의 **⋯** 메뉴에만 <BzWenben jian="models.visionProxy" /> 항목이 있습니다.
+Breezell은 어떤 모델이 이미지를 받을 수 없는지 알고 있습니다. Box의 <BzWenben jian="tab.models" /> 탭에서는 각 모델이 가진 기능이 아이콘으로 표시됩니다. 이런 모델에는 <BzWenben jian="box.models.filter.vision" /> 아이콘이 없고, 이런 모델의 **⋯** 메뉴에만 <BzWenben jian="models.visionProxy" /> 항목이 있습니다.
 
-예를 들어 DeepSeek 공급자에서 `deepseek-v4-pro`, `deepseek-chat`, `deepseek-reasoner`는 텍스트 전용이지만, Flash 모델은 이미지를 직접 읽습니다. 모든 Claude 모델은 기본적으로 이미지를 읽을 수 있으며, Breezell 모델에는 프록시가 전혀 필요하지 않습니다.
+예를 들어 DeepSeek 공급자에서 `deepseek-v4-pro`는 텍스트 전용이지만, `deepseek-flash`는 이미지를 직접 읽습니다. 모든 Claude 모델은 기본적으로 이미지를 읽을 수 있으며, Breezell 모델에는 프록시가 전혀 필요하지 않습니다.
 
 프록시 없이 텍스트 전용 모델에 이미지를 첨부했을 때의 동작은 공급자에 따라 다릅니다.
 
@@ -38,11 +38,11 @@ Breezell이 실행되는 동안 각 이미지는 인식 모델마다 한 번만 
 
 ### 1. 모델 메뉴 열기
 
-1. Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.models" />을 열고, <BzWenben jian="box.models.group.api" />를 선택한 다음 **DeepSeek**을 선택합니다.
-2. `deepseek-v4-pro`가 아직 활성화되어 있지 않다면 켭니다. 이 모델의 <BzWenben jian="box.models.filter.vision" /> 아이콘은 회색입니다.
-3. 해당 행 끝의 **⋯**를 클릭하고 <BzWenben jian="models.visionProxy" />를 선택합니다.
+1. Box를 열고 상단의 <BzWenben jian="tab.models" /> 탭을 클릭한 다음, 왼쪽의 <BzWenben jian="box.models.nav.providers" />를 클릭합니다. <BzWenben jian="box.models.group.api" />를 선택한 다음 **DeepSeek**을 선택합니다.
+2. `deepseek-v4-pro`가 아직 활성화되어 있지 않다면 켭니다. 이 모델에는 <BzWenben jian="box.models.filter.vision" /> 아이콘이 없습니다.
+3. 해당 행의 **⋯**를 클릭하고 <BzWenben jian="models.visionProxy" />를 선택합니다.
 
-<BzMoxingye fenlei="api" tigongshang="deepseek" moxing="deepseek" yipeizhi caidan caidanhang="deepseek-v4-pro" caidangaoliang="shijue" gaoliang="gengduo" biaoji="1" :dakai="['deepseek-v4-pro']" :xuanzeqi="false" :peizhi="false" :yetou="false" />
+<BzJietu ming="vision-menu" />
 
 ### 2. 이미지 인식 모델 선택
 
@@ -52,9 +52,9 @@ Breezell이 실행되는 동안 각 이미지는 인식 모델마다 한 번만 
 2. `claude-sonnet-5-5` 같은 모델을 선택합니다.
 3. <BzWenben jian="common.save" />을 클릭합니다.
 
-아래 메뉴를 직접 사용해 보세요.
+모델을 고른 뒤 목록을 다시 연 대화 상자입니다.
 
-<BzShijuedaili zhankai gaoliang="xuanze" biaoji="2" />
+<BzJietu ming="ui-vision-dialog" />
 
 이미지를 읽을 수 있는 모델이라면 무엇이든 사용할 수 있습니다. `claude-sonnet-5-5`는 복잡한 스크린샷도 자세히 설명하고, `claude-haiku-5-5`는 단순한 이미지에 더 빠르고 저렴합니다.
 
@@ -62,17 +62,17 @@ Breezell이 실행되는 동안 각 이미지는 인식 모델마다 한 번만 
 
 채팅 입력 상자 아래에서 `deepseek-v4-pro`를 선택하고, 이미지를 입력 상자에 붙여넣거나 끌어다 놓은 다음 메시지를 보냅니다.
 
-<BzLiaotian moxing="deepseek-v4-pro" houzhui="200K High" tupian />
+<BzJietu ming="ui-vision-attached" />
 
 이제 텍스트 전용 모델이 이미지에 대해 답변합니다.
 
-<BzLiaotian moxing="deepseek-v4-pro" houzhui="200K High" wentupian wen="앱을 시작할 때 이 오류가 왜 나타나나요?" da="스크린샷에는 Error: Cannot find module './config.json' 오류가 표시되어 있습니다(loadConfig, src/config.ts 4행). 앱은 컴파일된 파일과 같은 위치에서 config.json을 찾지만, 빌드 과정에서 이 파일이 복사되지 않습니다. 빌드에서 복사하는 파일에 config.json을 추가하거나, 프로젝트 루트를 기준으로 한 상대 경로로 불러오세요." />
+<BzJietu ming="ui-vision-asked" />
 
 ## Breezell이 비전 프록시를 요청하는 경우
 
 공식 공급자의 텍스트 전용 모델에 이미지를 첨부했는데 해당 모델에 아직 프록시가 없으면, Breezell은 이미지를 보내지 않고 입력 상자 위에 다음 알림을 표시합니다.
 
-<BzLiaotian moxing="deepseek-v4-pro" houzhui="200K High" tupian tishi="xuyao" gaoliang="tishi" biaoji="1" />
+<BzJietu ming="ui-vision-hint" />
 
 <BzWenben jian="chat.visionProxyHint.configureAction" />을 클릭해 Box를 열고 위에서 설명한 대로 프록시를 설정한 다음, 다시 보냅니다.
 
@@ -91,7 +91,7 @@ Breezell이 실행되는 동안 각 이미지는 인식 모델마다 한 번만 
 
 ## 요약
 
-1. Box ▸ <BzWenben jian="tab.models" />: 텍스트 전용 모델(<BzWenben jian="box.models.filter.vision" /> 아이콘이 회색)을 찾습니다.
+1. Box ▸ <BzWenben jian="tab.models" />: 텍스트 전용 모델(<BzWenben jian="box.models.filter.vision" /> 아이콘이 없는 모델)을 찾습니다.
 2. **⋯** ▸ <BzWenben jian="models.visionProxy" />.
 3. <BzWenben jian="models.visionProxyModel" />에서 이미지를 읽을 수 있는 모델을 선택하고 저장합니다.
 4. 평소처럼 텍스트 전용 모델에 이미지를 보냅니다.

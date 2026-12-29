@@ -8,7 +8,7 @@ description: Cambia el idioma de la interfaz de Breezell en Box y el idioma de v
 La interfaz de Breezell está disponible en ocho idiomas: <BzWenben jian="general.language.en" />, <BzWenben jian="general.language.ja" />, <BzWenben jian="general.language.ko" />, <BzWenben jian="general.language.es" />, <BzWenben jian="general.language.ptBR" />, <BzWenben jian="general.language.ru" />, <BzWenben jian="general.language.zh" /> y <BzWenben jian="general.language.zhTW" />. Puedes elegir uno al instalar Breezell y cambiarlo en cualquier momento.
 
 ::: tip Sobre las pantallas de esta página
-Las pantallas de Breezell que aparecen a continuación están recreadas en HTML a partir del código fuente de Breezell. Su texto sigue el idioma de esta página; el menú de idioma de esta página es interactivo y cambia la pantalla a la que pertenece, igual que en Breezell.
+Las imágenes de Breezell que verás a continuación son capturas de la interfaz real (versión 1.4.777). Siguen el idioma de esta página y el aspecto claro u oscuro de este sitio.
 :::
 
 ## Dos tipos de idioma
@@ -28,19 +28,19 @@ Casi todo lo que usas a diario es la interfaz de Breezell, así que normalmente 
 
 Haz clic en **Box** en el conmutador situado a la izquierda de la barra de título. También puedes elegir **Breezell Settings** en el menú del engranaje, arriba a la derecha, o ejecutar `Breezell: Open Settings` desde la paleta de comandos.
 
-<BzBiaotilan gaoliang="box" />
+<BzJietu ming="win-box" />
 
 ### 2. Abrir General e idioma
 
 En la barra lateral de Box, abre el grupo <BzWenben jian="box.title" /> y haz clic en <BzWenben jian="tab.general" />.
 
-<BzHezi ye="tab.general" gaoliang="ye" biaoji="2" />
+<BzJietu ming="ui-box-general" />
 
 ### 3. Elegir tu idioma
 
-La primera tarjeta de la página es <BzWenben jian="general.language.title" />. Abre el menú situado a la derecha de su fila y elige un idioma. Pruébalo aquí:
+La primera tarjeta de la página es <BzWenben jian="general.language.title" />. Abre el menú situado a la derecha de su fila y elige un idioma.
 
-<BzChangguiye gaoliang="yuyan" biaoji="3" />
+<BzJietu ming="ui-language" />
 
 La descripción de la tarjeta indica lo que ocurre después: <BzWenben jian="general.language.desc" />
 

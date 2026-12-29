@@ -1,13 +1,13 @@
 ---
 title: Página Agents
-description: "A página Agents do Breezell (nova na 1.4.58, atualizada na 1.4.59): as janelas novas abrem com as conversas de todos os seus projetos. Como trocar de página, a barra lateral e o Git, o agrupamento, adicionar projetos, subagentes, o menu de uma conversa, como continuar daqui as conversas de outros projetos, o lado direito e os terminais, a barra da conta, espaços de trabalho de vários projetos, os avisos da aprovação automática, o Guia para novos usuários e os limites atuais."
+description: "A página Agents do Breezell: as janelas novas abrem com as conversas de todos os seus projetos. Como trocar de página, a barra lateral e o Git, o agrupamento, adicionar projetos, subagentes, o menu de uma conversa, como continuar daqui as conversas de outros projetos, o lado direito e os terminais, a barra da conta, espaços de trabalho de vários projetos, os avisos da aprovação automática, o Guia para novos usuários e os limites atuais."
 ---
 
 # Página Agents
 
 A página Agents é uma página do Breezell que reúne **as conversas de todos os seus projetos em um só lugar**. À esquerda fica uma barra lateral com cada projeto e suas conversas. À direita fica a mesma área do editor que existe no IDE, onde arquivos, conversas e o navegador integrado podem ficar abertos lado a lado. Você vê o que cada IA está fazendo e qual delas está esperando por você sem abrir antes a janela de cada projeto, e pode continuar uma conversa aqui mesmo.
 
-Este guia descreve o Breezell 1.4.59 (a página Agents surgiu na 1.4.58). Ele explica como trocar de página, cada parte da barra lateral, como adicionar projetos, o menu das conversas, como trabalhar com as conversas de outros projetos, o lado direito e os terminais, a barra da conta, os espaços de trabalho de vários projetos, o Guia para novos usuários e os limites atuais.
+A página Agents surgiu na 1.4.58. Este guia explica como trocar de página, cada parte da barra lateral, como adicionar projetos, o menu das conversas, como trabalhar com as conversas de outros projetos, o lado direito e os terminais, a barra da conta, os espaços de trabalho de vários projetos, o Guia para novos usuários e os limites atuais.
 
 ## Como chegar à página {#open}
 
@@ -38,7 +38,7 @@ Abaixo fica a seção **Agentes**, que lista as conversas por projeto:
 
 - O projeto desta janela vem primeiro. Depois vêm todos os outros projetos que têm conversas e os que você adicionou, começando pelos usados mais recentemente.
 - Cada linha de projeto mostra seu ambiente (por exemplo `WSL: ubuntu` ou `SSH: host`), quando foi usado pela última vez e um **+**. O **+** (dica "Novo agente em {projeto}") inicia uma nova conversa nesse projeto.
-- Cada conversa tem um ponto que mostra seu estado: **Trabalhando**, **Aguardando você** ou parada (sem marca). Ao lado aparece há quanto tempo ela foi usada, por exemplo "agora", "5 min" ou "2 h".
+- Cada conversa tem um ponto que mostra seu estado: **Trabalhando**, **Aguardando você** ou parada (sem marca). Ao lado aparece há quanto tempo ela foi usada, por exemplo "agora", "5 min" ou "2 h". As conversas são ordenadas pela hora da sua última mensagem, então não ficam trocando de lugar quando vários agentes trabalham ao mesmo tempo. Uma conversa que terminou, falhou ou foi interrompida em segundo plano ganha um ponto de não lida, e um cartão de aviso aparece no canto.
 - Quando um projeto tem mais conversas do que cabem, clique em **Mostrar mais**.
 - Enquanto a lista rola, as entradas de cima e o título **Agentes** ficam no lugar; no agrupamento por projeto, o nome de um projeto fica no alto da lista até o próximo projeto subir.
 
@@ -109,6 +109,8 @@ Tudo o que você faz aqui acontece nesse projeto:
 
 Se esse projeto não tiver uma janela aberta, o Breezell abre uma em segundo plano, sem mostrá-la. Ela se fecha sozinha depois de ficar parada por um tempo: nada em execução, ninguém olhando para ela e nenhum arquivo sem salvar. Para ver a janela dele, clique com o botão direito no projeto e escolha **Abrir no IDE**.
 
+Na caixa de entrada daqui, digitar `@` lista os arquivos desse projeto.
+
 Os links de arquivos nas respostas dela abrem os arquivos desse projeto na linha certa.
 
 Para trabalhar na janela própria do projeto, clique com o botão direito na conversa e escolha **Continuar na Janela Dela**.
@@ -120,7 +122,7 @@ O lado direito é a área de editor própria da página Agents. Arquivos, abas d
 - Arraste uma conversa da barra lateral para o lado direito para vê-la lado a lado, ou use **Abrir à direita** no menu dela.
 - O botão no topo da página (**Mostrar painel direito** / **Ocultar painel direito**) oculta e exibe de novo essa área.
 - Arraste a borda da barra lateral para mudar a largura e dê um clique duplo na borda para restaurá-la. A borda do lado direito também pode ser arrastada para redimensioná-lo.
-- Os terminais abertos nesta página (`Ctrl+J`, `` Ctrl+` ``, **Toggle Panel** na barra de título, **New Terminal**, ou **Abrir** em um cartão de comando) abrem à direita, no projeto da conversa que você está vendo; um projeto WSL recebe um terminal WSL. No IDE, os terminais desta janela voltam ao painel do IDE.
+- Os terminais abertos nesta página (`Ctrl+J`, `` Ctrl+` ``, **Toggle Panel** na barra de título, **New Terminal**, ou **Abrir** em um cartão de comando) abrem à direita, no projeto da conversa que você está vendo; um projeto WSL recebe um terminal WSL. No IDE, os terminais desta janela voltam ao painel do IDE. Em uma janela com várias pastas, um terminal novo começa na pasta em foco da conversa; quando não há uma pasta em foco, o Breezell pergunta a você.
 - Nesta página, `Ctrl+Alt+B` abre e fecha o lado direito.
 
 ## A barra da conta {#account}

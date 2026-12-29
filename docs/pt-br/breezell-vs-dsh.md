@@ -18,7 +18,7 @@ Uma das perguntas mais frequentes é como o Breezell difere do DSH (deepseek-har
 | Consistência | Experiência e qualidade podem variar | Comportamento, design e lançamentos mais consistentes |
 | Configuração BYOK | Pode depender da integração nativa ou de extensões comunitárias | Configuração unificada e leve de provedores e modelos |
 | Cobertura de modelos | A cobertura nativa é menor sem integrações adicionais | Amplo suporte nativo a provedores, formatos de API e capacidades |
-| Fluxos integrados | Fluxos adicionais podem exigir plugins ou configuração manual | Seis modos cobrem conversa, análise, planejamento, trabalho autônomo, raciocínio causal e colaboração paralela |
+| Fluxos integrados | Fluxos adicionais podem exigir plugins ou configuração manual | Oito modos cobrem conversa, análise, planejamento, trabalho autônomo, raciocínio causal, verificação de reuso, colaboração paralela e escolha entre alternativas |
 | Segurança | Depende da origem, permissões e implementação da extensão | O núcleo oficial fica em um limite mais controlado |
 | Contrapartida | Flexibilidade exige avaliação cuidadosa | Recursos podem aguardar o desenvolvimento oficial |
 
@@ -48,7 +48,7 @@ O Breezell trata **Bring Your Own Key (BYOK)** como um recurso central. Provedor
 
 A mesma interface oferece suporte a vários provedores, famílias de modelos, formatos, níveis de raciocínio, visão, imagem e vídeo. Em comparação com o DSH nativo sem integrações comunitárias adicionais, o Breezell oferece cobertura integrada mais ampla e reduz a necessidade de um plugin ou caminho de configuração diferente para cada provedor.
 
-## Seis modos inteligentes integrados
+## Oito modos inteligentes integrados
 
 | Modo | Finalidade |
 | --- | --- |
@@ -56,12 +56,14 @@ A mesma interface oferece suporte a vários provedores, famílias de modelos, fo
 | **Agent** | Edita arquivos e usa ferramentas de forma autônoma |
 | **Analyze** | Análise profunda sem edição |
 | **Plan** | Cria um plano de implementação antes do código |
-| **Entanglement** | Raciocínio causal com consciência emocional |
+| **Entanglement** | Raciocínio causal baseado em hipóteses e evidências |
 | **Teams** | Colegas de IA em paralelo para tarefas complexas |
+| **Myth** | Procura código reutilizável antes de agir e revisa as alterações antes de responder (normalmente exige um plano pago) |
+| **DarkSelene** | Primeiro decompõe o problema, depois executa sob revisão |
 
 São fluxos nativos do Breezell, não modos adicionados por plugins separados. O usuário pode alternar entre perguntas, análise, planejamento, implementação autônoma, exploração causal e colaboração paralela sem instalar outra extensão para cada modo.
 
-Todos compartilham contexto, ferramentas, permissões, memória, interface e estado de tarefas, mantendo especialização e consistência.
+Os oito modos compartilham o contexto, as ferramentas, as permissões, a memória, a interface e o estado de tarefas do Breezell. Cada um mantém uma especialização clara sem que a experiência fique fragmentada.
 
 ## Capacidade do Agent
 

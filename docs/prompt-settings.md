@@ -15,14 +15,14 @@ Breezell keeps four kinds of standing instructions for the AI in one panel, **Ru
 | **Commit** | How AI-generated Git commit messages should look | When you generate a commit message |
 
 ::: tip About the screens on this page
-The Breezell screens below are rebuilt in HTML from the Breezell source code. Their text follows the language of this page. The navigation in the panel is interactive. Labels such as Rules, Memories, Skills and Commit are English in Breezell as well.
+The Breezell pictures below are screenshots of the real interface (version 1.4.777). They follow the language of this page and the light or dark look of this site. Labels such as Rules, Memories, Skills and Commit are English in Breezell as well.
 :::
 
 ## Open the panel
 
-Click the **Skills & Memory** button (the notebook icon) at the top of the chat panel, between **New Chat** (+) and **Chat History**.
+Click the **Rules & Skills & Memory** button (the notebook icon) at the top of the chat panel, between **New Chat** (+) and **Chat History**.
 
-<BzLiaotian biaotilan gaoliang="jiyi" biaoji="1" />
+<BzJietu ming="ui-rules-button" />
 
 You can also open it from Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.mcp" />: the first card on that page is <BzWenben jian="box.mcp.openSkillsMemory" />.
 
@@ -35,7 +35,7 @@ The left side of the panel has two groups:
 
 Pick the scope and the kind on the left. The header shows which one you are editing, and the path at the bottom shows the file it is stored in.
 
-<BzGuize />
+<BzJietu ming="ui-rules" />
 
 The panel saves when you switch pages, leave an editor or close it. <BzWenben jian="rulesMemories.clear" /> at the top right empties the current page; click it twice to confirm.
 
@@ -67,7 +67,7 @@ Memories are short, dated notes: decisions, preferences, how the project is set 
 
 Breezell treats memories as notes, not as rules. When a memory disagrees with your latest request or with the current code, the AI follows the request and the code and offers to update the memory instead. Put anything that must always hold into Rules.
 
-<BzGuize fenye="memories" gaoliang="tianjiajiyi" biaoji="1" />
+<BzJietu ming="ui-memories" />
 
 1. Open <BzWenben jian="common.workspace" /> ▸ Memories (or <BzWenben jian="common.global" /> ▸ Memories).
 2. Click <BzWenben jian="rulesMemories.addMemory" />.
@@ -80,7 +80,7 @@ Each memory is a card with its date. Hover a card to delete it. The number besid
 | <BzWenben jian="common.workspace" /> | `{workspace}/.breezell/memories/workspace_memories.md` |
 | <BzWenben jian="common.global" /> | `~/.breezell/memories/global_memories.md` |
 
-Memories need a plan with Super Memory. Without one, the page shows <BzWenben jian="superMemory.proRequired" />. For memories the AI collects on its own, see [Super Memory](/super-memory).
+Memories need a plan with Super Memory. Without one, the page shows <BzWenben jian="superMemory.proRequired" />. For memories the AI collects on its own, see [Super Memory](./super-memory).
 
 ## Skills
 
@@ -94,7 +94,7 @@ A skill is a folder with a `SKILL.md` file. Breezell gives the AI the name and d
 4. Write the instructions: steps, rules and the expected result.
 5. Click <BzWenben jian="skills.createSkill" />.
 
-<BzGuize fenye="xinjineng" />
+<BzJietu ming="ui-skill-new" />
 
 | Scope | Folder |
 | --- | --- |
@@ -111,9 +111,9 @@ Drag files onto the skills list: <BzWenben jian="skills.dropZipPrompt" />. A `.z
 
 Click the **Skills** button (the layers icon) in the row under the chat input:
 
-<BzLiaotian jinengpan gaoliang="jineng" biaoji="1" />
+<BzJietu ming="ui-skills" />
 
-- <BzWenben jian="skills.builtinTab" />: the skills that come with Breezell, such as `brainstorming` or `requesting-code-review`. They follow the **Superpowers Skills** switch in <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />. Each one starts switched off; turn on the ones you want. Your own skills start switched on.
+- <BzWenben jian="skills.builtinTab" />: the skills that come with Breezell, each with its own switch. The ones on by default are `office-documents` (Office documents and PDF), `breezell-settings`, `phone-control`, the main HyperFrames skills for video making, and the Cloudflare skills; the others (for example `grill-me` and `code-security-audit`) you turn on yourself. Your own skills start switched on.
 - <BzWenben jian="skills.myTab" />: your workspace and global skills.
 - The switch turns a skill on or off. A skill that is off is not offered to the AI.
 - The arrow button (<BzWenben jian="inputToolbar.referenceSkill" />) adds the skill to your message, so the AI uses it for this request.
@@ -126,7 +126,7 @@ Switching skills or MCP servers on or off changes the start of the prompt, which
 
 Commit changes how Breezell writes Git commit messages when you generate one.
 
-<BzGuize fenye="commit" />
+<BzJietu ming="ui-commit" />
 
 - An empty page uses Breezell's built-in Conventional Commits prompt.
 - Text on the page **replaces** the built-in prompt completely. Breezell still gives the model the diff, the branch and recent commits, so describe only the style: language, format, length.

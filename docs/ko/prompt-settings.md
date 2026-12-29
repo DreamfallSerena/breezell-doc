@@ -15,14 +15,14 @@ Breezell은 AI에 상시 적용되는 네 가지 지침을 **Rules, Memories & S
 | **Commit** | AI가 생성하는 Git 커밋 메시지의 형식 | 커밋 메시지를 생성할 때 |
 
 ::: tip 이 페이지의 화면 안내
-아래의 Breezell 화면은 Breezell 소스 코드를 바탕으로 HTML로 다시 만든 것입니다. 화면의 텍스트는 이 페이지의 언어를 따릅니다. 패널의 탐색 메뉴는 직접 클릭해 볼 수 있습니다. Rules, Memories, Skills, Commit 같은 레이블은 Breezell에서도 영어로 표시됩니다.
+아래의 Breezell 그림은 실제 화면의 스크린샷입니다(버전 1.4.777). 이 페이지의 언어와 이 사이트의 밝은/어두운 모드에 맞춰 바뀝니다. Rules, Memories, Skills, Commit 같은 레이블은 Breezell에서도 영어로 표시됩니다.
 :::
 
 ## 패널 열기
 
-채팅 패널 상단의 **Skills & Memory** 버튼(노트 아이콘)을 클릭합니다. 이 버튼은 **New Chat**(+) 버튼과 **Chat History** 버튼 사이에 있습니다.
+채팅 패널 상단의 **Rules & Skills & Memory** 버튼(노트 아이콘)을 클릭합니다. 이 버튼은 **New Chat**(+) 버튼과 **Chat History** 버튼 사이에 있습니다.
 
-<BzLiaotian biaotilan gaoliang="jiyi" biaoji="1" />
+<BzJietu ming="ui-rules-button" />
 
 Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.mcp" />에서도 열 수 있습니다. 이 페이지의 첫 번째 카드가 <BzWenben jian="box.mcp.openSkillsMemory" />입니다.
 
@@ -35,7 +35,7 @@ Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.mcp" />에서도 �
 
 왼쪽에서 범위와 종류를 선택합니다. 헤더에는 지금 편집 중인 항목이 표시되고, 하단의 경로에는 그 내용이 저장되는 파일이 표시됩니다.
 
-<BzGuize />
+<BzJietu ming="ui-rules" />
 
 패널은 페이지를 전환하거나, 편집기를 벗어나거나, 패널을 닫을 때 저장됩니다. 오른쪽 상단의 <BzWenben jian="rulesMemories.clear" />는 현재 페이지의 내용을 비웁니다. 확인을 위해 두 번 클릭해야 합니다.
 
@@ -67,7 +67,7 @@ Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.mcp" />에서도 �
 
 Breezell은 메모리를 규칙이 아닌 메모로 취급합니다. 메모리가 최신 요청이나 현재 코드와 맞지 않으면 AI는 요청과 코드를 따르고, 대신 메모리를 업데이트하자고 제안합니다. 항상 지켜야 하는 내용은 Rules에 작성하세요.
 
-<BzGuize fenye="memories" gaoliang="tianjiajiyi" biaoji="1" />
+<BzJietu ming="ui-memories" />
 
 1. <BzWenben jian="common.workspace" /> ▸ Memories(또는 <BzWenben jian="common.global" /> ▸ Memories)를 엽니다.
 2. <BzWenben jian="rulesMemories.addMemory" />를 클릭합니다.
@@ -80,7 +80,7 @@ Breezell은 메모리를 규칙이 아닌 메모로 취급합니다. 메모리�
 | <BzWenben jian="common.workspace" /> | `{workspace}/.breezell/memories/workspace_memories.md` |
 | <BzWenben jian="common.global" /> | `~/.breezell/memories/global_memories.md` |
 
-메모리를 사용하려면 슈퍼 메모리가 포함된 요금제가 필요합니다. 요금제가 없으면 페이지에 <BzWenben jian="superMemory.proRequired" />라는 안내가 표시됩니다. AI가 스스로 수집하는 메모리는 [슈퍼 메모리](/super-memory)를 참고하세요.
+메모리를 사용하려면 슈퍼 메모리가 포함된 요금제가 필요합니다. 요금제가 없으면 페이지에 <BzWenben jian="superMemory.proRequired" />라는 안내가 표시됩니다. AI가 스스로 수집하는 메모리는 [슈퍼 메모리](./super-memory)를 참고하세요.
 
 ## Skills
 
@@ -94,7 +94,7 @@ Breezell은 메모리를 규칙이 아닌 메모로 취급합니다. 메모리�
 4. 지침을 작성합니다. 단계, 규칙, 기대하는 결과를 적습니다.
 5. <BzWenben jian="skills.createSkill" />를 클릭합니다.
 
-<BzGuize fenye="xinjineng" />
+<BzJietu ming="ui-skill-new" />
 
 | 범위 | 폴더 |
 | --- | --- |
@@ -111,9 +111,9 @@ Breezell은 메모리를 규칙이 아닌 메모로 취급합니다. 메모리�
 
 채팅 입력란 아래 줄에 있는 **Skills** 버튼(레이어 아이콘)을 클릭합니다.
 
-<BzLiaotian jinengpan gaoliang="jineng" biaoji="1" />
+<BzJietu ming="ui-skills" />
 
-- <BzWenben jian="skills.builtinTab" />: Breezell에 포함된 스킬로, `brainstorming`, `requesting-code-review` 등이 있습니다. 이 스킬들은 <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />의 **Superpowers Skills** 스위치를 따릅니다. 기본 제공 스킬은 처음에 모두 꺼져 있으므로 필요한 스킬을 켜세요. 직접 만든 스킬은 처음부터 켜져 있습니다.
+- <BzWenben jian="skills.builtinTab" />: Breezell에 포함된 스킬로, 각각 스위치가 있습니다. 기본으로 켜져 있는 것은 `office-documents`(Office 문서와 PDF), `breezell-settings`, `phone-control`, 동영상 제작용 HyperFrames의 주요 스킬, Cloudflare 관련 스킬이며, 그 외(예: `grill-me`, `code-security-audit`)는 직접 켜야 합니다. 직접 만든 스킬은 처음부터 켜져 있습니다.
 - <BzWenben jian="skills.myTab" />: 사용자의 워크스페이스 스킬과 전역 스킬입니다.
 - 스위치로 스킬을 켜거나 끕니다. 꺼진 스킬은 AI에 제공되지 않습니다.
 - 화살표 버튼(<BzWenben jian="inputToolbar.referenceSkill" />)은 스킬을 메시지에 추가하므로 AI가 이번 요청에 그 스킬을 사용합니다.
@@ -126,7 +126,7 @@ Breezell은 메모리를 규칙이 아닌 메모로 취급합니다. 메모리�
 
 Commit에서는 커밋 메시지를 생성할 때 Breezell이 Git 커밋 메시지를 작성하는 방식을 바꿀 수 있습니다.
 
-<BzGuize fenye="commit" />
+<BzJietu ming="ui-commit" />
 
 - 페이지가 비어 있으면 Breezell의 내장 Conventional Commits 프롬프트를 사용합니다.
 - 페이지에 입력한 텍스트는 내장 프롬프트를 완전히 **대체합니다**. Breezell은 여전히 diff, 브랜치, 최근 커밋을 모델에 제공하므로 스타일(언어, 형식, 길이)만 설명하면 됩니다.

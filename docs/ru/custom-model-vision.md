@@ -8,14 +8,14 @@ description: Позвольте текстовой модели работать
 Некоторые модели умеют читать только текст. С **визуальным прокси** такая модель всё равно может работать со скриншотами и другими изображениями: сначала изображение читает вторая модель, которая умеет видеть, а Breezell передаёт её текстовое описание текстовой модели.
 
 ::: tip Об экранах на этой странице
-Экраны Breezell ниже воссозданы на HTML по исходному коду Breezell. Текст на них следует языку этой страницы. Меню моделей в диалоговом окне «Визуальный прокси» интерактивно.
+Изображения Breezell ниже — снимки настоящего интерфейса (версия 1.4.777). Они следуют языку этой страницы и светлому или тёмному оформлению сайта.
 :::
 
 ## Когда это нужно
 
-Breezell знает, какие модели не принимают изображения. В Box ▸ <BzWenben jian="tab.models" /> первый значок возможностей (<BzWenben jian="box.models.filter.vision" />) у таких моделей серый, и только у них в меню **⋯** есть пункт <BzWenben jian="models.visionProxy" />.
+Breezell знает, какие модели не принимают изображения. В Box на вкладке <BzWenben jian="tab.models" /> у каждой модели показаны значки того, что она умеет; у таких моделей нет значка <BzWenben jian="box.models.filter.vision" />, и только у них в меню **⋯** есть пункт <BzWenben jian="models.visionProxy" />.
 
-Например, у провайдера DeepSeek модели `deepseek-v4-pro`, `deepseek-chat` и `deepseek-reasoner` — только текстовые, а модели Flash читают изображения сами. Все модели Claude читают изображения нативно, а моделям Breezell прокси не нужен никогда.
+Например, у провайдера DeepSeek модель `deepseek-v4-pro` — только текстовая, а `deepseek-flash` читает изображения сама. Все модели Claude читают изображения нативно, а моделям Breezell прокси не нужен никогда.
 
 Что произойдёт, если прикрепить изображение к текстовой модели без прокси, зависит от провайдера:
 
@@ -38,11 +38,11 @@ Breezell знает, какие модели не принимают изобр�
 
 ### 1. Откройте меню модели
 
-1. Откройте Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.models" />, нажмите <BzWenben jian="box.models.group.api" /> и выберите **DeepSeek**.
-2. Включите `deepseek-v4-pro`, если эта модель ещё не включена. Её значок <BzWenben jian="box.models.filter.vision" /> серый.
-3. Нажмите **⋯** в конце её строки и выберите <BzWenben jian="models.visionProxy" />.
+1. Откройте Box, нажмите вверху вкладку <BzWenben jian="tab.models" />, а слева — <BzWenben jian="box.models.nav.providers" />. Выберите <BzWenben jian="box.models.group.api" />, а затем **DeepSeek**.
+2. Включите `deepseek-v4-pro`, если эта модель ещё не включена. Значка <BzWenben jian="box.models.filter.vision" /> у неё нет.
+3. Нажмите **⋯** в её строке и выберите <BzWenben jian="models.visionProxy" />.
 
-<BzMoxingye fenlei="api" tigongshang="deepseek" moxing="deepseek" yipeizhi caidan caidanhang="deepseek-v4-pro" caidangaoliang="shijue" gaoliang="gengduo" biaoji="1" :dakai="['deepseek-v4-pro']" :xuanzeqi="false" :peizhi="false" :yetou="false" />
+<BzJietu ming="vision-menu" />
 
 ### 2. Выберите модель распознавания изображений
 
@@ -52,9 +52,9 @@ Breezell знает, какие модели не принимают изобр�
 2. Выберите модель, например `claude-sonnet-5-5`.
 3. Нажмите <BzWenben jian="common.save" />.
 
-Попробуйте меню здесь:
+Диалоговое окно с выбранной моделью и открытым списком:
 
-<BzShijuedaili zhankai gaoliang="xuanze" biaoji="2" />
+<BzJietu ming="ui-vision-dialog" />
 
 Подойдёт любая модель, которая читает изображения. `claude-sonnet-5-5` подробно описывает насыщенные скриншоты; `claude-haiku-5-5` быстрее и дешевле для простых изображений.
 
@@ -62,17 +62,17 @@ Breezell знает, какие модели не принимают изобр�
 
 Выберите `deepseek-v4-pro` под полем ввода чата, вставьте или перетащите изображение в поле ввода и отправьте сообщение.
 
-<BzLiaotian moxing="deepseek-v4-pro" houzhui="200K High" tupian />
+<BzJietu ming="ui-vision-attached" />
 
 Теперь текстовая модель отвечает по изображению:
 
-<BzLiaotian moxing="deepseek-v4-pro" houzhui="200K High" wentupian wen="Почему при запуске приложения появляется эта ошибка?" da="На скриншоте видно: Error: Cannot find module './config.json' (в loadConfig, src/config.ts, строка 4). Приложение ищет config.json рядом со скомпилированным файлом, но сборка его не копирует. Добавьте config.json в список файлов, которые копирует сборка, или загружайте его по пути относительно корня проекта." />
+<BzJietu ming="ui-vision-asked" />
 
 ## Когда Breezell просит настроить визуальный прокси
 
 Если вы прикрепляете изображение для текстовой модели официального провайдера, а прокси у этой модели ещё нет, Breezell не отправляет изображение и показывает над полем ввода такое уведомление:
 
-<BzLiaotian moxing="deepseek-v4-pro" houzhui="200K High" tupian tishi="xuyao" gaoliang="tishi" biaoji="1" />
+<BzJietu ming="ui-vision-hint" />
 
 Нажмите <BzWenben jian="chat.visionProxyHint.configureAction" />, чтобы открыть Box и настроить прокси, как описано выше, а затем отправьте сообщение снова.
 
@@ -91,7 +91,7 @@ Breezell знает, какие модели не принимают изобр�
 
 ## Итог
 
-1. Box ▸ <BzWenben jian="tab.models" />: найдите текстовую модель (серый значок <BzWenben jian="box.models.filter.vision" />).
+1. Box ▸ <BzWenben jian="tab.models" />: найдите текстовую модель (без значка <BzWenben jian="box.models.filter.vision" />).
 2. **⋯** ▸ <BzWenben jian="models.visionProxy" />.
 3. В <BzWenben jian="models.visionProxyModel" /> выберите модель, которая читает изображения, и сохраните.
 4. Отправляйте изображения текстовой модели как обычно.

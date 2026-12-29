@@ -8,7 +8,7 @@ description: 5 回の協力で Entanglement と Teams を解除するための�
 Entanglement と Teams は、すべての有料プランに含まれています。Free プランでも、個人用の招待リンクから 5 人の Breezell ユーザーに協力してもらうと、2 つのモードを**永久に**解除できます。このページでは、サインインからモードを使い始めるまでの流れを、短いチュートリアルに分けて説明します。
 
 ::: tip このページの画面について
-以下の画面は、Breezell と breezell.com のソースコードをもとに HTML で再現したもので、一部のボタンはクリックできます。breezell.com は英語でのみ提供されているため、サイトの画面はこのガイドのどの言語でも英語で表示されます。一方、Breezell の画面はこのページの言語に従います。サイトの各画面の上部にあるバーには、開いているページのアドレスが表示されます。画面内の名前、メールアドレス、リンク、コードは一例です。
+画像はすべて実際の画面のスクリーンショットです。Breezell（バージョン 1.4.777）はこのページの言語で、英語版のみの breezell.com は英語で表示されています。名前、メールアドレス、リンク、コードはすべて例です。
 :::
 
 ## チュートリアルの一覧 {#overview}
@@ -40,21 +40,21 @@ Entanglement と Teams は、すべての有料プランに含まれています
 
 ### ステップ 1：アカウントカードを開く {#sign-in-card}
 
-Breezell の設定ページである Box を開きます。タイトルバー左側の切り替えで **Box** をクリックします（ほかの開き方は [カスタム API（BYOK）](/custom-api) で紹介しています）。サイドバー下部のアカウントカードには <BzWenben jian="box.account.notSignedIn" /> と表示されています。これをクリックします。
+Breezell の設定ページである Box を開きます。タイトルバー左側の切り替えで **Box** をクリックします（ほかの開き方は [カスタム API（BYOK）](./custom-api) で紹介しています）。サイドバー下部のアカウントカードには <BzWenben jian="box.account.notSignedIn" /> と表示されています。これをクリックします。
 
-<BzHezi zu="none" zhanghu="weidenglu" zhanghugaoliang="ka" biaoji="1" />
+<BzJietu ming="ui-account-out" />
 
 ### ステップ 2：「ログイン」をクリックする {#sign-in-button}
 
 カードの上にアカウントパネルが開きます。<BzWenben jian="box.account.signIn" /> をクリックします。Breezell が既定のブラウザーで breezell.com のサインインページを開きます。
 
-<BzHezi zu="none" zhanghu="weidenglu" zhanghukai zhanghugaoliang="denglu" biaoji="2" />
+<BzJietu ming="ui-account-sign-in" />
 
 ### ステップ 3：サイトでサインインする {#sign-in-website}
 
 このブラウザーでまだ breezell.com にサインインしていない場合は、サインインページが表示されます。メールアドレスとパスワードを入力して **Sign In** をクリックするか、**Continue with GitHub** を使います。アカウントをまだ持っていない場合は、下部の **Sign Up** をクリックし、3 つのステップでアカウントを作成します（[アカウントを作成する](#assist-register) を参照）。
 
-<BzWangzhan ye="denglu" laiyuan="bianjiqi" gaoliang="denglu" biaoji="3" />
+<BzJietu ming="web-login" />
 
 ブラウザーですでにサインインしている場合、サイトはこのステップを省略し、そのまま確認画面に進みます。
 
@@ -62,7 +62,7 @@ Breezell の設定ページである Box を開きます。タイトルバー左
 
 サイトに、Breezell があなたのアカウントでサインインしてよいかを確認する画面が表示されます。カードの名前とメールアドレスを確かめてから、**Sign in** をクリックします。別のアカウントを使う場合は、代わりに **or sign in with another account** をクリックします。
 
-<BzWangzhan ye="zhuomian" gaoliang="queren" biaoji="4" />
+<BzJietu ming="web-confirm" />
 
 続いて、Breezell を開いてよいかをブラウザーが尋ねます。**Open** を選びます。このページで確認するのは、自分で Breezell からサインインを始めた直後だけにしてください。
 
@@ -70,13 +70,13 @@ Breezell の設定ページである Box を開きます。タイトルバー左
 
 ページにサインインの完了が表示されたら、タブを閉じてかまいません。
 
-<BzWangzhan ye="zhuomian" zhuangtai="wancheng" />
+<BzJietu ming="web-confirmed" />
 
 Breezell が自動的に続行しない場合は、ページの案内に従い、表示されたコードをコピーして Breezell のサインインページに貼り付けます。
 
 Breezell に戻ると、アカウントカードにあなたの名前、プラン、メールアドレスが表示されます。クリックすると、プランと残高を確認できます。
 
-<BzHezi zu="none" zhanghu="yidenglu" zhanghukai />
+<BzJietu ming="ui-account" />
 
 Breezell はサインインの完了を最大 5 分間待ちます。それ以上かかった場合は、もう一度 <BzWenben jian="box.account.signIn" /> をクリックします。
 
@@ -86,15 +86,15 @@ Breezell はサインインの完了を最大 5 分間待ちます。それ以�
 
 1. [breezell.com](https://breezell.com) を開き、エディターと**同じアカウント**でサインインします。右上のアバターをクリックし、**Profile** をクリックします。
 
-<BzWangzhan ye="caidan" gaoliang="profile" biaoji="1" />
+<BzJietu ming="web-account-menu" />
 
 2. アカウントのページで、左側のサイドバーにある **Settings** をクリックします。サイドバー下部にある自分の名前のメニューを開き、**Account settings** をクリックしても開けます。
 
-<BzWangzhan ye="yonghucaidan" gaoliang="zhanghushezhi" biaoji="2" />
+<BzJietu ming="web-profile-menu" />
 
 3. Settings には、アカウントの詳細、チーム、解除カード **Unlock Entanglement and Teams Modes**、サインアウトのオプションが表示されます。カードには、集まった協力の数が表示されます。
 
-<BzWangzhan ye="shezhi" :jindu="0" gaoliang="ka" biaoji="3" />
+<BzJietu ming="web-unlock" />
 
 有料プランを利用している場合は、代わりにカードに **Entanglement and Teams modes are included in your plan** と表示され、何もする必要はありません。[チュートリアル 7](#use) に進んでください。
 
@@ -102,11 +102,11 @@ Breezell はサインインの完了を最大 5 分間待ちます。それ以�
 
 1. 解除カードで **Generate invite link** をクリックします。
 
-<BzWangzhan ye="shezhi" :jindu="0" gaoliang="shengcheng" biaoji="1" />
+<BzJietu ming="web-unlock-generate" />
 
-2. ボタンの下にリンクが表示されます。最初のボタンは **Regenerate** に変わり、その横に **Copy link** が表示されます。**Copy link** をクリックすると、ボタンに一瞬 **Copied** と表示されます。ここで試してみてください。
+2. ボタンの下にリンクが表示されます。最初のボタンは **Regenerate** に変わり、その横に **Copy link** が表示されます。**Copy link** をクリックすると、ボタンに一瞬 **Copied** と表示されます。
 
-<BzWangzhan ye="shezhi" :jindu="0" lianjie gaoliang="fuzhi" biaoji="2" />
+<BzJietu ming="web-unlock-link" />
 
 3. クリップボードには、短いメッセージとリンクが入っています。
 
@@ -138,7 +138,7 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 招待ページには、あなたを招待した人の名前が表示されます。breezell.com にサインインしていない場合は、先にサインインまたは登録するよう求められます。
 
-<BzWangzhan ye="yaoqing" zhuangtai="weidenglu" gaoliang="zhuce" biaoji="1" />
+<BzJietu ming="web-invite-signed-out" />
 
 - Breezell アカウントをまだ持っていない場合は **Register** をクリックし、ステップ 2 に進みます。
 - アカウントを持っている場合は **Sign in** をクリックします。メールアドレスとパスワード、または GitHub でサインインし、ステップ 3 に進みます。
@@ -146,9 +146,9 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 ### ステップ 2：アカウントを作成する {#assist-register}
 
-**Register** をクリックすると **Create Account** が開きます。登録は 3 つのステップに分かれており、上部の番号で示されます。ここで **Next** と **Previous** をクリックして、各ステップを確認できます。
+**Register** をクリックすると **Create Account** が開きます。登録は 3 つのステップに分かれており、今どのステップにいるかがフォームの上部に表示されます。**Next** と **Previous** をクリックすると、ステップを進んだり戻ったりできます。
 
-<BzWangzhan ye="denglu" zhuangtai="zhuce" laiyuan="yaoqing" gaoliang="xiayibu" biaoji="2" />
+<BzJietu ming="web-signup" />
 
 1. **Username**：ユーザー名を決め、**Next** をクリックします。
 2. **Email** と **Verification Code**：メールアドレスを入力し、**Get Code** をクリックします。届いたメールに記載されたコードを入力し、**Next** をクリックします。
@@ -160,13 +160,13 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 招待ページに戻ったら、**Assist** をクリックします。
 
-<BzWangzhan ye="yaoqing" gaoliang="zhuli" biaoji="3" />
+<BzJietu ming="web-invite" />
 
 ### ステップ 4：完了 {#assist-done}
 
 ページに協力が完了したことと、あなたを招待した人の新しい進捗が表示されます。この例では 5 回中 3 回です。
 
-<BzWangzhan ye="yaoqing" zhuangtai="chenggong" :jindu="3" />
+<BzJietu ming="web-invite-done" />
 
 **View my account** をクリックすると、自分のアカウントページが開きます。あとでもう一度リンクを開くと、ページに **You already completed this assist** と表示されます。
 
@@ -176,13 +176,13 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 解除カードは、15 秒ごとと、ブラウザーのタブに戻るたびに自動で更新されます。すぐに確認したい場合は、カード右上の更新ボタンをクリックします。
 
-<BzWangzhan ye="shezhi" :jindu="3" gaoliang="jindu" biaoji="1" />
+<BzJietu ming="web-unlock-progress" />
 
 ### エディターで {#progress-editor}
 
-チャット入力欄の下にあるモードメニューを開き、**Entanglement** または **Teams** にマウスを合わせます。メニューの横に <BzWenben jian="chatMode.entanglementUnlockTitle" /> と進捗が表示されます。この例では <BzWenben jian="chatMode.entanglementUnlockProgress" canshu="3|5" /> です。
+チャット入力欄の下にあるモードメニューを開き、**Entanglement** または **Teams** にマウスを合わせます。メニューの横の説明に鍵アイコンと進捗が表示されます。この例では <BzWenben jian="chatMode.entanglementUnlockProgress" canshu="3;5" /> で、下に <BzWenben jian="chatMode.invite" /> と <BzWenben jian="chatMode.join" /> のボタンがあります。
 
-<BzLiaotian tanchu="moshi" moshi="agent" suoding :jiesuojindu="3" />
+<BzJietu ming="ui-mode-locked-3" />
 
 モードメニューを開くたびに、Breezell は解除状態を改めて確認します。
 
@@ -190,16 +190,16 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 カードに緑のチェックマークと **Entanglement and Teams modes are unlocked** が表示されます。進捗バーと招待ボタンは表示されなくなります。
 
-<BzWangzhan ye="shezhi" :jindu="5" />
+<BzJietu ming="web-unlock-done" />
 
 ## チュートリアル 7：Entanglement と Teams を使う {#use}
 
 1. Breezell で、チャット入力欄の下にあるモードメニューを開きます。メニューを開くと解除状態が確認され、鍵アイコンが消えます。
 2. **Entanglement** または **Teams** を選びます。
 
-<BzLiaotian tanchu="moshi" moshi="entanglement" />
+<BzJietu ming="ui-mode-entanglement" />
 
-各モードの使い方については、[Entanglement モード](/entanglement-mode-overview) と [Teams](/mode-selection#teams) を参照してください。モードがまだロックされている場合は、Box のサイドバー下部にあるアカウントカードを確認してください。モードを解除したアカウントが表示されている必要があります（[チュートリアル 1](#sign-in-editor) を参照）。そのうえで、モードメニューを閉じてからもう一度開きます。
+各モードの使い方については、[Entanglement モード](./entanglement-mode-overview) と [Teams](./mode-selection#teams) を参照してください。モードがまだロックされている場合は、Box のサイドバー下部にあるアカウントカードを確認してください。モードを解除したアカウントが表示されている必要があります（[チュートリアル 1](#sign-in-editor) を参照）。そのうえで、モードメニューを閉じてからもう一度開きます。
 
 ## メッセージと対処法 {#messages}
 
@@ -217,15 +217,15 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 無効または期限切れのリンクの場合：
 
-<BzWangzhan ye="yaoqing" zhuangtai="wuxiao" />
+<BzJietu ming="web-invite-invalid" />
 
 すでに別の人に協力したアカウントの場合：
 
-<BzWangzhan ye="yaoqing" zhuangtai="taren" />
+<BzJietu ming="web-invite-other" />
 
 すでに協力に使われたデバイスの場合。メッセージは **Assist** をクリックしたあと、ボタンの下に表示されます。
 
-<BzWangzhan ye="yaoqing" zhuangtai="shebei" />
+<BzJietu ming="web-invite-device" />
 
 ### 解除カード {#messages-card}
 
@@ -236,7 +236,7 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 | **Entanglement and Teams modes are included in your plan** | ご利用の有料プランに両方のモードが含まれています。 | 対応は不要です。 |
 | **Your Entanglement and Teams modes are unlocked. Welcome!** | Breezell チームがあなたのアカウントで両方のモードを解除しました。 | 対応は不要です。 |
 
-<BzWangzhan ye="shezhi" zhuangtai="bukeyong" gaoliang="chongshi" biaoji="1" />
+<BzJietu ming="web-unlock-error" />
 
 ### エディター {#messages-editor}
 
@@ -249,4 +249,4 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 ## 招待制の理由 {#why}
 
-Breezell のインフラ、保守、開発には継続的な資金が必要です。友達を招待すれば、プランを購入しなくても高度なモードを解除でき、Breezell の成長を後押しすることにもなります。ご支援いただきありがとうございます。バージョン 1.2.8 での変更点については、[バージョン 1.2.8 の利用方法に関するお知らせ](/version-1-2-8-access-update) を参照してください。
+Breezell のインフラ、保守、開発には継続的な資金が必要です。友達を招待すれば、プランを購入しなくても高度なモードを解除でき、Breezell の成長を後押しすることにもなります。ご支援いただきありがとうございます。バージョン 1.2.8 での変更点については、[バージョン 1.2.8 の利用方法に関するお知らせ](./version-1-2-8-access-update) を参照してください。

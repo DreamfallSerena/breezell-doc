@@ -18,7 +18,7 @@ Os exemplos abaixo refletem as configurações atuais e usam o idioma desta pág
 1. Abra o Box (o lado **Box** do alternador na barra de título, ou **Breezell: Open Settings** na Paleta de Comandos).
 2. No grupo <BzWenben jian="box.title" /> à esquerda, clique em <BzWenben jian="tab.featureOptions" />.
 
-<BzHezi ye="tab.featureOptions" gaoliang="ye" biaoji="1"><BzGongneng qianru yetou zu="models" /></BzHezi>
+<BzJietu ming="ui-box-features" />
 
 A maioria das opções integradas é salva imediatamente e vale para todos os espaços de trabalho. A lista de comandos permitidos é separada por projeto. O modo preciso do Windows é salvo após a instalação bem-sucedida do auxiliar; campos de plugins podem ser salvos ao confirmar, perder o foco ou soltar o controle deslizante. Pesquise parte do nome na barra lateral do Box para ir até uma opção.
 
@@ -35,7 +35,7 @@ Se um modelo dedicado for removido ou desativado, o Breezell tenta escolher outr
 
 ### Modelos dedicados
 
-<BzGongneng zu="models" zhuanyong="scmModel" gaoliang="scmModel" biaoji="1" />
+<BzJietu ming="ui-features-commit" />
 
 | Opção | Padrão | O que faz |
 | --- | --- | --- |
@@ -75,6 +75,10 @@ Antes da resposta final, o Cross-Check compara mudanças maiores com o pedido e 
 | <BzWenben jian="featureOptions.crossCheck.enable" /> | Desativado | <BzWenben jian="featureOptions.crossCheck.enableDesc" /> |
 | <BzWenben jian="models.crossCheckModel.title" /> | <BzWenben jian="models.crossCheckModel.followChat" /> | <BzWenben jian="models.crossCheckModel.desc" /> |
 
+### Myth
+
+Nos turnos do Myth dá para configurar etapas como a verificação de reuso, a revisão e os documentos de reuso; o modelo e <BzWenben jian="featureOptions.myth.decisionMode" /> também ficam neste cartão. Cada item está explicado em [Modo Myth](./myth-mode). O modo Myth normalmente exige um plano pago; vale o que o programa mostrar.
+
 ### Otimizar o prompt
 
 <BzWenben jian="featureOptions.promptOptimize.desc" /> O cartão tem apenas a linha de modelo: <BzWenben jian="models.promptOptimizeModel.title" />.
@@ -96,7 +100,7 @@ Quando você destaca texto em uma resposta do chat, aparece uma pequena barra co
 
 <BzWenben jian="featureOptions.toolPermissions.desc" /> Quando um interruptor está desligado, o agente para antes desse tipo de ação e espera você aprová-la ou rejeitá-la no chat. Ferramentas que apenas leem, como ler arquivos, pesquisar no código ou a busca na web, nunca esperam aprovação.
 
-<BzGongneng zu="execution" />
+<BzJietu ming="ui-features-execution" />
 
 | Interruptor | Padrão | Abrange |
 | --- | --- | --- |
@@ -104,7 +108,8 @@ Quando você destaca texto em uma resposta do chat, aparece uma pequena barra co
 | <BzWenben jian="featureOptions.toolPermissions.terminal" /> | Ativado | Comandos do terminal e seus scripts temporários de shell; lotes de ferramentas somente de leitura não usam essa aprovação |
 | <BzWenben jian="featureOptions.toolPermissions.database" /> | Ativado | Executar instruções e criar conexões ou bancos de dados com as ferramentas de banco de dados do Breezell |
 | <BzWenben jian="featureOptions.toolPermissions.media" /> | Desativado | Gerar imagens |
-| <BzWenben jian="featureOptions.toolPermissions.desktop" /> | Desativado | Cliques, digitação, teclas, arrastar e abrir aplicativos com Computer Use; ferramentas apenas de observação ficam de fora |
+| <BzWenben jian="featureOptions.toolPermissions.desktop" /> | Ativado | Cliques, digitação, teclas, arrastar e abrir aplicativos com Computer Use; ferramentas apenas de observação ficam de fora. Veja [Controle do computador](./computer-control) |
+| <BzWenben jian="featureOptions.toolPermissions.externalBrowser" /> | Ativado | Digitar, pressionar teclas, mudar de site e afins nas abas do navegador externo que você compartilhou com o Agent |
 | <BzWenben jian="featureOptions.toolPermissions.mcpTools" /> | Ativado | Ferramentas dos servidores MCP que você adicionou |
 | <BzWenben jian="featureOptions.toolPermissions.teams" /> | Desativado | <BzWenben jian="featureOptions.toolPermissions.teamsDesc" /> no modo Teams |
 
@@ -129,10 +134,11 @@ A lista começa vazia e pertence ao projeto atual. Com a aprovação automática
 | Opção | Padrão | O que faz |
 | --- | --- | --- |
 | <BzWenben jian="featureOptions.subagents.stopWithLead" /> | Desativado | <BzWenben jian="featureOptions.subagents.stopWithLeadDesc" /> |
+| <BzWenben jian="featureOptions.subagents.maxRunning" /> | 5 | <BzWenben jian="featureOptions.subagents.maxRunningDesc" /> Escolha 5, 10 ou 20, ou digite qualquer número de 1 a 50. |
 
 ## Editor
 
-<BzGongneng zu="editor" />
+<BzJietu ming="ui-features-editor" />
 
 ### Comportamento de Código
 
@@ -141,12 +147,17 @@ A lista começa vazia e pertence ao projeto atual. Com a aprovação automática
 | <BzWenben jian="featureOptions.codeBehavior.autoFixLint" /> | Ativado | Depois de cada edição, os erros de lint que ela introduziu são enviados de volta à IA junto com o resultado, para que ela os corrija no mesmo turno. |
 | <BzWenben jian="featureOptions.codeBehavior.autoAcceptChanges" /> | Desativado | As edições da IA são mantidas na hora, sem a etapa de aceitar / rejeitar no editor. |
 | <BzWenben jian="featureOptions.codeBehavior.autoOpenFile" /> | Desativado | Abre cada arquivo no editor quando a IA o edita. |
-| <BzWenben jian="featureOptions.codeBehavior.browserHeadless" /> | Ativado | <BzWenben jian="featureOptions.codeBehavior.browserHeadlessDesc" /> |
-| <BzWenben jian="featureOptions.codeBehavior.browserFollowAgent" /> | Desativado | Quando ligado, usa uma aba Agent visível e dedicada, com prioridade sobre o modo sem interface. |
+| <BzWenben jian="featureOptions.codeBehavior.markdownPreviewByDefault" /> | Ativado | <BzWenben jian="featureOptions.codeBehavior.markdownPreviewByDefaultDesc" /> |
+| <BzWenben jian="featureOptions.codeBehavior.browserDisplay" /> | <BzWenben jian="featureOptions.codeBehavior.browserAuto" /> | Como a página é mostrada quando o Agent navega na web; veja a tabela abaixo. |
 | <BzWenben jian="featureOptions.codeBehavior.expandEditOnComplete" /> | Desativado | <BzWenben jian="featureOptions.codeBehavior.expandEditOnCompleteDesc" /> |
+| <BzWenben jian="featureOptions.codeBehavior.pathCardEveryPath" /> | Desativado | <BzWenben jian="featureOptions.codeBehavior.pathCardEveryPathDesc" /> |
 | <BzWenben jian="featureOptions.codeBehavior.showInlineSuggestions" /> | Ativado | Quando você seleciona código no editor, pequenos botões aparecem ao lado dele para adicionar o código ao chat ou editá-lo. |
 
-O acompanhamento do agente usa uma aba visível dedicada com a marca 「Agent」 e tem prioridade sobre o modo sem interface. Depois de desligar o acompanhamento, a visibilidade depende da configuração sem interface e do estado atual do navegador.
+| <BzWenben jian="featureOptions.codeBehavior.browserDisplay" /> | Efeito |
+| --- | --- |
+| <BzWenben jian="featureOptions.codeBehavior.browserAuto" /> | Mostra uma prévia só quando é preciso, ou deixa você assumir. |
+| <BzWenben jian="featureOptions.codeBehavior.browserBackground" /> | A página fica em segundo plano; você pode abri-la a partir da conversa. |
+| <BzWenben jian="featureOptions.codeBehavior.browserFollow" /> | Mostra automaticamente uma aba dedicada do Agent. |
 
 ### Notificações
 
@@ -164,7 +175,7 @@ Ao escolher um som, ele toca uma vez; o mesmo acontece quando você ativa um dos
 
 ## Inteligência
 
-<BzGongneng zu="intelligence" />
+<BzJietu ming="ui-features-intelligence" />
 
 ### Gerenciamento de Contexto
 
@@ -182,18 +193,19 @@ Em modelos de texto compatíveis, essa opção controla se o Breezell adiciona a
 | <BzWenben jian="featureOptions.nativeWebSearch.always" /> | Adiciona a busca compatível do provedor a cada solicitação, junto das ferramentas do Breezell. |
 | <BzWenben jian="featureOptions.nativeWebSearch.off" /> | Não adiciona a busca nativa controlada pelo Breezell. Isso não desliga a busca própria do Perplexity. |
 
-Há modelos compatíveis da Anthropic, OpenAI (incluindo Codex), Gemini com chave de API, xAI, Perplexity, OpenRouter (incluindo login por conta), Qwen e Zhipu. Ficam de fora Gemini com conta Google, xAI code-fast, Qwen com open no nome e modelos de geração de mídia. Conexões Qwen no formato Anthropic também não recebem busca nativa.
+Há modelos compatíveis da Anthropic, OpenAI (incluindo Codex), Gemini com chave de API, xAI, Perplexity, OpenRouter (incluindo login por conta), Qwen e Zhipu. Ficam de fora xAI code-fast, Qwen com open no nome e modelos de geração de mídia. Conexões Qwen no formato Anthropic também não recebem busca nativa.
 
-### Modos e habilidades
+### Painéis de modo
 
 | Interruptor | Padrão | O que faz |
 | --- | --- | --- |
-| <BzWenben jian="featureOptions.superpowers.enable" /> | Ativado | <BzWenben jian="featureOptions.superpowers.desc" /> São as skills integradas listadas em [Configurações de prompt e habilidades](./prompt-settings#use-skills-in-a-chat). |
 | <BzWenben jian="featureOptions.entanglement.enable" /> | Ativado | <BzWenben jian="featureOptions.entanglement.enableDesc" /> Veja [Modo Entanglement](./entanglement-mode-overview). |
+
+Os interruptores das skills não ficam nesta página; ative ou desative cada uma no painel Skills do chat. Veja [Usar skills em um chat](./prompt-settings#use-skills-in-a-chat).
 
 ## Sistema
 
-<BzGongneng zu="system" />
+<BzJietu ming="ui-features-system" />
 
 ### Acesso a Arquivos Externos
 
@@ -218,4 +230,4 @@ Só aparece quando um plugin ativo oferece configurações de recursos. Os cart�
 - Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />: A maioria das configurações integradas é salva na hora; as exceções estão indicadas acima.
 - <BzWenben jian="featureOptions.group.models" />: Os recursos secundários seguem o modelo do chat por padrão. Os subagentes têm seu próprio interruptor de seleção automática.
 - <BzWenben jian="featureOptions.group.execution" />: O que o agente pode fazer sem perguntar. A aprovação automática do terminal vem ligada por padrão; desligue para revisar cada comando.
-- <BzWenben jian="featureOptions.group.editor" />, <BzWenben jian="featureOptions.group.intelligence" />, <BzWenben jian="featureOptions.group.system" />: correções de lint, notificações, cartões de plano, busca na web, skills Superpowers e acesso a arquivos fora do espaço de trabalho.
+- <BzWenben jian="featureOptions.group.editor" />, <BzWenben jian="featureOptions.group.intelligence" />, <BzWenben jian="featureOptions.group.system" />: correções de lint, notificações, cartões de plano, busca na web e acesso a arquivos fora do espaço de trabalho.

@@ -1,6 +1,6 @@
 ---
 title: Modo Entanglement
-description: Cómo investiga el modo Entanglement de Breezell los problemas difíciles con hipótesis y evidencias registradas, cómo leer su panel causal y cómo funcionan sus opciones de verificación estricta y de humano en el bucle.
+description: Cómo investiga el modo Entanglement de Breezell los problemas difíciles con hipótesis y evidencias registradas, cómo leer su panel causal y cómo decide que un problema está resuelto.
 ---
 
 # Modo Entanglement
@@ -8,7 +8,7 @@ description: Cómo investiga el modo Entanglement de Breezell los problemas dif�
 **Entanglement** es un <BzWenben jian="chatMode.breezellOriginalMode" />: <BzWenben jian="chatMode.entanglementDetail" />. Puede hacer todo lo que hace Agent (leer, editar, ejecutar comandos) y añade un razonamiento causal explícito y estructurado. La IA formula hipótesis, usa cada llamada a una herramienta para confirmar o descartar una de ellas y solo cambia el código cuando las evidencias respaldan la causa.
 
 ::: tip Sobre las pantallas de esta página
-Las pantallas de Breezell que verás a continuación están recreadas en HTML a partir del código fuente de Breezell. En Breezell, las etiquetas del panel causal también aparecen en inglés; la investigación que se muestra en él es un ejemplo. Haz clic en la flecha del panel para abrir o cerrar sus detalles.
+Las imágenes de Breezell que verás a continuación son capturas de la interfaz real (versión 1.4.777). Siguen el idioma de esta página y el aspecto claro u oscuro de este sitio. En Breezell, las etiquetas del panel causal también aparecen en inglés; la investigación que se muestra en él es un ejemplo. En Breezell, los detalles abiertos se desplazan dentro del panel; las imágenes los muestran completos.
 :::
 
 ## Cuándo usarlo {#when}
@@ -24,11 +24,11 @@ Para ediciones claras y acotadas, Agent es más rápido y usa menos tokens. Adem
 
 ## Iniciar una investigación {#start}
 
-1. Elige **Entanglement** en el menú de modos, bajo el campo de entrada. Si muestra un candado, consulta [Modos bloqueados](/mode-selection#locked).
+1. Elige **Entanglement** en el menú de modos, bajo el campo de entrada. Si muestra un candado, consulta [Modos bloqueados](./mode-selection#locked).
 2. Describe el síntoma, lo que esperabas y cualquier límite (archivos que no se deben tocar, pruebas que deben pasar).
 3. Envía el mensaje. El panel causal aparece sobre la conversación y sigue la investigación.
 
-<BzLiaotian moshi="entanglement" jiuchan="verify" gaoliang="mianban" biaoji="1" yinguo="Cifra obsoleta" yinguowen="El contador lee un array distinto del que cambia deleteTask().|Root cause: deleteTask() filtra una copia del array de tareas|Predict: tras la corrección, el recuento del filtro Active también baja en uno" wen="Después de eliminar una tarea, el contador sigue mostrando el número anterior. Averigua por qué y corrígelo." da="Estoy comprobando si deleteTask() cambia el mismo array que lee renderCounters()." />
+<BzJietu ming="ui-causal" />
 
 En la respuesta, una línea **Tracing Causal Pathways** marca cada actualización de la investigación; haz clic en ella para leer el razonamiento que hay detrás. Cuando la investigación termina, la línea muestra **Causal Trace Complete**.
 
@@ -36,7 +36,7 @@ En la respuesta, una línea **Tracing Causal Pathways** marca cada actualizació
 
 La fila superior del panel muestra en qué punto está la investigación:
 
-<BzJiuchan jieduan="verify" gaoliang="jieduan" biaoji="1" />
+<BzJietu ming="ui-causal-steps" />
 
 | Parte | Significado |
 | --- | --- |
@@ -50,11 +50,11 @@ La línea de debajo va mostrando el estado actual cada pocos segundos: la valora
 
 Haz clic en la flecha de la derecha para abrir los detalles:
 
-<BzJiuchan jieduan="verify" zhankai />
+<BzJietu ming="ui-causal-open" />
 
 | Sección | Contenido |
 | --- | --- |
-| Completion contract | En qué consiste la tarea (**Target**) y cuándo se considera terminada (**Done**). |
+| Completion contract | En qué consiste la tarea (**Target**) y cuándo se considera terminada (**Done**). También indica cuántos de los archivos modificados se han comprobado (**Coverage**). |
 | Root cause | La explicación actual, con el **Mechanism** (cómo la causa produce el síntoma) y un **Counterfactual** (qué pasaría sin ella). |
 | Hypotheses | Cada hipótesis con su id y su estado: testing, confirmed o rejected. Una hipótesis en testing tiene un criterio **Kill**: la observación que la descartaría. Las rechazadas conservan la **Lesson** aprendida y aparecen en **Resolved**. |
 | Evidence | Los hallazgos más recientes por turno (t2, t3…), con su peso: doble flecha hacia arriba para una observación directa, flecha hacia arriba para un indicio a favor, una onda para un razonamiento sin verificar y flechas hacia abajo para lo que va en contra. La etiqueta indica la herramienta que produjo cada hallazgo. |
@@ -64,29 +64,26 @@ Haz clic en la flecha de la derecha para abrir los detalles:
 
 Cuando la corrección está aplicada y verificada, el panel lo muestra:
 
-<BzJiuchan jieduan="resolved" zhankai />
+<BzJietu ming="ui-causal-resolved" />
 
 Para ocultar el panel, desactiva <BzWenben jian="featureOptions.entanglement.enable" /> en Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />. La investigación en sí no se ve afectada.
 
-## Verificación estricta (experimental) {#strict}
+## Cuándo se considera resuelto {#strict}
 
-En Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.experimental" /> hay una variante más estricta: **<BzWenben jian="experimental.entanglementStrict.title" />**.
+El modelo decide según el caso qué puede demostrar que está arreglado, por ejemplo un diagnóstico, una prueba o tu confirmación. Por eso:
 
-- <BzWenben jian="experimental.entanglementStrict.desc" />
-- <BzWenben jian="experimental.entanglementStrict.note" />
-- <BzWenben jian="experimental.entanglementStrict.cost" />
+- Dale un comando o unos pasos que reproduzcan el problema: el resultado es mucho más fiable.
+- Si el síntoma solo puedes confirmarlo tú (lo que se ve en pantalla, la sensación al usarlo), pruébalo y dile el resultado.
+- Decirle «sigue mal» no revierte en silencio el último cambio; el modelo decide si conservarlo, ajustarlo o revertirlo.
+- Si solo le pides una explicación o una confirmación, no hace falta que haga antes un seguimiento causal.
 
-Con ella activada, el panel muestra una fila **<BzWenben jian="causalGate.title" />**: <BzWenben jian="causalGate.reproduce" /> → <BzWenben jian="causalGate.fix" /> → <BzWenben jian="causalGate.pass" />, con el comando usado para reproducir el error y la base de la confianza.
+::: info La verificación estricta de versiones anteriores
+Desde la 1.4.53, la pestaña «Experimental» ya no tiene «Verificación estricta de Entanglement», «Modelo del modo estricto» ni «Humano en el bucle». Las conversaciones que los tenían activados siguen igual; no tienes que hacer nada.
+:::
 
-<BzJiuchan jieduan="fix" yange gaoliang="yange" biaoji="1" />
+### Comprobarlo contigo a mitad de camino {#human-in-the-loop}
 
-Cuando el mismo comando que fallaba antes de la corrección pasa después de ella, la fila muestra <BzWenben jian="causalGate.proven" />. En <BzWenben jian="experimental.entanglementStrict.model" /> puedes ejecutar el modo estricto con un modelo distinto del que usa el chat.
-
-### Humano en el bucle {#human-in-the-loop}
-
-Una vez activada la verificación estricta, también puedes activar **<BzWenben jian="experimental.humanLoop.title" />**: <BzWenben jian="experimental.humanLoop.desc" />
-
-Hasta que confirmes, la IA solo lee. Cuando tu siguiente mensaje continúa la tarea confirmada («sigue fallando», «continúa»), el trabajo sigue sin volver a preguntarte; una solicitud nueva se comprueba primero contigo.
+La IA puede hacerte preguntas mientras trabaja, por ejemplo para confirmar un paso antes de seguir. Responde en el panel de preguntas; tus respuestas quedan guardadas en la conversación.
 
 ## Consejos {#tips}
 
@@ -95,4 +92,4 @@ Hasta que confirmes, la IA solo lee. Cuando tu siguiente mensaje continúa la ta
 - Revisa las conclusiones del panel y la verificación antes de confiar en un cambio importante. El panel apoya tu decisión; no sustituye tu revisión.
 - Para un problema nuevo y sin relación, inicia una conversación nueva, para que la investigación anterior no se mezcle con la nueva.
 
-Consulta también [Selección de modo](/mode-selection#entanglement) para ver en qué se diferencia Entanglement de los demás modos.
+Consulta también [Selección de modo](./mode-selection#entanglement) para ver en qué se diferencia Entanglement de los demás modos.

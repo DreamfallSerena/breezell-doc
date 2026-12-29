@@ -1,12 +1,15 @@
 ---
 title: Phone app and self-hosted servers
-description: Enable phone connections in Box, connect over a local network, Breezell remote, a self-hosted server or your own tunnel, and learn about phone features, the web version and troubleshooting.
+description: Enable phone connections in Box, connect over a local network, Breezell remote, a self-hosted server or your own tunnel, work directly on the phone, let the AI operate the phone, and learn about the web version and troubleshooting.
 outline: [2, 3]
 ---
 
 # Phone app and self-hosted servers
 
-The Breezell phone app lets you work with projects on a host from your phone. When you connect to a computer, files, terminals and the Agent still run on that computer; the phone lets you view content, send messages and control it. You can add multiple computers and manage each one's projects and conversations separately.
+The Breezell phone app can be used in two ways:
+
+- **Work on projects on a computer:** files, terminals and the Agent run on that computer; the phone lets you view content, send messages and control it. You can add multiple computers and manage each one's projects and conversations separately.
+- **[Work directly on the phone](#on-phone) (Android app):** projects, files and conversations are stored on the phone, the Agent does its work on the phone, and the models come from your computer.
 
 If you want to use your own VPS, start with [self-hosted servers](#own-server): a VPS relays your phone's connection to an existing computer, so the original computer must stay on with Breezell running.
 
@@ -46,15 +49,64 @@ The phone interface currently supports English, 繁體中文, 简体中文, 日�
 1. When you first open the app, choose an appearance and language, then tap “Continue”.
 2. Tap “Sign in with browser”, sign in on the Breezell website that opens, then return to the phone app.
 3. If the browser does not return automatically, reopen the sign-in page or enter the sign-in code provided by the website. The code contains 8 letters or digits in the format `XXXX-XXXX`. It is not a computer pairing PIN. If it expires, start the sign-in process again.
-4. After signing in, tap “Get started”, select “Remote device mode”, then tap “Continue”. Select “Remember my choice” to skip the mode selection next time.
+4. After signing in, tap “Get started”, choose a mode on the mode page (in the Android app it is titled “Where do you want to work?”), then tap “Continue”. Select “Remember my choice” to skip the mode selection next time.
 
-The other option, “GitHub mode”, lets you use your own GitHub token to browse and edit repositories and operate GitHub Actions. It does not connect to your computer or provide a computer terminal or local Agent. Choose “Remote device mode” for the computer connection instructions below.
+To connect to a computer, choose “Remote device mode”; to keep projects on the phone, choose “[This phone](#on-phone)”.
+
+The other option, “GitHub mode”, lets you use your own GitHub token to browse and edit repositories and operate GitHub Actions. It does not connect to your computer or provide a computer terminal or local Agent.
 
 ### Update the Android app
 
 After connecting, open “Computer settings ▸ Updates” from the phone sidebar. Check for updates under “This phone”, then follow the prompts to download the APK and complete the Android installer. If the new phone version requires a computer update, update the computer first. If a native permission has been denied, change it in the system settings.
 
 Test and release builds signed with different keys cannot be installed over each other. Do not uninstall just to retry a download: uninstalling clears the phone's sign-in and settings. Available release versions and installers are those currently provided officially.
+
+## Work directly on the phone {#on-phone}
+
+The phone itself becomes the workspace: you can view files, change code, use the terminal and Git, and also ask the Agent to do the work for you. Projects, files and conversations are all stored on the phone.
+
+| You need | Requirement |
+| --- | --- |
+| Phone | The Breezell app on Android 8 or later (from 1.0.30). The web version and iPhone do not have this feature |
+| Computer | Breezell 1.4.777 or later, to provide the models |
+| Switch | **Box ▸ <BzWenben jian="tab.phone" /> ▸ <BzWenben jian="box.phone.models" />** on the computer, on by default |
+
+### Get started {#on-phone-start}
+
+1. After signing in, choose **This phone** under “Where do you want to work?”. If you are already working on a computer, pick **This phone** from the computer list in the sidebar.
+2. Create a project, or open an existing folder.
+3. Tell the Agent in the conversation what to do.
+
+The Agent uses the models set up on the computer, including your API keys, the accounts you are signed in to and Breezell's models. The requests go out from the computer and the usage is counted on the computer; keys are not sent to the phone. So the computer has to be online when you ask the Agent to work.
+
+From phone app 1.0.31, you do not have to switch to the computer first: when you send a message, the app connects to the computer by itself, over Breezell remote too. When the phone has no models yet, it also connects by itself the first time to get them, and shows **Connecting to the computer…**. A Breezell remote connection made this way ends after about a minute without use, so it does not keep counting time.
+
+In these cases you still need to act:
+
+- You have never chosen a computer: connect to the computer once first.
+- The computer is offline: start the computer and Breezell.
+- Your remote hours have run out: see [Use Breezell remote](#breezell-remote).
+- Another phone is connected at the moment: follow the on-screen instructions.
+
+### Where are the projects kept? {#on-phone-files}
+
+| Option | Description |
+| --- | --- |
+| Created inside Breezell | Other apps cannot see it. Uninstalling Breezell deletes it too |
+| **Phone storage** | Open or create a project in folders such as Downloads or Documents and read and write the original files directly. You have to allow Breezell to access all files in the Android settings |
+| **Import a folder…** / **Import files…** | You work on the copied files; the originals do not change |
+
+::: warning Before uninstalling
+Projects kept inside Breezell exist only on this phone. Before uninstalling, copy them to a computer first, or save them out with **Save a copy…** in the file menu.
+:::
+
+### Copy between the phone and a computer {#on-phone-copy}
+
+- In the file menu you can choose **Copy to this phone**, or **Copy to** a particular computer.
+- In the conversation menu you can choose **Continue on this phone**, or continue on a particular computer.
+- Files over 20 MB, files that cannot be read and files that were just changed at the destination are not copied; the screen lists their names.
+
+In **Box ▸ This phone ▸ Phone workspace** you can check the models and the space used, get back files you have just deleted, and delete all projects and conversations. **Work while the app is out of view** decides whether the Agent carries on after you switch to another app; a notification is shown while it works.
 
 ## First connection: check it on the same network {#first-connection}
 
@@ -196,6 +248,8 @@ The web version still requires the original computer to be running. Connecting f
 
 ## What can you do on the phone? {#using-phone}
 
+The table below describes what happens when connected to a computer. In the phone's own workspace, the work takes place on the phone; see [Work directly on the phone](#on-phone).
+
 | Task | How it works and where it runs |
 | --- | --- |
 | Manage projects | Choose projects on the connected host and browse or open host folders; each host's content stays separate when you switch computers |
@@ -213,6 +267,16 @@ Choose a project after connecting. Use the sidebar to switch between existing pr
 Create a new conversation in “Chat” or open an existing one to continue. The mode and model selectors in the input area use options provided by the computer. Supported parameters and plugin modes also depend on the computer version. When the Agent requests tool approval or an answer to a question, respond directly using the cards on the phone. Use the conversation's stop button when you need to stop it.
 
 Use the paperclip to add photos, take a photo or attach files. You can also mention project files. Selected attachments are uploaded to the computer first; you can send the message once uploading finishes. The current limit is 10 attachments per message and 20 MiB per file.
+
+### Voice input and accounts {#voice-accounts}
+
+Tap the microphone in the input box (**Voice input**) to type by speaking; your computer turns the speech into text. The first time, you may have to wait while the computer downloads the voice model. In a browser, only pages opened over `https` can use the microphone.
+
+The provider page under “Computer settings ▸ Models” can list the several accounts signed in on the computer; tap **Use**, **Remove** or **Add account**, and you can also set each account's name, network and models. Accounts whose sign-in has expired are marked.
+
+### Office files, PDF and pictures {#office-files}
+
+The phone app and the web version (from 1.0.28) can open, edit and save Excel, Word, PowerPoint, PDF and picture files directly, whether they are on the computer or on GitHub. For the same kind of feature on the computer, see Breezell Office in the plugin market.
 
 ### Edit files, use Git and run terminal commands
 
@@ -240,6 +304,39 @@ Completion notifications depend on still receiving events from the host. Deliver
 
 Turning off the phone's screen, switching to another app, changing networks or letting the computer sleep can interrupt the connection. When you reopen the phone app, check the selected host and connection status first. A disconnected phone does not mean the Agent on the host has stopped.
 
+## Let the AI operate the phone screen {#screen-control}
+
+Just say in the conversation what you want done, and the AI can open apps, tap, swipe and type on your phone for you.
+
+### Versions and permissions {#screen-control-setup}
+
+- **Android:** needs the Breezell app on Android 11 or later. It does not work in a browser.
+- **iPhone:** it can only open apps for you; you take it from there.
+- When a permission is needed, the phone asks by itself. You can also go to **This phone ▸ Screen control** to see which steps are still left.
+- The main step is turning on **Breezell screen control** in the Android settings. If the app was not installed from an app store, you may first have to **Allow restricted settings**. Some Android versions also need the **Breezell typing** keyboard turned on.
+
+### Choose which screen it operates {#screen-target}
+
+Choose beside the input box on the phone; the AI touches only the one you pick:
+
+| Option | Result |
+| --- | --- |
+| **This phone** | Operates apps on the phone and leaves the computer alone |
+| **The computer** | Operates with the computer's mouse and keyboard and leaves the phone alone; “Computer control” on the computer is turned on with it |
+| **No screen** | Answers and works on projects as usual |
+
+For opening apps, choose **Full screen** or **Small window** under **How apps open**. Where a small window is not supported, full screen is used.
+
+### Live control {#live-control}
+
+From phone app 1.0.30 and computer 1.4.777, the Agent can keep up with things that move on the screen, such as a small game. This needs Android 11 or later, and the phone asks before it starts whether to allow screen capture. Touch the screen or tap stop and it lets go.
+
+::: warning Take care while using it
+- It asks you first before paying, deleting or sending (including swipe to pay or swipe to confirm).
+- While it works, the screen image and the names of buttons and fields are sent to the model you chose; a notice stays at the top of the screen, and you can tap **Stop** at any time.
+- You always type passwords yourself.
+:::
+
 ## Common settings and stopping connections {#settings}
 
 | Setting | Default | Description |
@@ -250,8 +347,11 @@ Turning off the phone's screen, switching to another app, changing networks or l
 | <BzWenben jian="box.phone.port" /> | `7421` | Change it to an integer from `1024–65535` and click <BzWenben jian="box.phone.apply" /> to save |
 | <BzWenben jian="box.phone.external" /> | Blank | Your own VPN or tunnel address, not a model API address |
 | <BzWenben jian="box.phone.secrets" /> | Off | When enabled, the phone can request to show or copy keys stored on the computer one at a time; the computer notifies you for every transfer |
+| <BzWenben jian="box.phone.models" /> | On | Whether projects on the phone can use this computer's models; turning it off does not affect working on the computer's projects from the phone |
 
-Use <BzWenben jian="box.phone.devices" /> to view each phone's sign-in status and version, and click <BzWenben jian="box.phone.disconnect" /> to disconnect a specific device.
+While <BzWenben jian="box.phone.secrets" /> is off, changing a model service address from the phone requires typing the key again, so the saved key is not sent to the new address; backing up settings from the phone also needs it turned on first.
+
+Use <BzWenben jian="box.phone.devices" /> to view each phone's sign-in status and version, and click <BzWenben jian="box.phone.disconnect" /> to disconnect a specific device. When the phone's sign-in ends, or the computer signs out or changes accounts, connected phones are disconnected automatically.
 
 Turning off <BzWenben jian="box.phone.allow" /> stops the phone connection service and immediately stops terminals started on this computer by the phone and windows opened for it. You can turn it off when you do not need phone features, but save your work first.
 
@@ -275,7 +375,8 @@ If you choose to save SSH sign-in details, they are stored encrypted on the comp
 | Domain or encryption is not ready | Check DNS, public TCP port 443, conflicts with existing services and deployment messages, then update the node or reapply its domain |
 | SSH host key has changed | First verify whether the server was reinstalled or replaced, then re-enter the sign-in details once confirmed |
 | No URL appears for the web version | Wait for the download and certificate to finish; follow the card's instructions to check the version, DNS, port 443 and remote node status |
-| Cannot use it after shutting down the computer | Local network, Breezell remote, self-hosted relays and tunnels all depend on the original computer staying on with Breezell running |
+| Cannot use it after shutting down the computer | Local network, Breezell remote, self-hosted relays and tunnels all depend on the original computer staying on with Breezell running; you cannot connect when the computer is off or Breezell is closed. In the [phone workspace](#on-phone) you can still view files and change code, but the Agent needs the computer to provide models |
+| The phone workspace has no models | Update the computer to 1.4.777 or later and keep it online, check that <BzWenben jian="box.phone.models" /> is on, and sign in to the same account on both |
 | A setting is missing on the phone | Host type, phone version, computer version and host capabilities differ; check for updates first |
 | Unsure how to retry after deployment fails | For a new server, correct the cause and add it again; for an existing node, click <BzWenben jian="box.phone.servers.update" />. Closing the result card does not uninstall it |
 

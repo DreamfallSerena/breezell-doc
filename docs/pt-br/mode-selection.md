@@ -1,6 +1,6 @@
 ---
 title: Seleção de modo
-description: O que cada modo do Breezell — Chat, Plan, Analyze, Entanglement, Agent, Teams e DarkSelene — pode ler, alterar e executar, como funcionam os cartões do Plan e as trocas de modo, e qual modo escolher.
+description: O que cada modo do Breezell — Chat, Plan, Analyze, Entanglement, Agent, Myth, Teams e DarkSelene — pode ler, alterar e executar, como funcionam os cartões do Plan e as trocas de modo, e qual modo escolher.
 ---
 
 # Seleção de modo
@@ -8,26 +8,26 @@ description: O que cada modo do Breezell — Chat, Plan, Analyze, Entanglement, 
 O modo define como a IA trabalha na sua próxima mensagem: o que ela pode ler, o que pode alterar e o que pode executar. Escolha-o na cápsula de modo, no canto inferior esquerdo da caixa de entrada. **Agent** é o padrão e a escolha certa para a maior parte do trabalho.
 
 ::: tip Sobre as telas desta página
-As telas do Breezell abaixo foram recriadas em HTML a partir do código-fonte do Breezell. O texto delas acompanha o idioma desta página. Passe o mouse sobre os modos no menu para ler as descrições deles; os menus e os interruptores dos cartões podem ser clicados.
+As imagens do Breezell abaixo são capturas de tela da interface real (versão 1.4.777). Elas acompanham o idioma desta página e a aparência clara ou escura deste site.
 :::
 
-<BzLiaotian tanchu="moshi" moshi="agent" />
+<BzJietu ming="ui-mode-menu" />
 
-O menu mostra os nomes dos modos em inglês em todos os idiomas. O modo escolhido vale a partir da sua próxima mensagem; quando você envia em outro modo, uma linha <BzWenben jian="chatMode.switchedTo" canshujian="chatMode.planLabel" /> marca a mudança na conversa. Para o menu em si, veja [Escolher um modo](/dialog-box-overview#mode).
+O menu mostra os nomes dos modos em inglês em todos os idiomas. O modo escolhido vale a partir da sua próxima mensagem; quando você envia em outro modo, uma linha <BzWenben jian="chatMode.switchedTo" canshujian="chatMode.planLabel" /> marca a mudança na conversa. Para o menu em si, veja [Escolher um modo](./dialog-box-overview#mode).
 
 ## O que cada modo pode fazer {#compare}
 
 | Modo | Lê o projeto | Altera arquivos | Executa comandos | Ferramentas MCP |
 | --- | --- | --- | --- | --- |
 | [Chat](#chat) | — | — | — | — |
-| [Plan](#plan) | ✓ | Só o próprio plano | — | — |
-| [Analyze](#analyze) | ✓ | — | — | ✓ |
-| [Entanglement](#entanglement) | ✓ | ✓ | ✓ | ✓ |
-| [Agent](#agent) | ✓ | ✓ | ✓ | ✓ |
-| [Teams](#teams) | ✓ | ✓ | ✓ | ✓ |
-| [DarkSelene](#darkselene) | ✓ | ✓ (segunda etapa, com revisão) | ✓ (segunda etapa) | segunda etapa |
-
-A IA pode usar as suas skills em todos os modos. Em Permissões de Ferramentas, nas [Opções de Recursos](/feature-options-overview), você define se as edições de arquivos e os comandos precisam da sua aprovação.
+| [Plan](#plan) | Sim | Só o próprio plano | — | — |
+| [Analyze](#analyze) | Sim | — | — | Sim |
+| [Entanglement](#entanglement) | Sim | Sim | Sim | Sim |
+| [Agent](#agent) | Sim | Sim | Sim | Sim |
+| [Myth](#myth) | Sim | Sim | Sim | Sim |
+| [Teams](#teams) | Sim | Sim | Sim | Sim |
+| [DarkSelene](#darkselene) | Sim | Sim (segunda etapa, com revisão) | Sim (segunda etapa) | segunda etapa |
+A IA pode usar as suas skills em todos os modos. Em Permissões de Ferramentas, nas [Opções de Recursos](./feature-options-overview), você define se as edições de arquivos e os comandos precisam da sua aprovação.
 
 ## Chat {#chat}
 
@@ -35,7 +35,7 @@ A IA pode usar as suas skills em todos os modos. Em Permissões de Ferramentas, 
 
 Use Chat para perguntas, explicações, comparar ideias ou rascunhar textos. A IA responde com base na conversa e no contexto que você anexa; ela não abre arquivos do projeto por conta própria nem executa nada. Ainda assim, ela pode salvar uma memória quando você pede que ela se lembre de algo.
 
-<BzLiaotian moshi="normal" wen="Qual é a diferença entre debounce e throttle?" da="Os dois limitam a frequência com que uma função é executada. O debounce espera as chamadas pararem por um instante e então executa uma vez; o throttle executa no máximo uma vez por intervalo enquanto as chamadas continuam. Use debounce na pesquisa enquanto se digita e throttle em handlers de rolagem ou redimensionamento." />
+<BzJietu ming="ui-answer" />
 
 ## Plan {#plan}
 
@@ -46,7 +46,7 @@ Use Chat para perguntas, explicações, comparar ideias ou rascunhar textos. A I
 3. Clique em <BzWenben jian="planCard.actions.viewPlan" /> para ler e editar o plano. Peça alterações no chat, e a IA revisa o mesmo plano.
 4. Clique em <BzWenben jian="planCard.actions.execute" /> (`Ctrl+Enter`) para executá-lo. O cartão passa a mostrar <BzWenben jian="planCard.actions.executed" />, e as tarefas vão sendo marcadas como concluídas à medida que o trabalho avança.
 
-<BzLiaotian moshi="plan" gaoliang="jihua" biaoji="1" wen="Adicione um interruptor de modo escuro à página de configurações." da="Aqui está um plano. Ele mantém a lógica de tema atual e adiciona uma configuração." jihuabiaoti="Interruptor de modo escuro na página de configurações" jihuazhaiyao="Adicionar ao SettingsPage.vue um interruptor de modo escuro, salvar a escolha, aplicá-la com uma classe de tema no elemento raiz e seguir a configuração do sistema até que o usuário escolha um modo." />
+<BzJietu ming="ui-plan-card" />
 
 <BzWenben jian="planCard.actions.skip" /> descarta o plano. O interruptor <BzWenben jian="planCard.actions.auto" /> no cartão é a mesma configuração que <BzWenben jian="featureOptions.contextManagement.autoPlanExecution" /> nas Opções de Recursos: quando ele está ativado, os novos planos são executados sem nenhum clique.
 
@@ -54,7 +54,7 @@ Use Chat para perguntas, explicações, comparar ideias ou rascunhar textos. A I
 
 No modo Agent, a IA pode decidir que uma tarefa precisa de um plano primeiro. Nesse caso, ela para e mostra um cartão com o motivo:
 
-<BzLiaotian moshi="agent" gaoliang="qiehuanka" biaoji="1" wen="Reescreva a camada de armazenamento para que ela possa sincronizar com o servidor." da="Isso afeta o formato de armazenamento, todos os pontos que o chamam e o cache offline." qiehuanka="A mudança abrange vários módulos e o formato dos dados; combinar um plano antes evita uma reescrita arriscada." />
+<BzJietu ming="ui-plan-switch" />
 
 - <BzWenben jian="planSwitch.switch" /> (`Ctrl+Enter`) leva a conversa para o modo Plan; <BzWenben jian="planSwitch.skip" /> deixa a IA continuar no modo Agent.
 - O menu no canto inferior esquerdo define o que acontece da próxima vez: <BzWenben jian="planSwitch.alwaysAsk" />, <BzWenben jian="planSwitch.never" /> ou <BzWenben jian="planSwitch.alwaysRun" />. É a mesma configuração que <BzWenben jian="featureOptions.contextManagement.planSwitchPref" /> nas Opções de Recursos.
@@ -68,7 +68,7 @@ No modo Plan, a IA pode oferecer a troca inversa com o mesmo tipo de cartão, de
 
 Use Analyze para encontrar a causa de um bug, revisar um design ou entender um código desconhecido antes de decidir o que alterar. A IA pesquisa e lê até conseguir responder e então para; ela pode usar ferramentas MCP para obter informações. Se algo precisar de correção, ela descreve a correção na resposta em vez de aplicá-la.
 
-<BzLiaotian moshi="analyze" wen="Por que o contador de tarefas mostra o número errado depois que uma tarefa é excluída?" da="deleteTask() remove o item de uma cópia do array, mas renderCounters() lê o array tasks original, então a contagem nunca diminui. Correção: faça deleteTask() atualizar o array tasks compartilhado e chame renderCounters() em seguida." />
+<BzJietu ming="ui-analyze" />
 
 ## Agent {#agent}
 
@@ -76,7 +76,7 @@ Use Analyze para encontrar a causa de um bug, revisar um design ou entender um c
 
 Agent é o padrão. Ele reúne o contexto de que precisa, edita arquivos, executa comandos e verifica o resultado antes de responder. Ele pode sugerir uma [troca para o Plan](#plan-switch) quando uma tarefa é grande e pode usar ferramentas MCP, o navegador e as suas skills.
 
-No Windows e no macOS, quando o controle da área de trabalho está ativado, Agent e Entanglement são os únicos modos que podem operar aplicativos no seu computador.
+Com o [controle do computador](./computer-control) ativado, Agent, Entanglement e Myth são os únicos modos que podem operar aplicativos no seu computador.
 
 ## Entanglement {#entanglement}
 
@@ -84,7 +84,13 @@ No Windows e no macOS, quando o controle da área de trabalho está ativado, Age
 
 Entanglement tem todas as capacidades do Agent e acrescenta um raciocínio causal explícito e estruturado. A IA acompanha as próprias hipóteses, usa cada chamada de ferramenta para confirmar ou descartar uma delas e pode parar para confirmar uma etapa com você antes de continuar. Um painel acima do chat mostra esse estado à medida que ele evolui (<BzWenben jian="featureOptions.entanglement.enable" /> nas Opções de Recursos).
 
-Use-o para bugs difíceis, decisões de arquitetura, refatorações e trabalhos de desempenho ou segurança. Ele usa mais tokens que o Agent. Como ele funciona em detalhes: [Modo Entanglement](/entanglement-mode-overview).
+Use-o para bugs difíceis, decisões de arquitetura, refatorações e trabalhos de desempenho ou segurança. Ele usa mais tokens que o Agent. Como ele funciona em detalhes: [Modo Entanglement](./entanglement-mode-overview).
+
+## Myth {#myth}
+
+<BzWenben jian="chatMode.mythDetail" />.
+
+O Myth usa as mesmas ferramentas do Agent e, além disso, procura código reutilizável no projeto antes de agir e verifica as alterações antes de responder. Serve para pedidos que mexem em vários fluxos de negócio e são feitos ao longo de várias rodadas. Ele normalmente exige um plano pago (no momento está aberto a todos por um período; vale o que o aplicativo mostrar) e também gasta mais tempo e mais solicitações ao modelo que o Agent. Veja [Modo Myth](./myth-mode).
 
 ## Teams {#teams}
 
@@ -102,15 +108,20 @@ Use-o para bugs difíceis, decisões de arquitetura, refatorações e trabalhos 
 DarkSelene trabalha em duas etapas:
 
 1. **Desmontar a pergunta.** Somente leitura, como no Analyze: a IA estuda a solicitação e o código e escreve um briefing do que precisa ser feito e do que esperar.
+
+   O que puder ser respondido pelo código ou pelo seu pedido, ela mesma responde; só o que precisa de uma decisão sua é perguntado em <BzWenben jian="darkSelene.stage.ask" />. Você pode responder pergunta por pergunta ou clicar em <BzWenben jian="darkSelene.proceedRecommended" />.
+
 2. **Executar sob revisão.** O briefing vai para o Agent. Enquanto ele trabalha, chamadas independentes de modelo revisam as leituras dele fora dos arquivos esperados e cada edição, e as conclusões delas voltam para ele como evidências. Edições arriscadas são verificadas por três revisores em paralelo.
 
 Durante a segunda etapa, a IA não troca de modo, não escreve cartões de plano nem interrompe o trabalho para fazer perguntas. <BzWenben jian="chatMode.darkSeleneTokenWarning" />
 
 ## Modos bloqueados {#locked}
 
-Entanglement e Teams ficam disponíveis depois que cinco amigos ajudam você a desbloqueá-los, ou com qualquer plano. Até lá, eles mostram um cadeado no menu, e passar o mouse sobre eles mostra o seu progresso, por exemplo <BzWenben jian="chatMode.entanglementUnlockProgress" canshu="2|5" />. <BzWenben jian="chatMode.entanglementUnlockHint" /> Veja [Como convidar novos usuários](/invite-new-users).
+Entanglement e Teams ficam disponíveis depois que cinco amigos ajudam você a desbloqueá-los, ou com qualquer plano. Até lá, eles mostram um cadeado no menu, e passar o mouse sobre eles mostra o seu progresso, por exemplo <BzWenben jian="chatMode.entanglementUnlockProgress" canshu="2|5" />. No menu você também pode <BzWenben jian="chatMode.invite" />. Veja [Como convidar novos usuários](./invite-new-users).
 
-<BzLiaotian tanchu="moshi" moshi="agent" suoding />
+O bloqueio do Myth depende do plano, não da ajuda de amigos: sem permissão, o menu mostra <BzWenben jian="chatMode.mythLocked" />.
+
+<BzJietu ming="ui-mode-locked" />
 
 ## Escolher um modo {#choosing}
 
@@ -121,6 +132,7 @@ Entanglement e Teams ficam disponíveis depois que cinco amigos ajudam você a d
 | Entender o código ou encontrar uma causa, sem alterações | Analyze |
 | Concluir uma tarefa: editar, executar, verificar | Agent |
 | Resolver um problema difícil passo a passo, com evidências | Entanglement |
+| Fazer um pedido complexo que atravessa módulos, sem implementar a mesma coisa duas vezes | Myth |
 | Avançar ao mesmo tempo várias partes independentes de um trabalho grande | Teams |
 | Ter a solicitação desmontada primeiro e cada alteração revisada | DarkSelene |
 

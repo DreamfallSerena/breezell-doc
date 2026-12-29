@@ -15,14 +15,14 @@ O Breezell reúne quatro tipos de instruções permanentes para a IA em um únic
 | **Commit** | Como devem ser as mensagens de commit do Git geradas pela IA | Quando você gera uma mensagem de commit |
 
 ::: tip Sobre as telas desta página
-As telas do Breezell abaixo foram recriadas em HTML a partir do código-fonte do Breezell. O texto delas acompanha o idioma desta página. A navegação no painel é interativa. Rótulos como Rules, Memories, Skills e Commit também estão em inglês no Breezell.
+As imagens do Breezell abaixo são capturas de tela da interface real (versão 1.4.777). Elas acompanham o idioma desta página e a aparência clara ou escura deste site. Rótulos como Rules, Memories, Skills e Commit também estão em inglês no Breezell.
 :::
 
 ## Abrir o painel
 
-Clique no botão **Skills & Memory** (o ícone de caderno) na parte superior do painel de chat, entre **New Chat** (+) e **Chat History**.
+Clique no botão **Rules & Skills & Memory** (o ícone de caderno) na parte superior do painel de chat, entre **New Chat** (+) e **Chat History**.
 
-<BzLiaotian biaotilan gaoliang="jiyi" biaoji="1" />
+<BzJietu ming="ui-rules-button" />
 
 Você também pode abri-lo em Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.mcp" />: o primeiro cartão dessa página é <BzWenben jian="box.mcp.openSkillsMemory" />.
 
@@ -35,7 +35,7 @@ O lado esquerdo do painel tem dois grupos:
 
 Escolha o escopo e o tipo à esquerda. O cabeçalho mostra qual deles você está editando, e o caminho na parte inferior mostra o arquivo em que ele fica salvo.
 
-<BzGuize />
+<BzJietu ming="ui-rules" />
 
 O painel salva quando você troca de página, sai de um editor ou fecha o painel. <BzWenben jian="rulesMemories.clear" />, no canto superior direito, esvazia a página atual; clique duas vezes para confirmar.
 
@@ -67,7 +67,7 @@ As memórias são notas curtas e datadas: decisões, preferências, como o proje
 
 O Breezell trata as memórias como notas, não como regras. Quando uma memória contradiz a sua solicitação mais recente ou o código atual, a IA segue a solicitação e o código e, em vez disso, se oferece para atualizar a memória. Coloque em Rules tudo o que precisa valer sempre.
 
-<BzGuize fenye="memories" gaoliang="tianjiajiyi" biaoji="1" />
+<BzJietu ming="ui-memories" />
 
 1. Abra <BzWenben jian="common.workspace" /> ▸ Memories (ou <BzWenben jian="common.global" /> ▸ Memories).
 2. Clique em <BzWenben jian="rulesMemories.addMemory" />.
@@ -80,7 +80,7 @@ Cada memória é um cartão com a sua data. Passe o mouse sobre um cartão para 
 | <BzWenben jian="common.workspace" /> | `{workspace}/.breezell/memories/workspace_memories.md` |
 | <BzWenben jian="common.global" /> | `~/.breezell/memories/global_memories.md` |
 
-As memórias exigem um plano com Super Memory. Sem ele, a página mostra <BzWenben jian="superMemory.proRequired" />. Para as memórias que a IA coleta por conta própria, consulte [Super Memory](/super-memory).
+As memórias exigem um plano com Super Memory. Sem ele, a página mostra <BzWenben jian="superMemory.proRequired" />. Para as memórias que a IA coleta por conta própria, consulte [Super Memory](./super-memory).
 
 ## Skills
 
@@ -94,7 +94,7 @@ Uma skill é uma pasta com um arquivo `SKILL.md`. O Breezell passa para a IA o n
 4. Escreva as instruções: etapas, regras e o resultado esperado.
 5. Clique em <BzWenben jian="skills.createSkill" />.
 
-<BzGuize fenye="xinjineng" />
+<BzJietu ming="ui-skill-new" />
 
 | Escopo | Pasta |
 | --- | --- |
@@ -111,9 +111,9 @@ Arraste arquivos para a lista de skills: <BzWenben jian="skills.dropZipPrompt" /
 
 Clique no botão **Skills** (o ícone de camadas) na linha abaixo da caixa de entrada do chat:
 
-<BzLiaotian jinengpan gaoliang="jineng" biaoji="1" />
+<BzJietu ming="ui-skills" />
 
-- <BzWenben jian="skills.builtinTab" />: as skills que vêm com o Breezell, como `brainstorming` ou `requesting-code-review`. Elas seguem o interruptor **Superpowers Skills** em <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />. Todas começam desativadas: ative as que você quiser usar. Suas próprias skills começam ativadas.
+- <BzWenben jian="skills.builtinTab" />: as skills que vêm com o Breezell, cada uma com o próprio interruptor. Começam ativadas `office-documents` (documentos do Office e PDF), `breezell-settings`, `phone-control`, a principal skill HyperFrames de criação de vídeos e as skills relacionadas à Cloudflare; as outras (por exemplo `grill-me` e `code-security-audit`) precisam ser ativadas por você. As suas próprias skills começam ativadas.
 - <BzWenben jian="skills.myTab" />: as suas skills do espaço de trabalho e globais.
 - O interruptor ativa ou desativa uma skill. Uma skill desativada não é oferecida à IA.
 - O botão de seta (<BzWenben jian="inputToolbar.referenceSkill" />) adiciona a skill à sua mensagem, para que a IA a use nesta solicitação.
@@ -126,7 +126,7 @@ Ativar ou desativar skills ou servidores MCP altera o início do prompt, o que p
 
 A página Commit altera a forma como o Breezell escreve mensagens de commit do Git quando você gera uma.
 
-<BzGuize fenye="commit" />
+<BzJietu ming="ui-commit" />
 
 - Uma página vazia usa o prompt de Conventional Commits integrado ao Breezell.
 - O texto na página **substitui** completamente o prompt integrado. O Breezell continua fornecendo ao modelo o diff, o branch e os commits recentes, então descreva apenas o estilo: idioma, formato, tamanho.

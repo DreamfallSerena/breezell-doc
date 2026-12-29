@@ -12,26 +12,26 @@ description: How Breezell's Super Memory distills conversations into memories, s
 - Everything it stores can be browsed, corrected and deleted in Box ▸ <BzWenben jian="box.memory.group" />.
 
 ::: tip About the screens on this page
-The Breezell screens below are rebuilt in HTML from the Breezell source code. Their text follows the language of this page; the memories in them are examples. In the memory library you can open rows, change priorities and pin residents.
+The Breezell pictures below are screenshots of the real interface (version 1.4.777). They follow the language of this page and the light or dark look of this site. The memories in them are examples.
 :::
 
 ## How it works {#how-it-works}
 
 Open Box and expand <BzWenben jian="box.memory.group" /> in the Console group on the left. It has four pages: <BzWenben jian="box.memory.overview" />, <BzWenben jian="box.memory.library" />, <BzWenben jian="box.memory.context" /> and <BzWenben jian="box.memory.maintenance" />.
 
-<BzHezi zu="memory" ye="box.memory.overview" gaoliang="ye" biaoji="1" />
+<BzJietu ming="ui-memory-nav" />
 
 <BzWenben jian="box.memory.overview" /> starts with a diagram of the loop, with live numbers:
 
-<BzJiyi ye="zonglan" />
+<BzJietu ming="ui-memory-overview" />
 
 1. **<BzWenben jian="box.memory.flow.conversation" />**: every turn you and the model exchange.
 2. **<BzWenben jian="box.memory.flow.extract" />**: <BzWenben jian="box.memory.flow.extractSub1" />; <BzWenben jian="box.memory.flow.extractSub2" />.
 3. **<BzWenben jian="box.memory.flow.store" />**: where the entries live, active or dormant.
-4. **<BzWenben jian="box.memory.flow.project" />**: knowledge compiled from your codebase, such as entry points, commands and dependencies.
+4. **<BzWenben jian="box.memory.flow.checks" />**: <BzWenben jian="box.memory.flow.checksSub1" />; <BzWenben jian="box.memory.flow.checksSub2" />. A pass marks it verified; a failure lowers its score.
 5. Back into the conversation: resident entries are injected into every request, and relevant ones are recalled when a request needs them.
 
-Below the diagram, the cards show how many entries there are, how many are resident, how much the compact index saves compared with loading every entry in full, and what was injected last. Further down: the mix of kinds, the priorities, how fresh the entries are, the health of the compiled project knowledge, the most used entries and those about to expire.
+Below the diagram, the cards show how many entries there are, how many are resident, how much the compact index saves compared with loading every entry in full, and what was injected last. Further down: the mix of kinds, the priorities, how fresh the entries are, the most used entries and those about to expire.
 
 ## Five kinds of memory {#kinds}
 
@@ -52,20 +52,21 @@ Not every conversation produces every kind. A bug fix usually yields a skill, an
 | Priority | Lifetime |
 | --- | --- |
 | <BzWenben jian="superMemory.p0Permanent" /> | Never expires. Resident entries are always P0. |
-| <BzWenben jian="superMemory.p190Days" /> | Expires after 30 days unless it is confirmed again. |
-| <BzWenben jian="superMemory.p230Days" /> | Expires after 7 days unless it is confirmed again. Short-lived details such as file edits start here. |
+| <BzWenben jian="superMemory.p190Days" /> | Goes dormant after 30 days without being used. |
+| <BzWenben jian="superMemory.p230Days" /> | Goes dormant after 7 days without being used. Short-lived details such as file edits start here. |
 
-An expired entry is not deleted: it becomes **<BzWenben jian="superMemory.dormant" />**. Dormant entries stay searchable and can be restored. When a P1 entry proves itself, Breezell suggests making it permanent with a **↑P0** button on its row.
+The days count from the last time it was used. An entry whose time is up becomes **<BzWenben jian="superMemory.dormant" />**; it can still be searched, restored and recalled, and becomes active again as soon as it is used. An automatically created memory is deleted only after a full year of dormancy without being used (half a year for P2). The number of entries does not affect these periods. When a P1 entry proves itself, Breezell suggests making it permanent with a **↑P0** button on its row.
 
 ## The memory library {#library}
 
 <BzWenben jian="box.memory.library" />: <BzWenben jian="box.memory.libraryDesc" />
 
-<BzJiyi ye="ku" yetou gaoliang="pchip" biaoji="1" />
+<BzJietu ming="ui-memory-library" />
 
 - **Filters**: search, then narrow by priority (P0 / P1 / P2), by kind, and by <BzWenben jian="superMemory.active" /> or <BzWenben jian="superMemory.dormant" />.
 - **Count bar**: how many entries are loaded, the resident quota and the active budget per kind. <BzWenben jian="superMemory.batchSelect" /> lets you tick several entries and delete them together.
 - **Rows**: the colored dot is the kind. After the title come the priority chip, **<BzWenben jian="superMemory.residentBadge" />** for residents and **NEW** for entries from the last 24 hours. The second line shows when it was last updated, the kind, the number of tags and where it came from.
+- **Projects and sources**: in the library you can pick any project that has memories. Entries from other projects of the same group are marked "from" plus the project name; with sharing on, you can filter with <BzWenben jian="superMemory.sourceAll" />, <BzWenben jian="superMemory.sourceOwn" /> and <BzWenben jian="superMemory.sourceShared" />.
 - **Open a row** to see its tags, the <BzWenben jian="superMemory.l1Overview" />, <BzWenben jian="superMemory.whyRemembered" />, how often it was confirmed and used, and when it expires. <BzWenben jian="box.memory.showFull" /> adds the <BzWenben jian="superMemory.l2Full" />.
 - **Priority chip** (1): click it to choose <BzWenben jian="superMemory.p0Permanent" />, <BzWenben jian="superMemory.p190Days" /> or <BzWenben jian="superMemory.p230Days" />.
 - The pin sets an entry resident; the bin deletes it.
@@ -79,7 +80,7 @@ A resident entry is injected into **every** request, whether or not the request 
 1. Open <BzWenben jian="box.memory.library" /> and find the entry.
 2. Click the pin on its row (<BzWenben jian="superMemory.residentOn" />).
 
-<BzJiyi ye="ku" zhankai="m1" gaoliang="pin" biaoji="1" />
+<BzJietu ming="ui-memory-pinned" />
 
 - The entry becomes P0, gets the <BzWenben jian="superMemory.residentBadge" /> badge, and the count bar shows the new total, for example <BzWenben jian="superMemory.residentCapacity" canshu="1|12" />.
 - Up to 12 entries can be resident. At the limit, Breezell shows <BzWenben jian="superMemory.residentLimitReached" />
@@ -91,11 +92,11 @@ Keep residents short and truly universal. Temporary file locations or one-off ta
 
 When Super Memory injects entries into a request, a line appears under your message. Click it to see which entries were used:
 
-<BzLiaotian zhuru="1|1|0" zhurukai zhuruwen="Answer in Traditional Chinese; keep code and identifiers in English" gaoliang="zhuru" biaoji="1" wen="Hello" da="Hello! What would you like to work on today?" />
+<BzJietu ming="ui-recall-one" />
 
 In this example a brand-new conversation contains only "Hello", yet one entry was injected: the resident memory. Relevant entries are added when a request needs them:
 
-<BzLiaotian zhuru="3|1|2" zhuruwen="Answer in Traditional Chinese; keep code and identifiers in English|Restore corrupted localStorage state with guarded JSON parsing|When tasks, filters and counters break together, fix the shared state first" zhurukai wen="The reading list in test2.html loses its books after a reload. Fix it." da="This is the same failure as in the task manager: the list is saved with String() instead of JSON.stringify. I'll guard the parsing, drop the corrupted value, and give every book a stable id." />
+<BzJietu ming="ui-recall-three" />
 
 The line only appears when something was injected. If retrieval could not finish, the turn continues with what is available and the line says so.
 
@@ -103,7 +104,7 @@ The line only appears when something was injected. If retrieval could not finish
 
 <BzWenben jian="box.memory.context" />: <BzWenben jian="box.memory.contextDesc" />
 
-<BzJiyi ye="shangxiawen" />
+<BzJietu ming="ui-memory-context" />
 
 | Card | What it shows |
 | --- | --- |
@@ -111,14 +112,16 @@ The line only appears when something was injected. If retrieval could not finish
 | <BzWenben jian="superMemory.memoryIndexPreview" /> | The compact index the next request will receive, grouped by kind, with an estimated token count. |
 | <BzWenben jian="superMemory.convTurns" /> | The turns of the current conversation. Click one to inspect its injection and jump to it in the chat. |
 
-## Budget & maintenance {#maintenance}
+## Retention & maintenance {#maintenance}
 
 <BzWenben jian="box.memory.maintenance" />: <BzWenben jian="box.memory.maintenanceDesc" />
 
-<BzJiyi ye="weihu" />
+<BzJietu ming="ui-memory-maintenance" />
 
-- <BzWenben jian="box.memory.budgetTitle" />: <BzWenben jian="box.memory.budgetDesc" />
-- <BzWenben jian="box.memory.runLifecycle" />: <BzWenben jian="box.memory.runLifecycleDesc" />
+- <BzWenben jian="box.memory.keepTitle" />: lists how long each priority is kept (see [above](#priorities)) and how much of the <BzWenben jian="box.memory.residentQuota" /> is used.
+- <BzWenben jian="box.memory.semanticTitle" />: recall also compares meaning, so memories written with synonyms, other wording or another language are found too. It uses a small model on your computer (about 135 MB, downloaded once when first needed). The card shows its current state; if it says it is waiting for the full installer, recall goes by words only.
+- <BzWenben jian="collab.card.title" />: <BzWenben jian="collab.card.desc" />
+- <BzWenben jian="box.memory.runLifecycle" />: moves P1 / P2 memories that are past their time to dormant right away, without waiting for the scheduled run.
 - <BzWenben jian="box.memory.purge" />: <BzWenben jian="box.memory.purgeDesc" />
 - <BzWenben jian="box.memory.archiveExport" /> / <BzWenben jian="box.memory.archiveImport" />: move your whole memory bank to another computer as a `.zip`. <BzWenben jian="box.memory.archiveImportDesc" />
 
@@ -134,15 +137,15 @@ Deleting a conversation does not delete what Super Memory extracted from it, and
 
 ## When the daily allowance is used up {#quota}
 
-Super Memory has a daily allowance. When it is used up, every Super Memory page shows <BzWenben jian="box.memory.quotaPausedTitle" />. Until it renews, chats stop creating new entries on their own; existing entries can still be viewed and deleted, and the rules and memories you write yourself in [Rules, Memories & Skills](/prompt-settings) are not affected.
+Super Memory has a daily allowance. When it is used up, every Super Memory page shows <BzWenben jian="box.memory.quotaPausedTitle" />. Until it renews, chats stop creating new entries on their own; existing entries can still be viewed and deleted, and the rules and memories you write yourself in [Rules, Memories & Skills](./prompt-settings) are not affected.
 
 Without a plan that includes Super Memory, the pages show:
 
-<BzJiyi ye="suoding" />
+<BzJietu ming="ui-memory-locked" />
 
 ## Summary
 
 - Super Memory distills conversations into memories, skills, experiences, trajectories and resources, without using your model's tokens.
 - Relevant entries are recalled into later requests; residents (up to 12, always P0) go into every request.
-- P1 lasts 30 days and P2 seven days unless confirmed again; expired entries become dormant and can be restored.
-- Box ▸ <BzWenben jian="box.memory.group" /> has the overview, the library, the context injection view and maintenance.
+- P1 goes dormant after 30 days and P2 after 7 days without being used; dormant entries can still be recalled and restored.
+- Box ▸ <BzWenben jian="box.memory.group" /> has the overview, the library, the context injection view, and retention and maintenance.

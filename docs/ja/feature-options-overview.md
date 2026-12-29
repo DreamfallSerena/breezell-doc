@@ -18,7 +18,7 @@ description: "現在の Breezell の機能オプションと既定値。サブ�
 1. Box を開きます（タイトルバーの切り替えで **Box** 側をクリックするか、コマンドパレットから **Breezell: Open Settings** を実行します）。
 2. 左側の <BzWenben jian="box.title" /> グループで <BzWenben jian="tab.featureOptions" /> をクリックします。
 
-<BzHezi ye="tab.featureOptions" gaoliang="ye" biaoji="1"><BzGongneng qianru yetou zu="models" /></BzHezi>
+<BzJietu ming="ui-box-features" />
 
 組み込み設定の多くはすぐに保存され、すべてのワークスペースに適用されます。コマンドの許可リストはプロジェクトごとに分かれています。Windows の精密モードは補助プログラムのインストール成功後に保存されます。プラグインの入力欄は確定時、フォーカスを外した時、スライダーを離した時などに保存されます。Box サイドバー上部で名前の一部を検索すると、その設定に移動できます。
 
@@ -35,7 +35,7 @@ Teams、コミットメッセージ、タイトル、フォローアップ、Cro
 
 ### 専用モデル
 
-<BzGongneng zu="models" zhuanyong="scmModel" gaoliang="scmModel" biaoji="1" />
+<BzJietu ming="ui-features-commit" />
 
 | オプション | 既定値 | 内容 |
 | --- | --- | --- |
@@ -75,6 +75,10 @@ Cross-Check は最終回答の前に大きな変更を依頼や計画と照合�
 | <BzWenben jian="featureOptions.crossCheck.enable" /> | オフ | <BzWenben jian="featureOptions.crossCheck.enableDesc" /> |
 | <BzWenben jian="models.crossCheckModel.title" /> | <BzWenben jian="models.crossCheckModel.followChat" /> | <BzWenben jian="models.crossCheckModel.desc" /> |
 
+### 神話
+
+神話のターンでは、再利用チェック、レビュー、再利用ドキュメントなどのステップを設定でき、モデルと「<BzWenben jian="featureOptions.myth.decisionMode" />」もこのカードにあります。各項目の説明は[神話モード](./myth-mode)を参照してください。神話モードは通常、有料プランが必要です。実際にはソフトウェアの表示に従ってください。
+
 ### プロンプトを最適化
 
 <BzWenben jian="featureOptions.promptOptimize.desc" /> このカードにあるのは、モデルの行 <BzWenben jian="models.promptOptimizeModel.title" /> だけです。
@@ -96,7 +100,7 @@ Cross-Check は最終回答の前に大きな変更を依頼や計画と照合�
 
 <BzWenben jian="featureOptions.toolPermissions.desc" /> スイッチがオフの場合、エージェントはその種類の操作の前で止まり、チャット上で承認または拒否されるまで待機します。ファイルの読み取り、コードの検索、ウェブ検索など、読み取りだけを行うツールは承認を待ちません。
 
-<BzGongneng zu="execution" />
+<BzJietu ming="ui-features-execution" />
 
 | スイッチ | 既定値 | 対象 |
 | --- | --- | --- |
@@ -104,7 +108,8 @@ Cross-Check は最終回答の前に大きな変更を依頼や計画と照合�
 | <BzWenben jian="featureOptions.toolPermissions.terminal" /> | オン | ターミナルコマンドとその一時 shell スクリプト。読み取り専用のツール一括呼び出しはこの承認の対象外です |
 | <BzWenben jian="featureOptions.toolPermissions.database" /> | オン | Breezell のデータベースツールによるステートメントの実行、接続やデータベースの作成 |
 | <BzWenben jian="featureOptions.toolPermissions.media" /> | オフ | 画像の生成 |
-| <BzWenben jian="featureOptions.toolPermissions.desktop" /> | オフ | Computer Use によるクリック、入力、キー操作、ドラッグ、アプリの起動。画面の観察だけを行うツールは対象外です |
+| <BzWenben jian="featureOptions.toolPermissions.desktop" /> | オン | Computer Use によるクリック、入力、キー操作、ドラッグ、アプリの起動。画面の観察だけを行うツールは対象外です。[パソコンの操作](./computer-control)を参照してください |
+| <BzWenben jian="featureOptions.toolPermissions.externalBrowser" /> | オン | Agent に共有した外部ブラウザーのタブでの入力、キー操作、サイトの切り替えなど |
 | <BzWenben jian="featureOptions.toolPermissions.mcpTools" /> | オン | 追加した MCP サーバーのツール |
 | <BzWenben jian="featureOptions.toolPermissions.teams" /> | オフ | Teams モードで <BzWenben jian="featureOptions.toolPermissions.teamsDesc" /> |
 
@@ -129,10 +134,11 @@ Cross-Check は最終回答の前に大きな変更を依頼や計画と照合�
 | オプション | 既定値 | 内容 |
 | --- | --- | --- |
 | <BzWenben jian="featureOptions.subagents.stopWithLead" /> | オフ | <BzWenben jian="featureOptions.subagents.stopWithLeadDesc" /> |
+| <BzWenben jian="featureOptions.subagents.maxRunning" /> | 5 | <BzWenben jian="featureOptions.subagents.maxRunningDesc" /> 5、10、20 から選ぶか、1〜50 の数字を入力できます。 |
 
 ## エディター
 
-<BzGongneng zu="editor" />
+<BzJietu ming="ui-features-editor" />
 
 ### コード動作
 
@@ -141,12 +147,17 @@ Cross-Check は最終回答の前に大きな変更を依頼や計画と照合�
 | <BzWenben jian="featureOptions.codeBehavior.autoFixLint" /> | オン | 編集のたびに、その編集で発生した Lint エラーが結果と一緒に AI へ返されるため、AI は同じターン内でそれを修正します。 |
 | <BzWenben jian="featureOptions.codeBehavior.autoAcceptChanges" /> | オフ | AI の編集はすぐに確定され、エディターでの承認 / 拒否の手順がなくなります。 |
 | <BzWenben jian="featureOptions.codeBehavior.autoOpenFile" /> | オフ | AI がファイルを編集するたびに、そのファイルをエディターで開きます。 |
-| <BzWenben jian="featureOptions.codeBehavior.browserHeadless" /> | オン | <BzWenben jian="featureOptions.codeBehavior.browserHeadlessDesc" /> |
-| <BzWenben jian="featureOptions.codeBehavior.browserFollowAgent" /> | オフ | オンにすると可視の Agent 専用タブを使い、ヘッドレス設定より優先されます。 |
+| <BzWenben jian="featureOptions.codeBehavior.markdownPreviewByDefault" /> | オン | <BzWenben jian="featureOptions.codeBehavior.markdownPreviewByDefaultDesc" /> |
+| <BzWenben jian="featureOptions.codeBehavior.browserDisplay" /> | <BzWenben jian="featureOptions.codeBehavior.browserAuto" /> | Agent がウェブを閲覧するとき、ページをどう表示するかを決めます。下の表を参照してください。 |
 | <BzWenben jian="featureOptions.codeBehavior.expandEditOnComplete" /> | オフ | <BzWenben jian="featureOptions.codeBehavior.expandEditOnCompleteDesc" /> |
+| <BzWenben jian="featureOptions.codeBehavior.pathCardEveryPath" /> | オフ | <BzWenben jian="featureOptions.codeBehavior.pathCardEveryPathDesc" /> |
 | <BzWenben jian="featureOptions.codeBehavior.showInlineSuggestions" /> | オン | エディターでコードを選択すると、その横に、コードをチャットに追加したり編集したりするための小さなボタンが表示されます。 |
 
-ブラウザーのエージェント追従は「Agent」と表示された専用の可視タブを使い、ヘッドレス設定より優先されます。追従をオフにした後の表示は、ヘッドレス設定と現在のブラウザーの状態で決まります。
+| <BzWenben jian="featureOptions.codeBehavior.browserDisplay" /> | 効果 |
+| --- | --- |
+| <BzWenben jian="featureOptions.codeBehavior.browserAuto" /> | 必要なときだけプレビューを表示したり、あなたに操作を引き継いだりします。 |
+| <BzWenben jian="featureOptions.codeBehavior.browserBackground" /> | ページはバックグラウンドに置かれ、会話から開けます。 |
+| <BzWenben jian="featureOptions.codeBehavior.browserFollow" /> | Agent 専用タブを自動的に表示します。 |
 
 ### 通知
 
@@ -164,7 +175,7 @@ Cross-Check は最終回答の前に大きな変更を依頼や計画と照合�
 
 ## インテリジェンス
 
-<BzGongneng zu="intelligence" />
+<BzJietu ming="ui-features-intelligence" />
 
 ### コンテキスト管理
 
@@ -182,18 +193,19 @@ Cross-Check は最終回答の前に大きな変更を依頼や計画と照合�
 | <BzWenben jian="featureOptions.nativeWebSearch.always" /> | 対応するプロバイダー検索を Breezell のツールとともにすべてのリクエストに追加します。 |
 | <BzWenben jian="featureOptions.nativeWebSearch.off" /> | Breezell が制御する組み込み検索を追加しません。Perplexity 自体に備わる検索は無効になりません。 |
 
-対象は Anthropic、OpenAI（Codex を含む）、Gemini API、xAI、Perplexity、OpenRouter（アカウントログインを含む）、Qwen、Zhipu の対応モデルです。Gemini の Google ログイン、xAI code-fast、名前に open を含む Qwen、メディア生成モデルは対象外です。Anthropic 形式で接続する Qwen にも検索は追加されません。
+対象は Anthropic、OpenAI（Codex を含む）、Gemini API、xAI、Perplexity、OpenRouter（アカウントログインを含む）、Qwen、Zhipu の対応モデルです。xAI code-fast、名前に open を含む Qwen、メディア生成モデルは対象外です。Anthropic 形式で接続する Qwen にも検索は追加されません。
 
-### モードとスキル
+### モードパネル
 
 | スイッチ | 既定値 | 内容 |
 | --- | --- | --- |
-| <BzWenben jian="featureOptions.superpowers.enable" /> | オン | <BzWenben jian="featureOptions.superpowers.desc" /> これらは [プロンプトとスキルの設定](./prompt-settings#use-skills-in-a-chat) に一覧表示されている組み込みスキルです。 |
 | <BzWenben jian="featureOptions.entanglement.enable" /> | オン | <BzWenben jian="featureOptions.entanglement.enableDesc" /> [Entanglement モード](./entanglement-mode-overview) を参照してください。 |
+
+スキルのオン・オフはこのページにはありません。会話の Skills パネルで 1 つずつ切り替えてください。詳しくは[チャットでスキルを使う](./prompt-settings#use-skills-in-a-chat)を参照してください。
 
 ## システム
 
-<BzGongneng zu="system" />
+<BzJietu ming="ui-features-system" />
 
 ### 外部ファイルアクセス
 
@@ -218,4 +230,4 @@ Cross-Check は最終回答の前に大きな変更を依頼や計画と照合�
 - Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />: 組み込み設定の多くは即座に保存されます。例外は上記を参照してください。
 - <BzWenben jian="featureOptions.group.models" />: 補助機能は既定でチャットモデルを使います。サブエージェントには専用の自動選択スイッチがあります。
 - <BzWenben jian="featureOptions.group.execution" />: 確認なしで実行できる操作を設定します。ターミナルの自動承認は既定でオンです。コマンドを個別に確認する場合はオフにしてください。
-- <BzWenben jian="featureOptions.group.editor" />、<BzWenben jian="featureOptions.group.intelligence" />、<BzWenben jian="featureOptions.group.system" />：Lint の修正、通知、プランカード、ウェブ検索、Superpowers スキル、ワークスペース外のファイルアクセス。
+- <BzWenben jian="featureOptions.group.editor" />、<BzWenben jian="featureOptions.group.intelligence" />、<BzWenben jian="featureOptions.group.system" />：Lint の修正、通知、プランカード、ウェブ検索、ワークスペース外のファイルアクセス。

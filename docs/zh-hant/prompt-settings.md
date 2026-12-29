@@ -15,14 +15,14 @@ Breezell 把給 AI 的四種長期指令集中在同一個面板 **Rules, Memori
 | **Commit** | AI 產生的 Git 提交訊息應該呈現的樣式 | 產生提交訊息時 |
 
 ::: tip 關於本頁的畫面
-下方的 Breezell 畫面是根據 Breezell 原始碼以 HTML 重新繪製而成，文字會跟著本頁的語言顯示。面板中的導覽可以互動。Rules、Memories、Skills 和 Commit 等標籤在 Breezell 中同樣是英文。
+下方的 Breezell 圖片是真實介面的截圖（版本 1.4.777），會跟著本頁的語言和本站的深淺色外觀。Rules、Memories、Skills 和 Commit 等標籤在 Breezell 中同樣是英文。
 :::
 
 ## 開啟面板
 
-點選對話面板頂端的 **Skills & Memory** 按鈕（筆記本圖示），它位於 **New Chat**（+）和 **Chat History** 之間。
+點選對話面板頂端的 **Rules & Skills & Memory** 按鈕（筆記本圖示），它位於 **New Chat**（+）和 **Chat History** 之間。
 
-<BzLiaotian biaotilan gaoliang="jiyi" biaoji="1" />
+<BzJietu ming="ui-rules-button" />
 
 你也可以從 Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.mcp" /> 開啟：該頁的第一張卡片就是 <BzWenben jian="box.mcp.openSkillsMemory" />。
 
@@ -35,7 +35,7 @@ Breezell 把給 AI 的四種長期指令集中在同一個面板 **Rules, Memori
 
 請在左側選擇範圍和類型。標頭會顯示你正在編輯的項目，底部的路徑則顯示它所儲存的檔案。
 
-<BzGuize />
+<BzJietu ming="ui-rules" />
 
 切換頁面、離開編輯器或關閉面板時，面板都會自動儲存。右上角的 <BzWenben jian="rulesMemories.clear" /> 會清空目前頁面；需要點選兩次以確認。
 
@@ -67,7 +67,7 @@ Breezell 把給 AI 的四種長期指令集中在同一個面板 **Rules, Memori
 
 Breezell 把記憶當作筆記，而不是規則。當某條記憶與你最新的要求或目前的程式碼不一致時，AI 會遵循你的要求和程式碼，並改為提議更新該記憶。任何必須始終成立的內容，請放進 Rules。
 
-<BzGuize fenye="memories" gaoliang="tianjiajiyi" biaoji="1" />
+<BzJietu ming="ui-memories" />
 
 1. 開啟 <BzWenben jian="common.workspace" /> ▸ Memories（或 <BzWenben jian="common.global" /> ▸ Memories）。
 2. 點選 <BzWenben jian="rulesMemories.addMemory" />。
@@ -80,7 +80,7 @@ Breezell 把記憶當作筆記，而不是規則。當某條記憶與你最新�
 | <BzWenben jian="common.workspace" /> | `{workspace}/.breezell/memories/workspace_memories.md` |
 | <BzWenben jian="common.global" /> | `~/.breezell/memories/global_memories.md` |
 
-記憶功能需要包含超級記憶的方案。沒有這類方案時，頁面會顯示 <BzWenben jian="superMemory.proRequired" />。關於 AI 自行收集的記憶，請參閱[超級記憶](/super-memory)。
+記憶功能需要包含超級記憶的方案。沒有這類方案時，頁面會顯示 <BzWenben jian="superMemory.proRequired" />。關於 AI 自行收集的記憶，請參閱[超級記憶](./super-memory)。
 
 ## 技能
 
@@ -94,7 +94,7 @@ Breezell 把記憶當作筆記，而不是規則。當某條記憶與你最新�
 4. 撰寫指令：步驟、規則和預期結果。
 5. 點選 <BzWenben jian="skills.createSkill" />。
 
-<BzGuize fenye="xinjineng" />
+<BzJietu ming="ui-skill-new" />
 
 | 範圍 | 資料夾 |
 | --- | --- |
@@ -111,9 +111,9 @@ Breezell 把記憶當作筆記，而不是規則。當某條記憶與你最新�
 
 點選對話輸入框下方那一列中的 **Skills** 按鈕（圖層圖示）：
 
-<BzLiaotian jinengpan gaoliang="jineng" biaoji="1" />
+<BzJietu ming="ui-skills" />
 
-- <BzWenben jian="skills.builtinTab" />：Breezell 隨附的技能，例如 `brainstorming` 或 `requesting-code-review`。它們跟隨 <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" /> 中的 **Superpowers Skills** 開關。每個內建技能預設都是關閉的，請開啟你需要的；你自己的技能預設開啟。
+- <BzWenben jian="skills.builtinTab" />：Breezell 隨附的技能，每個都有自己的開關。預設開啟的有 `office-documents`（Office 文件與 PDF）、`breezell-settings`、`phone-control`、影片製作的 HyperFrames 主要技能，以及 Cloudflare 相關技能；其他（例如 `grill-me`、`code-security-audit`）需要自己開啟。你自己的技能預設開啟。
 - <BzWenben jian="skills.myTab" />：你的工作區技能和全域技能。
 - 開關用來啟用或停用技能。停用的技能不會提供給 AI。
 - 箭頭按鈕（<BzWenben jian="inputToolbar.referenceSkill" />）會把技能加入你的訊息，讓 AI 在這次請求中使用它。
@@ -126,7 +126,7 @@ Breezell 把記憶當作筆記，而不是規則。當某條記憶與你最新�
 
 Commit 會改變 Breezell 在你產生 Git 提交訊息時的寫法。
 
-<BzGuize fenye="commit" />
+<BzJietu ming="ui-commit" />
 
 - 頁面為空時，會使用 Breezell 內建的 Conventional Commits 提示詞。
 - 頁面上的文字會完全**取代**內建提示詞。Breezell 仍會把 diff、分支和最近的提交提供給模型，因此只需描述風格：語言、格式、長度。

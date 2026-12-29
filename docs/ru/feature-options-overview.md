@@ -18,7 +18,7 @@ description: "Текущие параметры Breezell и значения п�
 1. Откройте Box (сторона **Box** переключателя в строке заголовка или команда **Breezell: Open Settings** в палитре команд).
 2. В группе <BzWenben jian="box.title" /> слева нажмите <BzWenben jian="tab.featureOptions" />.
 
-<BzHezi ye="tab.featureOptions" gaoliang="ye" biaoji="1"><BzGongneng qianru yetou zu="models" /></BzHezi>
+<BzJietu ming="ui-box-features" />
 
 Большинство встроенных настроек сохраняются сразу и действуют во всех рабочих областях. Список разрешённых команд ведётся отдельно для каждого проекта. Точный режим Windows сохраняется после успешной установки помощника; поля плагинов могут сохраняться при подтверждении, потере фокуса или отпускании ползунка. Найдите часть названия в боковой панели Box, чтобы перейти к настройке.
 
@@ -35,7 +35,7 @@ Teams, коммиты, заголовки, подсказки, Cross-Check, оп
 
 ### Отдельные модели
 
-<BzGongneng zu="models" zhuanyong="scmModel" gaoliang="scmModel" biaoji="1" />
+<BzJietu ming="ui-features-commit" />
 
 | Параметр | По умолчанию | Что делает |
 | --- | --- | --- |
@@ -75,6 +75,10 @@ Teams, коммиты, заголовки, подсказки, Cross-Check, оп
 | <BzWenben jian="featureOptions.crossCheck.enable" /> | Выкл. | <BzWenben jian="featureOptions.crossCheck.enableDesc" /> |
 | <BzWenben jian="models.crossCheckModel.title" /> | <BzWenben jian="models.crossCheckModel.followChat" /> | <BzWenben jian="models.crossCheckModel.desc" /> |
 
+### Миф
+
+Для ходов Myth можно настроить этапы проверки повторного использования, проверки изменений и документов повторного использования; модель и параметр «<BzWenben jian="featureOptions.myth.decisionMode" />» тоже находятся на этой карточке. Все пункты описаны на странице [Режим «Миф»](./myth-mode). Режим Myth обычно требует платный тариф; ориентируйтесь на то, что показывает приложение.
+
 ### Оптимизация промпта
 
 <BzWenben jian="featureOptions.promptOptimize.desc" /> В этой карточке есть только строка модели: <BzWenben jian="models.promptOptimizeModel.title" />.
@@ -96,7 +100,7 @@ Teams, коммиты, заголовки, подсказки, Cross-Check, оп
 
 <BzWenben jian="featureOptions.toolPermissions.desc" /> Если переключатель выключен, агент останавливается перед действием такого типа и ждёт, пока вы одобрите или отклоните его в чате. Инструменты, которые только читают данные, — например чтение файлов, поиск по коду или веб-поиск, — никогда не ждут одобрения.
 
-<BzGongneng zu="execution" />
+<BzJietu ming="ui-features-execution" />
 
 | Переключатель | По умолчанию | Что охватывает |
 | --- | --- | --- |
@@ -104,7 +108,8 @@ Teams, коммиты, заголовки, подсказки, Cross-Check, оп
 | <BzWenben jian="featureOptions.toolPermissions.terminal" /> | Вкл. | Команды терминала и их временные shell-скрипты; пакетные вызовы инструментов только для чтения не используют это разрешение |
 | <BzWenben jian="featureOptions.toolPermissions.database" /> | Вкл. | Выполнение запросов и создание подключений или баз данных с помощью инструментов баз данных Breezell |
 | <BzWenben jian="featureOptions.toolPermissions.media" /> | Выкл. | Генерация изображений |
-| <BzWenben jian="featureOptions.toolPermissions.desktop" /> | Выкл. | Щелчки, ввод, нажатия клавиш, перетаскивание и запуск приложений через Computer Use; инструменты наблюдения не входят в эту категорию |
+| <BzWenben jian="featureOptions.toolPermissions.desktop" /> | Вкл. | Щелчки, ввод, нажатия клавиш, перетаскивание и запуск приложений через Computer Use; инструменты наблюдения не входят в эту категорию. См. [Управление экраном и голос](./computer-control) |
+| <BzWenben jian="featureOptions.toolPermissions.externalBrowser" /> | Вкл. | Ввод, нажатия клавиш, переход на другие сайты и тому подобное во вкладках внешнего браузера, которыми вы поделились с Agent |
 | <BzWenben jian="featureOptions.toolPermissions.mcpTools" /> | Вкл. | Инструменты с добавленных вами MCP-серверов |
 | <BzWenben jian="featureOptions.toolPermissions.teams" /> | Выкл. | <BzWenben jian="featureOptions.toolPermissions.teamsDesc" /> в режиме Teams |
 
@@ -129,10 +134,11 @@ Teams, коммиты, заголовки, подсказки, Cross-Check, оп
 | Параметр | По умолчанию | Что делает |
 | --- | --- | --- |
 | <BzWenben jian="featureOptions.subagents.stopWithLead" /> | Выкл. | <BzWenben jian="featureOptions.subagents.stopWithLeadDesc" /> |
+| <BzWenben jian="featureOptions.subagents.maxRunning" /> | 5 | <BzWenben jian="featureOptions.subagents.maxRunningDesc" /> Выберите 5, 10 или 20 либо введите любое число от 1 до 50. |
 
 ## Редактор
 
-<BzGongneng zu="editor" />
+<BzJietu ming="ui-features-editor" />
 
 ### Поведение кода
 
@@ -141,12 +147,17 @@ Teams, коммиты, заголовки, подсказки, Cross-Check, оп
 | <BzWenben jian="featureOptions.codeBehavior.autoFixLint" /> | Вкл. | После каждой правки ошибки линтера, которые она внесла, отправляются ИИ вместе с результатом, и он исправляет их в том же ходе. |
 | <BzWenben jian="featureOptions.codeBehavior.autoAcceptChanges" /> | Выкл. | Правки ИИ принимаются сразу, без шага «принять / отклонить» в редакторе. |
 | <BzWenben jian="featureOptions.codeBehavior.autoOpenFile" /> | Выкл. | Открывает каждый файл в редакторе, когда ИИ его редактирует. |
-| <BzWenben jian="featureOptions.codeBehavior.browserHeadless" /> | Вкл. | <BzWenben jian="featureOptions.codeBehavior.browserHeadlessDesc" /> |
-| <BzWenben jian="featureOptions.codeBehavior.browserFollowAgent" /> | Выкл. | При включении используется отдельная видимая вкладка Agent, что имеет приоритет над фоновым режимом. |
+| <BzWenben jian="featureOptions.codeBehavior.markdownPreviewByDefault" /> | Вкл. | <BzWenben jian="featureOptions.codeBehavior.markdownPreviewByDefaultDesc" /> |
+| <BzWenben jian="featureOptions.codeBehavior.browserDisplay" /> | <BzWenben jian="featureOptions.codeBehavior.browserAuto" /> | Как показывается страница, когда Agent просматривает сайты, см. таблицу ниже. |
 | <BzWenben jian="featureOptions.codeBehavior.expandEditOnComplete" /> | Выкл. | <BzWenben jian="featureOptions.codeBehavior.expandEditOnCompleteDesc" /> |
+| <BzWenben jian="featureOptions.codeBehavior.pathCardEveryPath" /> | Выкл. | <BzWenben jian="featureOptions.codeBehavior.pathCardEveryPathDesc" /> |
 | <BzWenben jian="featureOptions.codeBehavior.showInlineSuggestions" /> | Вкл. | Когда вы выделяете код в редакторе, рядом с ним появляются небольшие кнопки, чтобы добавить этот код в чат или отредактировать его. |
 
-Следование за агентом использует отдельную видимую вкладку с отметкой 「Agent」 и имеет приоритет над фоновым режимом. После выключения следования видимость зависит от фоновой настройки и текущего состояния браузера.
+| <BzWenben jian="featureOptions.codeBehavior.browserDisplay" /> | Что происходит |
+| --- | --- |
+| <BzWenben jian="featureOptions.codeBehavior.browserAuto" /> | Показывает предпросмотр только при необходимости или даёт вам взять управление. |
+| <BzWenben jian="featureOptions.codeBehavior.browserBackground" /> | Страница остаётся в фоне, её можно открыть из беседы. |
+| <BzWenben jian="featureOptions.codeBehavior.browserFollow" /> | Автоматически показывает отдельную вкладку Agent. |
 
 ### Уведомления
 
@@ -164,7 +175,7 @@ Teams, коммиты, заголовки, подсказки, Cross-Check, оп
 
 ## Интеллект
 
-<BzGongneng zu="intelligence" />
+<BzJietu ming="ui-features-intelligence" />
 
 ### Управление контекстом
 
@@ -182,18 +193,19 @@ Teams, коммиты, заголовки, подсказки, Cross-Check, оп
 | <BzWenben jian="featureOptions.nativeWebSearch.always" /> | Добавлять поддерживаемый поиск провайдера к каждому запросу вместе с инструментами Breezell. |
 | <BzWenben jian="featureOptions.nativeWebSearch.off" /> | Не добавлять встроенный поиск, управляемый Breezell. Это не отключает собственный поиск Perplexity. |
 
-Поддерживаемые модели есть у Anthropic, OpenAI (включая Codex), Gemini с ключом API, xAI, Perplexity, OpenRouter (включая вход через аккаунт), Qwen и Zhipu. Исключены Gemini со входом Google, xAI code-fast, модели Qwen с open в имени и модели генерации медиа. Для Qwen с подключением в формате Anthropic встроенный поиск также не добавляется.
+Поддерживаемые модели есть у Anthropic, OpenAI (включая Codex), Gemini с ключом API, xAI, Perplexity, OpenRouter (включая вход через аккаунт), Qwen и Zhipu. Исключены xAI code-fast, модели Qwen с open в имени и модели генерации медиа. Для Qwen с подключением в формате Anthropic встроенный поиск также не добавляется.
 
-### Режимы и навыки
+### Панели режимов
 
 | Переключатель | По умолчанию | Что делает |
 | --- | --- | --- |
-| <BzWenben jian="featureOptions.superpowers.enable" /> | Вкл. | <BzWenben jian="featureOptions.superpowers.desc" /> Это встроенные навыки, перечисленные в [Настройках промптов и навыков](./prompt-settings#use-skills-in-a-chat). |
 | <BzWenben jian="featureOptions.entanglement.enable" /> | Вкл. | <BzWenben jian="featureOptions.entanglement.enableDesc" /> См. [Режим Entanglement](./entanglement-mode-overview). |
+
+Переключателей навыков на этой странице нет: включайте и выключайте их по одному на панели Skills в беседе, см. [Использование навыков в чате](./prompt-settings#use-skills-in-a-chat).
 
 ## Система
 
-<BzGongneng zu="system" />
+<BzJietu ming="ui-features-system" />
 
 ### Доступ к внешним файлам
 
@@ -218,4 +230,4 @@ Teams, коммиты, заголовки, подсказки, Cross-Check, оп
 - Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />: Большинство встроенных настроек сохраняются сразу; исключения указаны выше.
 - <BzWenben jian="featureOptions.group.models" />: Вспомогательные функции по умолчанию используют модель чата. У субагентов есть отдельный переключатель автоматического выбора.
 - <BzWenben jian="featureOptions.group.execution" />: Какие действия агент выполняет без вопросов. Автоодобрение терминала включено по умолчанию; выключите его для проверки отдельных команд.
-- <BzWenben jian="featureOptions.group.editor" />, <BzWenben jian="featureOptions.group.intelligence" />, <BzWenben jian="featureOptions.group.system" />: исправление ошибок линтера, уведомления, карточки плана, веб-поиск, навыки Superpowers и доступ к файлам за пределами рабочей области.
+- <BzWenben jian="featureOptions.group.editor" />, <BzWenben jian="featureOptions.group.intelligence" />, <BzWenben jian="featureOptions.group.system" />: исправление ошибок линтера, уведомления, карточки плана, веб-поиск и доступ к файлам за пределами рабочей области.

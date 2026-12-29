@@ -1,11 +1,11 @@
 ---
 title: Git
-description: "Git en Breezell 1.4.59: commit, registro, apartados, ventana de ramas y push al estilo de IntelliJ IDEA, en la página Agents y en el IDE. Cómo abrirlo, qué proyecto muestra, marcar archivos y fragmentos para confirmar, cambios agrupados por conversación de IA, conflictos de fusión, el registro y el rebase interactivo, los apartados, el push, la ventana de ramas, Actualizar proyecto, la pestaña Git y las teclas del IDE, y los límites actuales."
+description: "Git en Breezell: commit, registro, apartados, ventana de ramas y push al estilo de IntelliJ IDEA, en la página Agents y en el IDE. Cómo abrirlo, qué proyecto muestra, marcar archivos y fragmentos para confirmar, cambios agrupados por conversación de IA, conflictos de fusión, el registro y el rebase interactivo, los apartados, el push, la ventana de ramas, Actualizar proyecto, la pestaña Git y las teclas del IDE, y los límites actuales."
 ---
 
 # Git
 
-Breezell 1.4.59 añade Git al estilo de IntelliJ IDEA: marca los archivos que quieres confirmar, o solo partes de un archivo; los archivos que cambian las conversaciones de IA se agrupan por conversación; ve el gráfico de ramas, aparta cambios, mira qué envía un push antes de enviarlo, haz un rebase interactivo y usa una ventana de ramas para hacer checkout, comparar y fusionar. Funciona en la [página Agents](/es/agents-page) y en el IDE.
+Breezell tiene un Git al estilo de IntelliJ IDEA (añadido en la 1.4.59): marca los archivos que quieres confirmar, o solo partes de un archivo; los archivos que cambian las conversaciones de IA se agrupan por conversación; ve el gráfico de ramas, aparta cambios, mira qué envía un push antes de enviarlo, haz un rebase interactivo y usa una ventana de ramas para hacer checkout, comparar y fusionar. Funciona en la [página Agents](/es/agents-page) y en el IDE.
 
 | Término | Significado |
 | --- | --- |
@@ -57,7 +57,7 @@ Debajo hay tres pestañas: «Commit» (con el número de cambios), «Registro» 
 - Los dos botones junto al cuadro: «Historial de mensajes de commit» (elige un mensaje que usaste antes) y «Escribir el mensaje de commit con IA (a partir de los cambios marcados)».
 - «Modificar el último commit»: si está marcado, los cambios marcados van al último commit en vez de a uno nuevo, y su mensaje pasa al cuadro.
 - «Apartar cambios…»: deja los archivos marcados (todos los cambios si no hay ninguno marcado) en los [apartados](#shelf).
-- «Revisión con IA de los cambios marcados»: abre una conversación nueva con la petición de revisión ya en su cuadro de mensaje, para que la leas y la envíes. La IA señala problemas y no cambia archivos.
+- <BzWenben jian="agentsPage.git.ai.review" /> (si no hay nada marcado, <BzWenben jian="agentsPage.git.ai.reviewAll" />): elige después <BzWenben jian="agentsPage.git.ai.reviewHere" /> o <BzWenben jian="agentsPage.git.ai.reviewNew" />. En el modo Analyze, <BzWenben jian="review.entry.button" /> también sirve para revisar los cambios sin confirmar, la rama actual o un commit concreto; consulta [Selección de modo](./mode-selection).
 
 ### Conflictos de fusión {#conflicts}
 
@@ -66,6 +66,10 @@ Cuando una fusión, un rebase, un cherry-pick o una reversión encuentra conflic
 - «Resolver…» junto a cada archivo abre el editor de fusión. Los archivos de otro proyecto se resuelven en su ventana («Resolver en su ventana…»).
 - «Que la IA resuelva los conflictos»: abre una conversación nueva que pide a la IA conservar lo que ambos lados deban conservar y quitar las marcas de conflicto. No hace commit ni continúa la fusión o el rebase por sí sola.
 - Cuando todo está resuelto, haz clic en «Continuar». Un rebase o un cherry-pick también puede «Omitir» el commit actual; «Anular» vuelve a como estaban las cosas antes de empezar.
+
+### La tarjeta de cambios al final del turno {#turn-card}
+
+Al final de cada turno, la tarjeta de archivos modificados enumera los archivos que se cambiaron en él (incluidos los que cambiaron los subagentes). Desde ella puedes abrirlos, revisar los cambios o hacer directamente <BzWenben jian="turnStats.commit" /> o <BzWenben jian="turnStats.commitAndPush" />.
 
 ## Registro {#log}
 
@@ -106,7 +110,7 @@ Cuando eliges «Comparar con "*rama actual*"» en la [ventana de ramas](#branche
 
 - «Push…» lista primero los commits que se van a enviar. Cuando la rama actual aún no tiene rama remota, se marca como «rama nueva».
 - Cuando el remoto tiene commits que no están aquí, avisa de que el push puede rechazarse; puedes hacer clic antes en «Actualizar proyecto».
-- Opciones: «Enviar etiquetas» y «Push forzado (with lease)», que fuerza el push solo mientras el remoto sigue donde lo viste por última vez, así que nunca sobrescribe commits que alguien acaba de enviar.
+- Opciones: «Enviar etiquetas» y <BzWenben jian="agentsPage.git.push.force" />: pide confirmación antes de ejecutarse, porque puede sobrescribir commits que otros hayan enviado; antes hay que activar `git.allowForcePush` en la configuración.
 - Cuando no hay nada que enviar, dice «Nada que enviar: la rama está al día con su remoto.»
 
 ## Ventana de ramas {#branches}
@@ -145,6 +149,11 @@ Para las teclas de Git de IntelliJ IDEA, busca `breezell.git` en Configuración 
 | `Alt+0` | Commit |
 
 En macOS, `Cmd` ocupa el lugar de `Ctrl`; Registro y Commit son `Cmd+9` y `Cmd+0`, y «Operaciones de Git» es `Ctrl+V`. Con estas teclas activadas, sustituyen a los acordes `Ctrl+K` del propio IDE y a `Ctrl+T`. `` Alt+` `` no necesita ningún ajuste y siempre funciona.
+
+## A tener en cuenta {#notes}
+
+- La página Git y la ventana de commit funcionan con la configuración de Git del editor, así que dan el mismo resultado que el control de código fuente del IDE.
+- Los documentos y las reglas que escribe el [Modo Mito](./myth-mode) se guardan en una rama aparte, `breezell-myth`: no se mezclan con tus cambios ni se envían solos. Si el historial de Git del proyecto ya contiene archivos de este tipo, primero se te pregunta si quieres sacarlos.
 
 ## Límites actuales {#limits}
 

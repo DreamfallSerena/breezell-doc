@@ -8,14 +8,14 @@ description: Let a text-only model work with images through a Vision Proxy, a se
 Some models can only read text. With a **Vision Proxy**, such a model can still work with screenshots and other images: a second model that can see reads the image first, and Breezell hands its written description to the text-only model.
 
 ::: tip About the screens on this page
-The Breezell screens below are rebuilt in HTML from the Breezell source code. Their text follows the language of this page. The model menu in the Vision Proxy dialog is interactive.
+The Breezell pictures below are screenshots of the real interface (version 1.4.777). They follow the language of this page and the light or dark look of this site.
 :::
 
 ## When you need it
 
-Breezell knows which models cannot accept images. In Box ▸ <BzWenben jian="tab.models" />, the first capability icon (<BzWenben jian="box.models.filter.vision" />) of those models is grey, and only those models get the <BzWenben jian="models.visionProxy" /> entry in their **⋯** menu.
+Breezell knows which models cannot accept images. In the <BzWenben jian="tab.models" /> tab of Box, a model's row shows an icon for each thing it can do; these models have no <BzWenben jian="box.models.filter.vision" /> icon, and only they get the <BzWenben jian="models.visionProxy" /> entry in their **⋯** menu.
 
-For example, on the DeepSeek provider, `deepseek-v4-pro`, `deepseek-chat` and `deepseek-reasoner` are text-only, while the Flash models read images themselves. Every Claude model reads images natively, and the Breezell models never need a proxy.
+For example, on the DeepSeek provider, `deepseek-v4-pro` is text-only, while `deepseek-flash` reads images itself. Every Claude model reads images natively, and the Breezell models never need a proxy.
 
 What happens when you attach an image to a text-only model without a proxy depends on the provider:
 
@@ -38,11 +38,11 @@ This example gives `deepseek-v4-pro` (text-only) a proxy: `claude-sonnet-5-5`.
 
 ### 1. Open the model's menu
 
-1. Open Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.models" />, choose <BzWenben jian="box.models.group.api" /> and select **DeepSeek**.
-2. Turn on `deepseek-v4-pro` if it is not enabled yet. Its <BzWenben jian="box.models.filter.vision" /> icon is grey.
-3. Click **⋯** at the end of its row and choose <BzWenben jian="models.visionProxy" />.
+1. Open Box, click the <BzWenben jian="tab.models" /> tab at the top, then <BzWenben jian="box.models.nav.providers" /> on the left. Choose <BzWenben jian="box.models.group.api" /> and select **DeepSeek**.
+2. Turn on `deepseek-v4-pro` if it is not enabled yet. It has no <BzWenben jian="box.models.filter.vision" /> icon.
+3. Click **⋯** in its row and choose <BzWenben jian="models.visionProxy" />.
 
-<BzMoxingye fenlei="api" tigongshang="deepseek" moxing="deepseek" yipeizhi caidan caidanhang="deepseek-v4-pro" caidangaoliang="shijue" gaoliang="gengduo" biaoji="1" :dakai="['deepseek-v4-pro']" :xuanzeqi="false" :peizhi="false" :yetou="false" />
+<BzJietu ming="vision-menu" />
 
 ### 2. Choose the image-recognition model
 
@@ -52,9 +52,9 @@ The <BzWenben jian="models.visionProxy" /> dialog shows the model you are config
 2. Choose a model, for example `claude-sonnet-5-5`.
 3. Click <BzWenben jian="common.save" />.
 
-Try the menu here:
+The dialog with the model chosen and the list open:
 
-<BzShijuedaili zhankai gaoliang="xuanze" biaoji="2" />
+<BzJietu ming="ui-vision-dialog" />
 
 Any model that reads images works. `claude-sonnet-5-5` gives detailed descriptions of busy screenshots; `claude-haiku-5-5` is faster and cheaper for simple images.
 
@@ -62,17 +62,17 @@ Any model that reads images works. `claude-sonnet-5-5` gives detailed descriptio
 
 Select `deepseek-v4-pro` under the chat input, paste or drag an image into the input box, and send your message.
 
-<BzLiaotian moxing="deepseek-v4-pro" houzhui="200K High" tupian />
+<BzJietu ming="ui-vision-attached" />
 
 The text-only model now answers about the image:
 
-<BzLiaotian moxing="deepseek-v4-pro" houzhui="200K High" wentupian wen="Why does this error appear when I start the app?" da="The screenshot shows: Error: Cannot find module './config.json' (at loadConfig, src/config.ts line 4). The app looks for config.json next to the compiled file, but the build does not copy it. Add config.json to the files copied by the build, or load it with a path relative to the project root." />
+<BzJietu ming="ui-vision-asked" />
 
 ## When Breezell asks for a Vision Proxy
 
 If you attach an image for a text-only model on an official provider and the model has no proxy yet, Breezell does not send the image and shows this notice above the input box:
 
-<BzLiaotian moxing="deepseek-v4-pro" houzhui="200K High" tupian tishi="xuyao" gaoliang="tishi" biaoji="1" />
+<BzJietu ming="ui-vision-hint" />
 
 Click <BzWenben jian="chat.visionProxyHint.configureAction" /> to open Box and set a proxy as described above, then send again.
 
@@ -91,7 +91,7 @@ Open <BzWenben jian="models.visionProxy" /> from the model's **⋯** menu again.
 
 ## Summary
 
-1. Box ▸ <BzWenben jian="tab.models" />: find the text-only model (grey <BzWenben jian="box.models.filter.vision" /> icon).
+1. Box ▸ <BzWenben jian="tab.models" />: find the text-only model (no <BzWenben jian="box.models.filter.vision" /> icon).
 2. **⋯** ▸ <BzWenben jian="models.visionProxy" />.
 3. Choose a model that reads images in <BzWenben jian="models.visionProxyModel" /> and save.
 4. Send images to the text-only model as usual.

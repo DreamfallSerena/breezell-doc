@@ -8,14 +8,14 @@ description: Permite que un modelo de solo texto trabaje con imágenes mediante 
 Algunos modelos solo pueden leer texto. Con un **proxy visual**, ese modelo puede trabajar igualmente con capturas de pantalla y otras imágenes: un segundo modelo capaz de ver lee primero la imagen, y Breezell entrega su descripción escrita al modelo de solo texto.
 
 ::: tip Sobre las pantallas de esta página
-Las pantallas de Breezell que verás a continuación están recreadas en HTML a partir del código fuente de Breezell. Su texto sigue el idioma de esta página. El menú de modelos del cuadro de diálogo Proxy visual es interactivo.
+Las imágenes de Breezell que verás a continuación son capturas de la interfaz real (versión 1.4.777). Siguen el idioma de esta página y el aspecto claro u oscuro de este sitio.
 :::
 
 ## Cuándo lo necesitas
 
-Breezell sabe qué modelos no aceptan imágenes. En Box ▸ <BzWenben jian="tab.models" />, el primer icono de capacidad (<BzWenben jian="box.models.filter.vision" />) de esos modelos aparece en gris, y solo esos modelos tienen la opción <BzWenben jian="models.visionProxy" /> en su menú **⋯**.
+Breezell sabe qué modelos no aceptan imágenes. En la pestaña <BzWenben jian="tab.models" /> de Box, cada modelo muestra un icono por cada cosa que sabe hacer; estos modelos no tienen el icono <BzWenben jian="box.models.filter.vision" />, y solo ellos tienen la opción <BzWenben jian="models.visionProxy" /> en su menú **⋯**.
 
-Por ejemplo, en el proveedor DeepSeek, `deepseek-v4-pro`, `deepseek-chat` y `deepseek-reasoner` son de solo texto, mientras que los modelos Flash leen imágenes por sí mismos. Todos los modelos Claude leen imágenes de forma nativa, y los modelos de Breezell nunca necesitan un proxy.
+Por ejemplo, en el proveedor DeepSeek, `deepseek-v4-pro` es de solo texto, mientras que `deepseek-flash` lee imágenes por sí mismo. Todos los modelos Claude leen imágenes de forma nativa, y los modelos de Breezell nunca necesitan un proxy.
 
 Lo que ocurre cuando adjuntas una imagen a un modelo de solo texto sin proxy depende del proveedor:
 
@@ -38,11 +38,11 @@ Este ejemplo asigna a `deepseek-v4-pro` (solo texto) un proxy: `claude-sonnet-5-
 
 ### 1. Abrir el menú del modelo
 
-1. Abre Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.models" />, elige <BzWenben jian="box.models.group.api" /> y selecciona **DeepSeek**.
-2. Activa `deepseek-v4-pro` si aún no está habilitado. Su icono <BzWenben jian="box.models.filter.vision" /> aparece en gris.
-3. Haz clic en **⋯** al final de su fila y elige <BzWenben jian="models.visionProxy" />.
+1. Abre Box, haz clic en la pestaña <BzWenben jian="tab.models" /> de arriba y después en <BzWenben jian="box.models.nav.providers" />, a la izquierda. Elige <BzWenben jian="box.models.group.api" /> y selecciona **DeepSeek**.
+2. Activa `deepseek-v4-pro` si aún no está habilitado. No tiene el icono <BzWenben jian="box.models.filter.vision" />.
+3. Haz clic en **⋯** en su fila y elige <BzWenben jian="models.visionProxy" />.
 
-<BzMoxingye fenlei="api" tigongshang="deepseek" moxing="deepseek" yipeizhi caidan caidanhang="deepseek-v4-pro" caidangaoliang="shijue" gaoliang="gengduo" biaoji="1" :dakai="['deepseek-v4-pro']" :xuanzeqi="false" :peizhi="false" :yetou="false" />
+<BzJietu ming="vision-menu" />
 
 ### 2. Elegir el modelo de reconocimiento de imágenes
 
@@ -52,9 +52,9 @@ El cuadro de diálogo <BzWenben jian="models.visionProxy" /> muestra bajo su tí
 2. Elige un modelo; por ejemplo, `claude-sonnet-5-5`.
 3. Haz clic en <BzWenben jian="common.save" />.
 
-Prueba el menú aquí:
+El cuadro de diálogo con el modelo elegido y la lista abierta:
 
-<BzShijuedaili zhankai gaoliang="xuanze" biaoji="2" />
+<BzJietu ming="ui-vision-dialog" />
 
 Sirve cualquier modelo que lea imágenes. `claude-sonnet-5-5` ofrece descripciones detalladas de capturas de pantalla con mucho contenido; `claude-haiku-5-5` es más rápido y económico para imágenes sencillas.
 
@@ -62,17 +62,17 @@ Sirve cualquier modelo que lea imágenes. `claude-sonnet-5-5` ofrece descripcion
 
 Selecciona `deepseek-v4-pro` debajo del cuadro de entrada del chat, pega o arrastra una imagen en el cuadro de entrada y envía tu mensaje.
 
-<BzLiaotian moxing="deepseek-v4-pro" houzhui="200K High" tupian />
+<BzJietu ming="ui-vision-attached" />
 
 Ahora el modelo de solo texto responde sobre la imagen:
 
-<BzLiaotian moxing="deepseek-v4-pro" houzhui="200K High" wentupian wen="¿Por qué aparece este error al iniciar la aplicación?" da="La captura muestra: Error: Cannot find module './config.json' (en loadConfig, src/config.ts, línea 4). La aplicación busca config.json junto al archivo compilado, pero la compilación no lo copia. Añade config.json a los archivos que copia la compilación o cárgalo con una ruta relativa a la raíz del proyecto." />
+<BzJietu ming="ui-vision-asked" />
 
 ## Cuando Breezell pide un proxy visual
 
 Si adjuntas una imagen para un modelo de solo texto de un proveedor oficial y el modelo aún no tiene proxy, Breezell no envía la imagen y muestra este aviso encima del cuadro de entrada:
 
-<BzLiaotian moxing="deepseek-v4-pro" houzhui="200K High" tupian tishi="xuyao" gaoliang="tishi" biaoji="1" />
+<BzJietu ming="ui-vision-hint" />
 
 Haz clic en <BzWenben jian="chat.visionProxyHint.configureAction" /> para abrir Box y configurar un proxy como se describe arriba; después, vuelve a enviar el mensaje.
 
@@ -91,7 +91,7 @@ Vuelve a abrir <BzWenben jian="models.visionProxy" /> desde el menú **⋯** del
 
 ## Resumen
 
-1. Box ▸ <BzWenben jian="tab.models" />: busca el modelo de solo texto (icono <BzWenben jian="box.models.filter.vision" /> en gris).
+1. Box ▸ <BzWenben jian="tab.models" />: busca el modelo de solo texto (sin el icono <BzWenben jian="box.models.filter.vision" />).
 2. **⋯** ▸ <BzWenben jian="models.visionProxy" />.
 3. Elige un modelo que lea imágenes en <BzWenben jian="models.visionProxyModel" /> y guarda.
 4. Envía imágenes al modelo de solo texto como de costumbre.

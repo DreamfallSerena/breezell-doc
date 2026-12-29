@@ -1,13 +1,13 @@
 ---
 title: Agents Page
-description: "The Agents page of Breezell (new in 1.4.58, updated in 1.4.59): new windows open on the conversations of every project. How to switch pages, the side bar and Git, grouping, adding projects, subagents, the conversation menu, carrying on other projects' conversations from here, the right side and terminals, the account bar, multi-project workspaces, the auto-approve notes, the New User Guide, and the current limits."
+description: "The Agents page of Breezell: new windows open on the conversations of every project. How to switch pages, the side bar and Git, grouping, adding projects, subagents, the conversation menu, carrying on other projects' conversations from here, the right side and terminals, the account bar, multi-project workspaces, the auto-approve notes, the New User Guide, and the current limits."
 ---
 
 # Agents Page
 
 The Agents page is a page of Breezell that puts **the conversations of all your projects in one place**. On the left is a side bar that lists every project and its conversations. On the right is the same editor area as in the IDE, where files, conversations and the built-in browser can sit side by side. You can see what every AI is doing and which one is waiting for you without opening each project's window first, and you can carry on with a conversation right here.
 
-This guide describes Breezell 1.4.59 (the Agents page first arrived in 1.4.58). It covers how to switch pages, every part of the side bar, how to add projects, the conversation menu, how to work with the conversations of other projects, the right side and terminals, the account bar, multi-project workspaces, the New User Guide, and the current limits.
+The Agents page first arrived in 1.4.58. This page covers how to switch pages, every part of the side bar, how to add projects, the conversation menu, how to work with the conversations of other projects, the right side and terminals, the account bar, multi-project workspaces, the New User Guide, and the current limits.
 
 ## Get to the page {#open}
 
@@ -38,7 +38,7 @@ Below them is the **Agents** section, which lists conversations by project:
 
 - This window's project comes first. After it come every other project that has conversations and the projects you added yourself, most recently used first.
 - Each project row shows its environment (for example `WSL: ubuntu` or `SSH: host`), when it was last used, and a **+**. The **+** (tooltip "New Agent in {project}") starts a new conversation in that project.
-- Each conversation has a dot that shows its state: **Working**, **Waiting for you**, or idle (no special mark). Next to it is its age, for example "now", "5m" or "2h".
+- Each conversation has a dot that shows its state: **Working**, **Waiting for you**, or idle (no special mark). Next to it is its age, for example "now", "5m" or "2h". Conversations are ordered by when you last sent a message, so they do not keep changing places while several agents work. A conversation that finished, failed or was interrupted in the background gets an unread dot, and a notification card pops up in the corner.
 - When a project has more conversations than fit, click **Show more**.
 - While the list scrolls, the entries above it and the **Agents** title stay in place; grouped by project, a project's name stays at the top of the list until the next project scrolls up.
 
@@ -109,6 +109,8 @@ Everything you do here happens in that project:
 
 If that project has no open window, Breezell opens one in the background without showing it. It closes by itself after it has been idle for a while: nothing is running, nobody is looking at it and no file is unsaved. To see its window, right-click the project and choose **Open in IDE**.
 
+Typing `@` in the input box here lists that project's files.
+
 File links in its replies open that project's files at the right line.
 
 To work in the project's own window instead, right-click the conversation and choose **Continue in Its Window**.
@@ -120,7 +122,7 @@ The right side is the Agents page's own editor area. Files, conversation tabs an
 - Drag a conversation from the side bar to the right side to see it side by side, or use **Open on the Right** in its menu.
 - The button at the top of the page (**Show Right Panel** / **Hide Right Panel**) hides it and brings it back.
 - Drag the edge of the side bar to change its width, and double-click the edge to reset it. The edge of the right side can be dragged to resize it too.
-- Terminals opened on this page (`Ctrl+J`, `` Ctrl+` ``, **Toggle Panel** in the title bar, **New Terminal**, or **Open** on a command card) open on the right, in the project of the conversation you are looking at; a WSL project gets a WSL terminal. On the IDE, this window's terminals are back in the IDE's panel.
+- Terminals opened on this page (`Ctrl+J`, `` Ctrl+` ``, **Toggle Panel** in the title bar, **New Terminal**, or **Open** on a command card) open on the right, in the project of the conversation you are looking at; a WSL project gets a WSL terminal. On the IDE, this window's terminals are back in the IDE's panel. In a multi-folder window, a new terminal starts in the conversation's focus folder; if there is none, you are asked.
 - On this page, `Ctrl+Alt+B` opens and closes the right side.
 
 ## The account bar {#account}

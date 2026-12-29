@@ -12,7 +12,9 @@ export const serve = (port = 0) => new Promise(resolve => {
 		const url = decodeURIComponent(req.url.split('?')[0]);
 		const file = url === '/' ? path.join(here, 'studio.html') : url === '/studio.js' ? path.join(here, 'dist/studio.js')
 			: url.startsWith('/repo/') ? path.join(repo, url.slice(6)) : path.join(here, url);
-		fs.readFile(file, (err, data) => {
+		// a work copy without a full build has the codicon style sheets but not the font: take it from the package
+		const real = file.endsWith('codicon.ttf') && !fs.existsSync(file) ? path.join(repo, 'node_modules/@vscode/codicons/dist/codicon.ttf') : file;
+		fs.readFile(real, (err, data) => {
 			if (err) { res.writeHead(404); res.end('not found'); return; }
 			res.writeHead(200, { 'content-type': types[path.extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' });
 			res.end(data);

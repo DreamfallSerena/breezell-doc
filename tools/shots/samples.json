@@ -1,0 +1,2274 @@
+{
+ "en": {
+  "start": {
+   "ask": "Add a dark mode toggle to the settings page.",
+   "say": "I'll add a toggle to SettingsPage.vue that switches the theme class on the page and remembers the choice. Let me look at how the settings are stored first."
+  },
+  "queue": {
+   "ask": "Add a dark mode toggle to the settings page.",
+   "say": "I'll add a toggle to SettingsPage.vue that switches the theme class on the page.",
+   "waiting": [
+    "Also update the README",
+    "Then run the tests"
+   ]
+  },
+  "done": {
+   "ask": "Add a dark mode toggle to the settings page.",
+   "say": "Done. SettingsPage.vue now has a Dark mode switch, the choice is saved, and the page follows the system setting until you change it."
+  },
+  "optimize": {
+   "draft": "make settings page have dark mode",
+   "better": "Add a dark mode toggle to the settings page. Store the choice so it persists across reloads, apply it by switching a theme class on the root element, and follow the system preference until the user picks a mode."
+  },
+  "chat": {
+   "ask": "What is the difference between a debounce and a throttle?",
+   "say": "Both limit how often a function runs. A debounce waits until the calls stop for a moment and then runs once; a throttle runs at most once per interval while the calls continue. Use a debounce for search-as-you-type, a throttle for scroll or resize handlers."
+  },
+  "plan": {
+   "ask": "Add a dark mode toggle to the settings page.",
+   "say": "Here is a plan. It keeps the current theme logic and adds one setting.",
+   "title": "Dark mode toggle for the settings page",
+   "summary": "Add a Dark mode switch to SettingsPage.vue, store the choice, apply it with a theme class on the root element, and follow the system setting until the user picks a mode."
+  },
+  "planSwitch": {
+   "ask": "Rewrite the storage layer so it can sync to the server.",
+   "say": "This touches the storage format, every caller and the offline cache.",
+   "reason": "The change spans several modules and the data format; agreeing on a plan first avoids a risky rewrite."
+  },
+  "analyze": {
+   "ask": "Why does the task counter show the wrong number after deleting a task?",
+   "say": "deleteTask() removes the item from a copy of the array, but renderCounters() reads the original tasks array, so the count never drops. Fix: let deleteTask() update the shared tasks array and call renderCounters() afterwards."
+  },
+  "causal": {
+   "ask": "After I delete a task, the counter still shows the old number. Find out why and fix it.",
+   "say": "I'm checking whether deleteTask() changes the same array that renderCounters() reads.",
+   "graph": "Counter stale",
+   "steps": [
+    "The counter reads a different array than the one deleteTask() changes.",
+    "Root cause: deleteTask() filters a copy of the tasks array",
+    "Predict: after the fix, the Active filter count also drops by one"
+   ],
+   "target": "The task counter shows the right number after a task is deleted",
+   "done": "After add, complete, delete and reload the counter equals the number of tasks; the existing tests pass",
+   "root": "deleteTask() filters a copy of the tasks array; renderCounters() still reads the original array",
+   "mechanism": "filter() returns a new array that is never written back to state.tasks",
+   "counterfactual": "If deleteTask() wrote the filtered array back, the counter would drop by one",
+   "hypotheses": [
+    {
+     "id": "H1",
+     "status": "testing",
+     "text": "deleteTask() updates a copy, not the shared tasks array",
+     "kill": "The counter is already wrong when state.tasks is updated in place",
+     "lesson": ""
+    },
+    {
+     "id": "H2",
+     "status": "rejected",
+     "text": "renderCounters() is not called after a delete",
+     "kill": "",
+     "lesson": "It is called every time; the data it reads is stale"
+    }
+   ],
+   "evidence": [
+    {
+     "tier": "++",
+     "turn": 2,
+     "text": "After deleting 1 of 3 tasks, state.tasks.length is still 3",
+     "tool": "Read"
+    },
+    {
+     "tier": "-",
+     "turn": 3,
+     "text": "renderCounters() runs after every delete",
+     "tool": "Grep"
+    },
+    {
+     "tier": "+",
+     "turn": 3,
+     "text": "deleteTask() assigns the filter() result to a local variable only",
+     "tool": "Read"
+    },
+    {
+     "tier": "~",
+     "turn": 4,
+     "text": "The Active filter count probably has the same problem",
+     "tool": ""
+    }
+   ],
+   "fix": "Write the filtered array back to state.tasks, then call renderCounters()",
+   "verify": "Delete 1 of 3 tasks: the counter shows 2, and still 2 after a reload",
+   "predict": "After the fix, the Active filter count also drops by one",
+   "edges": [
+    [
+     "deleteTask()",
+     "filtered copy"
+    ],
+    [
+     "filtered copy",
+     "state.tasks unchanged"
+    ],
+    [
+     "state.tasks unchanged",
+     "counter stale"
+    ]
+   ]
+  },
+  "vision": {
+   "ask": "Why does this error appear when I start the app?",
+   "say": "The screenshot shows: Error: Cannot find module './config.json' (at loadConfig, src/config.ts line 4). The app looks for config.json next to the compiled file, but the build does not copy it. Add config.json to the files copied by the build, or load it with a path relative to the project root."
+  },
+  "hello": {
+   "ask": "Hello",
+   "say": "Hello! What would you like to work on today?"
+  },
+  "recall": {
+   "ask": "The reading list in test2.html loses its books after a reload. Fix it.",
+   "say": "This is the same failure as in the task manager: the list is saved with String() instead of JSON.stringify. I'll guard the parsing, drop the corrupted value, and give every book a stable id."
+  },
+  "memories": [
+   {
+    "id": "m1",
+    "type": "memory",
+    "priority": "P0",
+    "resident": true,
+    "title": "Answer in Traditional Chinese; keep code and identifiers in English",
+    "tags": [
+     "language",
+     "preference"
+    ],
+    "l1": "The user reads answers in Traditional Chinese. Code, file names, identifiers and commands stay in English.",
+    "reason": "A standing preference that applies to every conversation.",
+    "l2": "Preference recorded from the user's request: write explanations in Traditional Chinese (Taiwan wording), keep code blocks, identifiers, file paths and terminal commands in English.",
+    "source": "chat",
+    "age": "3d",
+    "confirmed": 4,
+    "read": 26
+   },
+   {
+    "id": "m2",
+    "type": "skill",
+    "priority": "P1",
+    "fresh": true,
+    "title": "Restore corrupted localStorage state with guarded JSON parsing",
+    "tags": [
+     "localStorage",
+     "json",
+     "state-hydration",
+     "data-recovery"
+    ],
+    "l1": "Save the task array with JSON.stringify and load it with a guarded JSON.parse. After a valid load, do not add the seed data again. Discard values that cannot be recovered, such as \"[object Object]\", and fall back to a clean default.",
+    "reason": "A verified persistence and recovery pattern that applies to any stateful client app.",
+    "l2": "Failure: tasks were written with String(array), so reloads produced \"[object Object]\" and the seed task was appended on every load.\nProcedure:\n1. Write: localStorage.setItem(key, JSON.stringify(tasks)).\n2. Read: try JSON.parse; accept only an array of objects with id, text and done.\n3. On a parse error or an invalid shape, remove the key and start from an empty list.\n4. Add seed data only when the key does not exist yet.",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 3,
+    "expiresDays": 30
+   },
+   {
+    "id": "m3",
+    "type": "experience",
+    "priority": "P1",
+    "fresh": true,
+    "promoted": true,
+    "title": "When tasks, filters and counters break together, fix the shared state first",
+    "tags": [
+     "state-management",
+     "debugging",
+     "stable-identity",
+     "testing"
+    ],
+    "l1": "Start at the shared tasks array and its state transitions instead of patching each symptom. Give every item a collision-safe stable id, re-render counters and filters from the same state, and retest input, filters, clearing and reload together.",
+    "reason": "A reusable checklist for features whose handlers, rendering, counters and persistence depend on one state model.",
+    "l2": "Root cause: handlers mutated copies of the array and addressed items by index, so deleting or completing one task affected another. Counters and filters read stale copies.\nVerification: add, complete, delete, filter, clear completed, reload — in one pass.",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 2,
+    "expiresDays": 30
+   },
+   {
+    "id": "m4",
+    "type": "trajectory",
+    "priority": "P2",
+    "title": "Task Manager repair: 14 tool calls, 1 recovered error",
+    "tags": [
+     "task-manager",
+     "repair"
+    ],
+    "l1": "Goal: fix adding, deleting, completing, filtering and saving tasks in test.html. Read the code, edited the script, hit one failed edit and retried, then verified the workflow in the browser.",
+    "reason": "Keeps the actual repair path available if the same problem comes back.",
+    "l2": "read test.html → list folder → plan to-dos → edit_file (failed: stale range) → read → edit_file → edit_file → open browser → evaluate add/complete/delete → evaluate filters → evaluate reload → done.",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 0,
+    "expiresDays": 7
+   },
+   {
+    "id": "m5",
+    "type": "resource",
+    "priority": "P2",
+    "edit": "edit",
+    "title": "test.html",
+    "tags": [
+     "code-edit"
+    ],
+    "l1": "Rewrote loadTasks/saveTasks and the event handlers in test.html (lines 88–164).",
+    "reason": "Records where the repair changed the code.",
+    "l2": "test.html: loadTasks, saveTasks, addTask, toggleTask, deleteTask, renderCounters.",
+    "source": "code-edit",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 1,
+    "expiresDays": 7
+   },
+   {
+    "id": "m6",
+    "type": "memory",
+    "priority": "P1",
+    "title": "The project uses pnpm and runs tests with Vitest",
+    "tags": [
+     "tooling"
+    ],
+    "l1": "Install with pnpm install; run tests with pnpm test (Vitest).",
+    "reason": "Needed whenever the agent installs packages or runs tests.",
+    "l2": "Detected from package.json and pnpm-lock.yaml; confirmed when the user asked to run the tests.",
+    "source": "chat",
+    "age": "5d",
+    "confirmed": 2,
+    "read": 9,
+    "expiresDays": 25
+   },
+   {
+    "id": "m7",
+    "type": "memory",
+    "priority": "P2",
+    "dormant": true,
+    "title": "Use npm for installs",
+    "tags": [
+     "tooling"
+    ],
+    "l1": "Older note from before the project moved to pnpm.",
+    "reason": "Replaced by a newer memory; kept dormant in case it is needed again.",
+    "l2": "Superseded on the day the lockfile changed to pnpm-lock.yaml.",
+    "source": "chat",
+    "age": "40d",
+    "confirmed": 1,
+    "read": 4
+   }
+  ],
+  "turns": [
+   {
+    "text": "Add a dark mode toggle to the settings page.",
+    "state": "complete",
+    "replies": 2,
+    "files": 1
+   },
+   {
+    "text": "Why does the counter show the wrong number?",
+    "state": "complete",
+    "replies": 1,
+    "files": 0
+   },
+   {
+    "text": "Fix the task manager in test.html.",
+    "state": "partial",
+    "replies": 3,
+    "files": 2
+   }
+  ],
+  "window": {
+   "ask": "Load the config file once at startup and cache it.",
+   "say": "Done. config.ts now reads the file once and keeps the parsed result, and index.ts calls loadConfig() before the server starts."
+  }
+ },
+ "zh": {
+  "start": {
+   "ask": "为设置页面添加一个深色模式开关。",
+   "say": "我会在 SettingsPage.vue 中添加一个开关，用来切换页面上的主题类，并记住你的选择。我先看看设置是怎样存储的。"
+  },
+  "queue": {
+   "ask": "为设置页面添加一个深色模式开关。",
+   "say": "我会在 SettingsPage.vue 中添加一个开关，用来切换页面上的主题类。",
+   "waiting": [
+    "顺便更新 README",
+    "然后运行测试"
+   ]
+  },
+  "done": {
+   "ask": "为设置页面添加一个深色模式开关。",
+   "say": "完成了。SettingsPage.vue 现在有了深色模式开关，你的选择会被保存；在你手动更改之前，页面会跟随系统设置。"
+  },
+  "optimize": {
+   "draft": "设置页面加个深色模式",
+   "better": "为设置页面添加一个深色模式开关。保存用户的选择，使其在重新加载后依然生效；通过切换根元素上的主题类来应用该模式；在用户选择模式之前，跟随系统偏好设置。"
+  },
+  "chat": {
+   "ask": "防抖和节流有什么区别？",
+   "say": "两者都用来限制函数的执行频率。防抖会等调用停下片刻后再执行一次；节流则在调用持续期间，每个时间间隔内最多执行一次。边输入边搜索适合用防抖，滚动或窗口尺寸变化的处理函数适合用节流。"
+  },
+  "plan": {
+   "ask": "为设置页面添加一个深色模式开关。",
+   "say": "这是一份计划。它保留现有的主题逻辑，只新增一项设置。",
+   "title": "设置页面的深色模式开关",
+   "summary": "在 SettingsPage.vue 中添加一个深色模式开关，保存用户的选择，通过根元素上的主题类来应用它，并在用户选择模式之前跟随系统设置。"
+  },
+  "planSwitch": {
+   "ask": "重写存储层，让它能够同步到服务器。",
+   "say": "这会涉及存储格式、所有调用方以及离线缓存。",
+   "reason": "这项改动横跨多个模块和数据格式；先就计划达成一致，可以避免一次高风险的重写。"
+  },
+  "analyze": {
+   "ask": "为什么删除任务后，任务计数器显示的数字不对？",
+   "say": "deleteTask() 是从数组的一个副本中移除该项的，而 renderCounters() 读取的是原始的 tasks 数组，所以计数始终不会减少。修复方法：让 deleteTask() 更新共享的 tasks 数组，然后再调用 renderCounters()。"
+  },
+  "causal": {
+   "ask": "删除任务后，计数器仍然显示原来的数字。找出原因并修复它。",
+   "say": "我在检查 deleteTask() 修改的数组是否就是 renderCounters() 读取的那个。",
+   "graph": "计数器未更新",
+   "steps": [
+    "计数器读取的数组与 deleteTask() 修改的并不是同一个。",
+    "Root cause: deleteTask() 过滤的是 tasks 数组的副本",
+    "Predict: 修复后，Active 筛选项的计数也会减一"
+   ],
+   "target": "删除任务后，任务计数器显示正确的数字",
+   "done": "经过添加、完成、删除和重新加载后，计数器都等于任务数量；现有测试全部通过",
+   "root": "deleteTask() 过滤的是 tasks 数组的副本；renderCounters() 读取的仍是原数组",
+   "mechanism": "filter() 返回的新数组从未写回 state.tasks",
+   "counterfactual": "如果 deleteTask() 把过滤后的数组写回，计数器就会减一",
+   "hypotheses": [
+    {
+     "id": "H1",
+     "status": "testing",
+     "text": "deleteTask() 更新的是副本，而不是共享的 tasks 数组",
+     "kill": "原地更新 state.tasks 时，计数器仍然出错",
+     "lesson": ""
+    },
+    {
+     "id": "H2",
+     "status": "rejected",
+     "text": "删除后没有调用 renderCounters()",
+     "kill": "",
+     "lesson": "它每次都会被调用；问题在于它读取的数据已过时"
+    }
+   ],
+   "evidence": [
+    {
+     "tier": "++",
+     "turn": 2,
+     "text": "删除 3 个任务中的 1 个后，state.tasks.length 仍为 3",
+     "tool": "Read"
+    },
+    {
+     "tier": "-",
+     "turn": 3,
+     "text": "每次删除后都会运行 renderCounters()",
+     "tool": "Grep"
+    },
+    {
+     "tier": "+",
+     "turn": 3,
+     "text": "deleteTask() 只把 filter() 的结果赋给了一个局部变量",
+     "tool": "Read"
+    },
+    {
+     "tier": "~",
+     "turn": 4,
+     "text": "Active 筛选项的计数很可能也有同样的问题",
+     "tool": ""
+    }
+   ],
+   "fix": "把过滤后的数组写回 state.tasks，然后调用 renderCounters()",
+   "verify": "删除 3 个任务中的 1 个：计数器显示 2，重新加载后仍为 2",
+   "predict": "修复后，Active 筛选项的计数也会减一",
+   "edges": [
+    [
+     "deleteTask()",
+     "过滤后的副本"
+    ],
+    [
+     "过滤后的副本",
+     "state.tasks 未改变"
+    ],
+    [
+     "state.tasks 未改变",
+     "计数器未更新"
+    ]
+   ]
+  },
+  "vision": {
+   "ask": "为什么我启动应用时会出现这个错误？",
+   "say": "截图显示：Error: Cannot find module './config.json'（位于 loadConfig，src/config.ts 第 4 行）。应用会在编译后的文件旁边查找 config.json，但构建过程没有复制它。请把 config.json 加入构建时复制的文件，或者改用相对于项目根目录的路径来加载它。"
+  },
+  "hello": {
+   "ask": "你好",
+   "say": "你好！今天想做些什么？"
+  },
+  "recall": {
+   "ask": "test2.html 里的阅读列表在重新加载后会丢失书籍，请修复它。",
+   "say": "这和任务管理器里的故障是同一个问题：列表是用 String() 而不是 JSON.stringify 保存的。我会给解析加上防护、丢弃已损坏的值，并为每本书分配一个稳定的 id。"
+  },
+  "memories": [
+   {
+    "id": "m1",
+    "type": "memory",
+    "priority": "P0",
+    "resident": true,
+    "title": "用繁体中文回答；代码和标识符保留英文",
+    "tags": [
+     "language",
+     "preference"
+    ],
+    "l1": "用户阅读繁体中文的回答。代码、文件名、标识符和命令保留英文。",
+    "reason": "适用于每段对话的长期偏好。",
+    "l2": "根据用户的要求记录的偏好：说明文字使用繁体中文（台湾用语），代码块、标识符、文件路径和终端命令保留英文。",
+    "source": "chat",
+    "age": "3d",
+    "confirmed": 4,
+    "read": 26
+   },
+   {
+    "id": "m2",
+    "type": "skill",
+    "priority": "P1",
+    "fresh": true,
+    "title": "通过带防护的 JSON 解析恢复损坏的 localStorage 状态",
+    "tags": [
+     "localStorage",
+     "json",
+     "state-hydration",
+     "data-recovery"
+    ],
+    "l1": "用 JSON.stringify 保存任务数组，用带防护的 JSON.parse 加载。成功加载有效数据后，不要再次添加种子数据。丢弃无法恢复的值（例如 \"[object Object]\"），并回退到干净的默认值。",
+    "reason": "经过验证的持久化与恢复模式，适用于任何有状态的客户端应用。",
+    "l2": "故障：任务是用 String(array) 写入的，因此重新加载后得到 \"[object Object]\"，而且每次加载都会再追加一次种子任务。\n步骤：\n1. 写入：localStorage.setItem(key, JSON.stringify(tasks))。\n2. 读取：尝试 JSON.parse；只接受由包含 id、text 和 done 的对象组成的数组。\n3. 解析出错或结构无效时，删除该键，从空列表开始。\n4. 只有在该键尚不存在时才添加种子数据。",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 3,
+    "expiresDays": 30
+   },
+   {
+    "id": "m3",
+    "type": "experience",
+    "priority": "P1",
+    "fresh": true,
+    "promoted": true,
+    "title": "任务、筛选和计数器同时出错时，先修复共享状态",
+    "tags": [
+     "state-management",
+     "debugging",
+     "stable-identity",
+     "testing"
+    ],
+    "l1": "从共享的 tasks 数组及其状态转换入手，而不是逐个修补症状。为每一项分配不会冲突的稳定 id，让计数器和筛选基于同一份状态重新渲染，并把输入、筛选、清除和重新加载放在一起重新测试。",
+    "reason": "一份可复用的检查清单，适用于处理函数、渲染、计数器和持久化都依赖同一个状态模型的功能。",
+    "l2": "根本原因：处理函数修改的是数组的副本，并按索引定位列表项，因此删除或完成一个任务会影响到另一个任务。计数器和筛选读取的是过期的副本。\n验证：在一次流程中完成添加、完成、删除、筛选、清除已完成、重新加载。",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 2,
+    "expiresDays": 30
+   },
+   {
+    "id": "m4",
+    "type": "trajectory",
+    "priority": "P2",
+    "title": "任务管理器修复：14 次工具调用，1 次错误已恢复",
+    "tags": [
+     "task-manager",
+     "repair"
+    ],
+    "l1": "目标：修复 test.html 中任务的添加、删除、完成、筛选和保存。读取了代码，修改了脚本，遇到一次编辑失败后重试，然后在浏览器中验证了整个流程。",
+    "reason": "保留实际的修复路径，以防同样的问题再次出现。",
+    "l2": "读取 test.html → 列出文件夹 → 规划待办事项 → edit_file（失败：范围已过期）→ 读取 → edit_file → edit_file → 打开浏览器 → 检验添加/完成/删除 → 检验筛选 → 检验重新加载 → 完成。",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 0,
+    "expiresDays": 7
+   },
+   {
+    "id": "m5",
+    "type": "resource",
+    "priority": "P2",
+    "edit": "edit",
+    "title": "test.html",
+    "tags": [
+     "code-edit"
+    ],
+    "l1": "重写了 test.html 中的 loadTasks/saveTasks 和事件处理函数（第 88–164 行）。",
+    "reason": "记录这次修复改动了代码的哪些位置。",
+    "l2": "test.html：loadTasks、saveTasks、addTask、toggleTask、deleteTask、renderCounters。",
+    "source": "code-edit",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 1,
+    "expiresDays": 7
+   },
+   {
+    "id": "m6",
+    "type": "memory",
+    "priority": "P1",
+    "title": "项目使用 pnpm，并用 Vitest 运行测试",
+    "tags": [
+     "tooling"
+    ],
+    "l1": "使用 pnpm install 安装；使用 pnpm test（Vitest）运行测试。",
+    "reason": "每当 Agent 安装软件包或运行测试时都需要用到。",
+    "l2": "从 package.json 和 pnpm-lock.yaml 中检测到；在用户要求运行测试时得到确认。",
+    "source": "chat",
+    "age": "5d",
+    "confirmed": 2,
+    "read": 9,
+    "expiresDays": 25
+   },
+   {
+    "id": "m7",
+    "type": "memory",
+    "priority": "P2",
+    "dormant": true,
+    "title": "使用 npm 安装依赖",
+    "tags": [
+     "tooling"
+    ],
+    "l1": "项目迁移到 pnpm 之前的旧笔记。",
+    "reason": "已被一条更新的记忆取代；以休眠状态保留，以备再次需要。",
+    "l2": "在锁文件变更为 pnpm-lock.yaml 的当天被取代。",
+    "source": "chat",
+    "age": "40d",
+    "confirmed": 1,
+    "read": 4
+   }
+  ],
+  "turns": [
+   {
+    "text": "为设置页面添加一个深色模式开关。",
+    "state": "complete",
+    "replies": 2,
+    "files": 1
+   },
+   {
+    "text": "为什么计数器显示的数字不对？",
+    "state": "complete",
+    "replies": 1,
+    "files": 0
+   },
+   {
+    "text": "修复 test.html 中的任务管理器。",
+    "state": "partial",
+    "replies": 3,
+    "files": 2
+   }
+  ],
+  "window": {
+   "ask": "启动时只加载一次配置文件，并把结果缓存起来。",
+   "say": "已完成。config.ts 现在只读取一次文件并保留解析结果，index.ts 会在服务器启动前调用 loadConfig()。"
+  }
+ },
+ "zh-TW": {
+  "start": {
+   "ask": "在設定頁面加入深色模式切換開關。",
+   "say": "我會在 SettingsPage.vue 中加入一個開關，用來切換頁面上的主題 class，並記住你的選擇。我先看看設定是怎麼儲存的。"
+  },
+  "queue": {
+   "ask": "在設定頁面加入深色模式切換開關。",
+   "say": "我會在 SettingsPage.vue 中加入一個開關，用來切換頁面上的主題 class。",
+   "waiting": [
+    "順便更新 README",
+    "然後執行測試"
+   ]
+  },
+  "done": {
+   "ask": "在設定頁面加入深色模式切換開關。",
+   "say": "完成了。SettingsPage.vue 現在有一個深色模式開關，你的選擇會被儲存；在你變更之前，頁面會跟隨系統設定。"
+  },
+  "optimize": {
+   "draft": "設定頁面弄個深色模式",
+   "better": "在設定頁面加入深色模式切換開關。儲存使用者的選擇，讓它在重新載入後仍然保留；透過切換根元素上的主題 class 來套用；在使用者選擇模式之前，跟隨系統的偏好設定。"
+  },
+  "chat": {
+   "ask": "debounce 和 throttle 有什麼差別？",
+   "say": "兩者都會限制函式執行的頻率。debounce 會等到呼叫停下來一段時間後才執行一次；throttle 則在呼叫持續期間，每個間隔最多執行一次。邊輸入邊搜尋適合用 debounce，捲動或調整視窗大小的事件處理函式適合用 throttle。"
+  },
+  "plan": {
+   "ask": "在設定頁面加入深色模式切換開關。",
+   "say": "計畫如下。它會保留目前的主題邏輯，並新增一項設定。",
+   "title": "設定頁面的深色模式切換開關",
+   "summary": "在 SettingsPage.vue 中加入深色模式開關，儲存使用者的選擇，透過根元素上的主題 class 套用，並在使用者選擇模式之前跟隨系統設定。"
+  },
+  "planSwitch": {
+   "ask": "重寫儲存層，讓它可以同步到伺服器。",
+   "say": "這會牽涉到儲存格式、每個呼叫端和離線快取。",
+   "reason": "這項變更橫跨多個模組和資料格式；先就計畫達成共識，可以避免高風險的重寫。"
+  },
+  "analyze": {
+   "ask": "為什麼刪除任務後，任務計數器顯示的數字不對？",
+   "say": "deleteTask() 是從陣列的副本中移除項目，但 renderCounters() 讀取的是原本的 tasks 陣列，所以數字一直不會減少。修正方式：讓 deleteTask() 更新共用的 tasks 陣列，之後再呼叫 renderCounters()。"
+  },
+  "causal": {
+   "ask": "刪除任務後，計數器還是顯示原本的數字。請找出原因並修正。",
+   "say": "我正在檢查 deleteTask() 修改的陣列，是否就是 renderCounters() 讀取的那一個。",
+   "graph": "計數器未更新",
+   "steps": [
+    "計數器讀取的陣列，和 deleteTask() 修改的不是同一個。",
+    "Root cause: deleteTask() 篩選的是 tasks 陣列的副本",
+    "Predict: 修正後，Active 篩選的計數也會減一"
+   ],
+   "target": "刪除任務後，任務計數器顯示正確的數字",
+   "done": "新增、完成、刪除和重新載入後，計數器都等於任務數量；現有的測試全部通過",
+   "root": "deleteTask() 篩選的是 tasks 陣列的副本；renderCounters() 讀取的仍是原本的陣列",
+   "mechanism": "filter() 會回傳新的陣列，但這個陣列從未寫回 state.tasks",
+   "counterfactual": "如果 deleteTask() 把篩選後的陣列寫回去，計數器就會減一",
+   "hypotheses": [
+    {
+     "id": "H1",
+     "status": "testing",
+     "text": "deleteTask() 更新的是副本，而不是共用的 tasks 陣列",
+     "kill": "即使就地更新 state.tasks，計數器仍然出錯",
+     "lesson": ""
+    },
+    {
+     "id": "H2",
+     "status": "rejected",
+     "text": "刪除後沒有呼叫 renderCounters()",
+     "kill": "",
+     "lesson": "它每次都會被呼叫；問題在於它讀到的資料是舊的"
+    }
+   ],
+   "evidence": [
+    {
+     "tier": "++",
+     "turn": 2,
+     "text": "從 3 個任務中刪除 1 個後，state.tasks.length 仍是 3",
+     "tool": "Read"
+    },
+    {
+     "tier": "-",
+     "turn": 3,
+     "text": "每次刪除後都會執行 renderCounters()",
+     "tool": "Grep"
+    },
+    {
+     "tier": "+",
+     "turn": 3,
+     "text": "deleteTask() 只把 filter() 的結果指派給區域變數",
+     "tool": "Read"
+    },
+    {
+     "tier": "~",
+     "turn": 4,
+     "text": "Active 篩選的計數可能也有同樣的問題",
+     "tool": ""
+    }
+   ],
+   "fix": "把篩選後的陣列寫回 state.tasks，再呼叫 renderCounters()",
+   "verify": "從 3 個任務中刪除 1 個：計數器顯示 2，重新載入後仍是 2",
+   "predict": "修正後，Active 篩選的計數也會減一",
+   "edges": [
+    [
+     "deleteTask()",
+     "篩選後的副本"
+    ],
+    [
+     "篩選後的副本",
+     "state.tasks 未變更"
+    ],
+    [
+     "state.tasks 未變更",
+     "計數器未更新"
+    ]
+   ]
+  },
+  "vision": {
+   "ask": "為什麼我啟動應用程式時會出現這個錯誤？",
+   "say": "這張螢幕截圖顯示：Error: Cannot find module './config.json'（位於 loadConfig，src/config.ts 第 4 行）。應用程式會在編譯後的檔案旁尋找 config.json，但建置過程沒有把它複製過去。請將 config.json 加入建置時要複製的檔案，或改用相對於專案根目錄的路徑載入它。"
+  },
+  "hello": {
+   "ask": "你好",
+   "say": "你好！今天想處理什麼呢？"
+  },
+  "recall": {
+   "ask": "test2.html 中的閱讀清單在重新載入後書目就不見了，請修正。",
+   "say": "這和任務管理工具的問題相同：清單是用 String() 而不是 JSON.stringify 儲存的。我會為解析加上防護、捨棄已損壞的值，並給每本書一個穩定的 id。"
+  },
+  "memories": [
+   {
+    "id": "m1",
+    "type": "memory",
+    "priority": "P0",
+    "resident": true,
+    "title": "用繁體中文回答；程式碼和識別碼保持英文",
+    "tags": [
+     "language",
+     "preference"
+    ],
+    "l1": "使用者以繁體中文閱讀回答。程式碼、檔名、識別碼和命令維持英文。",
+    "reason": "適用於每一段對話的長期偏好。",
+    "l2": "依使用者的要求記錄的偏好：以繁體中文（台灣用語）撰寫說明，程式碼區塊、識別碼、檔案路徑和終端機命令維持英文。",
+    "source": "chat",
+    "age": "3d",
+    "confirmed": 4,
+    "read": 26
+   },
+   {
+    "id": "m2",
+    "type": "skill",
+    "priority": "P1",
+    "fresh": true,
+    "title": "用加上防護的 JSON 解析還原損壞的 localStorage 狀態",
+    "tags": [
+     "localStorage",
+     "json",
+     "state-hydration",
+     "data-recovery"
+    ],
+    "l1": "以 JSON.stringify 儲存任務陣列，並以加上防護的 JSON.parse 載入。成功載入後，不要再次加入種子資料。捨棄無法復原的值（例如 \"[object Object]\"），改用乾淨的預設值。",
+    "reason": "經過驗證的持久化與復原模式，適用於任何具有狀態的用戶端應用程式。",
+    "l2": "故障：任務是以 String(array) 寫入的，因此重新載入時會得到 \"[object Object]\"，而且每次載入都會再附加一次種子任務。\n步驟：\n1. 寫入：localStorage.setItem(key, JSON.stringify(tasks))。\n2. 讀取：嘗試 JSON.parse；只接受由具有 id、text 和 done 的物件組成的陣列。\n3. 發生解析錯誤或結構無效時，移除該鍵並從空清單開始。\n4. 只有在該鍵尚不存在時，才加入種子資料。",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 3,
+    "expiresDays": 30
+   },
+   {
+    "id": "m3",
+    "type": "experience",
+    "priority": "P1",
+    "fresh": true,
+    "promoted": true,
+    "title": "任務、篩選和計數器同時壞掉時，先修正共用狀態",
+    "tags": [
+     "state-management",
+     "debugging",
+     "stable-identity",
+     "testing"
+    ],
+    "l1": "從共用的 tasks 陣列及其狀態轉換著手，而不是逐一修補每個症狀。給每個項目一個不會衝突的穩定 id，讓計數器和篩選都從同一份狀態重新繪製，並一起重新測試輸入、篩選、清除和重新載入。",
+    "reason": "一份可重複使用的檢查清單，適用於事件處理常式、繪製、計數器和持久化都依賴同一個狀態模型的功能。",
+    "l2": "根本原因：處理常式修改的是陣列的副本，並以索引定位項目，因此刪除或完成一個任務時會影響到另一個任務。計數器和篩選讀取的是過時的副本。\n驗證：新增、完成、刪除、篩選、清除已完成、重新載入，一次全部跑完。",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 2,
+    "expiresDays": 30
+   },
+   {
+    "id": "m4",
+    "type": "trajectory",
+    "priority": "P2",
+    "title": "任務管理工具修復：14 次工具呼叫，1 次錯誤已恢復",
+    "tags": [
+     "task-manager",
+     "repair"
+    ],
+    "l1": "目標：修正 test.html 中新增、刪除、完成、篩選和儲存任務的功能。讀取程式碼、編輯指令碼，遇到一次編輯失敗後重試，最後在瀏覽器中驗證工作流程。",
+    "reason": "保留實際的修復路徑，以便同樣的問題再次出現時使用。",
+    "l2": "讀取 test.html → 列出資料夾 → 規劃待辦事項 → edit_file（失敗：範圍已過時）→ 讀取 → edit_file → edit_file → 開啟瀏覽器 → 驗證新增/完成/刪除 → 驗證篩選 → 驗證重新載入 → 完成。",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 0,
+    "expiresDays": 7
+   },
+   {
+    "id": "m5",
+    "type": "resource",
+    "priority": "P2",
+    "edit": "edit",
+    "title": "test.html",
+    "tags": [
+     "code-edit"
+    ],
+    "l1": "改寫了 test.html 中的 loadTasks/saveTasks 和事件處理常式（第 88–164 行）。",
+    "reason": "記錄這次修復改動了程式碼的哪些地方。",
+    "l2": "test.html：loadTasks、saveTasks、addTask、toggleTask、deleteTask、renderCounters。",
+    "source": "code-edit",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 1,
+    "expiresDays": 7
+   },
+   {
+    "id": "m6",
+    "type": "memory",
+    "priority": "P1",
+    "title": "專案使用 pnpm，並以 Vitest 執行測試",
+    "tags": [
+     "tooling"
+    ],
+    "l1": "以 pnpm install 安裝；以 pnpm test（Vitest）執行測試。",
+    "reason": "AI 安裝套件或執行測試時都需要這項資訊。",
+    "l2": "從 package.json 和 pnpm-lock.yaml 偵測到；在使用者要求執行測試時獲得確認。",
+    "source": "chat",
+    "age": "5d",
+    "confirmed": 2,
+    "read": 9,
+    "expiresDays": 25
+   },
+   {
+    "id": "m7",
+    "type": "memory",
+    "priority": "P2",
+    "dormant": true,
+    "title": "使用 npm 安裝套件",
+    "tags": [
+     "tooling"
+    ],
+    "l1": "專案改用 pnpm 之前的舊筆記。",
+    "reason": "已被較新的記憶取代；保持休眠，以備日後需要。",
+    "l2": "在鎖定檔改為 pnpm-lock.yaml 的當天被取代。",
+    "source": "chat",
+    "age": "40d",
+    "confirmed": 1,
+    "read": 4
+   }
+  ],
+  "turns": [
+   {
+    "text": "在設定頁面加入深色模式切換開關。",
+    "state": "complete",
+    "replies": 2,
+    "files": 1
+   },
+   {
+    "text": "為什麼計數器顯示的數字不對？",
+    "state": "complete",
+    "replies": 1,
+    "files": 0
+   },
+   {
+    "text": "修正 test.html 中的任務管理工具。",
+    "state": "partial",
+    "replies": 3,
+    "files": 2
+   }
+  ],
+  "window": {
+   "ask": "啟動時只載入一次設定檔，並把結果快取起來。",
+   "say": "完成。config.ts 現在只會讀取一次檔案並保留解析結果，index.ts 也會在伺服器啟動前呼叫 loadConfig()。"
+  }
+ },
+ "ja": {
+  "start": {
+   "ask": "設定ページにダークモードの切り替えスイッチを追加してください。",
+   "say": "SettingsPage.vue に、ページのテーマクラスを切り替えて選択内容を記憶するトグルを追加します。まず、設定がどのように保存されているかを確認します。"
+  },
+  "queue": {
+   "ask": "設定ページにダークモードの切り替えスイッチを追加してください。",
+   "say": "SettingsPage.vue に、ページのテーマクラスを切り替えるトグルを追加します。",
+   "waiting": [
+    "README も更新してください",
+    "そのあとテストを実行してください"
+   ]
+  },
+  "done": {
+   "ask": "設定ページにダークモードの切り替えスイッチを追加してください。",
+   "say": "完了しました。SettingsPage.vue にダークモードのスイッチを追加しました。選択内容は保存され、変更するまではシステムの設定に従います。"
+  },
+  "optimize": {
+   "draft": "設定ページ ダークモードにしたい",
+   "better": "設定ページにダークモードの切り替えスイッチを追加してください。選択内容はページを再読み込みしても保持されるように保存し、ルート要素のテーマクラスを切り替えて適用してください。ユーザーがモードを選ぶまでは、システムの設定に従ってください。"
+  },
+  "chat": {
+   "ask": "デバウンスとスロットルの違いは何ですか？",
+   "say": "どちらも関数が実行される頻度を制限します。デバウンスは呼び出しがしばらく止まるまで待ってから 1 回だけ実行し、スロットルは呼び出しが続いている間、一定の間隔ごとに最大 1 回だけ実行します。入力しながら検索する機能にはデバウンスを、スクロールやリサイズのハンドラーにはスロットルを使います。"
+  },
+  "plan": {
+   "ask": "設定ページにダークモードの切り替えスイッチを追加してください。",
+   "say": "プランを作成しました。現在のテーマのロジックはそのままにして、設定を 1 つ追加します。",
+   "title": "設定ページのダークモード切り替えスイッチ",
+   "summary": "SettingsPage.vue にダークモードのスイッチを追加して選択内容を保存し、ルート要素のテーマクラスで適用します。ユーザーがモードを選ぶまでは、システムの設定に従います。"
+  },
+  "planSwitch": {
+   "ask": "サーバーと同期できるように、ストレージ層を書き直してください。",
+   "say": "この変更は、ストレージの形式、すべての呼び出し元、オフラインキャッシュに影響します。",
+   "reason": "変更が複数のモジュールとデータ形式にまたがります。先にプランを決めておけば、リスクの高い書き直しを避けられます。"
+  },
+  "analyze": {
+   "ask": "タスクを削除すると、タスクのカウンターに間違った数が表示されるのはなぜですか？",
+   "say": "deleteTask() は配列のコピーから項目を削除していますが、renderCounters() は元の tasks 配列を読み取っているため、件数が減りません。修正方法：deleteTask() で共有の tasks 配列を更新し、その後に renderCounters() を呼び出します。"
+  },
+  "causal": {
+   "ask": "タスクを削除しても、カウンターに古い数が表示されたままです。原因を調べて修正してください。",
+   "say": "renderCounters() が読み取る配列と、deleteTask() が変更する配列が同じかどうかを確認しています。",
+   "graph": "カウンター未更新",
+   "steps": [
+    "カウンターは、deleteTask() が変更する配列とは別の配列を読み取っている。",
+    "Root cause: deleteTask() は tasks 配列のコピーをフィルターしている",
+    "Predict: 修正後は、Active フィルターの件数も 1 つ減る"
+   ],
+   "target": "タスクを削除した後、タスクのカウンターに正しい数が表示される",
+   "done": "追加、完了、削除、再読み込みの後にカウンターがタスク数と一致し、既存のテストが成功する",
+   "root": "deleteTask() は tasks 配列のコピーをフィルターしているが、renderCounters() は元の配列を読み取り続けている",
+   "mechanism": "filter() が返す新しい配列は、state.tasks に書き戻されない",
+   "counterfactual": "deleteTask() がフィルター後の配列を書き戻していれば、カウンターは 1 つ減るはず",
+   "hypotheses": [
+    {
+     "id": "H1",
+     "status": "testing",
+     "text": "deleteTask() は共有の tasks 配列ではなく、コピーを更新している",
+     "kill": "state.tasks をその場で更新しても、カウンターがすでに間違っている",
+     "lesson": ""
+    },
+    {
+     "id": "H2",
+     "status": "rejected",
+     "text": "削除後に renderCounters() が呼び出されていない",
+     "kill": "",
+     "lesson": "毎回呼び出されている。読み取っているデータが古い"
+    }
+   ],
+   "evidence": [
+    {
+     "tier": "++",
+     "turn": 2,
+     "text": "3 件中 1 件のタスクを削除しても、state.tasks.length は 3 のまま",
+     "tool": "Read"
+    },
+    {
+     "tier": "-",
+     "turn": 3,
+     "text": "renderCounters() は削除のたびに実行されている",
+     "tool": "Grep"
+    },
+    {
+     "tier": "+",
+     "turn": 3,
+     "text": "deleteTask() は filter() の結果をローカル変数に代入するだけ",
+     "tool": "Read"
+    },
+    {
+     "tier": "~",
+     "turn": 4,
+     "text": "Active フィルターの件数にも、おそらく同じ問題がある",
+     "tool": ""
+    }
+   ],
+   "fix": "フィルター後の配列を state.tasks に書き戻してから、renderCounters() を呼び出す",
+   "verify": "3 件中 1 件のタスクを削除：カウンターが 2 を表示し、再読み込み後も 2 のまま",
+   "predict": "修正後は、Active フィルターの件数も 1 つ減る",
+   "edges": [
+    [
+     "deleteTask()",
+     "フィルター後のコピー"
+    ],
+    [
+     "フィルター後のコピー",
+     "state.tasks は未変更"
+    ],
+    [
+     "state.tasks は未変更",
+     "カウンターが古いまま"
+    ]
+   ]
+  },
+  "vision": {
+   "ask": "アプリを起動するとこのエラーが出るのはなぜですか？",
+   "say": "スクリーンショットには Error: Cannot find module './config.json'（src/config.ts の 4 行目、loadConfig 内）と表示されています。アプリはコンパイル後のファイルと同じ場所で config.json を探しますが、ビルド時にこのファイルがコピーされていません。ビルドでコピーするファイルに config.json を追加するか、プロジェクトのルートからの相対パスで読み込むようにしてください。"
+  },
+  "hello": {
+   "ask": "こんにちは",
+   "say": "こんにちは！今日はどのような作業をしましょうか？"
+  },
+  "recall": {
+   "ask": "test2.html の読書リストで、再読み込みすると本が消えてしまいます。修正してください。",
+   "say": "タスクマネージャーと同じ不具合です。リストが JSON.stringify ではなく String() で保存されています。解析にガードを入れ、破損した値を破棄し、すべての本に安定した ID を付けます。"
+  },
+  "memories": [
+   {
+    "id": "m1",
+    "type": "memory",
+    "priority": "P0",
+    "resident": true,
+    "title": "繁体字中国語で回答し、コードと識別子は英語のままにする",
+    "tags": [
+     "language",
+     "preference"
+    ],
+    "l1": "ユーザーは回答を繁体字中国語で読みます。コード、ファイル名、識別子、コマンドは英語のままにします。",
+    "reason": "すべての会話に適用される、継続的な好みです。",
+    "l2": "ユーザーの依頼から記録した好みです。説明は繁体字中国語（台湾の用語）で書き、コードブロック、識別子、ファイルパス、ターミナルコマンドは英語のままにします。",
+    "source": "chat",
+    "age": "3d",
+    "confirmed": 4,
+    "read": 26
+   },
+   {
+    "id": "m2",
+    "type": "skill",
+    "priority": "P1",
+    "fresh": true,
+    "title": "破損した localStorage の状態をガード付きの JSON 解析で復元する",
+    "tags": [
+     "localStorage",
+     "json",
+     "state-hydration",
+     "data-recovery"
+    ],
+    "l1": "タスク配列は JSON.stringify で保存し、ガード付きの JSON.parse で読み込みます。正しく読み込めた後は、初期データを再び追加しません。\"[object Object]\" のように復元できない値は破棄し、クリーンな既定値に戻します。",
+    "reason": "状態を持つあらゆるクライアントアプリに使える、検証済みの保存と復元のパターンです。",
+    "l2": "不具合：タスクが String(array) で書き込まれていたため、再読み込みすると \"[object Object]\" になり、読み込むたびに初期タスクが追加されていました。\n手順：\n1. 書き込み：localStorage.setItem(key, JSON.stringify(tasks))。\n2. 読み込み：JSON.parse を試し、id、text、done を持つオブジェクトの配列だけを受け入れます。\n3. 解析エラーや不正な形の場合は、キーを削除して空のリストから始めます。\n4. 初期データは、キーがまだ存在しないときだけ追加します。",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 3,
+    "expiresDays": 30
+   },
+   {
+    "id": "m3",
+    "type": "experience",
+    "priority": "P1",
+    "fresh": true,
+    "promoted": true,
+    "title": "タスク、フィルター、カウンターが同時に壊れたら、まず共有状態を直す",
+    "tags": [
+     "state-management",
+     "debugging",
+     "stable-identity",
+     "testing"
+    ],
+    "l1": "症状を一つずつ直すのではなく、共有のタスク配列とその状態遷移から調べます。すべての項目に衝突しない安定した ID を付け、カウンターとフィルターを同じ状態から再描画し、入力、フィルター、消去、再読み込みをまとめて再テストします。",
+    "reason": "ハンドラー、描画、カウンター、保存が 1 つの状態モデルに依存する機能で再利用できるチェックリストです。",
+    "l2": "根本原因：ハンドラーが配列のコピーを変更し、項目をインデックスで指定していたため、あるタスクを削除または完了すると別のタスクに影響していました。カウンターとフィルターは古いコピーを読んでいました。\n検証：追加、完了、削除、フィルター、完了済みの消去、再読み込みを 1 回の通しで確認します。",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 2,
+    "expiresDays": 30
+   },
+   {
+    "id": "m4",
+    "type": "trajectory",
+    "priority": "P2",
+    "title": "タスクマネージャーの修復：ツール呼び出し 14 回、回復したエラー 1 件",
+    "tags": [
+     "task-manager",
+     "repair"
+    ],
+    "l1": "目標：test.html でのタスクの追加、削除、完了、絞り込み、保存を直すこと。コードを読み、スクリプトを編集し、失敗した 1 回の編集をやり直してから、ブラウザーでワークフローを検証しました。",
+    "reason": "同じ問題が再発したときのために、実際の修復経路を残しておきます。",
+    "l2": "test.html を読む → フォルダーを一覧表示 → ToDo を計画 → edit_file（失敗：範囲が古い）→ 読む → edit_file → edit_file → ブラウザーを開く → 追加/完了/削除を評価 → フィルターを評価 → 再読み込みを評価 → 完了。",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 0,
+    "expiresDays": 7
+   },
+   {
+    "id": "m5",
+    "type": "resource",
+    "priority": "P2",
+    "edit": "edit",
+    "title": "test.html",
+    "tags": [
+     "code-edit"
+    ],
+    "l1": "test.html の loadTasks/saveTasks とイベントハンドラーを書き直しました（88–164 行目）。",
+    "reason": "修復でコードのどこが変わったかを記録します。",
+    "l2": "test.html: loadTasks, saveTasks, addTask, toggleTask, deleteTask, renderCounters.",
+    "source": "code-edit",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 1,
+    "expiresDays": 7
+   },
+   {
+    "id": "m6",
+    "type": "memory",
+    "priority": "P1",
+    "title": "このプロジェクトは pnpm を使い、テストは Vitest で実行する",
+    "tags": [
+     "tooling"
+    ],
+    "l1": "インストールは pnpm install、テストは pnpm test（Vitest）で実行します。",
+    "reason": "エージェントがパッケージをインストールしたり、テストを実行したりするときに必要です。",
+    "l2": "package.json と pnpm-lock.yaml から検出し、ユーザーがテストの実行を依頼したときに確認されました。",
+    "source": "chat",
+    "age": "5d",
+    "confirmed": 2,
+    "read": 9,
+    "expiresDays": 25
+   },
+   {
+    "id": "m7",
+    "type": "memory",
+    "priority": "P2",
+    "dormant": true,
+    "title": "インストールには npm を使う",
+    "tags": [
+     "tooling"
+    ],
+    "l1": "プロジェクトが pnpm に移行する前の古いメモです。",
+    "reason": "新しい記憶に置き換えられました。再び必要になる場合に備えて、休止中のまま残しています。",
+    "l2": "ロックファイルが pnpm-lock.yaml に変わった日に置き換えられました。",
+    "source": "chat",
+    "age": "40d",
+    "confirmed": 1,
+    "read": 4
+   }
+  ],
+  "turns": [
+   {
+    "text": "設定ページにダークモードの切り替えスイッチを追加してください。",
+    "state": "complete",
+    "replies": 2,
+    "files": 1
+   },
+   {
+    "text": "カウンターに間違った数が表示されるのはなぜですか？",
+    "state": "complete",
+    "replies": 1,
+    "files": 0
+   },
+   {
+    "text": "test.html のタスクマネージャーを修正してください。",
+    "state": "partial",
+    "replies": 3,
+    "files": 2
+   }
+  ],
+  "window": {
+   "ask": "起動時に設定ファイルを一度だけ読み込んで、キャッシュしてください。",
+   "say": "完了しました。config.ts はファイルを一度だけ読み込んで解析結果を保持し、index.ts はサーバーの起動前に loadConfig() を呼び出すようになりました。"
+  }
+ },
+ "ko": {
+  "start": {
+   "ask": "설정 페이지에 다크 모드 토글을 추가해 주세요.",
+   "say": "SettingsPage.vue에 페이지의 테마 클래스를 전환하고 선택한 값을 기억하는 토글을 추가하겠습니다. 먼저 설정이 어떻게 저장되는지 살펴보겠습니다."
+  },
+  "queue": {
+   "ask": "설정 페이지에 다크 모드 토글을 추가해 주세요.",
+   "say": "SettingsPage.vue에 페이지의 테마 클래스를 전환하는 토글을 추가하겠습니다.",
+   "waiting": [
+    "README도 업데이트해 주세요",
+    "그다음 테스트를 실행해 주세요"
+   ]
+  },
+  "done": {
+   "ask": "설정 페이지에 다크 모드 토글을 추가해 주세요.",
+   "say": "완료했습니다. 이제 SettingsPage.vue에 다크 모드 스위치가 있고, 선택한 값이 저장되며, 직접 바꾸기 전까지 페이지가 시스템 설정을 따릅니다."
+  },
+  "optimize": {
+   "draft": "설정 페이지 다크 모드 되게 해줘",
+   "better": "설정 페이지에 다크 모드 토글을 추가해 주세요. 새로 고침 후에도 유지되도록 선택한 값을 저장하고, 루트 요소의 테마 클래스를 전환하는 방식으로 적용하며, 사용자가 모드를 고르기 전까지는 시스템 설정을 따르게 해 주세요."
+  },
+  "chat": {
+   "ask": "디바운스와 스로틀의 차이는 무엇인가요?",
+   "say": "둘 다 함수가 실행되는 빈도를 제한합니다. 디바운스는 호출이 잠시 멈출 때까지 기다렸다가 한 번 실행하고, 스로틀은 호출이 계속되는 동안 일정 간격마다 최대 한 번 실행합니다. 입력하는 동안 검색하는 기능에는 디바운스를, 스크롤이나 크기 조정 핸들러에는 스로틀을 사용하세요."
+  },
+  "plan": {
+   "ask": "설정 페이지에 다크 모드 토글을 추가해 주세요.",
+   "say": "플랜을 세웠습니다. 현재 테마 로직은 그대로 두고 설정 하나만 추가합니다.",
+   "title": "설정 페이지의 다크 모드 토글",
+   "summary": "SettingsPage.vue에 다크 모드 스위치를 추가하고, 선택한 값을 저장한 뒤 루트 요소의 테마 클래스로 적용합니다. 사용자가 모드를 고르기 전까지는 시스템 설정을 따릅니다."
+  },
+  "planSwitch": {
+   "ask": "서버와 동기화할 수 있도록 스토리지 계층을 다시 작성해 주세요.",
+   "say": "이 작업은 저장 형식, 모든 호출부, 오프라인 캐시에 영향을 줍니다.",
+   "reason": "변경이 여러 모듈과 데이터 형식에 걸쳐 있으므로, 먼저 플랜을 합의하면 위험한 재작성을 피할 수 있습니다."
+  },
+  "analyze": {
+   "ask": "작업을 삭제한 뒤 작업 카운터에 잘못된 숫자가 표시되는 이유는 무엇인가요?",
+   "say": "deleteTask()는 배열의 복사본에서 항목을 제거하지만 renderCounters()는 원래의 tasks 배열을 읽기 때문에 개수가 줄어들지 않습니다. 수정 방법: deleteTask()가 공유 tasks 배열을 업데이트하게 하고, 그 뒤에 renderCounters()를 호출하세요."
+  },
+  "causal": {
+   "ask": "작업을 삭제한 뒤에도 카운터에 이전 숫자가 그대로 표시됩니다. 원인을 찾아서 고쳐 주세요.",
+   "say": "deleteTask()가 변경하는 배열이 renderCounters()가 읽는 배열과 같은지 확인하고 있습니다.",
+   "graph": "카운터 미갱신",
+   "steps": [
+    "카운터가 읽는 배열은 deleteTask()가 변경하는 배열과 다릅니다.",
+    "Root cause: deleteTask()가 tasks 배열의 복사본을 필터링합니다",
+    "Predict: 수정 후에는 Active 필터 개수도 하나 줄어듭니다"
+   ],
+   "target": "작업을 삭제한 뒤 작업 카운터에 올바른 숫자가 표시됩니다",
+   "done": "추가, 완료, 삭제, 새로고침 후에 카운터가 작업 수와 같고, 기존 테스트가 통과합니다",
+   "root": "deleteTask()가 tasks 배열의 복사본을 필터링하고, renderCounters()는 여전히 원래 배열을 읽습니다",
+   "mechanism": "filter()는 새 배열을 반환하지만, 그 배열이 state.tasks에 다시 기록되지 않습니다",
+   "counterfactual": "deleteTask()가 필터링한 배열을 다시 기록했다면 카운터가 하나 줄었을 것입니다",
+   "hypotheses": [
+    {
+     "id": "H1",
+     "status": "testing",
+     "text": "deleteTask()가 공유 tasks 배열이 아니라 복사본을 업데이트합니다",
+     "kill": "state.tasks를 직접 업데이트해도 카운터가 이미 틀립니다",
+     "lesson": ""
+    },
+    {
+     "id": "H2",
+     "status": "rejected",
+     "text": "삭제 후에 renderCounters()가 호출되지 않습니다",
+     "kill": "",
+     "lesson": "매번 호출되지만, 읽는 데이터가 오래된 상태입니다"
+    }
+   ],
+   "evidence": [
+    {
+     "tier": "++",
+     "turn": 2,
+     "text": "작업 3개 중 1개를 삭제한 뒤에도 state.tasks.length가 여전히 3입니다",
+     "tool": "Read"
+    },
+    {
+     "tier": "-",
+     "turn": 3,
+     "text": "renderCounters()는 삭제할 때마다 실행됩니다",
+     "tool": "Grep"
+    },
+    {
+     "tier": "+",
+     "turn": 3,
+     "text": "deleteTask()는 filter() 결과를 지역 변수에만 할당합니다",
+     "tool": "Read"
+    },
+    {
+     "tier": "~",
+     "turn": 4,
+     "text": "Active 필터 개수에도 같은 문제가 있을 가능성이 높습니다",
+     "tool": ""
+    }
+   ],
+   "fix": "필터링한 배열을 state.tasks에 다시 기록한 다음 renderCounters()를 호출합니다",
+   "verify": "작업 3개 중 1개 삭제: 카운터에 2가 표시되고, 새로고침 후에도 2입니다",
+   "predict": "수정 후에는 Active 필터 개수도 하나 줄어듭니다",
+   "edges": [
+    [
+     "deleteTask()",
+     "필터링된 복사본"
+    ],
+    [
+     "필터링된 복사본",
+     "state.tasks 변경 없음"
+    ],
+    [
+     "state.tasks 변경 없음",
+     "카운터 미갱신"
+    ]
+   ]
+  },
+  "vision": {
+   "ask": "앱을 시작할 때 이 오류가 왜 나타나나요?",
+   "say": "스크린샷에는 Error: Cannot find module './config.json' 오류가 표시되어 있습니다(loadConfig, src/config.ts 4행). 앱은 컴파일된 파일과 같은 위치에서 config.json을 찾지만, 빌드 과정에서 이 파일이 복사되지 않습니다. 빌드에서 복사하는 파일에 config.json을 추가하거나, 프로젝트 루트를 기준으로 한 상대 경로로 불러오세요."
+  },
+  "hello": {
+   "ask": "안녕하세요",
+   "say": "안녕하세요! 오늘은 어떤 작업을 도와드릴까요?"
+  },
+  "recall": {
+   "ask": "test2.html의 독서 목록에서 새로 고침하면 책이 사라집니다. 고쳐 주세요.",
+   "say": "작업 관리자와 같은 문제입니다. 목록이 JSON.stringify가 아니라 String()으로 저장되고 있습니다. 파싱을 안전하게 처리하고, 손상된 값은 버리고, 모든 책에 안정적인 id를 부여하겠습니다."
+  },
+  "memories": [
+   {
+    "id": "m1",
+    "type": "memory",
+    "priority": "P0",
+    "resident": true,
+    "title": "번체 중국어로 답변하고 코드와 식별자는 영어로 유지",
+    "tags": [
+     "language",
+     "preference"
+    ],
+    "l1": "사용자는 답변을 번체 중국어로 읽습니다. 코드, 파일 이름, 식별자, 명령은 영어로 유지합니다.",
+    "reason": "모든 대화에 적용되는 상시 선호입니다.",
+    "l2": "사용자의 요청에서 기록한 선호: 설명은 번체 중국어(대만식 표현)로 작성하고, 코드 블록, 식별자, 파일 경로, 터미널 명령은 영어로 유지합니다.",
+    "source": "chat",
+    "age": "3d",
+    "confirmed": 4,
+    "read": 26
+   },
+   {
+    "id": "m2",
+    "type": "skill",
+    "priority": "P1",
+    "fresh": true,
+    "title": "안전한 JSON 파싱으로 손상된 localStorage 상태 복구",
+    "tags": [
+     "localStorage",
+     "json",
+     "state-hydration",
+     "data-recovery"
+    ],
+    "l1": "작업 배열은 JSON.stringify로 저장하고, 예외 처리를 넣은 JSON.parse로 불러옵니다. 정상적으로 불러온 뒤에는 초기 데이터를 다시 추가하지 않습니다. \"[object Object]\" 같은 복구할 수 없는 값은 버리고 깨끗한 기본값으로 돌아갑니다.",
+    "reason": "상태를 가진 모든 클라이언트 앱에 적용할 수 있는 검증된 저장 및 복구 패턴입니다.",
+    "l2": "실패 원인: 작업이 String(array)로 기록되어 새로 고침할 때마다 \"[object Object]\" 값이 생겼고, 불러올 때마다 초기 작업이 덧붙었습니다.\n절차:\n1. 쓰기: localStorage.setItem(key, JSON.stringify(tasks)).\n2. 읽기: JSON.parse를 try로 감싸 실행하고, id, text, done을 가진 객체의 배열만 받아들입니다.\n3. 파싱 오류가 나거나 형태가 올바르지 않으면 키를 제거하고 빈 목록에서 시작합니다.\n4. 초기 데이터는 키가 아직 없을 때만 추가합니다.",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 3,
+    "expiresDays": 30
+   },
+   {
+    "id": "m3",
+    "type": "experience",
+    "priority": "P1",
+    "fresh": true,
+    "promoted": true,
+    "title": "작업, 필터, 카운터가 함께 고장 나면 공유 상태부터 수정",
+    "tags": [
+     "state-management",
+     "debugging",
+     "stable-identity",
+     "testing"
+    ],
+    "l1": "증상을 하나씩 고치지 말고 공유 작업 배열과 그 상태 전환부터 살펴봅니다. 모든 항목에 충돌하지 않는 안정적인 id를 부여하고, 카운터와 필터를 같은 상태에서 다시 렌더링하며, 입력, 필터, 지우기, 새로 고침을 함께 다시 테스트합니다.",
+    "reason": "핸들러, 렌더링, 카운터, 저장이 하나의 상태 모델에 의존하는 기능에 재사용할 수 있는 체크리스트입니다.",
+    "l2": "근본 원인: 핸들러가 배열의 복사본을 변경하고 항목을 인덱스로 지정했기 때문에, 작업 하나를 삭제하거나 완료하면 다른 작업이 영향을 받았습니다. 카운터와 필터는 오래된 복사본을 읽었습니다.\n검증: 추가, 완료, 삭제, 필터, 완료 항목 지우기, 새로 고침을 한 번에 진행합니다.",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 2,
+    "expiresDays": 30
+   },
+   {
+    "id": "m4",
+    "type": "trajectory",
+    "priority": "P2",
+    "title": "작업 관리자 수정: 도구 호출 14회, 오류 1건 복구",
+    "tags": [
+     "task-manager",
+     "repair"
+    ],
+    "l1": "목표: test.html에서 작업 추가, 삭제, 완료, 필터링, 저장을 고칩니다. 코드를 읽고 스크립트를 편집했으며, 편집 한 번이 실패해 다시 시도한 뒤 브라우저에서 워크플로를 검증했습니다.",
+    "reason": "같은 문제가 다시 생길 경우를 대비해 실제 수정 경로를 남겨 둡니다.",
+    "l2": "test.html 읽기 → 폴더 목록 보기 → 할 일 계획 → edit_file (실패: 오래된 범위) → 읽기 → edit_file → edit_file → 브라우저 열기 → 추가/완료/삭제 평가 → 필터 평가 → 새로 고침 평가 → 완료.",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 0,
+    "expiresDays": 7
+   },
+   {
+    "id": "m5",
+    "type": "resource",
+    "priority": "P2",
+    "edit": "edit",
+    "title": "test.html",
+    "tags": [
+     "code-edit"
+    ],
+    "l1": "test.html의 loadTasks/saveTasks와 이벤트 핸들러를 다시 작성했습니다(88–164행).",
+    "reason": "수정 작업이 코드의 어느 부분을 바꿨는지 기록합니다.",
+    "l2": "test.html: loadTasks, saveTasks, addTask, toggleTask, deleteTask, renderCounters.",
+    "source": "code-edit",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 1,
+    "expiresDays": 7
+   },
+   {
+    "id": "m6",
+    "type": "memory",
+    "priority": "P1",
+    "title": "프로젝트는 pnpm을 사용하고 Vitest로 테스트를 실행",
+    "tags": [
+     "tooling"
+    ],
+    "l1": "pnpm install로 설치하고, pnpm test(Vitest)로 테스트를 실행합니다.",
+    "reason": "에이전트가 패키지를 설치하거나 테스트를 실행할 때마다 필요합니다.",
+    "l2": "package.json과 pnpm-lock.yaml에서 감지했으며, 사용자가 테스트 실행을 요청했을 때 확인되었습니다.",
+    "source": "chat",
+    "age": "5d",
+    "confirmed": 2,
+    "read": 9,
+    "expiresDays": 25
+   },
+   {
+    "id": "m7",
+    "type": "memory",
+    "priority": "P2",
+    "dormant": true,
+    "title": "설치에는 npm 사용",
+    "tags": [
+     "tooling"
+    ],
+    "l1": "프로젝트가 pnpm으로 바뀌기 전의 오래된 메모입니다.",
+    "reason": "더 새로운 메모리로 대체되었습니다. 다시 필요할 경우를 대비해 휴면 상태로 보관합니다.",
+    "l2": "잠금 파일이 pnpm-lock.yaml로 바뀐 날 대체되었습니다.",
+    "source": "chat",
+    "age": "40d",
+    "confirmed": 1,
+    "read": 4
+   }
+  ],
+  "turns": [
+   {
+    "text": "설정 페이지에 다크 모드 토글을 추가해 주세요.",
+    "state": "complete",
+    "replies": 2,
+    "files": 1
+   },
+   {
+    "text": "카운터에 왜 잘못된 숫자가 표시되나요?",
+    "state": "complete",
+    "replies": 1,
+    "files": 0
+   },
+   {
+    "text": "test.html의 작업 관리자를 고쳐 주세요.",
+    "state": "partial",
+    "replies": 3,
+    "files": 2
+   }
+  ],
+  "window": {
+   "ask": "시작할 때 설정 파일을 한 번만 불러오고 캐시해 주세요.",
+   "say": "완료했습니다. 이제 config.ts는 파일을 한 번만 읽고 파싱한 결과를 보관하며, index.ts는 서버가 시작되기 전에 loadConfig()를 호출합니다."
+  }
+ },
+ "es": {
+  "start": {
+   "ask": "Añade un interruptor de modo oscuro a la página de configuración.",
+   "say": "Añadiré a SettingsPage.vue un interruptor que cambie la clase del tema en la página y recuerde la elección. Primero voy a ver cómo se guarda la configuración."
+  },
+  "queue": {
+   "ask": "Añade un interruptor de modo oscuro a la página de configuración.",
+   "say": "Añadiré a SettingsPage.vue un interruptor que cambie la clase del tema en la página.",
+   "waiting": [
+    "Actualiza también el README",
+    "Luego ejecuta las pruebas"
+   ]
+  },
+  "done": {
+   "ask": "Añade un interruptor de modo oscuro a la página de configuración.",
+   "say": "Listo. SettingsPage.vue ya tiene un interruptor de modo oscuro, la elección se guarda y la página sigue la configuración del sistema hasta que la cambies."
+  },
+  "optimize": {
+   "draft": "poner modo oscuro en la página de configuración",
+   "better": "Añade un interruptor de modo oscuro a la página de configuración. Guarda la elección para que se mantenga al recargar, aplícala cambiando una clase de tema en el elemento raíz y sigue la preferencia del sistema hasta que el usuario elija un modo."
+  },
+  "chat": {
+   "ask": "¿Cuál es la diferencia entre un debounce y un throttle?",
+   "say": "Ambos limitan la frecuencia con la que se ejecuta una función. Un debounce espera a que las llamadas se detengan un momento y luego se ejecuta una sola vez; un throttle se ejecuta como máximo una vez por intervalo mientras las llamadas continúan. Usa un debounce para la búsqueda mientras se escribe y un throttle para los eventos de scroll o de cambio de tamaño."
+  },
+  "plan": {
+   "ask": "Añade un interruptor de modo oscuro a la página de configuración.",
+   "say": "Aquí tienes un plan. Conserva la lógica actual del tema y añade una sola opción de configuración.",
+   "title": "Interruptor de modo oscuro para la página de configuración",
+   "summary": "Añadir un interruptor de modo oscuro a SettingsPage.vue, guardar la elección, aplicarla con una clase de tema en el elemento raíz y seguir la configuración del sistema hasta que el usuario elija un modo."
+  },
+  "planSwitch": {
+   "ask": "Reescribe la capa de almacenamiento para que pueda sincronizarse con el servidor.",
+   "say": "Esto afecta al formato de almacenamiento, a todo el código que usa esta capa y a la caché sin conexión.",
+   "reason": "El cambio abarca varios módulos y el formato de los datos; acordar primero un plan evita una reescritura arriesgada."
+  },
+  "analyze": {
+   "ask": "¿Por qué el contador de tareas muestra un número incorrecto después de eliminar una tarea?",
+   "say": "deleteTask() elimina el elemento de una copia del array, pero renderCounters() lee el array tasks original, así que el recuento nunca baja. Solución: haz que deleteTask() actualice el array tasks compartido y llama a renderCounters() después."
+  },
+  "causal": {
+   "ask": "Después de eliminar una tarea, el contador sigue mostrando el número anterior. Averigua por qué y corrígelo.",
+   "say": "Estoy comprobando si deleteTask() cambia el mismo array que lee renderCounters().",
+   "graph": "Cifra obsoleta",
+   "steps": [
+    "El contador lee un array distinto del que cambia deleteTask().",
+    "Root cause: deleteTask() filtra una copia del array de tareas",
+    "Predict: tras la corrección, el recuento del filtro Active también baja en uno"
+   ],
+   "target": "El contador de tareas muestra el número correcto después de eliminar una tarea",
+   "done": "Tras añadir, completar, eliminar y recargar, el contador coincide con el número de tareas; las pruebas existentes pasan",
+   "root": "deleteTask() filtra una copia del array de tareas; renderCounters() sigue leyendo el array original",
+   "mechanism": "filter() devuelve un array nuevo que nunca se vuelve a asignar a state.tasks",
+   "counterfactual": "Si deleteTask() asignara el array filtrado a state.tasks, el contador bajaría en uno",
+   "hypotheses": [
+    {
+     "id": "H1",
+     "status": "testing",
+     "text": "deleteTask() actualiza una copia, no el array de tareas compartido",
+     "kill": "El contador ya es incorrecto cuando state.tasks se modifica in situ",
+     "lesson": ""
+    },
+    {
+     "id": "H2",
+     "status": "rejected",
+     "text": "renderCounters() no se llama después de una eliminación",
+     "kill": "",
+     "lesson": "Se llama siempre; lo que está desactualizado son los datos que lee"
+    }
+   ],
+   "evidence": [
+    {
+     "tier": "++",
+     "turn": 2,
+     "text": "Tras eliminar 1 de 3 tareas, state.tasks.length sigue siendo 3",
+     "tool": "Read"
+    },
+    {
+     "tier": "-",
+     "turn": 3,
+     "text": "renderCounters() se ejecuta después de cada eliminación",
+     "tool": "Grep"
+    },
+    {
+     "tier": "+",
+     "turn": 3,
+     "text": "deleteTask() solo asigna el resultado de filter() a una variable local",
+     "tool": "Read"
+    },
+    {
+     "tier": "~",
+     "turn": 4,
+     "text": "El recuento del filtro Active probablemente tiene el mismo problema",
+     "tool": ""
+    }
+   ],
+   "fix": "Volver a asignar el array filtrado a state.tasks y luego llamar a renderCounters()",
+   "verify": "Eliminar 1 de 3 tareas: el contador muestra 2, y sigue en 2 tras recargar",
+   "predict": "Tras la corrección, el recuento del filtro Active también baja en uno",
+   "edges": [
+    [
+     "deleteTask()",
+     "copia filtrada"
+    ],
+    [
+     "copia filtrada",
+     "state.tasks intacto"
+    ],
+    [
+     "state.tasks intacto",
+     "contador desfasado"
+    ]
+   ]
+  },
+  "vision": {
+   "ask": "¿Por qué aparece este error al iniciar la aplicación?",
+   "say": "La captura muestra: Error: Cannot find module './config.json' (en loadConfig, src/config.ts, línea 4). La aplicación busca config.json junto al archivo compilado, pero la compilación no lo copia. Añade config.json a los archivos que copia la compilación o cárgalo con una ruta relativa a la raíz del proyecto."
+  },
+  "hello": {
+   "ask": "Hola",
+   "say": "¡Hola! ¿En qué quieres trabajar hoy?"
+  },
+  "recall": {
+   "ask": "La lista de lectura de test2.html pierde sus libros al recargar. Arréglalo.",
+   "say": "Es el mismo fallo que en el gestor de tareas: la lista se guarda con String() en lugar de JSON.stringify. Voy a proteger el análisis, descartar el valor dañado y dar a cada libro un id estable."
+  },
+  "memories": [
+   {
+    "id": "m1",
+    "type": "memory",
+    "priority": "P0",
+    "resident": true,
+    "title": "Responde en chino tradicional; mantén el código y los identificadores en inglés",
+    "tags": [
+     "language",
+     "preference"
+    ],
+    "l1": "El usuario lee las respuestas en chino tradicional. El código, los nombres de archivo, los identificadores y los comandos se mantienen en inglés.",
+    "reason": "Una preferencia permanente que se aplica a todas las conversaciones.",
+    "l2": "Preferencia registrada a partir de la solicitud del usuario: escribir las explicaciones en chino tradicional (con el vocabulario de Taiwán) y mantener en inglés los bloques de código, los identificadores, las rutas de archivo y los comandos de terminal.",
+    "source": "chat",
+    "age": "3d",
+    "confirmed": 4,
+    "read": 26
+   },
+   {
+    "id": "m2",
+    "type": "skill",
+    "priority": "P1",
+    "fresh": true,
+    "title": "Restaurar el estado dañado de localStorage con un análisis JSON protegido",
+    "tags": [
+     "localStorage",
+     "json",
+     "state-hydration",
+     "data-recovery"
+    ],
+    "l1": "Guarda el array de tareas con JSON.stringify y cárgalo con un JSON.parse protegido. Tras una carga válida, no vuelvas a añadir los datos iniciales. Descarta los valores que no se pueden recuperar, como \"[object Object]\", y vuelve a un valor predeterminado limpio.",
+    "reason": "Un patrón verificado de persistencia y recuperación que sirve para cualquier aplicación cliente con estado.",
+    "l2": "Fallo: las tareas se escribían con String(array), así que al recargar aparecía \"[object Object]\" y la tarea inicial se añadía en cada carga.\nProcedimiento:\n1. Escritura: localStorage.setItem(key, JSON.stringify(tasks)).\n2. Lectura: intenta JSON.parse; acepta solo un array de objetos con id, text y done.\n3. Ante un error de análisis o una forma no válida, elimina la clave y empieza con una lista vacía.\n4. Añade los datos iniciales solo cuando la clave todavía no existe.",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 3,
+    "expiresDays": 30
+   },
+   {
+    "id": "m3",
+    "type": "experience",
+    "priority": "P1",
+    "fresh": true,
+    "promoted": true,
+    "title": "Cuando tareas, filtros y contadores fallan a la vez, arregla primero el estado compartido",
+    "tags": [
+     "state-management",
+     "debugging",
+     "stable-identity",
+     "testing"
+    ],
+    "l1": "Empieza por el array compartido de tareas y sus transiciones de estado en lugar de parchear cada síntoma. Da a cada elemento un id estable sin riesgo de colisión, vuelve a renderizar contadores y filtros a partir del mismo estado, y prueba de nuevo, en conjunto, la entrada, los filtros, la limpieza y la recarga.",
+    "reason": "Una lista de comprobación reutilizable para funciones cuyos manejadores, renderizado, contadores y persistencia dependen de un mismo modelo de estado.",
+    "l2": "Causa raíz: los manejadores modificaban copias del array y localizaban los elementos por índice, así que eliminar o completar una tarea afectaba a otra. Los contadores y los filtros leían copias obsoletas.\nVerificación: añadir, completar, eliminar, filtrar, borrar completadas, recargar, todo en una sola pasada.",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 2,
+    "expiresDays": 30
+   },
+   {
+    "id": "m4",
+    "type": "trajectory",
+    "priority": "P2",
+    "title": "Reparación del gestor de tareas: 14 llamadas a herramientas, 1 error recuperado",
+    "tags": [
+     "task-manager",
+     "repair"
+    ],
+    "l1": "Objetivo: arreglar las acciones de añadir, eliminar, completar, filtrar y guardar tareas en test.html. Leyó el código, editó el script, una edición falló y la reintentó, y después verificó el flujo en el navegador.",
+    "reason": "Mantiene disponible el camino real de la reparación por si vuelve el mismo problema.",
+    "l2": "leer test.html → listar carpeta → planificar tareas pendientes → edit_file (falló: rango obsoleto) → leer → edit_file → edit_file → abrir navegador → evaluar añadir/completar/eliminar → evaluar filtros → evaluar recarga → listo.",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 0,
+    "expiresDays": 7
+   },
+   {
+    "id": "m5",
+    "type": "resource",
+    "priority": "P2",
+    "edit": "edit",
+    "title": "test.html",
+    "tags": [
+     "code-edit"
+    ],
+    "l1": "Se reescribieron loadTasks/saveTasks y los manejadores de eventos de test.html (líneas 88–164).",
+    "reason": "Registra dónde cambió el código la reparación.",
+    "l2": "test.html: loadTasks, saveTasks, addTask, toggleTask, deleteTask, renderCounters.",
+    "source": "code-edit",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 1,
+    "expiresDays": 7
+   },
+   {
+    "id": "m6",
+    "type": "memory",
+    "priority": "P1",
+    "title": "El proyecto usa pnpm y ejecuta las pruebas con Vitest",
+    "tags": [
+     "tooling"
+    ],
+    "l1": "Instala con pnpm install; ejecuta las pruebas con pnpm test (Vitest).",
+    "reason": "Hace falta cada vez que el agente instala paquetes o ejecuta pruebas.",
+    "l2": "Detectado a partir de package.json y pnpm-lock.yaml; confirmado cuando el usuario pidió ejecutar las pruebas.",
+    "source": "chat",
+    "age": "5d",
+    "confirmed": 2,
+    "read": 9,
+    "expiresDays": 25
+   },
+   {
+    "id": "m7",
+    "type": "memory",
+    "priority": "P2",
+    "dormant": true,
+    "title": "Usar npm para las instalaciones",
+    "tags": [
+     "tooling"
+    ],
+    "l1": "Nota antigua de antes de que el proyecto pasara a pnpm.",
+    "reason": "Sustituida por una memoria más reciente; se conserva dormida por si vuelve a hacer falta.",
+    "l2": "Reemplazada el día en que el archivo de bloqueo pasó a ser pnpm-lock.yaml.",
+    "source": "chat",
+    "age": "40d",
+    "confirmed": 1,
+    "read": 4
+   }
+  ],
+  "turns": [
+   {
+    "text": "Añade un interruptor de modo oscuro a la página de configuración.",
+    "state": "complete",
+    "replies": 2,
+    "files": 1
+   },
+   {
+    "text": "¿Por qué el contador muestra un número incorrecto?",
+    "state": "complete",
+    "replies": 1,
+    "files": 0
+   },
+   {
+    "text": "Arregla el gestor de tareas de test.html.",
+    "state": "partial",
+    "replies": 3,
+    "files": 2
+   }
+  ],
+  "window": {
+   "ask": "Carga el archivo de configuración una sola vez al arrancar y guárdalo en caché.",
+   "say": "Listo. Ahora config.ts lee el archivo una sola vez y conserva el resultado ya analizado, e index.ts llama a loadConfig() antes de que arranque el servidor."
+  }
+ },
+ "pt-BR": {
+  "start": {
+   "ask": "Adicione um interruptor de modo escuro à página de configurações.",
+   "say": "Vou adicionar ao SettingsPage.vue um interruptor que troca a classe de tema da página e lembra a escolha. Primeiro, vou ver como as configurações são armazenadas."
+  },
+  "queue": {
+   "ask": "Adicione um interruptor de modo escuro à página de configurações.",
+   "say": "Vou adicionar ao SettingsPage.vue um interruptor que troca a classe de tema da página.",
+   "waiting": [
+    "Atualize também o README",
+    "Depois rode os testes"
+   ]
+  },
+  "done": {
+   "ask": "Adicione um interruptor de modo escuro à página de configurações.",
+   "say": "Pronto. O SettingsPage.vue agora tem um interruptor de modo escuro, a escolha fica salva e a página segue a configuração do sistema até você alterá-la."
+  },
+  "optimize": {
+   "draft": "colocar modo escuro na página de configurações",
+   "better": "Adicione um interruptor de modo escuro à página de configurações. Salve a escolha para que ela se mantenha após recarregar a página, aplique-a trocando uma classe de tema no elemento raiz e siga a preferência do sistema até que o usuário escolha um modo."
+  },
+  "chat": {
+   "ask": "Qual é a diferença entre debounce e throttle?",
+   "say": "Os dois limitam a frequência com que uma função é executada. O debounce espera as chamadas pararem por um instante e então executa uma vez; o throttle executa no máximo uma vez por intervalo enquanto as chamadas continuam. Use debounce na pesquisa enquanto se digita e throttle em handlers de rolagem ou redimensionamento."
+  },
+  "plan": {
+   "ask": "Adicione um interruptor de modo escuro à página de configurações.",
+   "say": "Aqui está um plano. Ele mantém a lógica de tema atual e adiciona uma configuração.",
+   "title": "Interruptor de modo escuro na página de configurações",
+   "summary": "Adicionar ao SettingsPage.vue um interruptor de modo escuro, salvar a escolha, aplicá-la com uma classe de tema no elemento raiz e seguir a configuração do sistema até que o usuário escolha um modo."
+  },
+  "planSwitch": {
+   "ask": "Reescreva a camada de armazenamento para que ela possa sincronizar com o servidor.",
+   "say": "Isso afeta o formato de armazenamento, todos os pontos que o chamam e o cache offline.",
+   "reason": "A mudança abrange vários módulos e o formato dos dados; combinar um plano antes evita uma reescrita arriscada."
+  },
+  "analyze": {
+   "ask": "Por que o contador de tarefas mostra o número errado depois que uma tarefa é excluída?",
+   "say": "deleteTask() remove o item de uma cópia do array, mas renderCounters() lê o array tasks original, então a contagem nunca diminui. Correção: faça deleteTask() atualizar o array tasks compartilhado e chame renderCounters() em seguida."
+  },
+  "causal": {
+   "ask": "Depois que eu excluo uma tarefa, o contador continua mostrando o número antigo. Descubra por quê e corrija.",
+   "say": "Estou verificando se deleteTask() altera o mesmo array que renderCounters() lê.",
+   "graph": "Contador velho",
+   "steps": [
+    "O contador lê um array diferente daquele que deleteTask() altera.",
+    "Root cause: deleteTask() filtra uma cópia do array tasks",
+    "Predict: depois da correção, a contagem do filtro Active também diminui em um"
+   ],
+   "target": "O contador de tarefas mostra o número certo depois que uma tarefa é excluída",
+   "done": "Depois de adicionar, concluir, excluir e recarregar, o contador é igual ao número de tarefas; os testes existentes passam",
+   "root": "deleteTask() filtra uma cópia do array tasks; renderCounters() ainda lê o array original",
+   "mechanism": "filter() retorna um novo array que nunca é gravado de volta em state.tasks",
+   "counterfactual": "Se deleteTask() gravasse o array filtrado de volta, o contador diminuiria em um",
+   "hypotheses": [
+    {
+     "id": "H1",
+     "status": "testing",
+     "text": "deleteTask() atualiza uma cópia, não o array tasks compartilhado",
+     "kill": "O contador já fica errado quando state.tasks é atualizado diretamente",
+     "lesson": ""
+    },
+    {
+     "id": "H2",
+     "status": "rejected",
+     "text": "renderCounters() não é chamada depois de uma exclusão",
+     "kill": "",
+     "lesson": "Ela é chamada todas as vezes; os dados que ela lê estão desatualizados"
+    }
+   ],
+   "evidence": [
+    {
+     "tier": "++",
+     "turn": 2,
+     "text": "Depois de excluir 1 de 3 tarefas, state.tasks.length ainda é 3",
+     "tool": "Read"
+    },
+    {
+     "tier": "-",
+     "turn": 3,
+     "text": "renderCounters() é executada depois de cada exclusão",
+     "tool": "Grep"
+    },
+    {
+     "tier": "+",
+     "turn": 3,
+     "text": "deleteTask() atribui o resultado de filter() apenas a uma variável local",
+     "tool": "Read"
+    },
+    {
+     "tier": "~",
+     "turn": 4,
+     "text": "A contagem do filtro Active provavelmente tem o mesmo problema",
+     "tool": ""
+    }
+   ],
+   "fix": "Gravar o array filtrado de volta em state.tasks e então chamar renderCounters()",
+   "verify": "Excluir 1 de 3 tarefas: o contador mostra 2, e continua em 2 depois de recarregar",
+   "predict": "Depois da correção, a contagem do filtro Active também diminui em um",
+   "edges": [
+    [
+     "deleteTask()",
+     "cópia filtrada"
+    ],
+    [
+     "cópia filtrada",
+     "state.tasks intacto"
+    ],
+    [
+     "state.tasks intacto",
+     "contador velho"
+    ]
+   ]
+  },
+  "vision": {
+   "ask": "Por que este erro aparece quando eu inicio o app?",
+   "say": "A captura de tela mostra: Error: Cannot find module './config.json' (em loadConfig, src/config.ts, linha 4). O app procura o config.json ao lado do arquivo compilado, mas o build não o copia. Adicione o config.json aos arquivos copiados pelo build ou carregue-o com um caminho relativo à raiz do projeto."
+  },
+  "hello": {
+   "ask": "Olá",
+   "say": "Olá! Em que você quer trabalhar hoje?"
+  },
+  "recall": {
+   "ask": "A lista de leitura em test2.html perde os livros depois de recarregar a página. Corrija isso.",
+   "say": "É a mesma falha do gerenciador de tarefas: a lista é salva com String() em vez de JSON.stringify. Vou proteger o parsing, descartar o valor corrompido e dar a cada livro um id estável."
+  },
+  "memories": [
+   {
+    "id": "m1",
+    "type": "memory",
+    "priority": "P0",
+    "resident": true,
+    "title": "Responda em chinês tradicional; mantenha código e identificadores em inglês",
+    "tags": [
+     "language",
+     "preference"
+    ],
+    "l1": "O usuário lê as respostas em chinês tradicional. Código, nomes de arquivo, identificadores e comandos ficam em inglês.",
+    "reason": "Uma preferência permanente que vale para todas as conversas.",
+    "l2": "Preferência registrada a partir de um pedido do usuário: escrever as explicações em chinês tradicional (com os termos usados em Taiwan) e manter em inglês os blocos de código, identificadores, caminhos de arquivo e comandos de terminal.",
+    "source": "chat",
+    "age": "3d",
+    "confirmed": 4,
+    "read": 26
+   },
+   {
+    "id": "m2",
+    "type": "skill",
+    "priority": "P1",
+    "fresh": true,
+    "title": "Restaurar o estado corrompido do localStorage com parsing de JSON protegido",
+    "tags": [
+     "localStorage",
+     "json",
+     "state-hydration",
+     "data-recovery"
+    ],
+    "l1": "Salve o array de tarefas com JSON.stringify e carregue-o com um JSON.parse protegido. Depois de um carregamento válido, não adicione os dados iniciais de novo. Descarte valores que não podem ser recuperados, como \"[object Object]\", e volte a um padrão limpo.",
+    "reason": "Um padrão verificado de persistência e recuperação que vale para qualquer app cliente com estado.",
+    "l2": "Falha: as tarefas eram gravadas com String(array), então cada recarga produzia \"[object Object]\" e a tarefa inicial era adicionada de novo a cada carregamento.\nProcedimento:\n1. Gravar: localStorage.setItem(key, JSON.stringify(tasks)).\n2. Ler: tentar JSON.parse; aceitar apenas um array de objetos com id, text e done.\n3. Em caso de erro de parsing ou formato inválido, remover a chave e começar com uma lista vazia.\n4. Adicionar os dados iniciais apenas quando a chave ainda não existir.",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 3,
+    "expiresDays": 30
+   },
+   {
+    "id": "m3",
+    "type": "experience",
+    "priority": "P1",
+    "fresh": true,
+    "promoted": true,
+    "title": "Quando tarefas, filtros e contadores falham juntos, corrija primeiro o estado compartilhado",
+    "tags": [
+     "state-management",
+     "debugging",
+     "stable-identity",
+     "testing"
+    ],
+    "l1": "Comece pelo array compartilhado de tarefas e pelas transições de estado dele, em vez de remendar cada sintoma. Dê a cada item um id estável e sem risco de colisão, renderize contadores e filtros a partir do mesmo estado e teste de novo, em conjunto, a entrada, os filtros, a limpeza e a recarga.",
+    "reason": "Uma lista de verificação reutilizável para funcionalidades cujos manipuladores, renderização, contadores e persistência dependem de um único modelo de estado.",
+    "l2": "Causa raiz: os manipuladores alteravam cópias do array e localizavam os itens pelo índice, então excluir ou concluir uma tarefa afetava outra. Contadores e filtros liam cópias desatualizadas.\nVerificação: adicionar, concluir, excluir, filtrar, limpar concluídas, recarregar — tudo em uma única passada.",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 2,
+    "expiresDays": 30
+   },
+   {
+    "id": "m4",
+    "type": "trajectory",
+    "priority": "P2",
+    "title": "Correção do gerenciador de tarefas: 14 chamadas de ferramenta, 1 erro recuperado",
+    "tags": [
+     "task-manager",
+     "repair"
+    ],
+    "l1": "Objetivo: corrigir a adição, a exclusão, a conclusão, a filtragem e o salvamento de tarefas em test.html. Leu o código, editou o script, teve uma edição com falha e tentou de novo, depois verificou o fluxo no navegador.",
+    "reason": "Mantém disponível o caminho real da correção, caso o mesmo problema volte.",
+    "l2": "ler test.html → listar pasta → planejar etapas → edit_file (falhou: intervalo desatualizado) → ler → edit_file → edit_file → abrir navegador → avaliar adicionar/concluir/excluir → avaliar filtros → avaliar recarga → concluído.",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 0,
+    "expiresDays": 7
+   },
+   {
+    "id": "m5",
+    "type": "resource",
+    "priority": "P2",
+    "edit": "edit",
+    "title": "test.html",
+    "tags": [
+     "code-edit"
+    ],
+    "l1": "Reescreveu loadTasks/saveTasks e os manipuladores de eventos em test.html (linhas 88–164).",
+    "reason": "Registra onde a correção alterou o código.",
+    "l2": "test.html: loadTasks, saveTasks, addTask, toggleTask, deleteTask, renderCounters.",
+    "source": "code-edit",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 1,
+    "expiresDays": 7
+   },
+   {
+    "id": "m6",
+    "type": "memory",
+    "priority": "P1",
+    "title": "O projeto usa pnpm e roda os testes com Vitest",
+    "tags": [
+     "tooling"
+    ],
+    "l1": "Instale com pnpm install; rode os testes com pnpm test (Vitest).",
+    "reason": "Necessária sempre que o agente instala pacotes ou roda testes.",
+    "l2": "Detectado a partir de package.json e pnpm-lock.yaml; confirmado quando o usuário pediu para rodar os testes.",
+    "source": "chat",
+    "age": "5d",
+    "confirmed": 2,
+    "read": 9,
+    "expiresDays": 25
+   },
+   {
+    "id": "m7",
+    "type": "memory",
+    "priority": "P2",
+    "dormant": true,
+    "title": "Usar npm para instalar pacotes",
+    "tags": [
+     "tooling"
+    ],
+    "l1": "Nota antiga, de antes de o projeto migrar para o pnpm.",
+    "reason": "Substituída por uma memória mais recente; mantida inativa caso volte a ser necessária.",
+    "l2": "Substituída no dia em que o lockfile mudou para pnpm-lock.yaml.",
+    "source": "chat",
+    "age": "40d",
+    "confirmed": 1,
+    "read": 4
+   }
+  ],
+  "turns": [
+   {
+    "text": "Adicione um interruptor de modo escuro à página de configurações.",
+    "state": "complete",
+    "replies": 2,
+    "files": 1
+   },
+   {
+    "text": "Por que o contador mostra o número errado?",
+    "state": "complete",
+    "replies": 1,
+    "files": 0
+   },
+   {
+    "text": "Corrija o gerenciador de tarefas em test.html.",
+    "state": "partial",
+    "replies": 3,
+    "files": 2
+   }
+  ],
+  "window": {
+   "ask": "Carregue o arquivo de configuração uma vez na inicialização e guarde-o em cache.",
+   "say": "Pronto. Agora o config.ts lê o arquivo uma vez e guarda o resultado já processado, e o index.ts chama loadConfig() antes de o servidor iniciar."
+  }
+ },
+ "ru": {
+  "start": {
+   "ask": "Добавь на страницу настроек переключатель тёмной темы.",
+   "say": "Я добавлю в SettingsPage.vue переключатель, который меняет класс темы на странице и запоминает выбор. Сначала посмотрю, как хранятся настройки."
+  },
+  "queue": {
+   "ask": "Добавь на страницу настроек переключатель тёмной темы.",
+   "say": "Я добавлю в SettingsPage.vue переключатель, который меняет класс темы на странице.",
+   "waiting": [
+    "Обнови заодно README",
+    "Потом запусти тесты"
+   ]
+  },
+  "done": {
+   "ask": "Добавь на страницу настроек переключатель тёмной темы.",
+   "say": "Готово. В SettingsPage.vue теперь есть переключатель «Тёмная тема», выбор сохраняется, а страница следует системной настройке, пока вы не измените выбор."
+  },
+  "optimize": {
+   "draft": "сделай тёмную тему на странице настроек",
+   "better": "Добавь на страницу настроек переключатель тёмной темы. Запоминай выбор, чтобы он не сбрасывался при перезагрузке, применяй тему, переключая класс темы на корневом элементе, и следуй системной настройке, пока пользователь не выберет режим."
+  },
+  "chat": {
+   "ask": "Чем debounce отличается от throttle?",
+   "say": "Оба ограничивают частоту вызова функции. Debounce ждёт, пока вызовы на мгновение прекратятся, и затем срабатывает один раз; throttle срабатывает не чаще одного раза за интервал, пока вызовы продолжаются. Debounce подходит для поиска по мере ввода, throttle — для обработчиков прокрутки или изменения размера."
+  },
+  "plan": {
+   "ask": "Добавь на страницу настроек переключатель тёмной темы.",
+   "say": "Вот план. Текущая логика темы сохраняется, добавляется одна настройка.",
+   "title": "Переключатель тёмной темы на странице настроек",
+   "summary": "Добавить в SettingsPage.vue переключатель тёмной темы, сохранять выбор, применять его через класс темы на корневом элементе и следовать системной настройке, пока пользователь не выберет режим."
+  },
+  "planSwitch": {
+   "ask": "Перепиши слой хранения, чтобы он мог синхронизироваться с сервером.",
+   "say": "Это затрагивает формат хранения, все места вызова и офлайн-кэш.",
+   "reason": "Изменение затрагивает несколько модулей и формат данных; если сначала согласовать план, можно избежать рискованного переписывания."
+  },
+  "analyze": {
+   "ask": "Почему после удаления задачи счётчик задач показывает неверное число?",
+   "say": "deleteTask() удаляет элемент из копии массива, но renderCounters() читает исходный массив tasks, поэтому счётчик не уменьшается. Исправление: пусть deleteTask() обновляет общий массив tasks и после этого вызывает renderCounters()."
+  },
+  "causal": {
+   "ask": "После удаления задачи счётчик всё ещё показывает старое число. Выясни, почему, и исправь.",
+   "say": "Проверяю, изменяет ли deleteTask() тот же массив, который читает renderCounters().",
+   "graph": "Сбой счётчика",
+   "steps": [
+    "Счётчик читает не тот массив, который изменяет deleteTask().",
+    "Root cause: deleteTask() фильтрует копию массива задач",
+    "Predict: после исправления счётчик фильтра «Активные» тоже уменьшится на единицу"
+   ],
+   "target": "Счётчик задач показывает правильное число после удаления задачи",
+   "done": "После добавления, выполнения, удаления и перезагрузки счётчик равен числу задач; существующие тесты проходят",
+   "root": "deleteTask() фильтрует копию массива задач; renderCounters() по-прежнему читает исходный массив",
+   "mechanism": "filter() возвращает новый массив, который так и не записывается обратно в state.tasks",
+   "counterfactual": "Если бы deleteTask() записывала отфильтрованный массив обратно, счётчик уменьшился бы на единицу",
+   "hypotheses": [
+    {
+     "id": "H1",
+     "status": "testing",
+     "text": "deleteTask() обновляет копию, а не общий массив задач",
+     "kill": "Счётчик неверен, даже когда state.tasks обновляется на месте",
+     "lesson": ""
+    },
+    {
+     "id": "H2",
+     "status": "rejected",
+     "text": "renderCounters() не вызывается после удаления",
+     "kill": "",
+     "lesson": "Она вызывается каждый раз; устарели данные, которые она читает"
+    }
+   ],
+   "evidence": [
+    {
+     "tier": "++",
+     "turn": 2,
+     "text": "После удаления 1 из 3 задач state.tasks.length по-прежнему равно 3",
+     "tool": "Read"
+    },
+    {
+     "tier": "-",
+     "turn": 3,
+     "text": "renderCounters() выполняется после каждого удаления",
+     "tool": "Grep"
+    },
+    {
+     "tier": "+",
+     "turn": 3,
+     "text": "deleteTask() присваивает результат filter() только локальной переменной",
+     "tool": "Read"
+    },
+    {
+     "tier": "~",
+     "turn": 4,
+     "text": "У счётчика фильтра «Активные», вероятно, та же проблема",
+     "tool": ""
+    }
+   ],
+   "fix": "Записать отфильтрованный массив обратно в state.tasks, затем вызвать renderCounters()",
+   "verify": "Удалить 1 из 3 задач: счётчик показывает 2 и после перезагрузки по-прежнему 2",
+   "predict": "После исправления счётчик фильтра «Активные» тоже уменьшится на единицу",
+   "edges": [
+    [
+     "deleteTask()",
+     "отфильтрованная копия"
+    ],
+    [
+     "отфильтрованная копия",
+     "state.tasks не изменён"
+    ],
+    [
+     "state.tasks не изменён",
+     "счётчик устарел"
+    ]
+   ]
+  },
+  "vision": {
+   "ask": "Почему при запуске приложения появляется эта ошибка?",
+   "say": "На скриншоте видно: Error: Cannot find module './config.json' (в loadConfig, src/config.ts, строка 4). Приложение ищет config.json рядом со скомпилированным файлом, но сборка его не копирует. Добавьте config.json в список файлов, которые копирует сборка, или загружайте его по пути относительно корня проекта."
+  },
+  "hello": {
+   "ask": "Привет",
+   "say": "Привет! Над чем поработаем сегодня?"
+  },
+  "recall": {
+   "ask": "Список для чтения в test2.html теряет книги после перезагрузки. Исправь это.",
+   "say": "Это тот же сбой, что и в менеджере задач: список сохраняется через String() вместо JSON.stringify. Я защищу разбор, отброшу повреждённое значение и дам каждой книге стабильный id."
+  },
+  "memories": [
+   {
+    "id": "m1",
+    "type": "memory",
+    "priority": "P0",
+    "resident": true,
+    "title": "Отвечать на традиционном китайском; код и идентификаторы оставлять на английском",
+    "tags": [
+     "language",
+     "preference"
+    ],
+    "l1": "Пользователь читает ответы на традиционном китайском. Код, имена файлов, идентификаторы и команды остаются на английском.",
+    "reason": "Постоянное предпочтение, которое действует в каждом диалоге.",
+    "l2": "Предпочтение записано по просьбе пользователя: пояснения писать на традиционном китайском (тайваньская лексика), блоки кода, идентификаторы, пути к файлам и команды терминала оставлять на английском.",
+    "source": "chat",
+    "age": "3d",
+    "confirmed": 4,
+    "read": 26
+   },
+   {
+    "id": "m2",
+    "type": "skill",
+    "priority": "P1",
+    "fresh": true,
+    "title": "Восстановление повреждённого состояния localStorage с защищённым разбором JSON",
+    "tags": [
+     "localStorage",
+     "json",
+     "state-hydration",
+     "data-recovery"
+    ],
+    "l1": "Сохранять массив задач через JSON.stringify и загружать его через защищённый JSON.parse. После успешной загрузки не добавлять начальные данные повторно. Отбрасывать значения, которые нельзя восстановить, например \"[object Object]\", и возвращаться к чистому значению по умолчанию.",
+    "reason": "Проверенный приём сохранения и восстановления данных, подходящий для любого клиентского приложения с состоянием.",
+    "l2": "Сбой: задачи записывались через String(array), поэтому после перезагрузки получалось \"[object Object]\", а начальная задача добавлялась при каждой загрузке.\nПорядок действий:\n1. Запись: localStorage.setItem(key, JSON.stringify(tasks)).\n2. Чтение: попробовать JSON.parse; принимать только массив объектов с id, text и done.\n3. При ошибке разбора или неверной структуре удалить ключ и начать с пустого списка.\n4. Добавлять начальные данные, только если ключа ещё нет.",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 3,
+    "expiresDays": 30
+   },
+   {
+    "id": "m3",
+    "type": "experience",
+    "priority": "P1",
+    "fresh": true,
+    "promoted": true,
+    "title": "Если задачи, фильтры и счётчики ломаются вместе, сначала исправлять общее состояние",
+    "tags": [
+     "state-management",
+     "debugging",
+     "stable-identity",
+     "testing"
+    ],
+    "l1": "Начинать с общего массива задач и переходов его состояния, а не латать каждый симптом по отдельности. Дать каждому элементу стабильный id без риска коллизий, перерисовывать счётчики и фильтры из одного и того же состояния и заново проверять ввод, фильтры, очистку и перезагрузку вместе.",
+    "reason": "Повторно применимый чек-лист для функций, у которых обработчики, отрисовка, счётчики и сохранение зависят от одной модели состояния.",
+    "l2": "Первопричина: обработчики изменяли копии массива и обращались к элементам по индексу, поэтому удаление или завершение одной задачи затрагивало другую. Счётчики и фильтры читали устаревшие копии.\nПроверка: добавить, завершить, удалить, отфильтровать, очистить завершённые, перезагрузить — за один проход.",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 2,
+    "expiresDays": 30
+   },
+   {
+    "id": "m4",
+    "type": "trajectory",
+    "priority": "P2",
+    "title": "Исправление менеджера задач: 14 вызовов инструментов, 1 восстановление после ошибки",
+    "tags": [
+     "task-manager",
+     "repair"
+    ],
+    "l1": "Цель: исправить добавление, удаление, завершение, фильтрацию и сохранение задач в test.html. Прочитан код, отредактирован скрипт, одна правка не удалась и была повторена, затем рабочий процесс проверен в браузере.",
+    "reason": "Сохраняет фактический ход исправления на случай, если та же проблема вернётся.",
+    "l2": "чтение test.html → список папки → план дел → edit_file (сбой: устаревший диапазон) → чтение → edit_file → edit_file → открытие браузера → проверка добавления/завершения/удаления → проверка фильтров → проверка перезагрузки → готово.",
+    "source": "chat",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 0,
+    "expiresDays": 7
+   },
+   {
+    "id": "m5",
+    "type": "resource",
+    "priority": "P2",
+    "edit": "edit",
+    "title": "test.html",
+    "tags": [
+     "code-edit"
+    ],
+    "l1": "Переписаны loadTasks/saveTasks и обработчики событий в test.html (строки 88–164).",
+    "reason": "Фиксирует, где исправление изменило код.",
+    "l2": "test.html: loadTasks, saveTasks, addTask, toggleTask, deleteTask, renderCounters.",
+    "source": "code-edit",
+    "age": "2h",
+    "confirmed": 1,
+    "read": 1,
+    "expiresDays": 7
+   },
+   {
+    "id": "m6",
+    "type": "memory",
+    "priority": "P1",
+    "title": "В проекте используется pnpm, тесты запускаются через Vitest",
+    "tags": [
+     "tooling"
+    ],
+    "l1": "Установка: pnpm install; запуск тестов: pnpm test (Vitest).",
+    "reason": "Нужно каждый раз, когда агент устанавливает пакеты или запускает тесты.",
+    "l2": "Определено по package.json и pnpm-lock.yaml; подтверждено, когда пользователь попросил запустить тесты.",
+    "source": "chat",
+    "age": "5d",
+    "confirmed": 2,
+    "read": 9,
+    "expiresDays": 25
+   },
+   {
+    "id": "m7",
+    "type": "memory",
+    "priority": "P2",
+    "dormant": true,
+    "title": "Устанавливать пакеты через npm",
+    "tags": [
+     "tooling"
+    ],
+    "l1": "Старая заметка из времени, когда проект ещё не перешёл на pnpm.",
+    "reason": "Заменено более новым воспоминанием; хранится в спящем состоянии на случай, если снова понадобится.",
+    "l2": "Утратило силу в день, когда lock-файл сменился на pnpm-lock.yaml.",
+    "source": "chat",
+    "age": "40d",
+    "confirmed": 1,
+    "read": 4
+   }
+  ],
+  "turns": [
+   {
+    "text": "Добавь на страницу настроек переключатель тёмной темы.",
+    "state": "complete",
+    "replies": 2,
+    "files": 1
+   },
+   {
+    "text": "Почему счётчик показывает неверное число?",
+    "state": "complete",
+    "replies": 1,
+    "files": 0
+   },
+   {
+    "text": "Исправь менеджер задач в test.html.",
+    "state": "partial",
+    "replies": 3,
+    "files": 2
+   }
+  ],
+  "window": {
+   "ask": "Загружай файл конфигурации один раз при запуске и кэшируй его.",
+   "say": "Готово. Теперь config.ts читает файл один раз и хранит разобранный результат, а index.ts вызывает loadConfig() до запуска сервера."
+  }
+ }
+}

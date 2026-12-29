@@ -12,26 +12,26 @@ description: Breezell のスーパーメモリーが会話を記憶、スキル�
 - 保存された内容はすべて、Box ▸ <BzWenben jian="box.memory.group" /> で閲覧、修正、削除できます。
 
 ::: tip このページの画面について
-以下の Breezell の画面は、Breezell のソースコードをもとに HTML で再現したものです。表示テキストはこのページの言語に従います。画面内の記憶は例です。メモリーライブラリでは、行を開いたり、優先度を変更したり、常駐に設定したりできます。
+以下の Breezell の画像は、実際の画面のスクリーンショットです（バージョン 1.4.777）。このページの言語と、このサイトのライト／ダーク表示に合わせて切り替わります。画像内の記憶は例です。
 :::
 
 ## 仕組み {#how-it-works}
 
 Box を開き、左側の Console グループにある <BzWenben jian="box.memory.group" /> を展開します。<BzWenben jian="box.memory.overview" />、<BzWenben jian="box.memory.library" />、<BzWenben jian="box.memory.context" />、<BzWenben jian="box.memory.maintenance" /> の 4 つのページがあります。
 
-<BzHezi zu="memory" ye="box.memory.overview" gaoliang="ye" biaoji="1" />
+<BzJietu ming="ui-memory-nav" />
 
 <BzWenben jian="box.memory.overview" /> の最初には、このサイクルを表す図があり、実際の数値が表示されます。
 
-<BzJiyi ye="zonglan" />
+<BzJietu ming="ui-memory-overview" />
 
 1. **<BzWenben jian="box.memory.flow.conversation" />**：ユーザーとモデルの間でやり取りされるすべてのターンです。
 2. **<BzWenben jian="box.memory.flow.extract" />**：<BzWenben jian="box.memory.flow.extractSub1" />。<BzWenben jian="box.memory.flow.extractSub2" />。
 3. **<BzWenben jian="box.memory.flow.store" />**：エントリが保存される場所です。アクティブなエントリも休止中のエントリもここにあります。
-4. **<BzWenben jian="box.memory.flow.project" />**：コードベースからコンパイルされた知識です。エントリポイント、コマンド、依存関係などが含まれます。
+4. **<BzWenben jian="box.memory.flow.checks" />**：<BzWenben jian="box.memory.flow.checksSub1" />。<BzWenben jian="box.memory.flow.checksSub2" />。合格すると検証済みになり、不合格だと減点されます。
 5. 会話に戻る：常駐エントリはすべてのリクエストに注入され、関連するエントリはリクエストが必要とするときに呼び出されます。
 
-図の下のカードには、エントリの件数、常駐エントリの件数、すべてのエントリを全文で読み込む場合と比べてコンパクトなインデックスでどれだけ節約できているか、直近に注入された内容が表示されます。さらに下には、種類の内訳、優先度、エントリの鮮度、コンパイル済みのプロジェクト知識の状態、よく使われるエントリ、まもなく期限切れになるエントリが表示されます。
+図の下のカードには、エントリの件数、常駐エントリの件数、すべてのエントリを全文で読み込む場合と比べてコンパクトなインデックスでどれだけ節約できているか、直近に注入された内容が表示されます。さらに下には、種類の内訳、優先度、エントリの鮮度、よく使われるエントリ、まもなく期限切れになるエントリが表示されます。
 
 ## 5 種類の記憶 {#kinds}
 
@@ -52,20 +52,21 @@ Box を開き、左側の Console グループにある <BzWenben jian="box.memo
 | 優先度 | 保持期間 |
 | --- | --- |
 | <BzWenben jian="superMemory.p0Permanent" /> | 期限切れになりません。常駐エントリは常に P0 です。 |
-| <BzWenben jian="superMemory.p190Days" /> | 再確認されない限り、30 日後に期限切れになります。 |
-| <BzWenben jian="superMemory.p230Days" /> | 再確認されない限り、7 日後に期限切れになります。ファイルの編集のような短期的な詳細は、ここから始まります。 |
+| <BzWenben jian="superMemory.p190Days" /> | 30 日間使われないと休止します。 |
+| <BzWenben jian="superMemory.p230Days" /> | 7 日間使われないと休止します。ファイルの編集のような短期的な詳細は、ここから始まります。 |
 
-期限切れになったエントリは削除されず、**<BzWenben jian="superMemory.dormant" />** になります。休止中のエントリは引き続き検索でき、復元もできます。P1 のエントリが役立つことが確かめられると、Breezell はその行に **↑P0** ボタンを表示し、永続にするよう提案します。
+日数は最後に使われた日から数えます。期限が来たエントリは **<BzWenben jian="superMemory.dormant" />** になりますが、引き続き検索、復元、呼び出しができ、使われれば再び有効になります。自動で作られた記憶は、休止したまま 1 年（P2 は半年）使われなかった場合にだけ削除されます。エントリの数が多くても期限には影響しません。P1 のエントリが役立つことが確かめられると、Breezell はその行に **↑P0** ボタンを表示し、永続にするよう提案します。
 
 ## メモリーライブラリ {#library}
 
 <BzWenben jian="box.memory.library" />：<BzWenben jian="box.memory.libraryDesc" />
 
-<BzJiyi ye="ku" yetou gaoliang="pchip" biaoji="1" />
+<BzJietu ming="ui-memory-library" />
 
 - **フィルター**：検索してから、優先度（P0 / P1 / P2）、種類、<BzWenben jian="superMemory.active" /> または <BzWenben jian="superMemory.dormant" /> で絞り込みます。
 - **件数バー**：読み込まれたエントリの件数、常駐枠、種類ごとのアクティブ予算が表示されます。<BzWenben jian="superMemory.batchSelect" /> を使うと、複数のエントリにチェックを付けてまとめて削除できます。
 - **行**：色付きの点は種類を表します。タイトルの後ろには優先度チップが続き、常駐エントリには **<BzWenben jian="superMemory.residentBadge" />**、過去 24 時間以内のエントリには **NEW** が付きます。2 行目には、最終更新日時、種類、タグの数、出どころが表示されます。
+- **プロジェクトと出どころ**：ライブラリでは、記憶のあるプロジェクトを選んで見ることができます。同じグループの別のプロジェクトから来たエントリには「{プロジェクト名} から」と表示されます。共有をオンにしている場合は、<BzWenben jian="superMemory.sourceAll" />、<BzWenben jian="superMemory.sourceOwn" />、<BzWenben jian="superMemory.sourceShared" /> で絞り込めます。
 - **行を開く**と、タグ、<BzWenben jian="superMemory.l1Overview" />、<BzWenben jian="superMemory.whyRemembered" />、確認された回数と使われた回数、期限が表示されます。<BzWenben jian="box.memory.showFull" /> を押すと、<BzWenben jian="superMemory.l2Full" /> も表示されます。
 - **優先度チップ**（1）：クリックすると、<BzWenben jian="superMemory.p0Permanent" />、<BzWenben jian="superMemory.p190Days" />、<BzWenben jian="superMemory.p230Days" /> から選べます。
 - ピンでエントリを常駐に設定し、ゴミ箱で削除します。
@@ -79,7 +80,7 @@ Breezell は AI に各エントリの短い 1 行（L0）を送り、概要や�
 1. <BzWenben jian="box.memory.library" /> を開き、エントリを探します。
 2. その行のピンをクリックします（<BzWenben jian="superMemory.residentOn" />）。
 
-<BzJiyi ye="ku" zhankai="m1" gaoliang="pin" biaoji="1" />
+<BzJietu ming="ui-memory-pinned" />
 
 - エントリは P0 になり、<BzWenben jian="superMemory.residentBadge" /> バッジが付きます。件数バーには新しい合計が表示されます（例：<BzWenben jian="superMemory.residentCapacity" canshu="1|12" />）。
 - 常駐にできるエントリは最大 12 件です。上限に達すると、Breezell に次のメッセージが表示されます：<BzWenben jian="superMemory.residentLimitReached" />
@@ -91,11 +92,11 @@ Breezell は AI に各エントリの短い 1 行（L0）を送り、概要や�
 
 スーパーメモリーがリクエストにエントリを注入すると、メッセージの下に 1 行が表示されます。クリックすると、どのエントリが使われたかを確認できます。
 
-<BzLiaotian zhuru="1|1|0" zhurukai zhuruwen="繁体字中国語で回答し、コードと識別子は英語のままにする" gaoliang="zhuru" biaoji="1" wen="こんにちは" da="こんにちは！今日はどのような作業をしましょうか？" />
+<BzJietu ming="ui-recall-one" />
 
 この例では、新しい会話には「こんにちは」しかありませんが、1 件のエントリが注入されています。常駐記憶です。関連するエントリは、リクエストが必要とするときに追加されます。
 
-<BzLiaotian zhuru="3|1|2" zhuruwen="繁体字中国語で回答し、コードと識別子は英語のままにする|破損した localStorage の状態をガード付きの JSON 解析で復元する|タスク、フィルター、カウンターが同時に壊れたら、まず共有状態を直す" zhurukai wen="test2.html の読書リストで、再読み込みすると本が消えてしまいます。修正してください。" da="タスクマネージャーと同じ不具合です。リストが JSON.stringify ではなく String() で保存されています。解析にガードを入れ、破損した値を破棄し、すべての本に安定した ID を付けます。" />
+<BzJietu ming="ui-recall-three" />
 
 この行は、何かが注入されたときだけ表示されます。検索を完了できなかった場合は、利用できる内容でターンが続行され、この行にその旨が表示されます。
 
@@ -103,7 +104,7 @@ Breezell は AI に各エントリの短い 1 行（L0）を送り、概要や�
 
 <BzWenben jian="box.memory.context" />：<BzWenben jian="box.memory.contextDesc" />
 
-<BzJiyi ye="shangxiawen" />
+<BzJietu ming="ui-memory-context" />
 
 | カード | 表示内容 |
 | --- | --- |
@@ -111,14 +112,16 @@ Breezell は AI に各エントリの短い 1 行（L0）を送り、概要や�
 | <BzWenben jian="superMemory.memoryIndexPreview" /> | 次のリクエストが受け取るコンパクトなインデックスです。種類ごとにまとめられ、推定トークン数も表示されます。 |
 | <BzWenben jian="superMemory.convTurns" /> | 現在の会話のターンです。ターンをクリックすると、その注入内容を確認し、チャット内のそのターンに移動できます。 |
 
-## 予算とメンテナンス {#maintenance}
+## 期限とメンテナンス {#maintenance}
 
 <BzWenben jian="box.memory.maintenance" />：<BzWenben jian="box.memory.maintenanceDesc" />
 
-<BzJiyi ye="weihu" />
+<BzJietu ming="ui-memory-maintenance" />
 
-- <BzWenben jian="box.memory.budgetTitle" />：<BzWenben jian="box.memory.budgetDesc" />
-- <BzWenben jian="box.memory.runLifecycle" />：<BzWenben jian="box.memory.runLifecycleDesc" />
+- <BzWenben jian="box.memory.keepTitle" />：優先度ごとの保持期間（[上](#priorities)を参照）と、<BzWenben jian="box.memory.residentQuota" />をどれだけ使っているかを一覧にします。
+- <BzWenben jian="box.memory.semanticTitle" />：呼び出しのときに意味も照合するため、同義語、言い換え、別の言語で書かれた記憶も見つかります。パソコン上の小さなモデル（約 135 MB、必要になったときに一度だけダウンロード）を使います。カードには現在の状態が表示され、完全なインストーラーが必要と表示される場合は、単語の一致だけで呼び出します。
+- <BzWenben jian="collab.card.title" />：<BzWenben jian="collab.card.desc" />
+- <BzWenben jian="box.memory.runLifecycle" />：定期実行を待たずに、期限を過ぎた P1 / P2 の記憶をすぐに休止させます。
 - <BzWenben jian="box.memory.purge" />：<BzWenben jian="box.memory.purgeDesc" />
 - <BzWenben jian="box.memory.archiveExport" /> / <BzWenben jian="box.memory.archiveImport" />：メモリーバンク全体を `.zip` にして、別のコンピューターに移せます。<BzWenben jian="box.memory.archiveImportDesc" />
 
@@ -134,15 +137,15 @@ Breezell は AI に各エントリの短い 1 行（L0）を送り、概要や�
 
 ## 1 日の利用枠を使い切ったとき {#quota}
 
-スーパーメモリーには 1 日あたりの利用枠があります。使い切ると、スーパーメモリーのすべてのページに <BzWenben jian="box.memory.quotaPausedTitle" /> と表示されます。枠が更新されるまで、チャットから新しいエントリが自動的に作られることはありません。既存のエントリは引き続き閲覧・削除でき、[Rules, Memories & Skills](/prompt-settings) で自分で書いたルールやメモリーにも影響はありません。
+スーパーメモリーには 1 日あたりの利用枠があります。使い切ると、スーパーメモリーのすべてのページに <BzWenben jian="box.memory.quotaPausedTitle" /> と表示されます。枠が更新されるまで、チャットから新しいエントリが自動的に作られることはありません。既存のエントリは引き続き閲覧・削除でき、[Rules, Memories & Skills](./prompt-settings) で自分で書いたルールやメモリーにも影響はありません。
 
 スーパーメモリーを含むプランがない場合、ページには次のように表示されます。
 
-<BzJiyi ye="suoding" />
+<BzJietu ming="ui-memory-locked" />
 
 ## まとめ
 
 - スーパーメモリーは、モデルのトークンを使わずに、会話を記憶、スキル、経験、軌跡、リソースに蒸留します。
 - 関連するエントリは後のリクエストに呼び出されます。常駐エントリ（最大 12 件、常に P0）はすべてのリクエストに含まれます。
-- P1 は 30 日、P2 は 7 日で、再確認されなければ期限切れになります。期限切れのエントリは休止中になり、復元できます。
-- Box ▸ <BzWenben jian="box.memory.group" /> には、概要、ライブラリ、コンテキスト注入の表示、メンテナンスのページがあります。
+- P1 は 30 日、P2 は 7 日使われないと休止します。休止中のエントリも呼び出しと復元ができます。
+- Box ▸ <BzWenben jian="box.memory.group" /> には、概要、ライブラリ、コンテキスト注入の表示、期限とメンテナンスのページがあります。

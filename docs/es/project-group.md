@@ -69,7 +69,7 @@ Cuando el proyecto actual aún no está en ningún grupo, la página del grupo m
 
 Pulsa el botón del libro a la derecha de **Actual** y **Todos**, sobre el explorador (marcado con 1). Está en cualquiera de las dos pestañas mientras la ventana tenga un proyecto abierto. Su información emergente muestra el nombre del grupo y qué permisos están activados, y su aspecto cambia cuando el proyecto está en un grupo.
 
-<BzXiangmuliebiao gaoliang="book" biaoji="1" />
+<BzJietu ming="win-projects" />
 
 La página se abre como una pestaña del área del editor, titulada «Grupo del proyecto y memorias compartidas». Hay tres formas más de llegar:
 
@@ -108,7 +108,7 @@ Un miembro con la ventana abierta tiene **Ir a la ventana**, que trae su ventana
 
 En una ventana cuyo proyecto comparte grupo con al menos otro proyecto, aparece una pequeña cápsula sobre el campo de entrada (marcada con 1). No se muestra para un grupo que solo contiene este proyecto; la página de ese grupo está a un clic en el explorador.
 
-<BzJiaonang gaoliang="jiaonang" biaoji="1" />
+<BzJietu ming="ui-group-capsule" />
 
 Contraída, la cápsula muestra el nombre del grupo, «*N* proyectos», cuatro iconos pequeños para los cuatro permisos (atenuados cuando el permiso está desactivado; pasa el cursor por uno para ver su nombre y si está activado o desactivado) y, cuando la IA de otra ventana está ocupada, una línea como «breezell-api: La IA está cambiando código». Para un grupo unido también dice «unidos en una ventana».
 

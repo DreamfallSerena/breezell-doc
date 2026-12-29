@@ -1,172 +1,326 @@
 ---
 title: 사용자 지정 API (BYOK)
-description: 본인의 API 키를 Breezell에 연결하고, 공식 Anthropic API 또는 호환 중계 서버를 통해 Claude 모델을 사용합니다.
+description: 내가 가진 AI 키를 Breezell에 연결합니다. 공식 키, 중계 서버, ChatGPT나 Copilot 계정 로그인을 모두 쓸 수 있습니다. 그림을 보며 차근차근 따라 하세요.
 ---
 
 # 사용자 지정 API (BYOK)
 
-BYOK는 **Bring Your Own Key**, 즉 본인의 키를 직접 가져와 쓴다는 뜻입니다. Breezell 공식 할당량을 쓰는 대신 Breezell이 본인의 API 키로 모델 공급자에 요청을 보내며, 요금은 해당 공급자가 직접 청구합니다.
+다른 곳에서 산 AI 서비스를 Breezell에서 쓰고 싶으신가요? 이 페이지에서 연결하는 방법을 알려 드립니다.
 
-이 가이드에서는 Claude 모델 `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-fable-5-1`을 예로 들어 전체 설정 과정을 안내합니다.
+할 일은 세 가지뿐입니다. **키 붙여 넣기, 모델 고르기, 대화 시작하기**. 연결한 뒤의 요금은 그 서비스에서 청구합니다. Breezell 사용 한도는 쓰지 않습니다. 이 기능은 무료이며, Breezell 계정에 로그인만 하면 됩니다.
 
-## 시작하기 전에
+BYOK는 Bring Your Own Key의 줄임말로, "내 키를 직접 가져와서 쓴다"는 뜻입니다.
 
-다음 세 가지가 필요합니다.
+## 지금 무엇을 가지고 있나요? {#which-way}
 
-1. **Breezell 계정.** Custom API는 현재 무료입니다. 로그인하지 않은 상태라면 공급자 페이지에 폼 대신 <BzWenben jian="box.models.gate.signIn" /> 문구가 표시됩니다.
-2. **키.** Anthropic Console에서 발급한 Anthropic API 키(`sk-ant-`로 시작) 또는 중계 서버, 게이트웨이, 자체 호스팅 프록시의 기본 URL과 키 중 하나가 필요합니다.
-3. **중계 서버가 사용하는 프로토콜.** 공급자에게 Anthropic Messages API(`/v1/messages`)와 OpenAI Chat Completions API(`/v1/chat/completions`) 중 어느 쪽을 제공하는지, 혹은 둘 다 제공하는지 확인하세요.
+먼저 내가 가진 것이 무엇인지 보고, 해당하는 부분으로 바로 가세요.
 
-## 1단계: Box(Breezell 설정) 열기
+| 가지고 있는 것 | 예 | 볼 곳 |
+| --- | --- | --- |
+| 공식 웹사이트에서 만든 키 | Anthropic, OpenAI, DeepSeek, Gemini | [방법 1](#official-key) |
+| 웹 주소 하나와 키 하나 | 중계 서버, 회사 게이트웨이, 직접 운영하는 서버 | [방법 2](#relay) |
+| 계정만 있고 키는 없음 | ChatGPT Plus, GitHub Copilot | [방법 3](#account-sign-in) |
+| 아무것도 없음 | 아직 어떤 서비스도 사지 않음 | Breezell 자체 모델을 고르면 바로 쓸 수 있습니다. 이 페이지는 읽지 않아도 됩니다 |
 
-Breezell 설정은 **Box** 페이지에 있습니다. 제목 표시줄 왼쪽의 전환 버튼에는 **Box**, **Agents**(대화 목록이며 새 창은 이 페이지로 열립니다), **IDE**(편집기와 그 옆의 채팅) 세 페이지가 있습니다. Box에서 나가려면 **Agents**나 **IDE**를 클릭합니다.
+::: tip 다른 도구에서 이미 설정했다면 다시 입력하지 않아도 됩니다
+이 컴퓨터의 Claude Code, Codex, CC Switch, Magpie에 이미 서비스를 설정해 두었나요? 그렇다면 <BzWenben jian="tab.models" /> ▸ <BzWenben jian="settings.accountPool" />을 열고 <BzWenben jian="box.accountPool.import.open" />를 누르세요. 쓸 항목에 체크하고 추가하면 끝입니다.
 
-Box를 여는 방법은 세 가지입니다.
+어떤 중계 서버 웹사이트에는 "Breezell에 추가" 같은 링크가 있습니다. 링크를 클릭하면 Breezell이 먼저 물어봅니다. 동의하면 웹 주소, 키, 모델이 한 번에 채워집니다.
+:::
 
-- 제목 표시줄 왼쪽의 전환 버튼에서 **Box**를 클릭합니다.
-- 오른쪽 위의 톱니바퀴 아이콘을 클릭하고 **Breezell Settings**을 선택합니다.
-- 명령 팔레트를 열고 `Breezell: Open Settings`를 실행합니다.
+## 자주 나오는 말 여섯 가지 {#words}
 
-<BzBiaotilan gaoliang="box" />
+뒤에서 계속 나오므로 한 번만 읽어 두세요.
 
-<BzBiaotilan gaoliang="chilun" caidan />
+| 말 | 쉬운 설명 | 생김새 |
+| --- | --- | --- |
+| <BzWenben jian="settings.apiKey" /> | 서비스가 발급해 주는, 비밀번호 같은 문자열입니다. 이 키를 손에 넣은 사람은 내 돈을 쓸 수 있습니다. 다른 사람에게 보내지 마세요. | `sk-ant-api03-...` |
+| <BzWenben jian="settings.baseUrl" />(Base URL) | 서비스의 웹 주소입니다. Breezell은 내 메시지를 이곳으로 보냅니다. 공식 키를 쓸 때는 입력하지 않아도 됩니다. | `https://relay.example.com` |
+| 모델 ID | 그 서비스에서 부르는 모델의 이름입니다. 한 글자라도 다르면 안 됩니다. | `claude-opus-5-5` |
+| <BzWenben jian="settings.sectionProtocol" /> | 서비스가 알아듣는 형식으로, 언어와 비슷합니다. 잘못 고르면 상대가 알아듣지 못해 요청이 실패합니다. 공식 키를 쓸 때는 고르지 않아도 됩니다. | OpenAI, Anthropic |
+| 중계 서버 | 내 요청을 Anthropic, OpenAI 같은 회사에 대신 전달해 주는 외부 서비스입니다. | 보통 웹 주소 하나와 키 하나를 받습니다 |
+| 토큰 | 모델이 글의 길이를 세는 단위입니다. 요금도 이 단위로 계산합니다. | 200K는 20만, 1M은 100만 |
 
-## 2단계: 모델 페이지로 이동
+## 먼저 설정 페이지 열기 {#open-settings}
 
-Box 사이드바에서 <BzWenben jian="box.title" /> 그룹을 열고 <BzWenben jian="tab.models" />을 클릭합니다. 보통 Box를 열면 처음 표시되는 페이지입니다.
+세 가지 방법 모두 여기에서 시작합니다.
+
+**1. 제목 표시줄 왼쪽의 Box를 클릭합니다.**
+
+<BzJietu ming="win-box" />
+
+**2. 위쪽의 <BzWenben jian="tab.models" />(그림의 1)을 클릭한 다음, 왼쪽의 <BzWenben jian="box.models.nav.providers" />(그림의 2)를 클릭합니다.**
 
 <BzJietu ming="step2-models" />
 
-페이지 상단에는 <BzWenben jian="box.usage.tab.models" />, <BzWenben jian="box.usage.tab.cache" />, <BzWenben jian="box.usage.tab.tokens" />, <BzWenben jian="box.usage.tab.breezell" />의 네 가지 보기가 있습니다. 첫 번째 보기를 그대로 사용합니다.
+이 페이지에는 탭이 네 개 있고, 탭마다 쓰는 방법이 다릅니다.
 
-그 아래의 공급자 분류는 공급자를 네 그룹으로 나눕니다.
-
-| 분류 | 포함 항목 |
+| 탭 | 무엇에 쓰나 |
 | --- | --- |
-| <BzWenben jian="box.models.group.breezell" /> | Breezell 할당량으로 쓰는 공식 Breezell 모델입니다. 키가 필요 없습니다. |
-| <BzWenben jian="box.models.group.signin" /> | Codex, Copilot처럼 계정으로 로그인해서 쓰는 공급자입니다. |
-| <BzWenben jian="box.models.group.api" /> | Anthropic을 비롯해 본인 키로 쓰는 각 업체의 공식 API입니다. |
-| <BzWenben jian="box.models.group.compat" /> | 중계 서버, 게이트웨이, 자체 호스팅 프록시용 사용자 지정 슬롯으로, 최대 50개까지 둘 수 있습니다. |
+| <BzWenben jian="box.models.group.breezell" /> | Breezell 자체 모델입니다. 설정할 것이 없습니다. |
+| <BzWenben jian="box.models.group.signin" /> | [방법 3](#account-sign-in): 계정으로 로그인합니다. |
+| <BzWenben jian="box.models.group.api" /> | [방법 1](#official-key): 공식 키를 씁니다. |
+| <BzWenben jian="box.models.group.compat" /> | [방법 2](#relay): 중계 서버를 씁니다. 이름에 OpenAI가 있지만 Claude, Gemini, DeepSeek 같은 모델도 여기에서 연결합니다. |
 
-## 연결 방법 선택
+페이지에 <BzWenben jian="box.models.gate.signIn" />라고 나오면, 먼저 로그인한 뒤 계속하세요.
 
-| 방법 | 이럴 때 사용 | Breezell에서의 위치 | 프로토콜 |
-| --- | --- | --- | --- |
-| **A. Anthropic API** | Anthropic Console에서 발급한 키가 있을 때 | <BzWenben jian="box.models.group.api" /> › Anthropic | Anthropic Messages(내장) |
-| **B. 호환 슬롯 + Anthropic 프로토콜** | 중계 서버가 `/v1/messages`를 제공할 때 | <BzWenben jian="box.models.group.compat" /> › 슬롯 | Anthropic |
-| **C. 호환 슬롯 + OpenAI 프로토콜** | 중계 서버가 `/v1/chat/completions`만 제공할 때 | <BzWenben jian="box.models.group.compat" /> › 슬롯 | OpenAI |
+::: details Box를 못 찾거나 왼쪽에 글자가 안 보이나요?
+- 오른쪽 위의 톱니바퀴를 클릭하고 **Breezell Settings**를 선택해도 같은 페이지가 열립니다.
+- 또는 명령 팔레트를 열고 `Breezell: Open Settings`를 실행합니다.
+- 창이 좁으면 왼쪽 목록에 아이콘만 보입니다. 창을 옆으로 넓히면 글자가 나타납니다.
 
-Claude에는 **A** 또는 **B**를 권장합니다. Breezell도 슬롯 폼에서 다음과 같이 권장합니다. <BzWenben jian="settings.apiFormat.anthropicTip" />
+<BzJietu ming="win-gear" />
+:::
 
-## 방법 A: Anthropic API
+## 방법 1: 공식 키 {#official-key}
 
-### A1. Anthropic 선택
+여기서는 Anthropic(Claude)을 예로 듭니다. OpenAI, DeepSeek, Gemini 등 다른 회사도 방법은 같고, 클릭하는 카드만 다릅니다.
 
-1. <BzWenben jian="box.models.group.api" />를 클릭합니다.
-2. <BzWenben jian="box.models.searchProvidersPlaceholder" /> 입력란에 `Anthropic`을 입력합니다.
-3. **Anthropic** 타일을 클릭합니다. 선택한 공급자가 아래에 <BzWenben jian="box.models.notConfigured" /> 상태로 표시됩니다.
-4. <BzWenben jian="box.models.editConfig" /> 버튼을 클릭해 구성을 엽니다.
+### 1. 서비스를 제공하는 회사 찾기
+
+1. <BzWenben jian="box.models.group.api" />(그림의 1)를 클릭합니다.
+2. 검색창에 회사 이름을 입력합니다. 예를 들면 `Anthropic`입니다(그림의 2).
+3. 그 회사의 카드(그림의 3)를 클릭하면, 옆에서 그 회사의 화면이 밀려 나옵니다.
 
 <BzJietu ming="a1-anthropic" />
 
-### A2. Anthropic 키 붙여넣기
+### 2. 키 붙여 넣기
 
-구성 항목은 API 키 입력란 하나뿐입니다.
-
-1. **Get your API Key** 카드를 클릭합니다. 브라우저에서 Anthropic Console(`console.anthropic.com/settings/keys`)이 열립니다.
-2. 키를 만들어 복사합니다. 키는 `sk-ant-api03-...` 형태입니다.
-3. 입력란에 붙여넣습니다. 눈 모양 아이콘으로 키를 표시하거나 숨길 수 있습니다.
+1. 오른쪽 위의 <BzWenben jian="box.models.editConfig" />을 클릭합니다.
+2. 입력 칸에 키를 붙여 넣습니다(그림의 1).
+3. 아직 키가 없나요? **Get your API Key**(그림의 2)를 클릭하면 브라우저에서 공식 웹사이트가 열립니다. 거기에서 키를 하나 만들어 복사한 뒤, 돌아와서 붙여 넣으세요.
 
 <BzJietu ming="a2-key" />
 
-Breezell은 키를 사용하기 전에 정리합니다. 공백, 앞뒤를 감싼 따옴표, 맨 앞의 `Bearer `, 그리고 복사할 때 자주 딸려 오는 보이지 않는 문자를 제거합니다. Anthropic 공급자에는 기본 URL 입력란이 없으며, Breezell은 항상 `https://api.anthropic.com`을 사용합니다.
+저장 버튼은 없습니다. 붙여 넣으면 자동으로 저장되고, 이름 옆의 상태가 <BzWenben jian="box.models.configured" />으로 바뀝니다. 복사할 때 빈칸이나 따옴표가 섞여 들어가도 Breezell이 알아서 지웁니다.
 
-### A3. 사용할 Claude 모델 켜기 {#a3}
-키가 저장되면 바로 상태가 <BzWenben jian="box.models.configured" />으로 바뀌고, 목록에 Breezell 내장 Claude 모델이 최신 모델부터 표시됩니다.
+어떤 회사는 요금제를 고르는 항목이 더 있습니다. 예를 들면 Zhipu AI, Moonshot AI, Qwen, OpenCode입니다. 내가 산 요금제를 고르면 됩니다.
 
-처음에는 앞의 다섯 개인 `claude-fable-5-1`, `claude-fable-5`, `claude-opus-5`, `claude-opus-5-5`, `claude-opus-4-8`만 활성화되어 있습니다. `claude-sonnet-5-5`, `claude-haiku-5-5` 같은 다른 모델을 채팅 모델 선택기에 추가하려면 행 끝의 스위치를 켭니다.
+### 3. 쓰고 싶은 모델 켜기 {#a3}
+
+아래 목록은 이 회사의 모델입니다. 오른쪽 스위치를 켜면 그 모델이 대화의 모델 메뉴에 나타나고, 끄면 나타나지 않습니다. 처음에는 최신 모델 몇 개만 켜져 있습니다.
 
 <BzJietu ming="a3-models" />
 
-표의 각 열은 다음과 같습니다.
+모델 이름 아래의 작은 글씨에는 다음 내용이 차례로 적혀 있습니다.
 
-| 열 | 의미 |
-| --- | --- |
-| <BzWenben jian="box.usage.colModel" /> | API로 전송되는 모델 ID입니다. 초록색 점은 모델이 활성화되어 있다는 뜻입니다. |
-| <BzWenben jian="box.models.context" /> | 모델의 전체 컨텍스트 윈도우입니다. Claude 5 모델은 모두 1M입니다. |
-| <BzWenben jian="box.models.capabilities" /> | <BzWenben jian="box.models.filter.vision" />, <BzWenben jian="box.models.filter.tools" />, <BzWenben jian="box.models.filter.reasoning" />, <BzWenben jian="box.models.filter.web" /> 아이콘 네 개입니다. 아이콘이 켜져 있으면 해당 기능을 지원하는 모델입니다. |
-| <BzWenben jian="models.pricing" /> | <BzWenben jian="box.models.price" /> 입력 / 출력 가격(USD)으로, Breezell 내장 카탈로그의 값입니다. 실제 요금은 Anthropic 청구서를 기준으로 합니다. |
-| <BzWenben jian="box.mcp.colEnabled" /> | 채팅 모델 선택기에서 모델을 표시하거나 숨깁니다. |
+- **컨텍스트**: 한 번에 읽을 수 있는 글의 길이입니다. 예를 들면 1M입니다.
+- **가격**: 100만 토큰당 미국 달러 가격입니다. 입력(내가 보내는 것)과 출력(모델이 답하는 것)으로 나뉩니다. 실제 요금은 그 회사의 청구서를 기준으로 합니다.
+- **아이콘**: 이 모델이 할 수 있는 일입니다. <BzWenben jian="box.models.filter.vision" />, <BzWenben jian="box.models.filter.tools" />, <BzWenben jian="box.models.filter.reasoning" />, <BzWenben jian="box.models.filter.web" />이 있습니다.
 
-표의 폭이 좁아지면 Breezell은 <BzWenben jian="box.models.context" /> 열을 먼저 숨기고, 이어서 <BzWenben jian="box.models.capabilities" /> 열을 숨깁니다. 숨겨진 값은 모델 이름의 툴팁으로 옮겨집니다.
+원하는 모델이 목록에 없나요? <BzWenben jian="box.models.fetch" />를 클릭하면 Breezell이 그 회사에서 최신 목록을 받아 옵니다.
 
-Anthropic이 아직 목록에 없는 모델을 출시했다면 <BzWenben jian="box.models.fetch" /> 버튼을 클릭합니다. Breezell이 본인 키로 `https://api.anthropic.com/v1/models`를 조회하고 새 ID를 추가할 수 있게 해 줍니다. <BzWenben jian="box.models.addModelPlaceholder" /> 입력란에 ID를 직접 입력하고 <BzWenben jian="box.models.add" /> 버튼을 클릭해도 됩니다.
+이제 설정이 끝났습니다. 이어서 [대화에서 사용하기](#use-claude-in-chat)를 보세요.
 
-방법 A 설정이 끝났습니다. [채팅에서 Claude 사용하기](#use-claude-in-chat)로 넘어가세요.
+## 방법 2: 중계 서버, 게이트웨이, 직접 운영하는 서버 {#relay}
 
-## 방법 B: Anthropic 프로토콜을 사용하는 호환 슬롯
+시작하기 전에 다음 세 가지를 준비하세요. 보통 서비스의 설명서나 키 페이지에 적혀 있습니다.
 
-Anthropic Messages API로 Claude를 제공하는 중계 서버, API 게이트웨이, 자체 호스팅 프록시에는 이 방법을 사용합니다.
+- **웹 주소**. 예: `https://relay.example.com`
+- **키**. 예: `sk-...`
+- **쓸 수 있는 모델**. 예: Claude, GPT, DeepSeek
 
-### B1. 호환 슬롯 열기
+### 1. 카드 추가하기
 
-1. <BzWenben jian="box.models.group.compat" />을 클릭합니다.
-2. 슬롯 타일을 클릭합니다. 슬롯 1은 항상 있으며, 새 슬롯은 이름 아래에 <BzWenben jian="settings.noEndpoint" /> 문구가 표시됩니다.
-3. 여러 중계 서버를 따로 관리하려면 중계 서버마다 <BzWenben jian="box.models.addCompat" /> 버튼을 클릭합니다. Breezell에는 슬롯이 50개 있으며, 각 슬롯은 주소, 키, 프로토콜, 모델을 따로 갖는 독립된 채널입니다.
-4. <BzWenben jian="box.models.editConfig" /> 버튼을 클릭합니다.
+1. <BzWenben jian="box.models.group.compat" />(그림의 1)을 클릭합니다.
+2. <BzWenben jian="box.models.addCompat" />(그림의 2)를 클릭하면 입력 양식이 바로 열립니다.
 
 <BzJietu ming="b1-compat" />
 
-### B2. 슬롯 정보 입력
+추가한 서비스는 카드 한 장이 됩니다(그림의 3). 나중에 고치려면 카드를 클릭한 다음 <BzWenben jian="box.models.editConfig" />을 클릭합니다. 서비스 하나에 카드 한 장이며, 최대 50장까지 만들 수 있습니다.
 
-폼은 모든 슬롯에서 같습니다. 프리셋 아래의 <BzWenben jian="settings.requestUrl" />은 이 슬롯이 실제로 호출하는 전체 주소이며, 기본 URL을 편집하거나 프로토콜을 바꾸면 바로 갱신됩니다.
+### 2. 그림의 번호대로 입력하기
 
 <BzJietu ming="b2-form" />
 
-**<BzWenben jian="settings.sectionConnection" />**
-
-- <BzWenben jian="settings.nickname" />: 최대 30자의 이름입니다(예: `Claude Relay`). 모델 페이지에서는 타일 제목이 되고, 채팅 모델 선택기에서는 그룹 이름이 됩니다.
-- <BzWenben jian="settings.baseUrl" />: 공급자가 알려 준 주소입니다. `http://` 또는 `https://`로 시작해야 합니다(예: `https://relay.example.com`, `http://127.0.0.1:8080`).
-
-**<BzWenben jian="settings.sectionAuthentication" />**
-
-- <BzWenben jian="settings.apiKey" />: 중계 서버의 키입니다. 가려진 상태로 표시되며, 눈 모양 아이콘을 누르면 보입니다.
-
-**<BzWenben jian="settings.sectionProtocol" />**
-
-**Anthropic**을 선택합니다. 세 버튼 중 무엇을 고르느냐에 따라 요청 형식이 정해집니다.
-
-| 버튼 | 요청 형식 | Claude에 사용 여부 |
+| 그림의 번호 | 항목 | 무엇을 입력하나 |
 | --- | --- | --- |
-| OpenAI | OpenAI Chat Completions | 중계 서버에 `/v1/messages`가 없을 때만 사용합니다(방법 C). |
-| Responses | OpenAI Responses | 사용하지 않습니다. GPT 모델용입니다. |
-| **Anthropic** | Anthropic Messages | **사용합니다.** Breezell이 Claude에 권장하는 형식입니다. |
+| 1 | <BzWenben jian="settings.nickname" /> | 내가 알아볼 수 있는 이름을 붙입니다. 예를 들면 `Claude Relay`입니다. 최대 30자입니다. |
+| 2 | <BzWenben jian="settings.baseUrl" /> | 서비스가 알려 준 웹 주소입니다. 앞에 `https://` 또는 `http://`가 있어야 합니다. |
+| 3 | <BzWenben jian="settings.apiKey" /> | 서비스에서 받은 키입니다. |
+| 4 | <BzWenben jian="settings.sectionProtocol" /> | 쓰려는 모델에 맞춰 고릅니다. 아래 표를 보세요. |
+| 5 | <BzWenben jian="settings.requestUrl" /> | 입력하지 않습니다. Breezell이 실제로 접속하는 전체 주소이며, 다음 단계에서 확인할 때 씁니다. |
 
-이어서 <BzWenben jian="settings.endpointPreset" />을 확인합니다. Anthropic 프로토콜에는 프리셋이 두 가지 있습니다.
+여기에도 저장 버튼은 없으며, 입력하면 자동으로 저장됩니다. <BzWenben jian="settings.endpointPreset" />은 그대로 두면 됩니다.
 
-| 프리셋 | 경로 | 용도 |
+**<BzWenben jian="settings.sectionProtocol" />은 무엇을 고를까요?** 쓰려는 모델을 보고 정합니다.
+
+| 쓰려는 모델 | 먼저 이것을 고르기 | 안 되면 바꿀 것 |
 | --- | --- | --- |
-| <BzWenben jian="settings.endpointPreset.anthropicMessages" /> | `/v1/messages` | 거의 모든 중계 서버에 해당합니다. 이 프리셋을 그대로 두세요. |
-| <BzWenben jian="settings.endpointPreset.volcengineAgentPlan" /> | `/api/plan/v1/messages` | Volcengine Agent Plan 전용입니다. |
+| Claude | **Anthropic** | OpenAI |
+| GPT | **Responses** | OpenAI |
+| Gemini | **Gemini** | OpenAI |
+| DeepSeek, Kimi, GLM, Qwen 및 그 밖의 모델 | **OpenAI** | 서비스 설명서에 적힌 것 |
 
-### B3. 요청 URL 확인
+그래도 잘 모르겠다면 **OpenAI**를 고르세요. 이 형식을 지원하는 서비스가 가장 많습니다.
 
-프리셋 아래의 <BzWenben jian="settings.requestUrl" /> 항목은 Breezell이 실제로 호출할 정확한 주소입니다. Breezell은 기본 URL과 프리셋 경로를 이어 붙이면서 중복된 부분을 제거하므로, 흔히 쓰는 두 가지 형태의 기본 URL을 모두 사용할 수 있습니다.
+::: tip 같은 서비스에서 Claude와 GPT를 함께 쓰고 싶다면?
+카드를 두 장 추가하세요. 웹 주소와 키는 똑같이 입력하고, <BzWenben jian="settings.sectionProtocol" />만 각각 맞게 고릅니다.
+:::
 
-| 입력한 기본 URL | 프리셋 | 요청 URL |
+### 3. 접속 주소 확인하기
+
+그림의 5를 보세요. 서비스 설명서에 적힌 주소와 같아야 합니다. 웹 주소 끝에 `/v1`은 있어도 되고 없어도 됩니다. Breezell이 알아서 맞게 이어 붙입니다.
+
+| 내가 입력한 웹 주소 | 접속 주소(Anthropic을 고른 경우) |
+| --- | --- |
+| `https://relay.example.com` | `https://relay.example.com/v1/messages` |
+| `https://relay.example.com/v1` | `https://relay.example.com/v1/messages` |
+| `https://relay.example.com/claude` | `https://relay.example.com/claude/v1/messages` |
+
+**OpenAI**를 고른 경우도 원리는 같고, 끝부분만 `/v1/chat/completions`가 됩니다.
+
+설명서와 다르면, 같아질 때까지 <BzWenben jian="settings.baseUrl" />을 고치세요.
+
+### 4. 모델 추가하기
+
+새 카드에는 아직 모델이 없으므로 직접 추가해야 합니다.
+
+1. <BzWenben jian="box.models.fetch" />(그림의 1)를 클릭합니다. Breezell이 서비스에 어떤 모델이 있는지 물어봅니다.
+2. 쓸 모델에 체크합니다.
+3. <BzWenben jian="box.models.addSelected" />(그림의 2)를 클릭합니다.
+
+<BzJietu ming="b5-fetch" />
+
+어떤 서비스는 모델 목록을 알려 주지 않습니다. 이때는 왼쪽 검색창에 모델 ID를 입력하고 <BzWenben jian="box.models.add" />를 클릭합니다. ID는 서비스에 적힌 것과 완전히 같아야 합니다. `anthropic/claude-opus-5-5`처럼 앞에 회사 이름을 붙이는 서비스도 있습니다.
+
+### 5. 잘 되는지 시험하기
+
+<BzWenben jian="box.models.health.checkSlot" />(그림의 1)를 클릭합니다. Breezell이 이 카드의 모든 모델에 아주 짧은 요청을 하나씩 보냅니다.
+
+<BzJietu ming="b6-check" />
+
+- **표시가 없음**: 쓸 수 있습니다.
+- **<BzWenben jian="box.models.health.ribbonFail" />**: 쓸 수 없습니다. 표시에 마우스를 올리면 이유가 보입니다. 그런 다음 [잘 안 되나요?](#not-working)와 비교해 보세요.
+- **<BzWenben jian="box.models.health.ribbonTimeout" />**: 60초를 기다려도 답이 없었습니다.
+
+서비스가 모델 목록을 알려 주지 않으면, 실제로는 쓸 수 있는 모델도 검사에서 모두 실패로 표시됩니다. 이때는 대화에서 한마디 보내 보는 것이 가장 정확합니다.
+
+이제 설정이 끝났습니다. 이어서 [대화에서 사용하기](#use-claude-in-chat)를 보세요.
+
+## 방법 3: 계정으로 로그인하기(키 필요 없음) {#account-sign-in}
+
+ChatGPT Plus / Pro나 GitHub Copilot 같은 구독이 있다면, 계정에 로그인만 하면 쓸 수 있습니다. 사용한 양은 그 구독이나 계정 잔액에서 빠집니다.
+
+### 1. 서비스 고르기
+
+<BzWenben jian="box.models.group.signin" />(그림의 1)을 클릭한 다음, 계정을 가진 서비스의 카드를 클릭합니다.
+
+<BzJietu ming="signin-tiles" />
+
+### 2. 로그인하기
+
+카드를 클릭했으면 먼저 오른쪽 위의 <BzWenben jian="box.models.editConfig" />을 클릭하고, 이어서 <BzWenben jian="box.models.group.signin" />을 클릭합니다. 그러면 다음 두 가지 중 하나가 나옵니다.
+
+**웹페이지가 열려 로그인하는 경우(예: OpenAI Codex).** 브라우저에서 OpenAI 로그인 페이지가 열립니다. ChatGPT Plus 또는 Pro 계정으로 로그인하고 Breezell로 돌아오면 끝입니다. 무료 ChatGPT 계정으로는 Codex를 쓸 수 없습니다.
+
+<BzJietu ming="signin-codex" />
+
+**인증 코드를 입력하는 경우(예: GitHub Copilot).** Breezell이 GitHub 웹페이지를 열고 인증 코드를 보여 줍니다. 그 코드를 웹페이지에 입력하고 사용을 허용하면 됩니다. 브라우저가 자동으로 열리지 않으면 <BzWenben jian="box.subscription.reopen" />를 클릭하거나, 코드 아래의 웹 주소를 브라우저에 붙여 넣으세요.
+
+<BzJietu ming="signin-copilot-code" />
+
+로그인에 성공하면 카드에 내 계정과 사용량이 표시됩니다. 로그아웃하려면 계정 오른쪽의 아이콘을 클릭하고, 계정을 더 추가하려면 <BzWenben jian="box.accounts.add" />를 클릭합니다.
+
+<BzJietu ming="signin-copilot-done" />
+
+다른 서비스도 방법은 같습니다. 계정이 여러 개라면 [계정과 사용량](./accounts-and-usage)과 [계정 풀](./account-pool)을 보세요.
+
+### 3. 쓰고 싶은 모델 켜기
+
+[방법 1의 3단계](#a3)처럼, 모델 목록에서 스위치를 켭니다.
+
+## 대화에서 사용하기 {#use-claude-in-chat}
+
+### 모델 고르기
+
+1. 제목 표시줄의 **Agents**나 **IDE**를 클릭해 대화로 돌아갑니다.
+2. 입력 칸 아래의 모델 이름을 클릭해 모델 메뉴를 엽니다.
+3. 내 모델을 찾아 클릭합니다.
+
+| 사용한 방법 | 메뉴에서의 위치 |
+| --- | --- |
+| 방법 1: 공식 키 | 위쪽의 <BzWenben jian="box.models.group.api" /> 탭 |
+| 방법 2: 중계 서버 | 맨 아래의 **OpenAI-Compatible**을 먼저 클릭한 다음, 내가 붙인 이름을 찾기 |
+| 방법 3: 계정 로그인 | 위쪽의 <BzWenben jian="settings.providersTabSignIn" /> 탭 |
+
+공식 키의 모델은 여기에 있습니다.
+
+<BzJietu ming="chat-picker-api" />
+
+중계 서버의 모델은 맨 아래의 **OpenAI-Compatible**을 먼저 클릭해야 합니다.
+
+<BzJietu ming="chat-picker-compat" />
+
+계정으로 로그인한 모델은 여기에 있습니다.
+
+<BzJietu ming="signin-picker" />
+
+### 첫 메시지 보내기
+
+"안녕하세요"를 입력해 보냅니다. 답이 오면 설정이 모두 끝난 것입니다.
+
+<BzJietu ming="chat-reply" />
+
+### Context, Reasoning, Fast {#context-reasoning-and-fast}
+
+메뉴의 모델에 마우스를 올리면 옆에 몇 가지 옵션이 나타납니다. **잘 모르겠으면 바꾸지 않아도 됩니다**. 대부분은 기본값이면 충분합니다.
+
+<BzJietu ming="chat-options" />
+
+| 옵션 | 쉬운 설명 | 언제 바꾸나 |
 | --- | --- | --- |
-| `https://relay.example.com` | `/v1/messages` | `https://relay.example.com/v1/messages` |
-| `https://relay.example.com/v1` | `/v1/messages` | `https://relay.example.com/v1/messages` |
-| `https://relay.example.com/v1/messages` | `/v1/messages` | `https://relay.example.com/v1/messages` |
-| `https://relay.example.com/claude` | `/v1/messages` | `https://relay.example.com/claude/v1/messages` |
+| **Context** | 한 번에 읽을 수 있는 글의 길이입니다. Claude의 기본값은 `200K`이고 `1M`으로 바꿀 수 있습니다. | 대화가 아주 길거나 파일을 많이 읽어야 할 때 `1M`을 고릅니다. |
+| **Reasoning** | 답하기 전에 먼저 생각합니다. | 더 빠른 답을 원할 때 끕니다. 항상 생각하는 모델은 끌 수 없습니다. |
+| **Effort** | 얼마나 깊이 생각할지 정합니다. **Faster**에 가까울수록 빠르고, **Smarter**에 가까울수록 꼼꼼합니다. | 어려운 문제는 **Smarter** 쪽으로, 간단한 일은 **Faster** 쪽으로 옮깁니다. |
+| **Fast** | 답이 더 빨라지지만 요금이 더 비쌉니다. Claude는 약 2.5배 빨라지고 요금은 2배입니다. | 급할 때. |
 
-결과를 공급자 문서와 비교해 보세요. 공급자가 API를 일반적이지 않은 경로에 두고 있다면, 요청 URL이 공급자 문서에 적힌 주소와 정확히 일치하도록 기본 URL을 입력합니다.
+옵션은 모델마다 다릅니다. 보이지 않는 항목은 그 모델에 없는 기능입니다. 고른 값은 `claude-opus-5-5 200K Medium`처럼 모델 이름 뒤에 표시되며, 모델마다 따로 기억됩니다.
 
-### B4. 사용자 정의 헤더와 Claude 1M(선택 사항)
+## 잘 안 되나요? {#not-working}
 
-<BzWenben jian="settings.customHeaders" />는 이 슬롯의 모든 요청에 HTTP 헤더를 추가합니다. 공급자가 따로 요구하지 않는 한 `{}`로 그대로 둡니다.
+먼저 다음 세 가지를 차례로 확인하세요. 문제는 대부분 여기에 있습니다.
 
-값은 유효한 JSON이어야 합니다. 키와 값에는 큰따옴표를 쓰고, 주석과 후행 쉼표는 쓸 수 없습니다.
+1. **주소가 맞나요?** <BzWenben jian="settings.requestUrl" />이 서비스 설명서에 적힌 것과 같아야 합니다.
+2. **키가 맞나요?** 다시 복사해 붙여 넣으세요. 키가 만료되지 않았는지, 계정에 잔액이 남아 있는지도 확인하세요.
+3. **<BzWenben jian="settings.sectionProtocol" />과 모델 ID가 맞나요?** 다른 <BzWenben jian="settings.sectionProtocol" />로 바꾼 뒤 <BzWenben jian="box.models.health.checkSlot" />를 다시 누르세요.
+
+그래도 안 되면, 화면에 나온 메시지를 아래 표에서 찾아보세요.
+
+| 화면에 보이는 것 | 뜻 | 해결 방법 |
+| --- | --- | --- |
+| <BzWenben jian="box.models.fetchNeedsEndpoint" /> | 웹 주소를 아직 입력하지 않았습니다. | <BzWenben jian="settings.baseUrl" />을 입력합니다. |
+| <BzWenben jian="box.models.fetchNeedsKey" /> | 키를 아직 입력하지 않았습니다. | 키를 붙여 넣습니다. |
+| <BzWenben jian="box.models.fetchAuthFailed" /> | 서비스가 이 키를 받아 주지 않습니다(401 또는 403). | 키를 다시 복사하고, 이 서비스에서 발급한 키인지 확인합니다. 요금제나 IP 주소를 제한하는 서비스도 있습니다. |
+| <BzWenben jian="box.models.fetchFailed" /> … | 웹 주소가 틀렸거나, 서비스가 모델 목록을 알려 주지 않습니다. | 먼저 <BzWenben jian="settings.requestUrl" />을 확인합니다. 주소가 맞다면 모델 ID를 직접 입력합니다. |
+| <BzWenben jian="box.models.fetchAlreadyHaveAll" /> | 모든 모델이 이미 추가되어 있습니다. | 할 일이 없습니다. |
+| <BzWenben jian="box.models.health.errTimeout" /> | 오래 기다려도 답이 없습니다. | 웹 주소, 인터넷 연결, 프록시를 확인합니다. |
+| <BzWenben jian="box.models.health.errConnect" /> | 이 웹 주소에 연결할 수 없습니다. | 주소를 잘못 입력하지 않았는지 보고, 인터넷 연결과 프록시를 확인합니다. |
+| <BzWenben jian="box.models.health.errHttp" /> | 연결은 되었지만 서비스가 오류를 보냈습니다. | 대부분 <BzWenben jian="settings.sectionProtocol" />을 잘못 골랐거나 웹 주소가 틀린 경우입니다. |
+| 한참 기다린 뒤에야 답이 한꺼번에 나타남 | 서비스가 답을 조금씩 보내 주지 않습니다. | [스트리밍 검사](#streaming)로 확인하거나 **Effort**를 낮춥니다. |
+| 내용이 200K를 넘으면 실패함 | 서비스가 1M을 지원하지 않거나, 특별한 헤더가 필요합니다. | **Context**를 `200K`로 되돌리거나 [사용자 정의 요청 헤더](#headers)를 봅니다. |
+
+## 고급: 필요할 때 보기 {#advanced}
+
+보통은 위의 단계만으로 충분합니다. 아래 내용은 필요할 때 다시 와서 보세요.
+
+### 모델 메뉴 {#model-menu}
+
+모델마다 오른쪽에 **⋯** 버튼이 있습니다. 중계 서버 카드에서는 <BzWenben jian="box.models.useInChat" />, <BzWenben jian="box.models.pin" />, <BzWenben jian="box.models.copyName" />, <BzWenben jian="box.models.advanced" /> 열기, <BzWenben jian="box.models.remove" />를 할 수 있습니다.
+
+<BzJietu ming="menu" />
+
+### 가격 정하기 {#price}
+
+Breezell이 보여 주는 값은 내장된 참고 가격이라, 내 중계 서버의 요금과 다를 수 있습니다. 모델 이름 아래의 가격을 클릭하세요(가격이 없으면 <BzWenben jian="box.models.editPrice" />이라고 나옵니다). 그리고 중계 서버의 100만 토큰당 미국 달러 가격을 입력합니다. 그 뒤로 <BzWenben jian="tab.models" /> ▸ <BzWenben jian="box.usage.tab.tokens" />의 비용은 이 가격으로 계산됩니다.
+
+### 사용자 정의 요청 헤더와 Claude 1M {#headers}
+
+서비스에서 헤더를 추가로 보내라고 할 때만 입력합니다. 그렇지 않으면 <BzWenben jian="settings.customHeaders" />는 `{}` 그대로 두면 됩니다.
+
+<BzJietu ming="b4-headers" />
+
+어떤 중계 서버는 아래 헤더를 먼저 받아야만 200K가 넘는 내용을 받아 줍니다. 그림의 **Claude 1M**을 클릭하면 자동으로 채워집니다.
 
 ```json
 {
@@ -174,101 +328,35 @@ Anthropic Messages API로 Claude를 제공하는 중계 서버, API 게이트웨
 }
 ```
 
-<BzJietu ming="b4-headers" />
+직접 입력할 때는 이름과 내용을 모두 큰따옴표 `"`로 감싸고, 마지막 줄 뒤에는 쉼표를 넣지 마세요. 입력한 뒤에는 대화의 모델 메뉴에서 **Context**도 `1M`으로 바꿔야 합니다.
 
-**Claude 1M** 버튼을 누르면 바로 이 헤더가 입력됩니다. 중계 서버가 200K보다 큰 프롬프트를 받으려면 베타 헤더가 필요한 경우에 사용하세요. 이 헤더를 넣어도 Breezell 채팅은 각 Claude 모델을 200K로 시작하며, 1M으로의 전환은 채팅 모델 선택기에서 모델별로 합니다([Context, Reasoning, Fast](#context-reasoning-and-fast) 참조).
+### 답이 조금씩 오는지 확인하기 {#streaming}
 
-헤더 아래에는 <BzWenben jian="settings.accountPool" /> 카드가 있습니다. 계정 풀은 한 슬롯에서 여러 키나 경로를 번갈아 사용하는 기능입니다. 처음 설정할 때는 필요하지 않습니다.
+<BzWenben jian="box.models.group.compat" /> 탭에서 <BzWenben jian="box.models.checkConnectivity" />를 클릭하면 여러 카드를 한 번에 검사할 수 있습니다. 그 안의 <BzWenben jian="box.models.health.checkStreaming" />는 다음 결과를 알려 줍니다.
 
-### B5. Claude 모델 추가
+| 결과 | 뜻 |
+| --- | --- |
+| <BzWenben jian="box.models.health.stream.streaming" /> | 답이 조금씩 나타납니다. |
+| <BzWenben jian="box.models.health.stream.heldThinking" /> | 생각하는 동안에는 아무것도 보이지 않다가, 그 뒤에 나타나기 시작합니다. **Effort**를 낮추면 기다리는 시간이 줄어듭니다. |
+| <BzWenben jian="box.models.health.stream.buffered" /> | 답 전체가 마지막에 한 번에 나타납니다. 이것은 서비스 쪽에서 고쳐야 합니다. |
 
-새 슬롯에는 모델이 없습니다. 다음 두 가지 방법 중 하나로 추가합니다.
+### 모델의 고급 설정 {#model-settings}
 
-**목록 가져오기.** <BzWenben jian="box.models.fetch" /> 버튼을 클릭합니다. Breezell이 중계 서버에 어떤 모델이 있는지 물어본 뒤 체크리스트로 보여 줍니다. Claude 모델을 체크하고 <BzWenben jian="box.models.addSelected" /> 버튼을 클릭합니다.
+Breezell은 널리 쓰이는 모델을 알고 있어 한도를 자동으로 채워 줍니다. 대부분은 바꿀 필요가 없습니다. 다음 세 가지 경우에만 열어 보면 됩니다.
 
-<BzJietu ming="b5-fetch" />
+- 중계 서버가 모델 이름을 바꾼 경우. 예: `my-claude`.
+- Breezell이 이 모델을 모른다고 표시하는 경우.
+- 중계 서버가 허용하는 길이가 공식보다 짧은 경우.
 
-**ID 직접 입력.** <BzWenben jian="box.models.addModelPlaceholder" /> 입력란에 모델 ID를 입력하고 <BzWenben jian="box.models.add" /> 버튼을 클릭합니다. ID는 `claude-opus-5-5`처럼 중계 서버가 쓰는 이름 그대로 입력해야 합니다. 중계 서버가 모델 목록을 제공하지 않을 때는 이 방법을 사용합니다.
-
-### B6. 슬롯 검사
-
-<BzWenben jian="box.models.health.checkSlot" /> 버튼을 클릭하면 이 슬롯에 짧은 요청을 보냅니다. 실패한 모델에는 <BzWenben jian="box.models.health.ribbonFail" /> 배지가, 느린 모델에는 <BzWenben jian="box.models.health.ribbonTimeout" /> 배지가 붙고, 아예 연결할 수 없는 슬롯은 타일에 <BzWenben jian="box.models.health.ribbonDown" /> 표시가 붙습니다.
-
-<BzJietu ming="b6-check" />
-
-더 자세히 확인하려면 슬롯 타일 위의 <BzWenben jian="box.models.checkConnectivity" /> 버튼을 클릭합니다. 여러 슬롯과 모델을 한 번에 검사할 수 있으며, <BzWenben jian="box.models.health.checkStreaming" /> 기능을 사용하면 중계 서버가 응답을 조금씩 스트리밍하는지(<BzWenben jian="box.models.health.stream.streaming" />), 추론을 붙잡아 두는지(<BzWenben jian="box.models.health.stream.heldThinking" />), 마지막에 한꺼번에 보내는지(<BzWenben jian="box.models.health.stream.buffered" />) 알 수 있습니다.
-
-## 방법 C: OpenAI 프로토콜을 사용하는 호환 슬롯
-
-일부 중계 서버는 Claude를 OpenAI Chat Completions 형식으로만 제공합니다. 방법 B와 같이 슬롯을 설정하되, 다음 사항만 다르게 합니다.
-
-1. <BzWenben jian="settings.sectionProtocol" />에서 **OpenAI**를 선택합니다.
-2. 프리셋은 <BzWenben jian="settings.endpointPreset.openaiSiliconFlowChat" />(`/v1/chat/completions`)을 그대로 둡니다.
-3. 중계 서버가 쓰는 ID로 모델을 추가합니다. 많은 중계 서버가 `claude-opus-5-5`를 쓰지만, `anthropic/claude-opus-5-5`처럼 앞에 업체 이름을 붙이는 곳도 있습니다.
-
-<BzJietu ming="c-form" />
-
-Breezell은 이름으로 Claude 모델을 인식하므로 `anthropic/claude-opus-5-5`나 `claude-opus-5.5`에도 `claude-opus-5-5`와 같은 한도가 적용됩니다. 폼에 표시되는 안내도 참고하세요. <BzWenben jian="settings.apiFormat.openaiTip3" />. 또한 OpenAI 프로토콜에서는 Breezell이 Claude Opus에 **Fast**를 제공할 수 없습니다. 중계 서버가 `/v1/messages`도 제공한다면 슬롯을 **Anthropic**으로 전환하세요.
-
-## 채팅에서 Claude 사용하기 {#use-claude-in-chat}
-
-### 모델 선택
-
-채팅은 Box 옆에 계속 열려 있습니다. 편집기도 함께 보려면 제목 표시줄에서 **IDE**를 클릭합니다. 채팅 입력 상자 아래의 모델 이름을 클릭하면 모델 선택기가 열립니다.
-
-- <BzWenben jian="box.models.group.api" /> 탭에는 Anthropic 공급자(방법 A)에서 활성화한 Claude 모델이 정가와 함께 표시됩니다.
-- 선택기 하단에서 **OpenAI-Compatible**로 전환하면 호환 슬롯(방법 B, C)이 표시됩니다. 각 슬롯은 별명을 제목으로 하는 그룹으로 나타납니다.
-
-<BzJietu ming="chat-picker-api" />
-
-<BzJietu ming="chat-picker-compat" />
-
-### Context, Reasoning, Fast {#context-reasoning-and-fast}
-
-선택기에서 모델에 마우스를 올리면 옵션이 열립니다. 패널은 선택기 옆에 열립니다.
-
-<BzJietu ming="chat-options" />
-
-- **Context**: `200K`(<BzWenben jian="inputToolbar.contextDefault" /> 표시) 또는 `1M`입니다. Breezell은 모든 Claude 모델을 200K로 시작하며, `1M`을 선택해야만 더 큰 컨텍스트로 요청을 보냅니다.
-- **Reasoning**: Claude Fable, Opus, Sonnet 5.x는 항상 추론하므로 스위치가 켜진 상태로 잠겨 있습니다. `claude-haiku-5-5`는 빠르게 답변받고 싶을 때 추론을 끌 수 있습니다.
-- **Effort**: **Faster**부터 **Smarter**까지 `Low`, `Medium`, `High`, `Extra High`, `Max`가 있습니다. `Max`에서는 슬라이더가 보라색으로 바뀝니다.
-- **Fast**: `claude-opus-5-5`(및 Opus 5 / Opus 4.8)에서만 사용할 수 있습니다. 비용은 2배이고, 응답은 약 2.5배 빠릅니다.
-
-선택한 옵션은 입력 상자 아래의 모델 이름 옆에 `claude-opus-5-5 200K Medium`이나 `claude-opus-5-5 1M High Fast`처럼 표시되며, 모델별로 기억됩니다.
-
-### 메시지 보내기
-
-메시지를 입력하고 보냅니다. 설정이 모두 올바르면 본인 키를 통해 응답이 돌아옵니다.
-
-<BzJietu ming="chat-reply" />
-
-이제 BYOK 설정을 모두 마쳤습니다.
-
-## Claude 모델 관리
-
-### 행 메뉴
-
-모든 모델 행에는 **⋯** 버튼이 있습니다. 호환 슬롯의 Claude 모델이라면 <BzWenben jian="box.models.pin" />, <BzWenben jian="box.models.advanced" />, <BzWenben jian="box.models.remove" /> 메뉴가 나옵니다. 행에 마우스를 올리면 모델 이름 옆에 복사 아이콘이 나타납니다.
-
-<BzJietu ming="menu" />
-
-### 가격 설정
-
-Breezell은 Anthropic 공식 API의 정가는 알고 있지만, 중계 서버의 가격은 알지 못합니다. 그래서 호환 슬롯에서는 가격 열에 <BzWenben jian="box.models.editPrice" />이 표시됩니다. 이를 클릭하고 중계 서버의 가격을 100만 토큰당 USD로 입력합니다. 입력, 출력, 캐시 적중, 그리고 Claude가 사용하는 5분·1시간 캐시 생성 가격입니다. 그러면 <BzWenben jian="box.usage.tab.tokens" /> 보기에 토큰과 함께 비용도 표시됩니다. 가격을 입력하지 않아도 Breezell은 토큰은 집계하지만, 금액은 계산하지 않습니다.
-
-### 고급 설정
-
-Breezell은 이 가이드에 나오는 모든 Claude 모델 ID를 인식하고 한도를 자동으로 채워 주므로, 대부분은 이 대화 상자를 열 필요가 없습니다. 중계 서버가 모델 이름을 바꿔 쓰는 경우(예: `my-claude`), Breezell이 모델을 인식하지 못한다고 표시하는 경우, 중계 서버가 더 작은 한도를 적용하는 경우에 엽니다.
-
-먼저 <BzWenben jian="models.enableCustomSettings" />를 켭니다. 켜기 전에는 모든 카드가 회색이며 읽기 전용입니다.
+모델의 **⋯** 메뉴에서 <BzWenben jian="box.models.advanced" />을 엽니다. 먼저 <BzWenben jian="models.enableCustomSettings" />를 켜야 아래 설정을 바꿀 수 있습니다.
 
 <BzJietu ming="advanced" />
 
-Breezell이 Claude 5 모델에 사용하는 값은 다음과 같습니다.
+이름이 바뀐 Claude 모델을 설정할 때는 다음 표를 그대로 따라 입력하세요.
 
 | 설정 | `claude-fable-5-1` | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
 | --- | --- | --- | --- | --- |
-| 컨텍스트 윈도우(짧은 단계 / 긴 단계) | 200K / 1M | 200K / 1M | 200K / 1M | 200K / 1M |
+| 컨텍스트 길이(짧은 쪽／긴 쪽) | 200K / 1M | 200K / 1M | 200K / 1M | 200K / 1M |
 | <BzWenben jian="models.outputTokenSpace" /> | 16384 | 16384 | 16384 | 16384 |
 | <BzWenben jian="models.reasoningOutputReserve" /> | 64000 | 64000 | 64000 | 64000 |
 | <BzWenben jian="models.canTurnOff" /> | 끔 | 끔 | 끔 | **켬** |
@@ -277,70 +365,20 @@ Breezell이 Claude 5 모델에 사용하는 값은 다음과 같습니다.
 | <BzWenben jian="models.systemMessage" /> | system-role | system-role | system-role | system-role |
 | <BzWenben jian="models.toolFormat" /> | Anthropic Style | Anthropic Style | Anthropic Style | Anthropic Style |
 
-위 표는 Anthropic 프로토콜을 사용하는 호환 슬롯 기준입니다. Anthropic 공급자(방법 A)에서는 시스템 메시지가 `separated`이며, 두 방식 모두 Claude에서 동작합니다. **Fast**는 Anthropic 공급자와 Anthropic 프로토콜을 사용하는 슬롯에서만 제공됩니다.
+이 표는 <BzWenben jian="settings.sectionProtocol" />에서 **Anthropic**을 고른 카드에 적용됩니다. **OpenAI**를 골랐다면 <BzWenben jian="models.toolFormat" />은 `OpenAI Style`로 두세요. 이 경우에는 **Fast**가 없습니다.
 
-토큰 수를 입력하는 필드에는 `k` 또는 `m` 접미사를 쓸 수 있습니다. `128k`는 `128000`이 되고, `1m`은 `1000000`이 됩니다. 중계 서버가 허용하는 것보다 큰 컨텍스트나 출력 크기를 설정하면 요청이 실패합니다.
-
-**OpenAI** 프로토콜을 사용하는 슬롯에서는 <BzWenben jian="models.systemMessage" />에서 `system-role` 또는 `developer-role`을, <BzWenben jian="models.toolFormat" />에서 `OpenAI Style` 또는 `None (XML)`을 선택할 수 있습니다. 도구 호출이 제대로 동작하도록 Claude에는 `OpenAI Style`을 그대로 사용하세요.
-
-## 계정으로 로그인 (API 키 불필요)
-
-이미 **ChatGPT Plus / Pro** 또는 **GitHub Copilot**을 구독하고 있다면 API 키 없이 그 구독을 Breezell에서 쓸 수 있습니다. 요청은 서비스의 공식 엔드포인트로 가며 구독 한도에서 처리되고, API 요금이 따로 청구되지 않습니다.
-
-### 1. 계정 로그인 열기
-
-모델 페이지에서 <BzWenben jian="box.models.group.signin" />을 클릭합니다. 계정으로 로그인하는 서비스가 모두 나옵니다: Codex(ChatGPT), Kimi, Grok, Copilot, DeepSeek, MiniMax, Muse Code, OpenRouter.
-
-<BzJietu ming="signin-tiles" />
-
-### 2. Codex: ChatGPT 계정으로 로그인
-
-**Codex**를 클릭한 다음 <BzWenben jian="box.models.editConfig" />을 클릭합니다. 카드에 **Not signed in**이 표시됩니다. **Sign in to OpenAI Codex**를 클릭하면 브라우저에서 OpenAI 로그인 페이지가 열립니다. ChatGPT Plus 또는 Pro 계정으로 로그인하고(무료 계정은 Codex를 쓸 수 없습니다) Breezell로 돌아오면, 카드가 **Signed in as**와 이메일로 바뀝니다.
-
-<BzJietu ming="signin-codex" />
-
-### 3. Copilot: 기기 코드로 로그인
-
-**Copilot**을 클릭하고 <BzWenben jian="box.models.editConfig" />, **Sign in to GitHub**를 차례로 클릭합니다. Breezell이 `github.com/login/device`를 열고 코드를 보여 줍니다. GitHub 페이지에 그 코드를 입력하고 승인합니다. 브라우저가 열리지 않았다면 코드 아래에 표시된 URL을 브라우저에 붙여넣습니다.
-
-<BzJietu ming="signin-copilot-code" />
-
-GitHub에서 승인하면 카드에 **Signed in as**와 GitHub 사용자 이름이 표시됩니다. 같은 카드의 **Sign out**을 누르면 Breezell에서 계정이 제거됩니다.
-
-<BzJietu ming="signin-copilot-done" />
-
-<BzWenben jian="box.models.group.signin" />의 다른 서비스도 같은 방법입니다. 카드를 클릭한 다음 설정의 로그인 버튼을 누릅니다.
-
-### 4. 채팅에서 모델 선택
-
-[A3](#a3)와 같은 방법으로 서비스의 모델 목록에서 쓸 모델을 켭니다. 채팅의 모델 선택기에서는 **<BzWenben jian="settings.providersTabSignIn" />** 탭에 서비스별로 묶여 나옵니다.
-
-<BzJietu ming="signin-picker" />
-
-## 문제 해결
-
-| 표시 내용 | 의미 | 조치 |
-| --- | --- | --- |
-| <BzWenben jian="box.models.fetchNeedsEndpoint" /> | 슬롯에 아직 기본 URL이 없습니다. | <BzWenben jian="settings.baseUrl" />을 입력합니다. |
-| <BzWenben jian="box.models.fetchNeedsKey" /> | 키 입력란이 비어 있습니다. | 키를 붙여넣습니다. |
-| <BzWenben jian="box.models.fetchAuthFailed" /> | 공급자가 401 / 403을 반환했습니다. | 키를 다시 복사하고, 이 공급자의 키가 맞는지, 요금제와 IP 허용 목록은 어떤지 확인합니다. |
-| <BzWenben jian="box.models.fetchFailed" /> … | 중계 서버에 모델 목록이 없거나 주소가 잘못되었습니다. | <BzWenben jian="settings.requestUrl" /> 항목을 확인하거나, 모델 ID를 직접 추가합니다. |
-| <BzWenben jian="box.models.fetchAlreadyHaveAll" /> | 중계 서버가 반환한 모델이 모두 이미 슬롯에 있습니다. | 따로 조치할 필요가 없습니다. |
-| <BzWenben jian="box.models.health.errTimeout" /> | 요청 시간이 초과되었습니다. | 주소, 프록시, 네트워크 경로를 확인합니다. |
-| <BzWenben jian="box.models.health.errConnect" /> | 호스트에 연결할 수 없습니다. | 주소, DNS, 프록시를 확인합니다. |
-| <BzWenben jian="box.models.health.errHttp" /> | 중계 서버가 HTTP 오류로 응답했습니다. | 대부분 경로나 프로토콜이 잘못된 경우입니다. <BzWenben jian="settings.requestUrl" /> 항목과 프로토콜을 공급자 문서와 비교하세요. |
-| 요청 URL에 `/v1/v1`이 들어 있거나 `/v1`이 빠져 있음 | 기본 URL과 프리셋이 서로 맞지 않습니다. | <BzWenben jian="settings.requestUrl" /> 항목이 올바르게 나올 때까지 기본 URL을 수정합니다. |
-| 오래 기다린 뒤 응답이 한꺼번에 나타남 | 중계 서버가 스트림을 모았다가 보냅니다. | <BzWenben jian="box.models.health.checkStreaming" />를 실행합니다. <BzWenben jian="box.models.health.stream.heldThinking" /> 결과가 나오면 강도를 낮춰 대기 시간을 줄일 수 있습니다. |
-| 200K를 넘는 요청이 실패함 | 중계 서버에 1M 베타 헤더가 필요하거나, 1M 컨텍스트를 지원하지 않습니다. | <BzWenben jian="settings.customHeaders" />에서 **Claude 1M**을 누르거나, 모델을 `200K`로 유지합니다. |
-| 목록을 가져온 뒤에도 모델 목록이 비어 있음 | 목록이 로드되지 않았습니다. | Breezell을 다시 시작한 뒤 다시 가져오거나, ID를 직접 추가합니다. |
+숫자는 `128k`나 `1m`처럼 써도 됩니다. 중계 서버가 허용하는 것보다 크게 입력하지 마세요. 그러면 요청이 실패합니다.
 
 ## 자주 묻는 질문
 
-**공식 Anthropic 키와 중계 서버를 동시에 사용할 수 있나요?**
-네. 방법 A와 각 호환 슬롯은 서로 독립적입니다. 채팅 모델 선택기에 나란히 표시되며, 대화마다 바꿔 쓸 수 있습니다.
+**공식 키와 중계 서버를 함께 쓸 수 있나요?**
+네. 서로 영향을 주지 않습니다. 둘 다 모델 메뉴에 나오며, 대화마다 다른 모델을 고를 수 있습니다.
 
-**여러 중계 서버와 키를 저장할 수 있나요?**
-네. 중계 서버마다 슬롯을 하나씩 사용하세요(최대 50개). 같은 중계 서버에서 여러 키를 번갈아 쓰려면 해당 슬롯의 <BzWenben jian="settings.accountPool" />을 사용합니다. Box 사이드바의 <BzWenben jian="box.vault.group" />는 중계 서버 주소와 키를 시스템 키체인에 보관하며, 슬롯을 대신 채워 줄 수도 있습니다.
+**중계 서버를 여러 개 추가할 수 있나요?**
+네. 중계 서버 하나에 카드 한 장이며, 최대 50장입니다. 같은 중계 서버의 키가 여러 개이고 번갈아 쓰고 싶다면 [계정 풀](./account-pool)을 보세요.
 
-**요금은 누가 청구하나요?**
-사용하는 키의 공급자가 청구합니다. Breezell은 이 요청에 대해 Breezell 할당량을 차감하지 않습니다. <BzWenben jian="box.usage.tab.tokens" /> 보기에서 사용한 토큰 수를 확인할 수 있으며, 호환 슬롯에 가격을 설정하면 비용도 함께 볼 수 있습니다.
+**돈은 누구에게 내나요?**
+나에게 키를 발급한 서비스에 냅니다. Breezell 사용 한도는 줄어들지 않습니다. 토큰을 얼마나 썼는지는 <BzWenben jian="tab.models" /> ▸ <BzWenben jian="box.usage.tab.tokens" />에서 볼 수 있습니다.
+
+**키를 안전한 곳에 보관하고 싶다면?**
+<BzWenben jian="box.tabs.box" /> 탭 왼쪽의 <BzWenben jian="box.vault.group" />를 쓰세요. 웹 주소와 키를 컴퓨터의 비밀번호 보관 기능(키체인)에 저장합니다. 나중에 카드에 자동으로 채워 넣을 수도 있습니다.

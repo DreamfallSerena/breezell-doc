@@ -1,172 +1,326 @@
 ---
 title: Custom API (BYOK)
-description: Bring your own API key to Breezell and run Claude models through the official Anthropic API or any compatible relay.
+description: "Connect your own AI key to Breezell: an official key, a relay, or simply sign in with your ChatGPT or Copilot account. Follow the pictures step by step."
 ---
 
 # Custom API (BYOK)
 
-BYOK means **Bring Your Own Key**. Instead of using the official Breezell quota, Breezell sends requests to a model provider with your own API key, and that provider bills you directly.
+Have you already bought an AI service somewhere else and want to use it in Breezell? This page shows you how to connect it.
 
-This guide walks through the whole setup with Claude models: `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` and `claude-fable-5-1`.
+There are only three steps: **paste the key, choose a model, start chatting**. Once it is connected, that service charges you, and your Breezell quota is not used. This feature is free. You only need to sign in to your Breezell account first.
 
-## Before you start
+BYOK is short for Bring Your Own Key. It means just that: you bring your own key.
 
-You need three things:
+## What do you have? {#which-way}
 
-1. **A Breezell account.** Custom API is free right now. If you are not signed in, the provider page shows <BzWenben jian="box.models.gate.signIn" /> instead of the form.
-2. **A key.** Either an Anthropic API key from the Anthropic Console (it starts with `sk-ant-`), or the Base URL and key of a relay, gateway or self-hosted proxy.
-3. **The protocol your relay speaks.** Ask your provider whether it offers the Anthropic Messages API (`/v1/messages`), the OpenAI Chat Completions API (`/v1/chat/completions`), or both.
+First see which of these you have, then jump to that section:
 
-## Step 1: Open Box (Breezell Settings)
+| What you have | Examples | Go here |
+| --- | --- | --- |
+| A key you got on the official website | Anthropic, OpenAI, DeepSeek, Gemini | [Method 1](#official-key) |
+| A web address and a key | A relay, your company's gateway, a service you host yourself | [Method 2](#relay) |
+| Only an account, no key | ChatGPT Plus, GitHub Copilot | [Method 3](#account-sign-in) |
+| None of these | You have not bought any service yet | Just choose one of Breezell's own models. You do not need this page |
 
-Breezell Settings live on the **Box** page. The switch at the left of the title bar has three pages: **Box**, **Agents** (your conversations, the page a new window opens on) and **IDE** (the editor with the chat beside it). Click **Agents** or **IDE** to leave Box.
+::: tip Already set it up in another tool? No need to type it again
+If Claude Code, Codex, CC Switch or Magpie on this computer already has providers set up, open <BzWenben jian="tab.models" /> ▸ <BzWenben jian="settings.accountPool" />, click <BzWenben jian="box.accountPool.import.open" />, tick the ones you want and add them.
 
-There are three ways to open it:
+Some relay websites also have an "Add to Breezell" link. When you click it, Breezell asks you first. Only after you agree does it fill in the address, the key and the models for you, all at once.
+:::
 
-- Click **Box** in the switch at the left of the title bar.
-- Click the gear icon at the top right and choose **Breezell Settings**.
-- Open the Command Palette and run `Breezell: Open Settings`.
+## Six words you will see often {#words}
 
-<BzBiaotilan gaoliang="box" />
+They come up again and again below. Read them once:
 
-<BzBiaotilan gaoliang="chilun" caidan />
+| Word | In plain words | What it looks like |
+| --- | --- | --- |
+| <BzWenben jian="settings.apiKey" /> | A kind of password that the service gives you. Anyone who has it can spend your money, so do not send it to other people. | `sk-ant-api03-...` |
+| <BzWenben jian="settings.baseUrl" /> (Base URL) | The web address of the service. Breezell sends your messages there. You do not need it with an official key. | `https://relay.example.com` |
+| Model ID | The name of the model in that service. It has to match exactly, down to the last character. | `claude-opus-5-5` |
+| <BzWenben jian="settings.sectionProtocol" /> | The format the service understands, like a language. If you choose the wrong one, the service does not understand you and the request fails. You do not need to choose it with an official key. | OpenAI, Anthropic |
+| Relay | A third-party service that passes your requests on to companies such as Anthropic and OpenAI. | It usually gives you a web address and a key |
+| token | The unit a model uses to measure how long a text is. You are also charged by it. | 200K is 200,000 and 1M is 1,000,000 |
 
-## Step 2: Go to the Models page
+## First, open the settings page {#open-settings}
 
-In the Box sidebar, open the <BzWenben jian="box.title" /> group and click <BzWenben jian="tab.models" />. This is usually the page Box opens on.
+All three methods start here.
+
+**1. Click Box at the left of the title bar.**
+
+<BzJietu ming="win-box" />
+
+**2. Click <BzWenben jian="tab.models" /> at the top (1 in the picture), then <BzWenben jian="box.models.nav.providers" /> on the left (2 in the picture).**
 
 <BzJietu ming="step2-models" />
 
-At the top of the page you will find four views: <BzWenben jian="box.usage.tab.models" />, <BzWenben jian="box.usage.tab.cache" />, <BzWenben jian="box.usage.tab.tokens" /> and <BzWenben jian="box.usage.tab.breezell" />. Stay on the first one.
+This page has four tabs, for different methods:
 
-Below it, the provider categories split the providers into four groups:
-
-| Category | What it holds |
+| Tab | What it is for |
 | --- | --- |
-| <BzWenben jian="box.models.group.breezell" /> | The official Breezell models on your Breezell quota. No key needed. |
-| <BzWenben jian="box.models.group.signin" /> | Providers you sign in to with an account, such as Codex or Copilot. |
-| <BzWenben jian="box.models.group.api" /> | Official vendor APIs on your own key, Anthropic included. |
-| <BzWenben jian="box.models.group.compat" /> | Up to 50 custom slots for relays, gateways and self-hosted proxies. |
+| <BzWenben jian="box.models.group.breezell" /> | Breezell's own models. Nothing to set up. |
+| <BzWenben jian="box.models.group.signin" /> | [Method 3](#account-sign-in): sign in with an account. |
+| <BzWenben jian="box.models.group.api" /> | [Method 1](#official-key): official keys. |
+| <BzWenben jian="box.models.group.compat" /> | [Method 2](#relay): relays. Its name says OpenAI, but you also connect Claude, Gemini, DeepSeek and other models here. |
 
-## Choose your route
+If the page shows <BzWenben jian="box.models.gate.signIn" />, sign in first, then go on.
 
-| Route | Use it when | Where in Breezell | Protocol |
-| --- | --- | --- | --- |
-| **A. Anthropic API** | You have a key from the Anthropic Console | <BzWenben jian="box.models.group.api" /> › Anthropic | Anthropic Messages (built in) |
-| **B. Compatible slot + Anthropic protocol** | Your relay offers `/v1/messages` | <BzWenben jian="box.models.group.compat" /> › a slot | Anthropic |
-| **C. Compatible slot + OpenAI protocol** | Your relay only offers `/v1/chat/completions` | <BzWenben jian="box.models.group.compat" /> › a slot | OpenAI |
+::: details Cannot find Box, or there is no text on the left?
+- Click the gear icon at the top right and choose **Breezell Settings**. This opens the same page.
+- Or open the Command Palette and run `Breezell: Open Settings`.
+- When the window is too narrow, the list on the left shows only icons. Make the window wider and the text appears.
 
-For Claude, prefer **A** or **B**. Breezell itself recommends it in the slot form: <BzWenben jian="settings.apiFormat.anthropicTip" />
+<BzJietu ming="win-gear" />
+:::
 
-## Route A: The Anthropic API
+## Method 1: An official key {#official-key}
 
-### A1. Select Anthropic
+The example here is Anthropic (Claude). OpenAI, DeepSeek, Gemini and other providers work the same way. You just click a different card.
 
-1. Click <BzWenben jian="box.models.group.api" />.
-2. Type `Anthropic` in <BzWenben jian="box.models.searchProvidersPlaceholder" />.
-3. Click the **Anthropic** tile. The selected provider appears below with the status <BzWenben jian="box.models.notConfigured" />.
-4. Click <BzWenben jian="box.models.editConfig" /> to open its configuration.
+### 1. Find the provider
+
+1. Click <BzWenben jian="box.models.group.api" /> (1 in the picture).
+2. Type the provider's name in the search box, for example `Anthropic` (2 in the picture).
+3. Click its card (3 in the picture). Its page slides out from the side.
 
 <BzJietu ming="a1-anthropic" />
 
-### A2. Paste your Anthropic key
+### 2. Paste the key
 
-The configuration has a single field: the API key.
-
-1. Click the **Get your API Key** card. It opens the Anthropic Console (`console.anthropic.com/settings/keys`) in your browser.
-2. Create a key and copy it. It looks like `sk-ant-api03-...`.
-3. Paste it into the field. The eye icon shows or hides it.
+1. Click <BzWenben jian="box.models.editConfig" /> at the top right.
+2. Paste your key into the field (1 in the picture).
+3. No key yet? Click **Get your API Key** (2 in the picture). Your browser opens the official website. Create a key there, copy it, come back and paste it.
 
 <BzJietu ming="a2-key" />
 
-Breezell cleans the key before using it: it removes spaces, surrounding quotes, a leading `Bearer ` and invisible characters that often come along when you copy. The Anthropic provider has no Base URL field; Breezell always uses `https://api.anthropic.com`.
+There is no Save button here. The key is saved as soon as you paste it, and the status next to the name changes to <BzWenben jian="box.models.configured" />. If you copied extra spaces or quotation marks along with it, Breezell removes them for you.
 
-### A3. Turn on the Claude models you want {#a3}
-As soon as the key is saved, the status changes to <BzWenben jian="box.models.configured" /> and the list shows Breezell's built-in Claude models, newest first.
+Some providers also ask you to choose a plan, for example Zhipu AI, Moonshot AI, Qwen and OpenCode. Just choose the one you bought.
 
-Only the first five start enabled: `claude-fable-5-1`, `claude-fable-5`, `claude-opus-5`, `claude-opus-5-5` and `claude-opus-4-8`. Turn on the switch at the end of a row to add a model to the chat model picker, for example `claude-sonnet-5-5` and `claude-haiku-5-5`.
+### 3. Turn on the models you want {#a3}
+
+The list below shows this provider's models. Turn on the switch on the right, and the model appears in the model menu of your chat. Turn it off, and it does not. At first, only a few of the newest models are on.
 
 <BzJietu ming="a3-models" />
 
-How to read the table:
+Under each model's name there is a line of small text. In order, it shows:
 
-| Column | Meaning |
-| --- | --- |
-| <BzWenben jian="box.usage.colModel" /> | The model ID sent to the API. A green dot means the model is enabled. |
-| <BzWenben jian="box.models.context" /> | The model's full context window. All Claude 5 models have 1M. |
-| <BzWenben jian="box.models.capabilities" /> | Four icons: <BzWenben jian="box.models.filter.vision" />, <BzWenben jian="box.models.filter.tools" />, <BzWenben jian="box.models.filter.reasoning" />, <BzWenben jian="box.models.filter.web" />. A lit icon means the model has it. |
-| <BzWenben jian="models.pricing" /> | Input / output price in USD <BzWenben jian="box.models.price" />, from Breezell's built-in catalog. Anthropic's bill is authoritative. |
-| <BzWenben jian="box.mcp.colEnabled" /> | Shows or hides the model in the chat model picker. |
+- **Context**: how much text the model can read at one time, for example 1M.
+- **Price**: the price in US dollars per million tokens, split into input (what you send) and output (what the model answers). The provider's bill shows what you really pay.
+- **Icons**: what the model can do, including <BzWenben jian="box.models.filter.vision" />, <BzWenben jian="box.models.filter.tools" />, <BzWenben jian="box.models.filter.reasoning" /> and <BzWenben jian="box.models.filter.web" />.
 
-When the table gets narrow, Breezell drops the <BzWenben jian="box.models.context" /> column first and then <BzWenben jian="box.models.capabilities" />; their values move into the tooltip of the model name.
+The model you want is not in the list? Click <BzWenben jian="box.models.fetch" />, and Breezell asks the provider for the newest list.
 
-If Anthropic releases a model that is not in the list yet, click <BzWenben jian="box.models.fetch" />. Breezell reads `https://api.anthropic.com/v1/models` with your key and lets you add the new IDs. You can also type an ID into <BzWenben jian="box.models.addModelPlaceholder" /> and click <BzWenben jian="box.models.add" />.
+The setup is done. Go on to [Use it in chat](#use-claude-in-chat).
 
-Route A is done. Continue with [Use Claude in chat](#use-claude-in-chat).
+## Method 2: A relay, a gateway or your own service {#relay}
 
-## Route B: A compatible slot with the Anthropic protocol
+Before you start, get these three things ready. You can usually find them in the service's instructions or on its key page:
 
-Use this route for a relay, an API gateway or a self-hosted proxy that serves Claude through the Anthropic Messages API.
+- **The web address**, for example `https://relay.example.com`
+- **The key**, for example `sk-...`
+- **Which models it has**, for example Claude, GPT or DeepSeek
 
-### B1. Open a compatible slot
+### 1. Add a card
 
-1. Click <BzWenben jian="box.models.group.compat" />.
-2. Click the slot tile. Slot 1 is always there; a new slot shows <BzWenben jian="settings.noEndpoint" /> under its name.
-3. To keep several relays apart, click <BzWenben jian="box.models.addCompat" /> for each one. Breezell has 50 slots, and each slot is an independent channel with its own address, key, protocol and models.
-4. Click <BzWenben jian="box.models.editConfig" />.
+1. Click <BzWenben jian="box.models.group.compat" /> (1 in the picture).
+2. Click <BzWenben jian="box.models.addCompat" /> (2 in the picture). The form to fill in opens right away.
 
 <BzJietu ming="b1-compat" />
 
-### B2. Fill in the slot
+A service you have added becomes a card (3 in the picture). To change it later, click the card, then <BzWenben jian="box.models.editConfig" />. Each service gets one card, and you can have up to 50.
 
-The form is the same for every slot. <BzWenben jian="settings.requestUrl" /> under the preset shows the full address the slot calls, and it changes as soon as you edit the Base URL or switch the protocol.
+### 2. Fill in the form, following the numbers in the picture
 
 <BzJietu ming="b2-form" />
 
-**<BzWenben jian="settings.sectionConnection" />**
-
-- <BzWenben jian="settings.nickname" />: a name of up to 30 characters, such as `Claude Relay`. It becomes the tile title on the Models page and the group name in the chat model picker.
-- <BzWenben jian="settings.baseUrl" />: the address your provider gives you. It must start with `http://` or `https://`, for example `https://relay.example.com` or `http://127.0.0.1:8080`.
-
-**<BzWenben jian="settings.sectionAuthentication" />**
-
-- <BzWenben jian="settings.apiKey" />: the relay's key. It is masked; the eye icon reveals it.
-
-**<BzWenben jian="settings.sectionProtocol" />**
-
-Choose **Anthropic**. The three buttons decide the request format:
-
-| Button | Request format | Use for Claude? |
+| Number | Field | What to fill in |
 | --- | --- | --- |
-| OpenAI | OpenAI Chat Completions | Only when the relay has no `/v1/messages` (Route C). |
-| Responses | OpenAI Responses | No. Meant for GPT models. |
-| **Anthropic** | Anthropic Messages | **Yes.** Breezell recommends it for Claude. |
+| 1 | <BzWenben jian="settings.nickname" /> | A name you will recognize, for example `Claude Relay`. Up to 30 characters. |
+| 2 | <BzWenben jian="settings.baseUrl" /> | The web address the service gave you. It must begin with `https://` or `http://`. |
+| 3 | <BzWenben jian="settings.apiKey" /> | The key the service gave you. |
+| 4 | <BzWenben jian="settings.sectionProtocol" /> | This depends on the kind of model you want to use. See the table below. |
+| 5 | <BzWenben jian="settings.requestUrl" /> | Nothing to fill in. This is the full address Breezell will really connect to. You check it in the next step. |
 
-Then check <BzWenben jian="settings.endpointPreset" />. With the Anthropic protocol there are two presets:
+There is no Save button here either. What you fill in is saved automatically. Leave <BzWenben jian="settings.endpointPreset" /> as it is.
 
-| Preset | Path | Use it for |
+**Which <BzWenben jian="settings.sectionProtocol" /> should you choose?** It depends on the model you want to use:
+
+| The model you want to use | Choose this first | If it does not work, try |
 | --- | --- | --- |
-| <BzWenben jian="settings.endpointPreset.anthropicMessages" /> | `/v1/messages` | Almost every relay. Keep this one. |
-| <BzWenben jian="settings.endpointPreset.volcengineAgentPlan" /> | `/api/plan/v1/messages` | Volcengine Agent Plan only. |
+| Claude | **Anthropic** | OpenAI |
+| GPT | **Responses** | OpenAI |
+| Gemini | **Gemini** | OpenAI |
+| DeepSeek, Kimi, GLM, Qwen and other models | **OpenAI** | The one named in the service's instructions |
 
-### B3. Check the request URL
+If you are still not sure, choose **OpenAI**. More services support it than any other.
 
-<BzWenben jian="settings.requestUrl" /> under the preset is the exact address Breezell will call. Breezell joins the Base URL and the preset path and removes a duplicated part, so both common styles of Base URL work:
+::: tip Want to use both Claude and GPT from the same service?
+Add two cards. Give both the same address and key, and choose a different <BzWenben jian="settings.sectionProtocol" /> on each.
+:::
 
-| Base URL you enter | Preset | Request URL |
+### 3. Check the request address
+
+Look at number 5 in the picture. It should be the same as the address written in the service's instructions. It does not matter whether your web address ends with `/v1` or not. Breezell joins the parts correctly:
+
+| The address you type | Request address (with Anthropic chosen) |
+| --- | --- |
+| `https://relay.example.com` | `https://relay.example.com/v1/messages` |
+| `https://relay.example.com/v1` | `https://relay.example.com/v1/messages` |
+| `https://relay.example.com/claude` | `https://relay.example.com/claude/v1/messages` |
+
+With **OpenAI** it works the same way. Only the ending changes to `/v1/chat/completions`.
+
+If it differs from the instructions, change <BzWenben jian="settings.baseUrl" /> until the two are the same.
+
+### 4. Add models
+
+A new card has no models yet. You add them yourself:
+
+1. Click <BzWenben jian="box.models.fetch" /> (1 in the picture). Breezell asks the service which models it has.
+2. Tick the models you want.
+3. Click <BzWenben jian="box.models.addSelected" /> (2 in the picture).
+
+<BzJietu ming="b5-fetch" />
+
+Some services do not give a list. In that case, type the model ID in the search box on the left, then click <BzWenben jian="box.models.add" />. The ID must be exactly as the service writes it. Some services put the company name in front, for example `anthropic/claude-opus-5-5`.
+
+### 5. Test that it works
+
+Click <BzWenben jian="box.models.health.checkSlot" /> (1 in the picture). Breezell sends a very short request to every model on this card.
+
+<BzJietu ming="b6-check" />
+
+- **No mark**: the model works.
+- **<BzWenben jian="box.models.health.ribbonFail" />**: it does not work. Hold the mouse over the mark to see why, then look at [Not working?](#not-working)
+- **<BzWenben jian="box.models.health.ribbonTimeout" />**: there was no answer after 60 seconds.
+
+If the service does not give a model list, the test marks all models as failed, even if they actually work. In that case, the surest way is to send a message in the chat and see.
+
+The setup is done. Go on to [Use it in chat](#use-claude-in-chat).
+
+## Method 3: Sign in with an account, no key needed {#account-sign-in}
+
+If you already have a subscription such as ChatGPT Plus / Pro or GitHub Copilot, just sign in to that account. What you use counts against that subscription or your account balance.
+
+### 1. Choose the service
+
+Click <BzWenben jian="box.models.group.signin" /> (1 in the picture), then click the card of the service where you have an account.
+
+<BzJietu ming="signin-tiles" />
+
+### 2. Sign in
+
+After clicking the card, first click <BzWenben jian="box.models.editConfig" /> at the top right, then click <BzWenben jian="box.models.group.signin" />. Then one of these two things happens:
+
+**A web page opens for you to sign in (for example, OpenAI Codex).** Your browser opens OpenAI's sign-in page. Sign in with a ChatGPT Plus or Pro account, then return to Breezell, and you are done. A free ChatGPT account cannot use Codex.
+
+<BzJietu ming="signin-codex" />
+
+**You type in a code (for example, GitHub Copilot).** Breezell opens a GitHub web page and shows you a code. Type the code into the web page and approve. If the browser did not open by itself, click <BzWenben jian="box.subscription.reopen" />, or paste the web address shown under the code into your browser.
+
+<BzJietu ming="signin-copilot-code" />
+
+After you have signed in, the card shows your account and how much you have used. To sign out, click the icon to the right of the account. To sign in to one more account, click <BzWenben jian="box.accounts.add" />.
+
+<BzJietu ming="signin-copilot-done" />
+
+Other services work the same way. If you have several accounts, see [Accounts and Usage](./accounts-and-usage) and [Account Pool](./account-pool).
+
+### 3. Turn on the models you want
+
+Just as in [step 3 of Method 1](#a3), turn on the switches in the model list.
+
+## Use it in chat {#use-claude-in-chat}
+
+### Choose a model
+
+1. Click **Agents** or **IDE** in the title bar to go back to your chat.
+2. Click the model name under the input box. The model menu opens.
+3. Find your model and click it:
+
+| The method you used | Where it is in the menu |
+| --- | --- |
+| Method 1: official key | The <BzWenben jian="box.models.group.api" /> tab at the top |
+| Method 2: relay | First click **OpenAI-Compatible** at the very bottom, then look for the name you gave |
+| Method 3: account sign-in | The <BzWenben jian="settings.providersTabSignIn" /> tab at the top |
+
+Models that use an official key are here:
+
+<BzJietu ming="chat-picker-api" />
+
+For a relay's models, first click **OpenAI-Compatible** at the very bottom:
+
+<BzJietu ming="chat-picker-compat" />
+
+Models from an account you signed in to are here:
+
+<BzJietu ming="signin-picker" />
+
+### Send your first message
+
+Type "Hello" and send it. If you get an answer, everything is set up.
+
+<BzJietu ming="chat-reply" />
+
+### Context, Reasoning and Fast {#context-reasoning-and-fast}
+
+Hold the mouse over a model in the menu, and a few options appear beside it. **If you are not sure, do not change them.** The default values suit most cases.
+
+<BzJietu ming="chat-options" />
+
+| Option | In plain words | When to change it |
 | --- | --- | --- |
-| `https://relay.example.com` | `/v1/messages` | `https://relay.example.com/v1/messages` |
-| `https://relay.example.com/v1` | `/v1/messages` | `https://relay.example.com/v1/messages` |
-| `https://relay.example.com/v1/messages` | `/v1/messages` | `https://relay.example.com/v1/messages` |
-| `https://relay.example.com/claude` | `/v1/messages` | `https://relay.example.com/claude/v1/messages` |
+| **Context** | How much text the model can read at one time. Claude starts at `200K`, and you can change it to `1M`. | Choose `1M` when the conversation is very long or many files have to be read. |
+| **Reasoning** | The model thinks before it answers. | Turn it off when you want faster answers. Some models always think, and you cannot turn thinking off for them. |
+| **Effort** | How deeply it thinks. The closer to **Faster**, the quicker. The closer to **Smarter**, the more careful. | Drag toward **Smarter** for hard problems and toward **Faster** for small things. |
+| **Fast** | Answers come faster, but cost more. Claude is about 2.5 times as fast and costs 2 times as much. | When you are in a hurry. |
 
-Compare the result with your provider's documentation. If the provider puts its API under an unusual path, enter the Base URL so that the request URL ends exactly where the provider says.
+Each model has different options. If you do not see one, that model does not have it. Your choice is shown after the model name, for example `claude-opus-5-5 200K Medium`, and it is remembered for each model separately.
 
-### B4. Custom headers and Claude 1M (optional)
+## Not working? {#not-working}
 
-<BzWenben jian="settings.customHeaders" /> adds HTTP headers to every request of this slot. Leave it as `{}` unless your provider asks for something.
+First check these three things, in order. Most problems are here:
 
-The value must be valid JSON: double quotes for keys and values, no comments, no trailing commas.
+1. **Is the address right?** <BzWenben jian="settings.requestUrl" /> must be the same as in the service's instructions.
+2. **Is the key right?** Copy it again and paste it. Make sure it has not expired and your account still has money in it.
+3. **Are <BzWenben jian="settings.sectionProtocol" /> and the model ID right?** Try a different <BzWenben jian="settings.sectionProtocol" />, then click <BzWenben jian="box.models.health.checkSlot" /> again.
+
+If it still does not work, find the message you see:
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| <BzWenben jian="box.models.fetchNeedsEndpoint" /> | There is no web address yet. | Fill in <BzWenben jian="settings.baseUrl" />. |
+| <BzWenben jian="box.models.fetchNeedsKey" /> | There is no key yet. | Paste the key. |
+| <BzWenben jian="box.models.fetchAuthFailed" /> | The service does not accept this key (401 or 403). | Copy the key again, and make sure this service gave it to you. Some services also limit which plan or IP address can use it. |
+| <BzWenben jian="box.models.fetchFailed" /> … | The web address is wrong, or the service does not give a model list. | First check <BzWenben jian="settings.requestUrl" />. If the address is right, type the model ID yourself. |
+| <BzWenben jian="box.models.fetchAlreadyHaveAll" /> | All the models have already been added. | Nothing to do. |
+| <BzWenben jian="box.models.health.errTimeout" /> | No answer came, even after a long wait. | Check the web address, your network and your proxy. |
+| <BzWenben jian="box.models.health.errConnect" /> | This address cannot be reached. | Check the address for typing mistakes, then check your network and proxy. |
+| <BzWenben jian="box.models.health.errHttp" /> | The connection worked, but the service reported an error. | Usually the wrong <BzWenben jian="settings.sectionProtocol" /> is chosen, or the web address is wrong. |
+| After a long wait, the whole answer appears at once | The service does not send the answer bit by bit. | Confirm it with the [streaming check](#streaming), or turn **Effort** down. |
+| It fails when the content is over 200K | The service does not support 1M, or it needs a special header. | Change **Context** back to `200K`, or see [Custom request headers](#headers). |
+
+## Advanced: read it when you need it {#advanced}
+
+The steps above are enough for normal use. Come back to the rest when you need it.
+
+### The model menu {#model-menu}
+
+Each model has a **⋯** button on the right. On a relay's card, it lets you choose <BzWenben jian="box.models.useInChat" />, <BzWenben jian="box.models.pin" /> or <BzWenben jian="box.models.copyName" />, open <BzWenben jian="box.models.advanced" />, or choose <BzWenben jian="box.models.remove" />.
+
+<BzJietu ming="menu" />
+
+### Set the price {#price}
+
+Breezell shows a built-in price for reference. Your relay may charge a different price. Click the price under the model name (if there is no price, it shows <BzWenben jian="box.models.editPrice" />) and fill in the relay's price in US dollars per million tokens. From then on, <BzWenben jian="tab.models" /> ▸ <BzWenben jian="box.usage.tab.tokens" /> uses this price to work out what you spent.
+
+### Custom request headers and Claude 1M {#headers}
+
+You only need to fill this in if the service asks you to send an extra header. Otherwise, leave <BzWenben jian="settings.customHeaders" /> as `{}`.
+
+<BzJietu ming="b4-headers" />
+
+Some relays accept content over 200K only when they receive the header below. Click **Claude 1M** (shown in the picture), and it is filled in for you:
 
 ```json
 {
@@ -174,97 +328,31 @@ The value must be valid JSON: double quotes for keys and values, no comments, no
 }
 ```
 
-<BzJietu ming="b4-headers" />
+If you type it yourself, put double quotation marks around both the name and the value, and put no comma after the last line. After filling it in, you also have to change **Context** to `1M` in the model menu of your chat.
 
-The **Claude 1M** button fills in exactly this header. Use it when your relay needs the beta header to accept prompts larger than 200K. Breezell's chat still starts each Claude model at 200K; you switch to 1M per model in the chat model picker (see [Context, reasoning and Fast](#context-reasoning-and-fast)).
+### Check whether answers arrive bit by bit {#streaming}
 
-Under the headers you will see the <BzWenben jian="settings.accountPool" /> card. An account pool rotates several keys or routes on one slot. You do not need it for a first setup.
+On the <BzWenben jian="box.models.group.compat" /> tab, click <BzWenben jian="box.models.checkConnectivity" />. You can check several cards at once. There, <BzWenben jian="box.models.health.checkStreaming" /> tells you:
 
-### B5. Add Claude models
+| Result | What it means |
+| --- | --- |
+| <BzWenben jian="box.models.health.stream.streaming" /> | The answer appears piece by piece. |
+| <BzWenben jian="box.models.health.stream.heldThinking" /> | Nothing happens while the model thinks, and only then does the answer start to appear. Turning **Effort** down shortens the wait. |
+| <BzWenben jian="box.models.health.stream.buffered" /> | The whole answer appears only at the very end, all at once. Only the service can fix this. |
 
-A new slot has no models. Add them in one of two ways.
+### Advanced model settings {#model-settings}
 
-**Fetch the list.** Click <BzWenben jian="box.models.fetch" />. Breezell asks the relay which models it has, then shows them in a checklist. Tick the Claude models and click <BzWenben jian="box.models.addSelected" />.
+Breezell knows the common models and fills in their limits for you, so most people do not need to change anything. You only need to open these settings in three cases:
 
-<BzJietu ming="b5-fetch" />
+- The relay gave the model a different name, for example `my-claude`.
+- Breezell shows that it does not recognize the model.
+- The relay allows less length than the official service.
 
-**Type the ID.** Type the model ID into <BzWenben jian="box.models.addModelPlaceholder" /> and click <BzWenben jian="box.models.add" />. Use the ID exactly as the relay names it, for example `claude-opus-5-5`. This is the way to go when the relay has no model list.
-
-### B6. Check the slot
-
-Click <BzWenben jian="box.models.health.checkSlot" /> to send a short request to this slot. A failed model gets a <BzWenben jian="box.models.health.ribbonFail" /> badge and a slow one <BzWenben jian="box.models.health.ribbonTimeout" />; a slot that cannot be reached at all is marked <BzWenben jian="box.models.health.ribbonDown" /> on its tile.
-
-<BzJietu ming="b6-check" />
-
-For a closer look, click <BzWenben jian="box.models.checkConnectivity" /> above the slot tiles. It checks several slots and models at once, and <BzWenben jian="box.models.health.checkStreaming" /> tells you whether a relay streams replies piece by piece (<BzWenben jian="box.models.health.stream.streaming" />), holds back the thinking (<BzWenben jian="box.models.health.stream.heldThinking" />) or sends everything at the end (<BzWenben jian="box.models.health.stream.buffered" />).
-
-## Route C: A compatible slot with the OpenAI protocol
-
-Some relays serve Claude only through the OpenAI Chat Completions format. Set the slot up as in Route B, with these differences:
-
-1. In <BzWenben jian="settings.sectionProtocol" />, choose **OpenAI**.
-2. Keep the preset <BzWenben jian="settings.endpointPreset.openaiSiliconFlowChat" /> (`/v1/chat/completions`).
-3. Add the models under the IDs the relay uses. Many relays use `claude-opus-5-5`; some prefix the vendor, such as `anthropic/claude-opus-5-5`.
-
-<BzJietu ming="c-form" />
-
-Breezell recognizes Claude models by name, so `anthropic/claude-opus-5-5` or `claude-opus-5.5` get the same limits as `claude-opus-5-5`. Note what the form itself says: <BzWenben jian="settings.apiFormat.openaiTip3" /> On the OpenAI protocol Breezell also cannot offer **Fast** for Claude Opus. If your relay also offers `/v1/messages`, switch the slot to **Anthropic**.
-
-## Use Claude in chat {#use-claude-in-chat}
-
-### Pick the model
-
-The chat stays open next to Box; click **IDE** in the title bar if you also want your editor back. Under the chat input box, click the model name to open the model picker.
-
-- The <BzWenben jian="box.models.group.api" /> tab lists the Claude models you enabled on the Anthropic provider (Route A), with their list price.
-- Switch to **OpenAI-Compatible** at the bottom of the picker to see the compatible slots (Routes B and C). Each slot is a group titled with its nickname.
-
-<BzJietu ming="chat-picker-api" />
-
-<BzJietu ming="chat-picker-compat" />
-
-### Context, reasoning and Fast {#context-reasoning-and-fast}
-
-Hover a model in the picker to open its options. The panel opens beside the picker:
-
-<BzJietu ming="chat-options" />
-
-- **Context**: `200K` (marked <BzWenben jian="inputToolbar.contextDefault" />) or `1M`. Breezell starts every Claude model at 200K and only sends the larger budget after you pick `1M`.
-- **Reasoning**: Claude Fable, Opus and Sonnet 5.x always reason, so the switch is locked on. `claude-haiku-5-5` lets you turn it off for quick answers.
-- **Effort**: `Low`, `Medium`, `High`, `Extra High` and `Max`, from **Faster** to **Smarter**. The slider turns purple at `Max`.
-- **Fast**: only on `claude-opus-5-5` (and Opus 5 / Opus 4.8). It costs 2× and answers about 2.5× faster.
-
-Your choice shows next to the model name under the input box, for example `claude-opus-5-5 200K Medium` or `claude-opus-5-5 1M High Fast`. It is remembered per model.
-
-### Send a message
-
-Type a message and send it. If everything is set up, the reply comes back through your own key.
-
-<BzJietu ming="chat-reply" />
-
-You have finished the BYOK setup.
-
-## Manage your Claude models
-
-### The row menu
-
-Every model row has a **⋯** button. For a Claude model on a compatible slot it offers <BzWenben jian="box.models.pin" />, <BzWenben jian="box.models.advanced" /> and <BzWenben jian="box.models.remove" />. Hover a row to reveal the copy icon next to the model name.
-
-<BzJietu ming="menu" />
-
-### Set the price
-
-Breezell knows the list prices of Anthropic's own API, but not your relay's. On a compatible slot the price column shows <BzWenben jian="box.models.editPrice" />. Click it and enter your relay's prices in USD per 1M tokens: input, output, cache hit, and the 5-minute and 1-hour cache writes that Claude uses. The <BzWenben jian="box.usage.tab.tokens" /> view then shows costs as well as tokens. Without a price, Breezell still counts tokens, just not money.
-
-### Advanced settings
-
-Breezell recognizes every Claude model ID in this guide and fills in its limits for you, so most people never open this dialog. Open it when the relay renames a model (for example `my-claude`), when Breezell shows the model as not recognized, or when the relay enforces smaller limits.
-
-Turn on <BzWenben jian="models.enableCustomSettings" /> first; until then every card stays grey and read-only.
+Open <BzWenben jian="box.models.advanced" /> from the model's **⋯** menu. Turn on <BzWenben jian="models.enableCustomSettings" /> first. Only then can you change the settings below it.
 
 <BzJietu ming="advanced" />
 
-The values Breezell uses for Claude 5 models:
+When you fill these in for a Claude model that was renamed, you can copy from this table:
 
 | Setting | `claude-fable-5-1` | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
 | --- | --- | --- | --- | --- |
@@ -277,70 +365,20 @@ The values Breezell uses for Claude 5 models:
 | <BzWenben jian="models.systemMessage" /> | system-role | system-role | system-role | system-role |
 | <BzWenben jian="models.toolFormat" /> | Anthropic Style | Anthropic Style | Anthropic Style | Anthropic Style |
 
-The table shows a compatible slot with the Anthropic protocol. On the Anthropic provider (Route A) the system message is `separated` instead; both work with Claude. **Fast** is offered only on the Anthropic provider and on slots with the Anthropic protocol.
+This table is for cards where <BzWenben jian="settings.sectionProtocol" /> is set to **Anthropic**. If you chose **OpenAI**, keep <BzWenben jian="models.toolFormat" /> at `OpenAI Style`, and there is no **Fast**.
 
-Fields that accept token counts take a `k` or `m` suffix: `128k` becomes `128000`, `1m` becomes `1000000`. Do not set a context or output size larger than your relay allows, or requests will fail.
+You can write numbers as `128k` or `1m`. Do not enter a number larger than the relay allows, or requests will fail.
 
-On a slot with the **OpenAI** protocol, <BzWenben jian="models.systemMessage" /> offers `system-role` or `developer-role`, and <BzWenben jian="models.toolFormat" /> offers `OpenAI Style` or `None (XML)`. Keep `OpenAI Style` for Claude so that tool calls work.
+## Frequently asked questions
 
-## Sign in with an account (no API key)
+**Can I use an official key and a relay at the same time?**
+Yes. They do not affect each other. Both appear in the model menu, and each conversation can use a different model.
 
-If you already pay for **ChatGPT Plus / Pro** or **GitHub Copilot**, you can use those subscriptions in Breezell without any API key. Requests go to the provider's official endpoint and count against your subscription; there is no separate API bill.
+**Can I add several relays?**
+Yes. Each relay gets one card, and you can have up to 50. If you have several keys for one relay and want them used in turn, see [Account Pool](./account-pool).
 
-### 1. Open Sign in
+**Who do I pay?**
+You pay the service that gave you the key. Your Breezell quota is not charged. You can see how many tokens you used under <BzWenben jian="tab.models" /> ▸ <BzWenben jian="box.usage.tab.tokens" />.
 
-On the Models page, click <BzWenben jian="box.models.group.signin" />. It lists every provider that signs in with an account: Codex (ChatGPT), Kimi, Grok, Copilot, DeepSeek, MiniMax, Muse Code and OpenRouter.
-
-<BzJietu ming="signin-tiles" />
-
-### 2. Codex: sign in with ChatGPT
-
-Click **Codex**, then <BzWenben jian="box.models.editConfig" />. The card reads **Not signed in**. Click **Sign in to OpenAI Codex**: your browser opens the OpenAI sign-in page. Sign in with a ChatGPT Plus or Pro account (free accounts can't use Codex) and come back to Breezell. The card changes to **Signed in as** your email.
-
-<BzJietu ming="signin-codex" />
-
-### 3. Copilot: sign in with a device code
-
-Click **Copilot**, then <BzWenben jian="box.models.editConfig" /> and **Sign in to GitHub**. Breezell opens `github.com/login/device` and shows a code. Enter that code on the GitHub page and approve. If the browser didn't open, paste the URL shown under the code into it.
-
-<BzJietu ming="signin-copilot-code" />
-
-Once GitHub approves, the card reads **Signed in as** your GitHub name. **Sign out** on the same card removes the account from Breezell.
-
-<BzJietu ming="signin-copilot-done" />
-
-The other providers in <BzWenben jian="box.models.group.signin" /> work the same way: click the tile, then the sign-in button on its card.
-
-### 4. Pick the model in chat
-
-Turn on the models you want in the provider's list, the same way as in [A3](#a3). In the chat's model picker they are under **<BzWenben jian="settings.providersTabSignIn" />**, grouped by provider.
-
-<BzJietu ming="signin-picker" />
-
-## Troubleshooting
-
-| What you see | What it means | What to do |
-| --- | --- | --- |
-| <BzWenben jian="box.models.fetchNeedsEndpoint" /> | The slot has no Base URL yet. | Fill in <BzWenben jian="settings.baseUrl" />. |
-| <BzWenben jian="box.models.fetchNeedsKey" /> | The key field is empty. | Paste the key. |
-| <BzWenben jian="box.models.fetchAuthFailed" /> | The provider returned 401 / 403. | Copy the key again, check that it belongs to this provider, and check its plan and IP allowlist. |
-| <BzWenben jian="box.models.fetchFailed" /> … | The relay has no model list, or the address is wrong. | Check <BzWenben jian="settings.requestUrl" />, or add the model IDs by hand. |
-| <BzWenben jian="box.models.fetchAlreadyHaveAll" /> | Every model the relay returned is already in the slot. | Nothing to do. |
-| <BzWenben jian="box.models.health.errTimeout" /> | The request timed out. | Check the address, your proxy and the network route. |
-| <BzWenben jian="box.models.health.errConnect" /> | The host could not be reached. | Check the address, DNS and proxy. |
-| <BzWenben jian="box.models.health.errHttp" /> | The relay answered with an HTTP error. | Most often a wrong path or a wrong protocol: compare <BzWenben jian="settings.requestUrl" /> and the protocol with the provider's documentation. |
-| The request URL contains `/v1/v1` or misses `/v1` | The Base URL and the preset do not fit together. | Correct the Base URL until <BzWenben jian="settings.requestUrl" /> is right. |
-| The reply appears all at once after a long wait | The relay buffers the stream. | Run <BzWenben jian="box.models.health.checkStreaming" />. On <BzWenben jian="box.models.health.stream.heldThinking" />, a lower effort shortens the wait. |
-| Requests over 200K fail | The relay needs the 1M beta header, or has no 1M context. | Press **Claude 1M** in <BzWenben jian="settings.customHeaders" />, or keep the model at `200K`. |
-| The model list is still empty after fetching | The list was not loaded. | Restart Breezell and fetch again, or add the IDs by hand. |
-
-## FAQ
-
-**Can I use the official Anthropic key and a relay at the same time?**
-Yes. Route A and every compatible slot are independent. The chat model picker shows them side by side, and you can switch per conversation.
-
-**Can I store several relays and keys?**
-Yes. Use one slot per relay (up to 50). To rotate several keys on the same relay, use the <BzWenben jian="settings.accountPool" /> of that slot. <BzWenben jian="box.vault.group" /> in the Box sidebar keeps relay addresses and keys in your system keychain and can fill a slot for you.
-
-**Who bills me?**
-The provider whose key you use. Breezell does not charge your Breezell quota for these requests. The <BzWenben jian="box.usage.tab.tokens" /> view shows how many tokens you used; set prices on compatible slots to see the cost too.
+**Want to keep your keys somewhere safe?**
+<BzWenben jian="box.vault.group" />, on the left of the <BzWenben jian="box.tabs.box" /> tab, stores web addresses and keys in your system's keychain. Later it can also fill them into a card for you.

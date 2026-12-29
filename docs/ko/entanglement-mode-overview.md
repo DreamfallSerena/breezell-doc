@@ -1,6 +1,6 @@
 ---
 title: Entanglement 모드
-description: Breezell의 Entanglement 모드가 추적되는 가설과 증거로 어려운 문제를 조사하는 방식, 인과 패널을 읽는 방법, 엄격 검증과 휴먼 인 더 루프 옵션을 설명합니다.
+description: Breezell의 Entanglement 모드가 추적되는 가설과 증거로 어려운 문제를 조사하는 방식, 인과 패널을 읽는 방법, 그리고 문제가 해결되었는지 판단하는 방법을 설명합니다.
 ---
 
 # Entanglement 모드
@@ -8,7 +8,7 @@ description: Breezell의 Entanglement 모드가 추적되는 가설과 증거로
 **Entanglement**는 <BzWenben jian="chatMode.breezellOriginalMode" />이며, <BzWenben jian="chatMode.entanglementDetail" />을 수행합니다. 읽기, 편집, 명령 실행 등 Agent가 할 수 있는 모든 일을 그대로 할 수 있고, 여기에 명시적이고 구조화된 인과 추론을 더합니다. AI는 가설을 세우고, 도구를 호출할 때마다 가설 하나를 확인하거나 배제하며, 원인이 증거로 뒷받침된 뒤에야 코드를 변경합니다.
 
 ::: tip 이 페이지의 화면 안내
-아래의 Breezell 화면은 Breezell 소스 코드를 바탕으로 HTML로 다시 만든 것입니다. 인과 패널의 레이블은 Breezell에서도 영어로 표시되며, 패널에 나오는 조사 내용은 예시입니다. 패널의 화살표를 클릭하면 세부 정보를 열거나 닫을 수 있습니다.
+아래의 Breezell 그림은 실제 화면의 스크린샷입니다(버전 1.4.777). 이 페이지의 언어와 이 사이트의 밝은/어두운 모드에 맞춰 바뀝니다. 인과 패널의 레이블은 Breezell에서도 영어로 표시되며, 패널에 나오는 조사 내용은 예시입니다. Breezell에서는 펼친 세부 정보가 패널 안에서 스크롤되며, 그림에는 전체 내용을 담았습니다.
 :::
 
 ## 언제 사용하나요 {#when}
@@ -24,11 +24,11 @@ description: Breezell의 Entanglement 모드가 추적되는 가설과 증거로
 
 ## 조사 시작하기 {#start}
 
-1. 입력창 아래의 모드 메뉴에서 **Entanglement**를 선택합니다. 자물쇠가 표시되면 [잠긴 모드](/mode-selection#locked)를 참고하세요.
+1. 입력창 아래의 모드 메뉴에서 **Entanglement**를 선택합니다. 자물쇠가 표시되면 [잠긴 모드](./mode-selection#locked)를 참고하세요.
 2. 증상, 기대한 결과, 제한 사항(건드리면 안 되는 파일, 반드시 통과해야 하는 테스트)을 설명합니다.
 3. 메시지를 보냅니다. 대화 위에 인과 패널이 나타나 조사 과정을 따라갑니다.
 
-<BzLiaotian moshi="entanglement" jiuchan="verify" gaoliang="mianban" biaoji="1" yinguo="카운터 미갱신" yinguowen="카운터가 읽는 배열은 deleteTask()가 변경하는 배열과 다릅니다.|Root cause: deleteTask()가 tasks 배열의 복사본을 필터링합니다|Predict: 수정 후에는 Active 필터 개수도 하나 줄어듭니다" wen="작업을 삭제한 뒤에도 카운터에 이전 숫자가 그대로 표시됩니다. 원인을 찾아서 고쳐 주세요." da="deleteTask()가 변경하는 배열이 renderCounters()가 읽는 배열과 같은지 확인하고 있습니다." />
+<BzJietu ming="ui-causal" />
 
 답변에서는 조사가 업데이트될 때마다 **Tracing Causal Pathways** 줄이 표시됩니다. 이 줄을 클릭하면 해당 업데이트의 바탕이 된 추론을 읽을 수 있습니다. 조사가 끝나면 이 줄에 **Causal Trace Complete**가 표시됩니다.
 
@@ -36,7 +36,7 @@ description: Breezell의 Entanglement 모드가 추적되는 가설과 증거로
 
 패널의 맨 윗줄에는 조사가 현재 어디까지 진행되었는지 표시됩니다.
 
-<BzJiuchan jieduan="verify" gaoliang="jieduan" biaoji="1" />
+<BzJietu ming="ui-causal-steps" />
 
 | 부분 | 의미 |
 | --- | --- |
@@ -50,11 +50,11 @@ description: Breezell의 Entanglement 모드가 추적되는 가설과 증거로
 
 오른쪽의 화살표를 클릭하면 세부 정보가 열립니다.
 
-<BzJiuchan jieduan="verify" zhankai />
+<BzJietu ming="ui-causal-open" />
 
 | 섹션 | 내용 |
 | --- | --- |
-| Completion contract | 작업이 무엇인지(**Target**), 언제 완료로 보는지(**Done**)를 나타냅니다. |
+| Completion contract | 작업이 무엇인지(**Target**), 언제 완료로 보는지(**Done**)를 나타냅니다. 변경한 파일 가운데 몇 개를 검증했는지(**Coverage**)도 표시됩니다. |
 | Root cause | 현재의 설명입니다. 원인이 어떻게 증상으로 이어지는지 보여 주는 **Mechanism**과, 그 원인이 없었다면 어떻게 되었을지 보여 주는 **Counterfactual**이 함께 표시됩니다. |
 | Hypotheses | 각 가설이 ID, 상태(testing, confirmed, rejected)와 함께 표시됩니다. testing 상태인 가설에는 **Kill** 기준, 즉 그 가설을 배제하게 될 관찰이 있습니다. rejected 상태인 가설은 얻은 **Lesson**을 남긴 채 **Resolved** 아래에 나열됩니다. |
 | Evidence | 최근 발견 내용이 턴별(t2, t3…)로 가중치와 함께 표시됩니다. 위쪽 이중 화살표는 직접 관찰, 위쪽 화살표는 뒷받침, 물결은 검증되지 않은 추론, 아래쪽 화살표는 반대 증거를 나타냅니다. 배지에는 그 증거를 만든 도구의 이름이 표시됩니다. |
@@ -64,29 +64,26 @@ description: Breezell의 Entanglement 모드가 추적되는 가설과 증거로
 
 수정이 적용되고 검증되면 패널에 그 결과가 표시됩니다.
 
-<BzJiuchan jieduan="resolved" zhankai />
+<BzJietu ming="ui-causal-resolved" />
 
 패널을 숨기려면 <BzWenben jian="featureOptions.entanglement.enable" />를 끄세요(Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.featureOptions" />). 조사 자체에는 영향을 주지 않습니다.
 
-## 엄격 검증(실험적 기능) {#strict}
+## 언제 고쳐진 것으로 보는가 {#strict}
 
-Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.experimental" />에는 더 엄격한 변형인 **<BzWenben jian="experimental.entanglementStrict.title" />** 옵션이 있습니다.
+무엇이 수정되었음을 증명하는지는 진단, 테스트, 사용자의 확인처럼 모델이 상황에 맞게 판단합니다. 그래서 다음과 같이 동작합니다.
 
-- <BzWenben jian="experimental.entanglementStrict.desc" />
-- <BzWenben jian="experimental.entanglementStrict.note" />
-- <BzWenben jian="experimental.entanglementStrict.cost" />
+- 문제를 재현할 수 있는 명령이나 단계를 알려 주면 결과가 가장 믿을 만합니다.
+- 직접 눈으로만 확인할 수 있는 증상(화면, 조작감)은 직접 시험해 본 뒤 결과를 알려 주세요.
+- "아직도 안 돼요"라고 말해도 이전 변경이 말없이 되돌려지지는 않습니다. 유지할지, 조정할지, 되돌릴지는 모델이 결정합니다.
+- 단순히 설명이나 확인을 부탁할 때는 먼저 인과 추적을 할 필요가 없습니다.
 
-이 옵션을 켜면 패널에 **<BzWenben jian="causalGate.title" />** 행이 추가됩니다. <BzWenben jian="causalGate.reproduce" /> → <BzWenben jian="causalGate.fix" /> → <BzWenben jian="causalGate.pass" /> 순서로 진행되며, 버그를 재현하는 데 사용한 명령과 확신도의 근거가 함께 표시됩니다.
+::: info 이전 버전의 엄격 검증
+1.4.53부터 "실험적" 탭에는 "얽힘 모드 엄격 검증", "엄격 모드 모델", "휴먼 인 더 루프 모드"가 더 이상 없습니다. 이 옵션을 켜 두었던 대화는 그대로 진행되며, 따로 할 일은 없습니다.
+:::
 
-<BzJiuchan jieduan="fix" yange gaoliang="yange" biaoji="1" />
+### 도중에 확인하기 {#human-in-the-loop}
 
-수정 전에 실패했던 명령이 수정 후에 똑같이 실행되어 통과하면 이 행에 <BzWenben jian="causalGate.proven" />가 표시됩니다. <BzWenben jian="experimental.entanglementStrict.model" />에서 채팅과 다른 모델을 지정해 엄격 모드를 실행할 수 있습니다.
-
-### 휴먼 인 더 루프 {#human-in-the-loop}
-
-엄격 검증을 켜면 **<BzWenben jian="experimental.humanLoop.title" />** 옵션도 켤 수 있습니다. <BzWenben jian="experimental.humanLoop.desc" />
-
-사용자가 확인하기 전까지 AI는 읽기만 합니다. 다음 메시지가 확인된 작업을 이어 가는 내용이면("여전히 실패해요", "계속해 주세요") 다시 묻지 않고 작업을 계속하며, 새 요청이면 먼저 사용자에게 확인합니다.
+AI는 작업 도중에 질문할 수 있습니다. 예를 들어 어떤 단계를 먼저 확인한 뒤 계속하는 식입니다. 질문 패널의 질문에 답하면 되며, 답변 내용은 대화에 남습니다.
 
 ## 팁 {#tips}
 
@@ -95,4 +92,4 @@ Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.experimental" />�
 - 중요한 변경을 믿고 사용하기 전에 패널의 결론과 검증 결과를 확인하세요. 패널은 사용자의 판단을 돕지만, 사용자의 검토를 대신하지는 않습니다.
 - 관련 없는 새 문제는 새 대화에서 시작하세요. 그래야 이전 조사가 새 조사와 섞이지 않습니다.
 
-Entanglement와 다른 모드의 비교는 [모드 선택](/mode-selection#entanglement)을 참고하세요.
+Entanglement와 다른 모드의 비교는 [모드 선택](./mode-selection#entanglement)을 참고하세요.

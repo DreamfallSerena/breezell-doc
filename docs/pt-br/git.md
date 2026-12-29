@@ -1,11 +1,11 @@
 ---
 title: Git
-description: "Git no Breezell 1.4.59: commit, log, guardados, janela de branches e push no estilo do IntelliJ IDEA, na página Agents e no IDE. Como abrir, qual projeto ele mostra, marcar arquivos e trechos para o commit, alterações agrupadas por conversa de IA, conflitos de mesclagem, o log e o rebase interativo, os guardados, o push, a janela de branches, Atualizar projeto, a aba Git e as teclas do IDE, e os limites atuais."
+description: "Git no Breezell: commit, log, guardados, janela de branches e push no estilo do IntelliJ IDEA, na página Agents e no IDE. Como abrir, qual projeto ele mostra, marcar arquivos e trechos para o commit, alterações agrupadas por conversa de IA, conflitos de mesclagem, o log e o rebase interativo, os guardados, o push, a janela de branches, Atualizar projeto, a aba Git e as teclas do IDE, e os limites atuais."
 ---
 
 # Git
 
-O Breezell 1.4.59 traz o Git no estilo do IntelliJ IDEA: marque os arquivos para o commit, ou só partes de um arquivo; os arquivos alterados por conversas de IA ficam agrupados por conversa; veja o gráfico de branches, guarde alterações de lado, veja o que um push envia antes de enviar, faça um rebase interativo e use uma janela de branches para fazer checkout, comparar e mesclar. Funciona na [página Agents](/pt-br/agents-page) e no IDE.
+O Breezell tem o Git no estilo do IntelliJ IDEA (adicionado na 1.4.59): marque os arquivos para o commit, ou só partes de um arquivo; os arquivos alterados por conversas de IA ficam agrupados por conversa; veja o gráfico de branches, guarde alterações de lado, veja o que um push envia antes de enviar, faça um rebase interativo e use uma janela de branches para fazer checkout, comparar e mesclar. Funciona na [página Agents](/pt-br/agents-page) e no IDE.
 
 | Termo | Significado |
 | --- | --- |
@@ -57,7 +57,11 @@ Abaixo ficam três abas: «Commit» (com o número de alterações), «Log» e �
 - Os dois botões ao lado da caixa: «Histórico de mensagens de commit» (escolha uma mensagem que você já usou) e «Escrever a mensagem de commit com IA (a partir das alterações marcadas)».
 - «Alterar o último commit»: quando marcado, as alterações marcadas vão para o último commit em vez de um novo, e a mensagem dele vem para a caixa.
 - «Guardar alterações…»: põe os arquivos marcados (todas as alterações, se nada estiver marcado) nos [guardados](#shelf).
-- «Revisão por IA das alterações marcadas»: abre uma nova conversa com o pedido de revisão já na caixa de mensagem, para você ler e enviar. A IA aponta problemas e não altera arquivos.
+- <BzWenben jian="agentsPage.git.ai.review" /> (quando nada está marcado, <BzWenben jian="agentsPage.git.ai.reviewAll" />): depois escolha <BzWenben jian="agentsPage.git.ai.reviewHere" /> ou <BzWenben jian="agentsPage.git.ai.reviewNew" />. No modo Analyze, o botão <BzWenben jian="review.entry.button" /> também revisa as alterações não commitadas, o branch atual ou um commit; veja [Seleção de modo](./mode-selection).
+
+### O cartão de alterações no fim de cada turno {#turn-card}
+
+No fim de cada turno da conversa, o cartão «N arquivos modificados» lista os arquivos alterados nesse turno (incluindo os alterados por subagentes). Por ele você pode abrir os arquivos, revisar as alterações ou usar direto <BzWenben jian="turnStats.commit" /> e <BzWenben jian="turnStats.commitAndPush" />.
 
 ### Conflitos de mesclagem {#conflicts}
 
@@ -106,7 +110,7 @@ Quando você escolhe «Comparar com "*branch atual*"» na [janela de branches](#
 
 - «Push…» lista primeiro os commits que serão enviados. Quando o branch atual ainda não tem branch remoto, ele é marcado como «branch novo».
 - Quando o remoto tem commits que não estão aqui, avisa que o push pode ser recusado; você pode clicar antes em «Atualizar projeto».
-- Opções: «Enviar tags» e «Push forçado (with lease)», que força o push só enquanto o remoto ainda está onde você o viu pela última vez, então nunca sobrescreve commits que alguém acabou de enviar.
+- Opções: «Enviar tags» e <BzWenben jian="agentsPage.git.push.force" />: pede uma confirmação antes de executar, porque pode sobrescrever commits enviados por outras pessoas; é preciso ativar antes `git.allowForcePush` nas configurações.
 - Quando não há nada para enviar, diz «Nada para enviar: o branch está igual ao remoto.»
 
 ## Janela de branches {#branches}
@@ -145,6 +149,11 @@ Para as teclas de Git do IntelliJ IDEA, busque `breezell.git` em Configurações
 | `Alt+0` | Commit |
 
 No macOS, `Cmd` ocupa o lugar de `Ctrl`; Log e Commit são `Cmd+9` e `Cmd+0`, e «Operações do Git» é `Ctrl+V`. Com essas teclas ativadas, elas substituem as sequências `Ctrl+K` do próprio IDE e o `Ctrl+T`. `` Alt+` `` não precisa de configuração e sempre funciona.
+
+## Pontos de atenção {#notes}
+
+- A página Git e a janela de commit seguem as configurações de Git do editor, então o resultado é o mesmo do Controle de Código-Fonte do IDE.
+- Os documentos e as regras escritos pelo [modo Myth](./myth-mode) ficam em um branch separado, `breezell-myth`: não se misturam com as suas alterações e não são enviados automaticamente. Quando o histórico Git do projeto já tem arquivos desse tipo, o Breezell pergunta antes se você quer tirá-los de lá.
 
 ## Limites atuais {#limits}
 

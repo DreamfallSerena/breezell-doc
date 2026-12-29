@@ -26,6 +26,11 @@ type yuyanwenben = {
   fenzu: string;
   agentsye: string;
   chajian: string;
+  zhanghao: string;
+  zhanghaochi: string;
+  pingmucaokong: string;
+  shengtu: string;
+  shenhuamoshi: string;
   yemian: string;
   shangyi: string;
   xiayi: string;
@@ -62,6 +67,11 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     fenzu: "Project Group and Shared Memories",
     agentsye: "Agents Page",
     chajian: "Plugins",
+    zhanghao: "Accounts and Usage",
+    zhanghaochi: "Account Pool",
+    pingmucaokong: "Screen Control and Voice",
+    shengtu: "Image Studio",
+    shenhuamoshi: "Myth Mode",
     yemian: "On this page",
     shangyi: "Previous page",
     xiayi: "Next page",
@@ -96,6 +106,11 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     fenzu: "プロジェクトグループとメモリ共有",
     agentsye: "Agents ページ",
     chajian: "プラグイン",
+    zhanghao: "アカウントと使用量",
+    zhanghaochi: "アカウントプール",
+    pingmucaokong: "パソコンの操作と音声",
+    shengtu: "Image Studio",
+    shenhuamoshi: "神話モード",
     yemian: "このページの内容",
     shangyi: "前のページ",
     xiayi: "次のページ",
@@ -130,6 +145,11 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     fenzu: "프로젝트 그룹과 메모리 공유",
     agentsye: "Agents 페이지",
     chajian: "플러그인",
+    zhanghao: "계정과 사용량",
+    zhanghaochi: "계정 풀",
+    pingmucaokong: "컴퓨터 조작과 음성",
+    shengtu: "Image Studio",
+    shenhuamoshi: "신화 모드",
     yemian: "이 페이지에서",
     shangyi: "이전 페이지",
     xiayi: "다음 페이지",
@@ -164,6 +184,11 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     fenzu: "Grupo del proyecto y memorias compartidas",
     agentsye: "Página Agents",
     chajian: "Complementos",
+    zhanghao: "Cuentas y uso",
+    zhanghaochi: "Pool de cuentas",
+    pingmucaokong: "Control de pantalla y voz",
+    shengtu: "Image Studio",
+    shenhuamoshi: "Modo Mito",
     yemian: "En esta página",
     shangyi: "Página anterior",
     xiayi: "Página siguiente",
@@ -198,6 +223,11 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     fenzu: "Grupo do projeto e memórias compartilhadas",
     agentsye: "Página Agents",
     chajian: "Plugins",
+    zhanghao: "Contas e uso",
+    zhanghaochi: "Pool de contas",
+    pingmucaokong: "Controle de tela e voz",
+    shengtu: "Image Studio",
+    shenhuamoshi: "Modo Mito",
     yemian: "Nesta página",
     shangyi: "Página anterior",
     xiayi: "Próxima página",
@@ -232,6 +262,11 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     fenzu: "Группа проекта и общая память",
     agentsye: "Страница Agents",
     chajian: "Плагины",
+    zhanghao: "Аккаунты и использование",
+    zhanghaochi: "Пул аккаунтов",
+    pingmucaokong: "Управление экраном и голос",
+    shengtu: "Image Studio",
+    shenhuamoshi: "Режим «Миф»",
     yemian: "На этой странице",
     shangyi: "Предыдущая страница",
     xiayi: "Следующая страница",
@@ -266,6 +301,11 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     fenzu: "项目分组与共享记忆",
     agentsye: "Agents 页面",
     chajian: "插件",
+    zhanghao: "账号与用量",
+    zhanghaochi: "账号池",
+    pingmucaokong: "屏幕操控与语音",
+    shengtu: "Image Studio",
+    shenhuamoshi: "神话模式",
     yemian: "本页内容",
     shangyi: "上一页",
     xiayi: "下一页",
@@ -300,6 +340,11 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     fenzu: "專案分組與共享記憶",
     agentsye: "Agents 頁面",
     chajian: "插件",
+    zhanghao: "帳號與用量",
+    zhanghaochi: "帳號池",
+    pingmucaokong: "螢幕操控與語音",
+    shengtu: "Image Studio",
+    shenhuamoshi: "神話模式",
     yemian: "本頁內容",
     shangyi: "上一頁",
     xiayi: "下一頁",
@@ -333,6 +378,8 @@ function qudebianlan(luyou: string, wenben: yuyanwenben) {
     { text: wenben.kaishi, link: lianjie("/introduction") },
     { text: wenben.yuyanshezhi, link: lianjie("/settings-page-language-settings") },
     { text: wenben.zidingyiapi, link: lianjie("/custom-api") },
+    { text: wenben.zhanghao, link: lianjie("/accounts-and-usage") },
+    { text: wenben.zhanghaochi, link: lianjie("/account-pool") },
     { text: wenben.zidingyishijue, link: lianjie("/custom-model-vision") },
     { text: wenben.tishicishezhi, link: lianjie("/prompt-settings") },
     { text: wenben.gongnengxuanxiang, link: lianjie("/feature-options-overview") },
@@ -340,6 +387,8 @@ function qudebianlan(luyou: string, wenben: yuyanwenben) {
   ];
   const gaoji = [
     { text: wenben.duihuakuang, link: lianjie("/dialog-box-overview") },
+    { text: wenben.pingmucaokong, link: lianjie("/computer-control") },
+    { text: wenben.shengtu, link: lianjie("/image-studio") },
     { text: wenben.chaojijiyi, link: lianjie("/super-memory") },
     { text: wenben.moshi, link: lianjie("/mode-selection") },
     { text: wenben.fenzu, link: lianjie("/project-group") },
@@ -348,6 +397,7 @@ function qudebianlan(luyou: string, wenben: yuyanwenben) {
   ];
   const moshidaoyin = [
     { text: wenben.jiuchanmoshi, link: lianjie("/entanglement-mode-overview") },
+    { text: wenben.shenhuamoshi, link: lianjie("/myth-mode") },
   ];
   const chajian = [
     { text: wenben.chajian, link: lianjie("/plugins") },

@@ -4,29 +4,10 @@ import "viewerjs/dist/viewer.css";
 import type kanqitushili from "viewerjs";
 import "./custom.css";
 import type { App } from "vue";
-import "./components/byok/byok.css";
-import BzBiaotilan from "./components/byok/BzBiaotilan.vue";
-import BzHezi from "./components/byok/BzHezi.vue";
 import BzJietu from "./components/byok/BzJietu.vue";
-import BzMoxingye from "./components/byok/BzMoxingye.vue";
-import BzJianrongpeizhi from "./components/byok/BzJianrongpeizhi.vue";
-import BzMoxingxuanxiang from "./components/byok/BzMoxingxuanxiang.vue";
-import BzLiaotian from "./components/byok/BzLiaotian.vue";
-import BzGaoji from "./components/byok/BzGaoji.vue";
 import BzWenben from "./components/byok/BzWenben.vue";
 import BzMoshi from "./components/byok/BzMoshi.vue";
-import BzChuangti from "./components/byok/BzChuangti.vue";
-import BzChangguiye from "./components/byok/BzChangguiye.vue";
-import BzShijuedaili from "./components/byok/BzShijuedaili.vue";
-import BzGuize from "./components/byok/BzGuize.vue";
-import BzGongneng from "./components/byok/BzGongneng.vue";
-import BzDuanyu from "./components/byok/BzDuanyu.vue";
-import BzJiyi from "./components/byok/BzJiyi.vue";
-import BzJiuchan from "./components/byok/BzJiuchan.vue";
-import BzWangzhan from "./components/byok/BzWangzhan.vue";
 import BzXiazai from "./components/byok/BzXiazai.vue";
-import BzXiangmuliebiao from "./components/group/BzXiangmuliebiao.vue";
-import BzJiaonang from "./components/group/BzJiaonang.vue";
 
 type shituguodu = {
   ready: Promise<void>;
@@ -571,34 +552,16 @@ function qidongshouyefanyi() {
   window.requestAnimationFrame(gengxin);
 }
 
-// 自訂 API（BYOK）教學裡用 HTML/CSS 復刻的 Breezell 界面，取代截圖。
+// 教學頁用的元件：真實截圖（BzJietu）、介面文案（BzWenben）、模式圖示（BzMoshi）、macOS 安裝時的兩個畫面（BzXiazai）。
 function zhuceyuanjian(yingyong: App | undefined) {
   if (!yingyong) {
     return;
   }
 
-  yingyong.component("BzBiaotilan", BzBiaotilan);
-  yingyong.component("BzHezi", BzHezi);
   yingyong.component("BzJietu", BzJietu);
-  yingyong.component("BzMoxingye", BzMoxingye);
-  yingyong.component("BzJianrongpeizhi", BzJianrongpeizhi);
-  yingyong.component("BzMoxingxuanxiang", BzMoxingxuanxiang);
-  yingyong.component("BzLiaotian", BzLiaotian);
-  yingyong.component("BzGaoji", BzGaoji);
   yingyong.component("BzWenben", BzWenben);
   yingyong.component("BzMoshi", BzMoshi);
-  yingyong.component("BzChuangti", BzChuangti);
-  yingyong.component("BzChangguiye", BzChangguiye);
-  yingyong.component("BzShijuedaili", BzShijuedaili);
-  yingyong.component("BzGuize", BzGuize);
-  yingyong.component("BzGongneng", BzGongneng);
-  yingyong.component("BzDuanyu", BzDuanyu);
-  yingyong.component("BzJiyi", BzJiyi);
-  yingyong.component("BzJiuchan", BzJiuchan);
-  yingyong.component("BzWangzhan", BzWangzhan);
   yingyong.component("BzXiazai", BzXiazai);
-  yingyong.component("BzXiangmuliebiao", BzXiangmuliebiao);
-  yingyong.component("BzJiaonang", BzJiaonang);
 }
 
 export default {

@@ -8,14 +8,14 @@ description: 通过视觉代理，让只能读取文本的模型也能处理图�
 有些模型只能读取文本。借助**视觉代理**，这类模型同样可以处理截图和其他图片：先由另一个能看图的模型读取图片，再由 Breezell 把它写出的描述交给这个纯文本模型。
 
 ::: tip 关于本页的界面示意
-下面的 Breezell 界面都是依照 Breezell 源码用 HTML 重新搭建的，界面文字跟随本页语言。视觉代理对话框中的模型菜单可以直接操作。
+下面的 Breezell 图片是真实界面的截图（版本 1.4.777），会跟随本页的语言和本站的深浅色外观。
 :::
 
 ## 什么时候需要它
 
-Breezell 知道哪些模型无法接收图片。在 Box ▸ <BzWenben jian="tab.models" /> 中，这些模型的第一个能力图标（<BzWenben jian="box.models.filter.vision" />）呈灰色，而且只有这些模型的 **⋯** 菜单中才有 <BzWenben jian="models.visionProxy" /> 一项。
+Breezell 知道哪些模型无法接收图片。在 Box 的 <BzWenben jian="tab.models" /> 标签页中，每个模型会用图标列出它具备的能力；这些模型没有 <BzWenben jian="box.models.filter.vision" /> 图标，而且只有它们的 **⋯** 菜单中才有 <BzWenben jian="models.visionProxy" /> 一项。
 
-例如，在 DeepSeek 提供商中，`deepseek-v4-pro`、`deepseek-chat` 和 `deepseek-reasoner` 只能读取文本，而 Flash 模型可以自己读取图片。所有 Claude 模型都原生支持读取图片，Breezell 模型也从不需要代理。
+例如，在 DeepSeek 提供商中，`deepseek-v4-pro` 只能读取文本，而 `deepseek-flash` 可以自己读取图片。所有 Claude 模型都原生支持读取图片，Breezell 模型也从不需要代理。
 
 没有设置代理时，给纯文本模型附加图片会发生什么，取决于提供商：
 
@@ -38,11 +38,11 @@ Breezell 知道哪些模型无法接收图片。在 Box ▸ <BzWenben jian="tab.
 
 ### 1. 打开模型菜单
 
-1. 打开 Box ▸ <BzWenben jian="box.title" /> ▸ <BzWenben jian="tab.models" />，选择 <BzWenben jian="box.models.group.api" />，然后选中 **DeepSeek**。
-2. 如果 `deepseek-v4-pro` 还没有启用，请打开它的开关。它的 <BzWenben jian="box.models.filter.vision" /> 图标呈灰色。
-3. 点击该行末尾的 **⋯**，选择 <BzWenben jian="models.visionProxy" />。
+1. 打开 Box，点击顶部的 <BzWenben jian="tab.models" /> 标签页，再点击左侧的 <BzWenben jian="box.models.nav.providers" />。选择 <BzWenben jian="box.models.group.api" />，然后选中 **DeepSeek**。
+2. 如果 `deepseek-v4-pro` 还没有启用，请打开它的开关。它没有 <BzWenben jian="box.models.filter.vision" /> 图标。
+3. 点击该行的 **⋯**，选择 <BzWenben jian="models.visionProxy" />。
 
-<BzMoxingye fenlei="api" tigongshang="deepseek" moxing="deepseek" yipeizhi caidan caidanhang="deepseek-v4-pro" caidangaoliang="shijue" gaoliang="gengduo" biaoji="1" :dakai="['deepseek-v4-pro']" :xuanzeqi="false" :peizhi="false" :yetou="false" />
+<BzJietu ming="vision-menu" />
 
 ### 2. 选择识图模型
 
@@ -52,9 +52,9 @@ Breezell 知道哪些模型无法接收图片。在 Box ▸ <BzWenben jian="tab.
 2. 选择一个模型，例如 `claude-sonnet-5-5`。
 3. 点击 <BzWenben jian="common.save" />。
 
-你可以在下面试一试这个菜单：
+选好模型后，再次打开列表时的对话框：
 
-<BzShijuedaili zhankai gaoliang="xuanze" biaoji="2" />
+<BzJietu ming="ui-vision-dialog" />
 
 任何能读取图片的模型都可以使用。`claude-sonnet-5-5` 能为内容繁杂的截图给出详细描述；对于简单的图片，`claude-haiku-5-5` 更快也更便宜。
 
@@ -62,17 +62,17 @@ Breezell 知道哪些模型无法接收图片。在 Box ▸ <BzWenben jian="tab.
 
 在对话输入框下方选择 `deepseek-v4-pro`，把图片粘贴或拖入输入框，然后发送消息。
 
-<BzLiaotian moxing="deepseek-v4-pro" houzhui="200K High" tupian />
+<BzJietu ming="ui-vision-attached" />
 
 现在，这个纯文本模型就能针对图片作答了：
 
-<BzLiaotian moxing="deepseek-v4-pro" houzhui="200K High" wentupian wen="为什么我启动应用时会出现这个错误？" da="截图显示：Error: Cannot find module './config.json'（位于 loadConfig，src/config.ts 第 4 行）。应用会在编译后的文件旁边查找 config.json，但构建过程没有复制它。请把 config.json 加入构建时复制的文件，或者改用相对于项目根目录的路径来加载它。" />
+<BzJietu ming="ui-vision-asked" />
 
 ## Breezell 要求设置视觉代理时
 
 如果你在官方提供商上给纯文本模型附加图片，而该模型还没有设置代理，Breezell 不会发送这张图片，并会在输入框上方显示以下提示：
 
-<BzLiaotian moxing="deepseek-v4-pro" houzhui="200K High" tupian tishi="xuyao" gaoliang="tishi" biaoji="1" />
+<BzJietu ming="ui-vision-hint" />
 
 点击 <BzWenben jian="chat.visionProxyHint.configureAction" /> 打开 Box，按上文的步骤设置代理，然后重新发送。
 
@@ -91,7 +91,7 @@ Breezell 知道哪些模型无法接收图片。在 Box ▸ <BzWenben jian="tab.
 
 ## 小结
 
-1. Box ▸ <BzWenben jian="tab.models" />：找到纯文本模型（<BzWenben jian="box.models.filter.vision" /> 图标呈灰色）。
+1. Box ▸ <BzWenben jian="tab.models" />：找到纯文本模型（没有 <BzWenben jian="box.models.filter.vision" /> 图标）。
 2. **⋯** ▸ <BzWenben jian="models.visionProxy" />。
 3. 在 <BzWenben jian="models.visionProxyModel" /> 中选择一个能读取图片的模型，然后保存。
 4. 照常向纯文本模型发送图片。

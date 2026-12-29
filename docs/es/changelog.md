@@ -5,6 +5,14 @@ next: false
 
 # Registro de cambios
 
+## App del teléfono 1.0.31 · 2026-12-28
+
+- Al trabajar en «Este teléfono», un mensaje al Agent conecta con tu ordenador por sí solo, también mediante Breezell remote. Ya no hace falta cambiar antes al ordenador.
+- Si aún no hay modelos, en el primer uso la app se conecta para obtener los de tu ordenador y mientras tanto indica que se está conectando.
+- Una conexión de Breezell remote hecha así termina tras cerca de un minuto sin uso, de modo que su tiempo no sigue contando.
+- Breezell Office: las diapositivas ya no tiemblan al mover un objeto y las listas desplegables largas tienen el mismo aspecto que el resto.
+- El espacio de trabajo del teléfono requiere Android 8 o posterior y Breezell 1.4.777 o posterior en el equipo.
+
 ## 1.4.777 · Hot Update · 2026-12-28
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

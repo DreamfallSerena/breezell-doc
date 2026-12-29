@@ -8,7 +8,7 @@ description: 一系列分步驟教學，說明如何透過五次助力解鎖 Ent
 所有付費方案都包含 Entanglement 和 Teams。使用 Free 方案時，你也可以**永久**解鎖這兩個模式：只要有五位 Breezell 使用者透過你的專屬邀請連結為你助力即可。本頁以一系列簡短的教學，帶你走完從登入到使用這兩個模式的完整流程。
 
 ::: tip 關於本頁的畫面
-這些畫面是根據 Breezell 和 breezell.com 的原始碼以 HTML 重新繪製而成，其中部分按鈕可以點選。breezell.com 只提供英文版，因此在本指南的所有語言中，官網畫面都以英文顯示；Breezell 的畫面則會跟著本頁的語言顯示。每個官網畫面頂端的列會顯示你目前所在的網址。畫面中的名稱、電子郵件地址、連結和代碼都只是範例。
+圖片都是真實介面的截圖：Breezell（版本 1.4.777）會跟著本頁的語言；breezell.com 只提供英文版。其中的名稱、電子郵件地址、連結和代碼都只是範例。
 :::
 
 ## 教學一覽 {#overview}
@@ -40,21 +40,21 @@ description: 一系列分步驟教學，說明如何透過五次助力解鎖 Ent
 
 ### 步驟 1：開啟帳號卡片 {#sign-in-card}
 
-開啟 Box，也就是 Breezell 設定所在的頁面：點選標題列左側切換器中的 **Box**（其他開啟方式請參閱[自訂 API（BYOK）](/custom-api)）。側邊欄底部的帳號卡片會顯示 <BzWenben jian="box.account.notSignedIn" />。請點選它。
+開啟 Box，也就是 Breezell 設定所在的頁面：點選標題列左側切換器中的 **Box**（其他開啟方式請參閱[自訂 API（BYOK）](./custom-api)）。側邊欄底部的帳號卡片會顯示 <BzWenben jian="box.account.notSignedIn" />。請點選它。
 
-<BzHezi zu="none" zhanghu="weidenglu" zhanghugaoliang="ka" biaoji="1" />
+<BzJietu ming="ui-account-out" />
 
 ### 步驟 2：點選登入 {#sign-in-button}
 
 帳號面板會在卡片上方開啟。點選 <BzWenben jian="box.account.signIn" />，Breezell 就會在你的預設瀏覽器中開啟 breezell.com 的登入頁面。
 
-<BzHezi zu="none" zhanghu="weidenglu" zhanghukai zhanghugaoliang="denglu" biaoji="2" />
+<BzJietu ming="ui-account-sign-in" />
 
 ### 步驟 3：在官網上登入 {#sign-in-website}
 
 如果這個瀏覽器尚未登入 breezell.com，就會出現登入頁面。輸入你的電子郵件和密碼，然後點選 **Sign In**，或使用 **Continue with GitHub**。如果你還沒有帳號，請點選底部的 **Sign Up**，再透過三個步驟建立帳號（請參閱[建立帳號](#assist-register)）。
 
-<BzWangzhan ye="denglu" laiyuan="bianjiqi" gaoliang="denglu" biaoji="3" />
+<BzJietu ming="web-login" />
 
 如果瀏覽器已經登入，官網會略過這個步驟，直接進入確認畫面。
 
@@ -62,7 +62,7 @@ description: 一系列分步驟教學，說明如何透過五次助力解鎖 Ent
 
 官網會請你確認是否允許 Breezell 以你的帳號登入。請檢查卡片上的名稱和電子郵件，然後點選 **Sign in**。若要改用其他帳號，請改為點選 **or sign in with another account**。
 
-<BzWangzhan ye="zhuomian" gaoliang="queren" biaoji="4" />
+<BzJietu ming="web-confirm" />
 
 接著，瀏覽器會詢問是否可以開啟 Breezell。請選擇 **Open**。只有在你剛剛親自從 Breezell 發起登入時，才確認這個頁面。
 
@@ -70,13 +70,13 @@ description: 一系列分步驟教學，說明如何透過五次助力解鎖 Ent
 
 頁面會確認登入已完成，你可以關閉這個分頁：
 
-<BzWangzhan ye="zhuomian" zhuangtai="wancheng" />
+<BzJietu ming="web-confirmed" />
 
 如果 Breezell 沒有自動繼續，請依照頁面上的說明，複製頁面顯示的代碼，貼到 Breezell 的登入頁面中。
 
 回到 Breezell 後，帳號卡片會顯示你的名稱、方案和電子郵件。點選它即可查看你的方案和餘額：
 
-<BzHezi zu="none" zhanghu="yidenglu" zhanghukai />
+<BzJietu ming="ui-account" />
 
 Breezell 最多會等待五分鐘讓登入完成。如果超過這個時間，請再次點選 <BzWenben jian="box.account.signIn" />。
 
@@ -86,15 +86,15 @@ Breezell 最多會等待五分鐘讓登入完成。如果超過這個時間，�
 
 1. 開啟 [breezell.com](https://breezell.com)，並使用與編輯器中**相同的帳號**登入。點選右上角的頭像，再點選 **Profile**。
 
-<BzWangzhan ye="caidan" gaoliang="profile" biaoji="1" />
+<BzJietu ming="web-account-menu" />
 
 2. 進入帳號頁面後，點選左側邊欄中的 **Settings**。你也可以開啟側邊欄底部顯示你名稱的選單，再點選 **Account settings**：
 
-<BzWangzhan ye="yonghucaidan" gaoliang="zhanghushezhi" biaoji="2" />
+<BzJietu ming="web-profile-menu" />
 
 3. Settings 會顯示你的帳號資料、你的團隊、解鎖卡片 **Unlock Entanglement and Teams Modes** 以及登出選項。卡片上會顯示你已獲得幾次助力：
 
-<BzWangzhan ye="shezhi" :jindu="0" gaoliang="ka" biaoji="3" />
+<BzJietu ming="web-unlock" />
 
 如果你使用付費方案，卡片會改為顯示 **Entanglement and Teams modes are included in your plan**，你不需要做任何事。請直接前往[教學 7](#use)。
 
@@ -102,11 +102,11 @@ Breezell 最多會等待五分鐘讓登入完成。如果超過這個時間，�
 
 1. 在解鎖卡片上，點選 **Generate invite link**。
 
-<BzWangzhan ye="shezhi" :jindu="0" gaoliang="shengcheng" biaoji="1" />
+<BzJietu ming="web-unlock-generate" />
 
-2. 你的連結會出現在按鈕下方。第一個按鈕會變成 **Regenerate**，旁邊則會出現 **Copy link**。點選 **Copy link** 後，按鈕會短暫顯示 **Copied**。你可以在這裡試試看：
+2. 你的連結會出現在按鈕下方。第一個按鈕會變成 **Regenerate**，旁邊則會出現 **Copy link**。點選 **Copy link** 後，按鈕會短暫顯示 **Copied**。
 
-<BzWangzhan ye="shezhi" :jindu="0" lianjie gaoliang="fuzhi" biaoji="2" />
+<BzJietu ming="web-unlock-link" />
 
 3. 剪貼簿中現在有一段簡短的訊息和你的連結：
 
@@ -138,7 +138,7 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 邀請頁面會顯示邀請你的人。如果你尚未登入 breezell.com，頁面會請你先登入或註冊：
 
-<BzWangzhan ye="yaoqing" zhuangtai="weidenglu" gaoliang="zhuce" biaoji="1" />
+<BzJietu ming="web-invite-signed-out" />
 
 - 如果你還沒有 Breezell 帳號，請點選 **Register**，然後繼續步驟 2。
 - 如果你已經有帳號，請點選 **Sign in**。使用電子郵件和密碼或 GitHub 登入，然後繼續步驟 3。
@@ -146,9 +146,9 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 ### 步驟 2：建立帳號 {#assist-register}
 
-**Register** 會開啟 **Create Account**。註冊共有三個步驟，以頂端的數字表示。你可以在這裡點選 **Next** 和 **Previous** 逐步瀏覽：
+**Register** 會開啟 **Create Account**。註冊共有三個步驟，表單頂端會顯示目前是第幾步。點選 **Next** 和 **Previous** 可以前後切換步驟：
 
-<BzWangzhan ye="denglu" zhuangtai="zhuce" laiyuan="yaoqing" gaoliang="xiayibu" biaoji="2" />
+<BzJietu ming="web-signup" />
 
 1. **Username**：選擇一個使用者名稱，然後點選 **Next**。
 2. **Email** 和 **Verification Code**：輸入你的電子郵件，然後點選 **Get Code**。輸入你收到的電子郵件中的驗證碼，然後點選 **Next**。
@@ -160,13 +160,13 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 回到邀請頁面後，點選 **Assist**：
 
-<BzWangzhan ye="yaoqing" gaoliang="zhuli" biaoji="3" />
+<BzJietu ming="web-invite" />
 
 ### 步驟 4：完成 {#assist-done}
 
 頁面會確認助力已完成，並顯示邀請你的人最新的進度，此例為 3/5：
 
-<BzWangzhan ye="yaoqing" zhuangtai="chenggong" :jindu="3" />
+<BzJietu ming="web-invite-done" />
 
 **View my account** 會開啟你自己的帳號頁面。如果你之後再次開啟這個連結，頁面會顯示 **You already completed this assist**。
 
@@ -176,13 +176,13 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 解鎖卡片每 15 秒會自動更新一次，你回到這個瀏覽器分頁時也會更新。若要立即查看，請點選卡片右上角的重新整理按鈕。
 
-<BzWangzhan ye="shezhi" :jindu="3" gaoliang="jindu" biaoji="1" />
+<BzJietu ming="web-unlock-progress" />
 
 ### 在編輯器中 {#progress-editor}
 
-開啟對話輸入框下方的模式選單，將游標移到 **Entanglement** 或 **Teams** 上。選單旁會顯示 <BzWenben jian="chatMode.entanglementUnlockTitle" /> 和你的進度，此例為 <BzWenben jian="chatMode.entanglementUnlockProgress" canshu="3|5" />。
+開啟對話輸入框下方的模式選單，將游標移到 **Entanglement** 或 **Teams** 上。選單旁的說明會顯示鎖頭和你的進度，此例為 <BzWenben jian="chatMode.entanglementUnlockProgress" canshu="3;5" />，下面有 <BzWenben jian="chatMode.invite" /> 和 <BzWenben jian="chatMode.join" /> 按鈕。
 
-<BzLiaotian tanchu="moshi" moshi="agent" suoding :jiesuojindu="3" />
+<BzJietu ming="ui-mode-locked-3" />
 
 每次開啟模式選單時，Breezell 都會重新檢查你的解鎖狀態。
 
@@ -190,16 +190,16 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 卡片會顯示綠色勾號和 **Entanglement and Teams modes are unlocked**。進度條和邀請按鈕會隨之消失。
 
-<BzWangzhan ye="shezhi" :jindu="5" />
+<BzJietu ming="web-unlock-done" />
 
 ## 教學 7：使用 Entanglement 和 Teams {#use}
 
 1. 在 Breezell 中，開啟對話輸入框下方的模式選單。開啟選單時會檢查你的解鎖狀態，鎖頭圖示隨即消失。
 2. 選擇 **Entanglement** 或 **Teams**。
 
-<BzLiaotian tanchu="moshi" moshi="entanglement" />
+<BzJietu ming="ui-mode-entanglement" />
 
-若要了解這些模式如何運作，請參閱 [Entanglement 模式](/entanglement-mode-overview) 和 [Teams](/mode-selection#teams)。如果模式仍然處於鎖定狀態，請檢查 Box 側邊欄底部的帳號卡片：它必須顯示你用來解鎖的帳號（請參閱[教學 1](#sign-in-editor)）。接著關閉模式選單，再重新開啟。
+若要了解這些模式如何運作，請參閱 [Entanglement 模式](./entanglement-mode-overview) 和 [Teams](./mode-selection#teams)。如果模式仍然處於鎖定狀態，請檢查 Box 側邊欄底部的帳號卡片：它必須顯示你用來解鎖的帳號（請參閱[教學 1](#sign-in-editor)）。接著關閉模式選單，再重新開啟。
 
 ## 訊息與解決方法 {#messages}
 
@@ -217,15 +217,15 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 無效或已過期的連結：
 
-<BzWangzhan ye="yaoqing" zhuangtai="wuxiao" />
+<BzJietu ming="web-invite-invalid" />
 
 已經為其他人助力過的帳號：
 
-<BzWangzhan ye="yaoqing" zhuangtai="taren" />
+<BzJietu ming="web-invite-other" />
 
 已經用於助力的裝置。點選 **Assist** 後，訊息會顯示在按鈕下方：
 
-<BzWangzhan ye="yaoqing" zhuangtai="shebei" />
+<BzJietu ming="web-invite-device" />
 
 ### 在解鎖卡片上 {#messages-card}
 
@@ -236,7 +236,7 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 | **Entanglement and Teams modes are included in your plan** | 你的付費方案已包含這兩個模式。 | 不需要處理。 |
 | **Your Entanglement and Teams modes are unlocked. Welcome!** | Breezell 團隊已為你的帳號解鎖這兩個模式。 | 不需要處理。 |
 
-<BzWangzhan ye="shezhi" zhuangtai="bukeyong" gaoliang="chongshi" biaoji="1" />
+<BzJietu ming="web-unlock-error" />
 
 ### 在編輯器中 {#messages-editor}
 
@@ -249,4 +249,4 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 ## 為什麼採用邀請制 {#why}
 
-Breezell 需要持續的資金來支應基礎設施、維護和開發。邀請好友讓你不必購買方案也能解鎖進階模式，同時幫助 Breezell 成長。感謝你的支持。1.2.8 版本的變更內容，請參閱[1.2.8 版本調整說明](/version-1-2-8-access-update)。
+Breezell 需要持續的資金來支應基礎設施、維護和開發。邀請好友讓你不必購買方案也能解鎖進階模式，同時幫助 Breezell 成長。感謝你的支持。1.2.8 版本的變更內容，請參閱[1.2.8 版本調整說明](./version-1-2-8-access-update)。

@@ -8,7 +8,7 @@ description: Пошаговая серия уроков о том, как раз
 Entanglement и Teams входят в любой платный тариф. На бесплатном тарифе их можно разблокировать **навсегда**: для этого пять пользователей Breezell должны помочь вам по вашей личной ссылке-приглашению. На этой странице весь процесс разобран в виде серии коротких уроков — от входа в аккаунт до работы с режимами.
 
 ::: tip Об экранах на этой странице
-Экраны воссозданы на HTML по исходному коду Breezell и breezell.com, и на некоторые их кнопки можно нажимать. Сайт breezell.com доступен только на английском языке, поэтому его экраны на всех языках этого руководства показаны на английском, а экраны Breezell следуют языку этой страницы. Строка вверху каждого экрана сайта показывает адрес, на котором вы находитесь. Имена, адреса электронной почты, ссылки и коды на экранах приведены для примера.
+Изображения — снимки настоящего интерфейса: Breezell (версия 1.4.777) на языке этой страницы и сайт breezell.com, который доступен только на английском. Имена, адреса почты, ссылки и коды на них — примеры.
 :::
 
 ## Уроки вкратце {#overview}
@@ -40,21 +40,21 @@ Entanglement и Teams входят в любой платный тариф. На
 
 ### Шаг 1. Откройте карточку аккаунта {#sign-in-card}
 
-Откройте Box — страницу настроек Breezell: нажмите **Box** в переключателе слева в строке заголовка (другие способы перечислены на странице [Пользовательский API (BYOK)](/custom-api)). Внизу боковой панели карточка аккаунта показывает <BzWenben jian="box.account.notSignedIn" />. Нажмите на неё.
+Откройте Box — страницу настроек Breezell: нажмите **Box** в переключателе слева в строке заголовка (другие способы перечислены на странице [Пользовательский API (BYOK)](./custom-api)). Внизу боковой панели карточка аккаунта показывает <BzWenben jian="box.account.notSignedIn" />. Нажмите на неё.
 
-<BzHezi zu="none" zhanghu="weidenglu" zhanghugaoliang="ka" biaoji="1" />
+<BzJietu ming="ui-account-out" />
 
 ### Шаг 2. Нажмите «Войти» {#sign-in-button}
 
 Над карточкой откроется панель аккаунта. Нажмите <BzWenben jian="box.account.signIn" />. Breezell откроет страницу входа breezell.com в браузере по умолчанию.
 
-<BzHezi zu="none" zhanghu="weidenglu" zhanghukai zhanghugaoliang="denglu" biaoji="2" />
+<BzJietu ming="ui-account-sign-in" />
 
 ### Шаг 3. Войдите на сайте {#sign-in-website}
 
 Если в этом браузере вы ещё не вошли на breezell.com, появится страница входа. Введите адрес электронной почты и пароль и нажмите **Sign In** или воспользуйтесь кнопкой **Continue with GitHub**. Если аккаунта у вас ещё нет, нажмите **Sign Up** внизу и создайте его за три шага (см. [Создайте аккаунт](#assist-register)).
 
-<BzWangzhan ye="denglu" laiyuan="bianjiqi" gaoliang="denglu" biaoji="3" />
+<BzJietu ming="web-login" />
 
 Если в браузере вход уже выполнен, сайт пропустит этот шаг и сразу перейдёт к подтверждению.
 
@@ -62,7 +62,7 @@ Entanglement и Teams входят в любой платный тариф. На
 
 Сайт попросит подтвердить, что Breezell может войти под вашим аккаунтом. Проверьте имя и адрес электронной почты на карточке, затем нажмите **Sign in**. Чтобы использовать другой аккаунт, нажмите вместо этого **or sign in with another account**.
 
-<BzWangzhan ye="zhuomian" gaoliang="queren" biaoji="4" />
+<BzJietu ming="web-confirm" />
 
 Затем браузер спросит, можно ли открыть Breezell. Выберите **Open**. Подтверждайте эту страницу, только если вы сами только что начали вход из Breezell.
 
@@ -70,13 +70,13 @@ Entanglement и Teams входят в любой платный тариф. На
 
 Страница подтвердит вход, и вкладку можно закрыть:
 
-<BzWangzhan ye="zhuomian" zhuangtai="wancheng" />
+<BzJietu ming="web-confirmed" />
 
 Если Breezell не продолжит сам, скопируйте показанный на странице код и вставьте его на странице входа Breezell, как подсказывает сайт.
 
 Вернувшись в Breezell, вы увидите на карточке аккаунта своё имя, тариф и адрес электронной почты. Нажмите на неё, чтобы посмотреть тариф и баланс:
 
-<BzHezi zu="none" zhanghu="yidenglu" zhanghukai />
+<BzJietu ming="ui-account" />
 
 Breezell ждёт завершения входа до пяти минут. Если вход занимает больше времени, снова нажмите <BzWenben jian="box.account.signIn" />.
 
@@ -86,15 +86,15 @@ Breezell ждёт завершения входа до пяти минут. Ес
 
 1. Откройте [breezell.com](https://breezell.com) и войдите с **тем же аккаунтом**, что и в редакторе. Нажмите на свой аватар в правом верхнем углу, а затем на **Profile**.
 
-<BzWangzhan ye="caidan" gaoliang="profile" biaoji="1" />
+<BzJietu ming="web-account-menu" />
 
 2. В аккаунте нажмите **Settings** на левой боковой панели. Можно также открыть меню со своим именем внизу боковой панели и нажать **Account settings**:
 
-<BzWangzhan ye="yonghucaidan" gaoliang="zhanghushezhi" biaoji="2" />
+<BzJietu ming="web-profile-menu" />
 
 3. В Settings отображаются данные аккаунта, ваша команда, карточка разблокировки **Unlock Entanglement and Teams Modes** и кнопка выхода из аккаунта. Карточка показывает, сколько друзей вам уже помогли:
 
-<BzWangzhan ye="shezhi" :jindu="0" gaoliang="ka" biaoji="3" />
+<BzJietu ming="web-unlock" />
 
 Если у вас платный тариф, вместо этого карточка показывает **Entanglement and Teams modes are included in your plan**, и делать ничего не нужно. Переходите к [уроку 7](#use).
 
@@ -102,11 +102,11 @@ Breezell ждёт завершения входа до пяти минут. Ес
 
 1. На карточке разблокировки нажмите **Generate invite link**.
 
-<BzWangzhan ye="shezhi" :jindu="0" gaoliang="shengcheng" biaoji="1" />
+<BzJietu ming="web-unlock-generate" />
 
-2. Под кнопками появится ваша ссылка. Первая кнопка сменится на **Regenerate**, а рядом с ней появится **Copy link**. Нажмите **Copy link** — на мгновение на кнопке появится **Copied**. Попробуйте здесь:
+2. Под кнопками появится ваша ссылка. Первая кнопка сменится на **Regenerate**, а рядом с ней появится **Copy link**. Нажмите **Copy link** — на мгновение на кнопке появится **Copied**.
 
-<BzWangzhan ye="shezhi" :jindu="0" lianjie gaoliang="fuzhi" biaoji="2" />
+<BzJietu ming="web-unlock-link" />
 
 3. Теперь в буфере обмена лежат короткое сообщение и ваша ссылка:
 
@@ -138,7 +138,7 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 На странице приглашения указано имя человека, который вас пригласил. Если вы не вошли на breezell.com, страница сначала предложит войти или зарегистрироваться:
 
-<BzWangzhan ye="yaoqing" zhuangtai="weidenglu" gaoliang="zhuce" biaoji="1" />
+<BzJietu ming="web-invite-signed-out" />
 
 - Нажмите **Register**, если у вас ещё нет аккаунта Breezell, и переходите к шагу 2.
 - Нажмите **Sign in**, если аккаунт есть. Войдите с адресом электронной почты и паролем или через GitHub и переходите к шагу 3.
@@ -146,9 +146,9 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 ### Шаг 2. Создайте аккаунт {#assist-register}
 
-Кнопка **Register** открывает форму **Create Account**. Регистрация проходит в три шага — они обозначены цифрами вверху. Нажимайте **Next** и **Previous**, чтобы пройти их здесь:
+Кнопка **Register** открывает форму **Create Account**. Регистрация проходит в три шага, а вверху формы видно, на каком из них вы находитесь. Нажимайте **Next** и **Previous**, чтобы переходить между ними:
 
-<BzWangzhan ye="denglu" zhuangtai="zhuce" laiyuan="yaoqing" gaoliang="xiayibu" biaoji="2" />
+<BzJietu ming="web-signup" />
 
 1. **Username**: выберите имя пользователя и нажмите **Next**.
 2. **Email** и **Verification Code**: введите адрес электронной почты и нажмите **Get Code**. Введите код из полученного письма и нажмите **Next**.
@@ -160,13 +160,13 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 Вернувшись на страницу приглашения, нажмите **Assist**:
 
-<BzWangzhan ye="yaoqing" gaoliang="zhuli" biaoji="3" />
+<BzJietu ming="web-invite" />
 
 ### Шаг 4. Готово {#assist-done}
 
 Страница подтвердит помощь и покажет новый прогресс пригласившего вас человека, здесь 3 из 5:
 
-<BzWangzhan ye="yaoqing" zhuangtai="chenggong" :jindu="3" />
+<BzJietu ming="web-invite-done" />
 
 **View my account** открывает страницу вашего собственного аккаунта. Если позже вы снова откроете ссылку, страница сообщит **You already completed this assist**.
 
@@ -176,13 +176,13 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 Карточка разблокировки обновляется сама каждые 15 секунд и каждый раз, когда вы возвращаетесь на вкладку браузера. Чтобы проверить сразу, нажмите кнопку обновления в правом верхнем углу карточки.
 
-<BzWangzhan ye="shezhi" :jindu="3" gaoliang="jindu" biaoji="1" />
+<BzJietu ming="web-unlock-progress" />
 
 ### В редакторе {#progress-editor}
 
-Откройте меню режимов под полем ввода чата и наведите указатель на **Entanglement** или **Teams**. Рядом с меню появятся надпись <BzWenben jian="chatMode.entanglementUnlockTitle" /> и ваш прогресс, здесь <BzWenben jian="chatMode.entanglementUnlockProgress" canshu="3|5" />.
+Откройте меню режимов под полем ввода чата и наведите указатель на **Entanglement** или **Teams**. В пояснении рядом с меню показаны замок и ваш прогресс, здесь <BzWenben jian="chatMode.entanglementUnlockProgress" canshu="3;5" />, а ниже — кнопки <BzWenben jian="chatMode.invite" /> и <BzWenben jian="chatMode.join" />.
 
-<BzLiaotian tanchu="moshi" moshi="agent" suoding :jiesuojindu="3" />
+<BzJietu ming="ui-mode-locked-3" />
 
 Каждый раз, когда вы открываете меню режимов, Breezell заново проверяет статус разблокировки.
 
@@ -190,16 +190,16 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 Карточка показывает зелёную галочку и **Entanglement and Teams modes are unlocked**. Индикатор прогресса и кнопки приглашения исчезают.
 
-<BzWangzhan ye="shezhi" :jindu="5" />
+<BzJietu ming="web-unlock-done" />
 
 ## Урок 7. Пользуйтесь Entanglement и Teams {#use}
 
 1. В Breezell откройте меню режимов под полем ввода чата. При открытии меню статус разблокировки проверяется, и замки исчезают.
 2. Выберите **Entanglement** или **Teams**.
 
-<BzLiaotian tanchu="moshi" moshi="entanglement" />
+<BzJietu ming="ui-mode-entanglement" />
 
-О том, как работают режимы, читайте на страницах [Режим Entanglement](/entanglement-mode-overview) и [Teams](/mode-selection#teams). Если режимы всё ещё заблокированы, проверьте карточку аккаунта внизу боковой панели Box: на ней должен быть аккаунт, с которым вы их разблокировали (см. [урок 1](#sign-in-editor)). Затем закройте меню режимов и откройте его снова.
+О том, как работают режимы, читайте на страницах [Режим Entanglement](./entanglement-mode-overview) и [Teams](./mode-selection#teams). Если режимы всё ещё заблокированы, проверьте карточку аккаунта внизу боковой панели Box: на ней должен быть аккаунт, с которым вы их разблокировали (см. [урок 1](#sign-in-editor)). Затем закройте меню режимов и откройте его снова.
 
 ## Сообщения и решения {#messages}
 
@@ -217,15 +217,15 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 Недействительная или просроченная ссылка:
 
-<BzWangzhan ye="yaoqing" zhuangtai="wuxiao" />
+<BzJietu ming="web-invite-invalid" />
 
 Аккаунт, который уже помог кому-то другому:
 
-<BzWangzhan ye="yaoqing" zhuangtai="taren" />
+<BzJietu ming="web-invite-other" />
 
 Устройство, с которого уже помогали. Сообщение появляется под кнопкой после нажатия **Assist**:
 
-<BzWangzhan ye="yaoqing" zhuangtai="shebei" />
+<BzJietu ming="web-invite-device" />
 
 ### На карточке разблокировки {#messages-card}
 
@@ -236,7 +236,7 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 | **Entanglement and Teams modes are included in your plan** | Ваш платный тариф включает оба режима. | Ничего делать не нужно. |
 | **Your Entanglement and Teams modes are unlocked. Welcome!** | Команда Breezell разблокировала оба режима для вашего аккаунта. | Ничего делать не нужно. |
 
-<BzWangzhan ye="shezhi" zhuangtai="bukeyong" gaoliang="chongshi" biaoji="1" />
+<BzJietu ming="web-unlock-error" />
 
 ### В редакторе {#messages-editor}
 
@@ -249,4 +249,4 @@ https://breezell.com/mode-invite/entanglement?token=YOUR_INVITE_TOKEN
 
 ## Зачем нужны приглашения {#why}
 
-Breezell требуется постоянное финансирование инфраструктуры, обслуживания и разработки. Приглашения друзей позволяют разблокировать расширенные режимы без платного тарифа и одновременно помогают Breezell расти. Спасибо за поддержку. Что изменилось в версии 1.2.8, читайте на странице [Обновление доступа в версии 1.2.8](/version-1-2-8-access-update).
+Breezell требуется постоянное финансирование инфраструктуры, обслуживания и разработки. Приглашения друзей позволяют разблокировать расширенные режимы без платного тарифа и одновременно помогают Breezell расти. Спасибо за поддержку. Что изменилось в версии 1.2.8, читайте на странице [Обновление доступа в версии 1.2.8](./version-1-2-8-access-update).

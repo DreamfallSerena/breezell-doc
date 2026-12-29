@@ -12,26 +12,26 @@ O **Super Memory** é a memória de longo prazo do próprio Breezell. Enquanto v
 - Tudo o que ele armazena pode ser explorado, corrigido e excluído em Box ▸ <BzWenben jian="box.memory.group" />.
 
 ::: tip Sobre as telas desta página
-As telas do Breezell abaixo foram recriadas em HTML a partir do código-fonte do Breezell. O texto delas acompanha o idioma desta página; as memórias mostradas são exemplos. Na biblioteca de memória, você pode abrir linhas, alterar prioridades e fixar residentes.
+As imagens do Breezell abaixo são capturas de tela da interface real (versão 1.4.777). Elas acompanham o idioma desta página e a aparência clara ou escura deste site. As memórias mostradas são exemplos.
 :::
 
 ## Como funciona {#how-it-works}
 
 Abra o Box e expanda <BzWenben jian="box.memory.group" /> no grupo Console, à esquerda. Ele tem quatro páginas: <BzWenben jian="box.memory.overview" />, <BzWenben jian="box.memory.library" />, <BzWenben jian="box.memory.context" /> e <BzWenben jian="box.memory.maintenance" />.
 
-<BzHezi zu="memory" ye="box.memory.overview" gaoliang="ye" biaoji="1" />
+<BzJietu ming="ui-memory-nav" />
 
 A página <BzWenben jian="box.memory.overview" /> começa com um diagrama do ciclo, com números em tempo real:
 
-<BzJiyi ye="zonglan" />
+<BzJietu ming="ui-memory-overview" />
 
 1. **<BzWenben jian="box.memory.flow.conversation" />**: cada turno entre você e o modelo.
 2. **<BzWenben jian="box.memory.flow.extract" />**: <BzWenben jian="box.memory.flow.extractSub1" />; <BzWenben jian="box.memory.flow.extractSub2" />.
 3. **<BzWenben jian="box.memory.flow.store" />**: onde as entradas ficam guardadas, ativas ou inativas.
-4. **<BzWenben jian="box.memory.flow.project" />**: conhecimento compilado a partir do seu código, como pontos de entrada, comandos e dependências.
+4. **<BzWenben jian="box.memory.flow.checks" />**: <BzWenben jian="box.memory.flow.checksSub1" />; <BzWenben jian="box.memory.flow.checksSub2" />. Se passar, a entrada é marcada como verificada; se falhar, perde pontos.
 5. De volta à conversa: as entradas residentes são injetadas em todas as solicitações, e as relevantes são recuperadas quando uma solicitação precisa delas.
 
-Abaixo do diagrama, os cartões mostram quantas entradas existem, quantas são residentes, quanto o índice compacto economiza em comparação com carregar cada entrada por completo e o que foi injetado por último. Mais abaixo: a composição por tipo, as prioridades, o quão recentes são as entradas, a saúde do conhecimento do projeto compilado, as entradas mais usadas e as que estão prestes a expirar.
+Abaixo do diagrama, os cartões mostram quantas entradas existem, quantas são residentes, quanto o índice compacto economiza em comparação com carregar cada entrada por completo e o que foi injetado por último. Mais abaixo: a composição por tipo, as prioridades, o quão recentes são as entradas, as entradas mais usadas e as que estão prestes a expirar.
 
 ## Cinco tipos de memória {#kinds}
 
@@ -52,20 +52,21 @@ Nem toda conversa produz todos os tipos. Uma correção de bug normalmente gera 
 | Prioridade | Duração |
 | --- | --- |
 | <BzWenben jian="superMemory.p0Permanent" /> | Nunca expira. As entradas residentes são sempre P0. |
-| <BzWenben jian="superMemory.p190Days" /> | Expira após 30 dias, a menos que seja confirmada de novo. |
-| <BzWenben jian="superMemory.p230Days" /> | Expira após 7 dias, a menos que seja confirmada de novo. Detalhes de curta duração, como edições de arquivos, começam aqui. |
+| <BzWenben jian="superMemory.p190Days" /> | Fica inativa depois de 30 dias sem uso. |
+| <BzWenben jian="superMemory.p230Days" /> | Fica inativa depois de 7 dias sem uso. Detalhes de curta duração, como edições de arquivos, começam aqui. |
 
-Uma entrada expirada não é excluída: ela passa para **<BzWenben jian="superMemory.dormant" />**. As entradas inativas continuam pesquisáveis e podem ser restauradas. Quando uma entrada P1 prova o seu valor, o Breezell sugere torná-la permanente com um botão **↑P0** na linha dela.
+Os dias são contados a partir do último uso. Uma entrada que chega ao prazo passa para **<BzWenben jian="superMemory.dormant" />**: continua podendo ser pesquisada, restaurada e recuperada, e volta a ficar ativa assim que é usada. Uma memória gerada automaticamente só é excluída se passar um ano inativa (meio ano no caso de P2) sem ser usada. A quantidade de entradas não altera os prazos. Quando uma entrada P1 prova o seu valor, o Breezell sugere torná-la permanente com um botão **↑P0** na linha dela.
 
 ## A biblioteca de memória {#library}
 
 <BzWenben jian="box.memory.library" />: <BzWenben jian="box.memory.libraryDesc" />
 
-<BzJiyi ye="ku" yetou gaoliang="pchip" biaoji="1" />
+<BzJietu ming="ui-memory-library" />
 
 - **Filtros**: pesquise e depois refine por prioridade (P0 / P1 / P2), por tipo e por <BzWenben jian="superMemory.active" /> ou <BzWenben jian="superMemory.dormant" />.
 - **Barra de contagem**: quantas entradas estão carregadas, a cota de residentes e o orçamento ativo por tipo. <BzWenben jian="superMemory.batchSelect" /> permite marcar várias entradas e excluí-las de uma vez.
 - **Linhas**: o ponto colorido indica o tipo. Depois do título vêm a etiqueta de prioridade, **<BzWenben jian="superMemory.residentBadge" />** para as residentes e **NEW** para as entradas das últimas 24 horas. A segunda linha mostra quando a entrada foi atualizada pela última vez, o tipo, o número de tags e a origem.
+- **Projeto e origem**: na biblioteca de memória você pode escolher qual projeto com memórias quer ver. As entradas vindas de outro projeto do mesmo grupo trazem a indicação “De *nome do projeto*”; com o compartilhamento ativado, dá para filtrar por <BzWenben jian="superMemory.sourceAll" />, <BzWenben jian="superMemory.sourceOwn" /> e <BzWenben jian="superMemory.sourceShared" />.
 - **Abra uma linha** para ver as tags, a <BzWenben jian="superMemory.l1Overview" />, <BzWenben jian="superMemory.whyRemembered" />, quantas vezes a entrada foi confirmada e usada e quando ela expira. <BzWenben jian="box.memory.showFull" /> acrescenta o <BzWenben jian="superMemory.l2Full" />.
 - **Etiqueta de prioridade** (1): clique nela para escolher <BzWenben jian="superMemory.p0Permanent" />, <BzWenben jian="superMemory.p190Days" /> ou <BzWenben jian="superMemory.p230Days" />.
 - O alfinete torna a entrada residente; a lixeira a exclui.
@@ -79,7 +80,7 @@ Uma entrada residente é injetada em **todas** as solicitações, quer a solicit
 1. Abra <BzWenben jian="box.memory.library" /> e encontre a entrada.
 2. Clique no alfinete da linha dela (<BzWenben jian="superMemory.residentOn" />).
 
-<BzJiyi ye="ku" zhankai="m1" gaoliang="pin" biaoji="1" />
+<BzJietu ming="ui-memory-pinned" />
 
 - A entrada passa a ser P0, recebe o selo <BzWenben jian="superMemory.residentBadge" />, e a barra de contagem mostra o novo total, por exemplo <BzWenben jian="superMemory.residentCapacity" canshu="1|12" />.
 - Até 12 entradas podem ser residentes. No limite, o Breezell mostra <BzWenben jian="superMemory.residentLimitReached" />
@@ -91,11 +92,11 @@ Mantenha as residentes curtas e realmente universais. Locais temporários de arq
 
 Quando o Super Memory injeta entradas em uma solicitação, aparece uma linha abaixo da sua mensagem. Clique nela para ver quais entradas foram usadas:
 
-<BzLiaotian zhuru="1|1|0" zhurukai zhuruwen="Responda em chinês tradicional; mantenha código e identificadores em inglês" gaoliang="zhuru" biaoji="1" wen="Olá" da="Olá! Em que você quer trabalhar hoje?" />
+<BzJietu ming="ui-recall-one" />
 
 Neste exemplo, uma conversa totalmente nova contém apenas “Olá”, mas uma entrada foi injetada: a memória residente. As entradas relevantes são adicionadas quando uma solicitação precisa delas:
 
-<BzLiaotian zhuru="3|1|2" zhuruwen="Responda em chinês tradicional; mantenha código e identificadores em inglês|Restaurar o estado corrompido do localStorage com parsing de JSON protegido|Quando tarefas, filtros e contadores falham juntos, corrija primeiro o estado compartilhado" zhurukai wen="A lista de leitura em test2.html perde os livros depois de recarregar a página. Corrija isso." da="É a mesma falha do gerenciador de tarefas: a lista é salva com String() em vez de JSON.stringify. Vou proteger o parsing, descartar o valor corrompido e dar a cada livro um id estável." />
+<BzJietu ming="ui-recall-three" />
 
 A linha só aparece quando algo foi injetado. Se a recuperação não puder ser concluída, o turno continua com o que estiver disponível, e a linha informa isso.
 
@@ -103,7 +104,7 @@ A linha só aparece quando algo foi injetado. Se a recuperação não puder ser 
 
 <BzWenben jian="box.memory.context" />: <BzWenben jian="box.memory.contextDesc" />
 
-<BzJiyi ye="shangxiawen" />
+<BzJietu ming="ui-memory-context" />
 
 | Cartão | O que mostra |
 | --- | --- |
@@ -111,14 +112,16 @@ A linha só aparece quando algo foi injetado. Se a recuperação não puder ser 
 | <BzWenben jian="superMemory.memoryIndexPreview" /> | O índice compacto que a próxima solicitação vai receber, agrupado por tipo, com uma estimativa de tokens. |
 | <BzWenben jian="superMemory.convTurns" /> | Os turnos da conversa atual. Clique em um deles para inspecionar a injeção desse turno e ir até ele no chat. |
 
-## Orçamento e manutenção {#maintenance}
+## Prazos e manutenção {#maintenance}
 
 <BzWenben jian="box.memory.maintenance" />: <BzWenben jian="box.memory.maintenanceDesc" />
 
-<BzJiyi ye="weihu" />
+<BzJietu ming="ui-memory-maintenance" />
 
-- <BzWenben jian="box.memory.budgetTitle" />: <BzWenben jian="box.memory.budgetDesc" />
-- <BzWenben jian="box.memory.runLifecycle" />: <BzWenben jian="box.memory.runLifecycleDesc" />
+- <BzWenben jian="box.memory.keepTitle" />: mostra por quanto tempo cada prioridade é mantida (veja [acima](#priorities)) e quanto da <BzWenben jian="box.memory.residentQuota" /> já está em uso.
+- <BzWenben jian="box.memory.semanticTitle" />: a recuperação também compara o significado, então memórias escritas com sinônimos, com outras palavras ou em outro idioma também são encontradas. Usa um pequeno modelo local (cerca de 135 MB, baixado uma vez na primeira vez que for necessário). O cartão mostra o estado atual; se ele disser que é preciso o instalador completo, a recuperação usa só as palavras.
+- <BzWenben jian="collab.card.title" />: <BzWenben jian="collab.card.desc" />
+- <BzWenben jian="box.memory.runLifecycle" />: faz as memórias P1 / P2 que passaram do prazo ficarem inativas na hora, sem esperar a execução programada.
 - <BzWenben jian="box.memory.purge" />: <BzWenben jian="box.memory.purgeDesc" />
 - <BzWenben jian="box.memory.archiveExport" /> / <BzWenben jian="box.memory.archiveImport" />: leve todo o seu banco de memória para outro computador como um `.zip`. <BzWenben jian="box.memory.archiveImportDesc" />
 
@@ -134,15 +137,15 @@ Excluir uma conversa não exclui o que o Super Memory extraiu dela, e um método
 
 ## Quando a cota diária se esgota {#quota}
 
-O Super Memory tem uma cota diária. Quando ela se esgota, todas as páginas do Super Memory mostram <BzWenben jian="box.memory.quotaPausedTitle" />. Até a cota ser renovada, os chats deixam de criar novas entradas por conta própria; as entradas existentes ainda podem ser vistas e excluídas, e as regras e memórias que você mesmo escreve em [Rules, Memories & Skills](/prompt-settings) não são afetadas.
+O Super Memory tem uma cota diária. Quando ela se esgota, todas as páginas do Super Memory mostram <BzWenben jian="box.memory.quotaPausedTitle" />. Até a cota ser renovada, os chats deixam de criar novas entradas por conta própria; as entradas existentes ainda podem ser vistas e excluídas, e as regras e memórias que você mesmo escreve em [Rules, Memories & Skills](./prompt-settings) não são afetadas.
 
 Sem um plano que inclua o Super Memory, as páginas mostram:
 
-<BzJiyi ye="suoding" />
+<BzJietu ming="ui-memory-locked" />
 
 ## Resumo
 
 - O Super Memory destila as conversas em memórias, skills, experiências, trajetórias e recursos, sem usar os tokens do seu modelo.
 - As entradas relevantes são recuperadas em solicitações posteriores; as residentes (até 12, sempre P0) vão em todas as solicitações.
-- P1 dura 30 dias e P2, sete dias, a menos que sejam confirmadas de novo; as entradas expiradas ficam inativas e podem ser restauradas.
-- Box ▸ <BzWenben jian="box.memory.group" /> reúne a visão geral, a biblioteca, a visualização da injeção de contexto e a manutenção.
+- P1 fica inativa depois de 30 dias sem uso e P2, depois de 7; uma entrada inativa ainda pode ser recuperada e restaurada.
+- Box ▸ <BzWenben jian="box.memory.group" /> reúne a visão geral, a biblioteca, a visualização da injeção de contexto e os prazos e a manutenção.

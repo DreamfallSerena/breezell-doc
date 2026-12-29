@@ -9,6 +9,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = process.env.BREEZELL_REPO || path.join(os.homedir(), 'xiangmu/breezellkuozhan/breezell');
 const { chromium } = createRequire(path.join(repo, 'package.json'))('playwright-core');
 const CHROME = process.env.CHROME || path.join(os.homedir(), '.cache/ms-playwright/chromium-1247/chrome-linux64/chrome');
+const LOCALE = { en: 'en-US', zh: 'zh-CN', 'zh-TW': 'zh-TW', ja: 'ja-JP', ko: 'ko-KR', es: 'es-ES', 'pt-BR': 'pt-BR', ru: 'ru-RU' };
 export const start = async ({ lang, theme, only }) => {
 	const { server, port } = await serve();
 	const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox', '--force-color-profile=srgb'] });
@@ -16,7 +17,7 @@ export const start = async ({ lang, theme, only }) => {
 	const outDir = path.join(here, 'out', lang, theme); fs.mkdirSync(outDir, { recursive: true });
 	const marks = {};
 	const open = async (opts = {}, view = { width: 880, height: 620 }) => {
-		const page = await browser.newPage({ viewport: view, deviceScaleFactor: 2 });
+		const page = await browser.newPage({ viewport: view, deviceScaleFactor: 2, locale: LOCALE[lang] });
 		page.setDefaultTimeout(4000); page.on('pageerror', e => errors.push(String(e.message).slice(0, 200)));
 		await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'load', timeout: 60000 });
 		await page.evaluate(([l, o]) => { window.__s = window.__studio.boot(l, o); }, [lang, { theme, chrome: false, ...opts }]);
@@ -59,7 +60,9 @@ export const start = async ({ lang, theme, only }) => {
 	};
 	const part = async (name, fn, parts) => { if (parts && !parts.has(name)) return; try { await fn(); } catch (e) { console.log('FAILED', name, String(e.message).split('\n')[0].slice(0, 300)); } };
 	const done = async () => {
-		fs.writeFileSync(path.join(outDir, 'marks.json'), JSON.stringify(marks, null, 1));
+		// a run of some parts only adds to what an earlier run measured
+		const file = path.join(outDir, 'marks.json'), before = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+		fs.writeFileSync(file, JSON.stringify({ ...before, ...marks }, null, 1));
 		if (errors.length) console.log('page errors:\n' + [...new Set(errors)].slice(0, 10).join('\n'));
 		await browser.close(); server.close();
 	};

@@ -8,7 +8,7 @@ description: Altere o idioma da interface do Breezell no Box e o idioma de exibi
 A interface do Breezell está disponível em oito idiomas: <BzWenben jian="general.language.en" />, <BzWenben jian="general.language.ja" />, <BzWenben jian="general.language.ko" />, <BzWenben jian="general.language.es" />, <BzWenben jian="general.language.ptBR" />, <BzWenben jian="general.language.ru" />, <BzWenben jian="general.language.zh" /> e <BzWenben jian="general.language.zhTW" />. Você pode escolher um deles durante a instalação do Breezell e alterá-lo a qualquer momento depois.
 
 ::: tip Sobre as telas desta página
-As telas do Breezell abaixo foram recriadas em HTML a partir do código-fonte do Breezell. O texto acompanha o idioma desta página; o menu de idiomas desta página é interativo e muda o idioma da tela em que está, assim como no Breezell.
+As imagens do Breezell abaixo são capturas de tela da interface real (versão 1.4.777). Elas acompanham o idioma desta página e a aparência clara ou escura deste site.
 :::
 
 ## Dois tipos de idioma
@@ -28,19 +28,19 @@ A maior parte do que você usa no dia a dia é a interface do Breezell, então a
 
 Clique em **Box** no alternador à esquerda da barra de título. Você também pode escolher **Breezell Settings** no menu de engrenagem do canto superior direito ou executar `Breezell: Open Settings` na Paleta de Comandos.
 
-<BzBiaotilan gaoliang="box" />
+<BzJietu ming="win-box" />
 
 ### 2. Abrir Geral e idioma
 
 Na barra lateral do Box, abra o grupo <BzWenben jian="box.title" /> e clique em <BzWenben jian="tab.general" />.
 
-<BzHezi ye="tab.general" gaoliang="ye" biaoji="2" />
+<BzJietu ming="ui-box-general" />
 
 ### 3. Escolher o idioma
 
-O primeiro card da página é <BzWenben jian="general.language.title" />. Abra o menu à direita da linha dele e escolha um idioma. Experimente aqui:
+O primeiro card da página é <BzWenben jian="general.language.title" />. Abra o menu à direita da linha dele e escolha um idioma.
 
-<BzChangguiye gaoliang="yuyan" biaoji="3" />
+<BzJietu ming="ui-language" />
 
 A descrição do card diz o que acontece em seguida: <BzWenben jian="general.language.desc" />
 

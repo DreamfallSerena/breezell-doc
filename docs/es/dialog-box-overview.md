@@ -5,26 +5,26 @@ description: Un recorrido completo por el panel de chat de Breezell, con la escr
 
 # Resumen del cuadro de diálogo
 
-El panel de chat del lado **Agent** de Breezell es donde hablas con la IA: escribes la solicitud, eliges cómo trabaja la IA y qué modelo usa, adjuntas contexto y sigues su progreso. Esta página recorre cada una de sus partes.
+El panel de chat de Breezell, en las páginas **Agents** e **IDE**, es donde hablas con la IA: escribes la solicitud, eliges cómo trabaja la IA y qué modelo usa, adjuntas contexto y sigues su progreso. Esta página recorre cada una de sus partes.
 
 ::: tip Sobre las pantallas de esta página
-Las pantallas de Breezell que verás a continuación están recreadas en HTML a partir del código fuente de Breezell. Su texto sigue el idioma de esta página. Algunas reaccionan como el panel real: pasa el puntero sobre el menú de modos, la lista de Context o un mensaje enviado, y haz clic en los interruptores y en las estrellas.
+Las imágenes de Breezell que verás a continuación son capturas de la interfaz real (versión 1.4.777). Siguen el idioma de esta página y el aspecto claro u oscuro de este sitio.
 :::
 
 ## Las partes del panel de chat
 
-<BzLiaotian biaotilan quanbiao wen="Añade un interruptor de modo oscuro a la página de configuración." da="Añadiré a SettingsPage.vue un interruptor que cambie la clase del tema en la página y recuerde la elección. Primero voy a ver cómo se guarda la configuración." />
+<BzJietu ming="ui-chat-parts" />
 
 | | Parte | Qué hace |
 | --- | --- | --- |
-| 1 | Botones del encabezado | **New Chat** (+), **Skills & Memory** (cuaderno) y **Chat History** (reloj). Skills & Memory abre el panel [Rules, Memories & Skills](/prompt-settings). |
+| 1 | Botones del encabezado | **New Chat** (+), **Rules & Skills & Memory** (cuaderno) y **Chat History** (reloj). Rules & Skills & Memory abre el panel [Rules, Memories & Skills](./prompt-settings). |
 | 2 | Campo de entrada | Donde escribes. Muestra <BzWenben jian="chat.input.placeholder" /> mientras está vacío. |
 | 3 | Modo | Cómo trabaja la IA en este mensaje: solo chat, plan, análisis de solo lectura, edición de archivos y más. Consulta [Elegir un modo](#mode). |
 | 4 | Modelo | El modelo que responde, seguido de su ventana de contexto y su esfuerzo de razonamiento; por ejemplo, `200K Medium`. Consulta [Elegir un modelo](#model). |
 | 5 | Anillo de contexto | Cuánto se ha llenado la ventana de contexto. Haz clic en él para ver los detalles y para la compresión manual. Consulta [Uso del contexto](#context). |
 | 6 | **@** | Añade al mensaje archivos, carpetas o chats anteriores. Consulta [Añadir contexto con @](#mention). |
 | 7 | Enviar | Envía el mensaje. Mientras la IA responde, se convierte en un botón de detener. |
-| 8 | Bandeja | La fila de botones bajo el campo de entrada: Breezell Browser, adjuntar, Frases rápidas, Optimizar el prompt, MCP y Skills. Consulta [La bandeja](#tray). |
+| 8 | Bandeja | La fila de botones bajo el campo de entrada: Breezell Browser, adjuntar, modo de imagen, Frases rápidas, Optimizar el prompt, MCP y Skills. Consulta [La bandeja](#tray). |
 
 ## Escribir y enviar un mensaje {#send}
 
@@ -33,9 +33,11 @@ Las pantallas de Breezell que verás a continuación están recreadas en HTML a 
 
 En cuanto hay texto, el botón de enviar pasa de gris a blanco:
 
-<BzLiaotian shuru="Añade un interruptor de modo oscuro a la página de configuración." />
+<BzJietu ming="ui-chat-typed" />
 
-Para añadir una imagen, pégala en el campo de entrada o arrástrala hasta él. Para añadir otros archivos, usa el clip de la bandeja. En el editor, selecciona código y pulsa `Ctrl+L` (`Cmd+L` en macOS) para añadir la selección al chat.
+Para añadir una imagen, pégala en el campo de entrada o arrástrala hasta él. Para añadir otros archivos, usa el clip de la bandeja. En el editor, selecciona código y pulsa `Ctrl+L` (`Cmd+L` en macOS) para añadir la selección al chat. Las mismas teclas en una pestaña de imagen o de PDF añaden ese archivo al cuadro de mensaje.
+
+Para dictar en lugar de escribir, activa primero <BzWenben jian="experimental.voiceInput.title" /> en Box ▸ <BzWenben jian="experimental.title" /> y pulsa el micrófono del cuadro de mensaje; consulta [Voz](./computer-control#voice).
 
 ### Mientras la IA responde
 
@@ -43,7 +45,7 @@ El botón de enviar se convierte en un botón blanco de detener con un cuadrado.
 
 Mientras tanto, puedes seguir escribiendo. Los mensajes que envías mientras se genera una respuesta no se pierden: esperan encima del campo de entrada, bajo <BzWenben jian="chat.queue.queued" canshu="2" />, y se envían uno tras otro cuando la IA queda libre.
 
-<BzLiaotian liushi duilie gaoliang="duilie" biaoji="1" duiliewen="Actualiza también el README|Luego ejecuta las pruebas" wen="Añade un interruptor de modo oscuro a la página de configuración." da="Añadiré a SettingsPage.vue un interruptor que cambie la clase del tema en la página." />
+<BzJietu ming="ui-chat-queue" />
 
 Cada mensaje en cola tiene estos botones: <BzWenben jian="chat.queue.moveUp" /> y <BzWenben jian="chat.queue.moveDown" /> (cuando hay más de uno), <BzWenben jian="common.edit" /> (lo devuelve al campo de entrada), <BzWenben jian="chat.queue.sendNow" /> (detiene la respuesta actual y envía este) y <BzWenben jian="common.delete" />. También puedes arrastrarlos para cambiar el orden. Si un mensaje en cola no se puede enviar, el motivo aparece debajo; por ejemplo, <BzWenben jian="chat.queue.notSent.turnError" />
 
@@ -51,47 +53,49 @@ Cada mensaje en cola tiene estos botones: <BzWenben jian="chat.queue.moveUp" /> 
 
 Haz clic en la cápsula del modo, abajo a la izquierda del campo de entrada. Pasa el puntero sobre un modo para leer lo que hace:
 
-<BzLiaotian tanchu="moshi" moshi="agent" />
+<BzJietu ming="ui-mode-menu" />
 
 | Modo | En resumen |
 | --- | --- |
-| [Chat](/mode-selection#chat) | <BzWenben jian="chatMode.normalDetail" />: <BzWenben jian="chatMode.normalExplain" /> |
-| [Plan](/mode-selection#plan) | <BzWenben jian="chatMode.planDetail" /> |
-| [Analyze](/mode-selection#analyze) | <BzWenben jian="chatMode.analyzeDetail" /> |
-| [Entanglement](/mode-selection#entanglement) | <BzWenben jian="chatMode.entanglementDetail" /> |
-| [Agent](/mode-selection#agent) | <BzWenben jian="chatMode.agentDetail" /> |
-| [Teams](/mode-selection#teams) | <BzWenben jian="chatMode.agentTeamsDetail" /> |
+| [Chat](./mode-selection#chat) | <BzWenben jian="chatMode.normalDetail" />: <BzWenben jian="chatMode.normalExplain" /> |
+| [Plan](./mode-selection#plan) | <BzWenben jian="chatMode.planDetail" /> |
+| [Analyze](./mode-selection#analyze) | <BzWenben jian="chatMode.analyzeDetail" /> |
+| [Entanglement](./mode-selection#entanglement) | <BzWenben jian="chatMode.entanglementDetail" /> |
+| [Agent](./mode-selection#agent) | <BzWenben jian="chatMode.agentDetail" /> |
+| [Myth](./mode-selection#myth) | <BzWenben jian="chatMode.mythDetail" /> |
+| [Teams](./mode-selection#teams) | <BzWenben jian="chatMode.agentTeamsDetail" /> |
 | DarkSelene | <BzWenben jian="chatMode.darkSeleneDetail" /> |
 
 Agent es el modo predeterminado y sirve para la mayoría de las tareas. El modo que elijas se aplica a partir de tu siguiente mensaje; cuando envías un mensaje en otro modo, una línea <BzWenben jian="chatMode.switchedTo" canshujian="chatMode.planLabel" /> marca el cambio en la conversación.
 
 Entanglement y Teams están bloqueados hasta que cinco amigos te ayuden a desbloquearlos o hasta que compres cualquier plan. Un modo bloqueado muestra un candado en el menú, y su descripción indica tu progreso:
 
-<BzLiaotian tanchu="moshi" moshi="agent" suoding />
+<BzJietu ming="ui-mode-locked" />
 
 ## Elegir un modelo {#model}
 
-Haz clic en el nombre del modelo, junto al modo. El selector de modelos tiene un cuadro de búsqueda, los orígenes de los modelos y la configuración de cada modelo (ventana de contexto, esfuerzo de razonamiento, Fast). Se describe paso a paso en [API personalizada (BYOK)](/custom-api#use-claude-in-chat).
+Haz clic en el nombre del modelo, junto al modo. El selector de modelos tiene un cuadro de búsqueda, los orígenes de los modelos y la configuración de cada modelo (ventana de contexto, esfuerzo de razonamiento, Fast). Se describe paso a paso en [API personalizada (BYOK)](./custom-api#use-claude-in-chat).
 
-<BzLiaotian xuanzeqi="api" moxing="claude-opus-5-5" />
+<BzJietu ming="chat-picker-api" />
 
-El texto que sigue al nombre del modelo es un breve resumen de esa configuración: `200K Medium` significa una ventana de contexto de 200K y un esfuerzo de razonamiento medio; `1M High Fast` significa la ventana de 1M, esfuerzo alto y Fast. Consulta [Context, Reasoning y Fast](/custom-api#context-reasoning-and-fast).
+El texto que sigue al nombre del modelo es un breve resumen de esa configuración: `200K Medium` significa una ventana de contexto de 200K y un esfuerzo de razonamiento medio; `1M High Fast` significa la ventana de 1M, esfuerzo alto y Fast. Consulta [Context, Reasoning y Fast](./custom-api#context-reasoning-and-fast).
 
 ## Añadir contexto con @ {#mention}
 
 Escribe `@` en el campo de entrada o haz clic en el botón **@**. El menú se abre justo encima del campo de entrada:
 
-<BzLiaotian tanchu="tiji" shuru="@" />
+<BzJietu ming="ui-at" />
 
 | Opción | Añade |
 | --- | --- |
+| apps | Una aplicación que conectaste a Breezell. |
 | files | Un archivo del espacio de trabajo. |
 | folders | Una carpeta completa. |
 | chats | Una conversación anterior. La IA recibe una referencia a su transcripción y la lee cuando la necesita, así que puedes incluir varios chats sin llenar el contexto. |
 
 No hace falta abrir antes una categoría: escribe justo después de `@` y Breezell busca en archivos y carpetas a la vez. Los archivos abiertos aparecen primero, marcados como `Recent`. Usa las teclas de flecha y `Enter`, o haz clic.
 
-<BzLiaotian tanchu="tijisou" shuru="@side" sou="side" />
+<BzJietu ming="ui-at-search" />
 
 Dentro de files y folders, un chip en el encabezado del menú alterna entre <BzWenben jian="inputToolbar.filterOn" /> y <BzWenben jian="inputToolbar.filterOff" />: <BzWenben jian="inputToolbar.toggleWorkspaceNoiseFilter" />. Si no hay coincidencias, Breezell ofrece los archivos con cambios sin confirmar, marcados como `Changed`.
 
@@ -101,7 +105,7 @@ Cada elemento que eliges se convierte en una etiqueta dentro de tu mensaje, así
 
 Escribe `/` al principio del campo de entrada para ver tus [frases rápidas](#quick-phrases) y tus skills en una sola lista:
 
-<BzLiaotian tanchu="xiegang" shuru="/" />
+<BzJietu ming="ui-slash" />
 
 - Al elegir una frase rápida, se hace lo que esa frase tenga configurado: insertar su texto, enviarlo o ejecutarlo en el terminal.
 - Al elegir una skill, se añade al mensaje, así que la IA usa esa skill para esta solicitud.
@@ -109,12 +113,13 @@ Escribe `/` al principio del campo de entrada para ver tus [frases rápidas](#qu
 
 ## La bandeja bajo el campo de entrada {#tray}
 
-La bandeja de borde discontinuo que hay bajo el campo de entrada contiene seis botones. Pasa el puntero sobre un botón para ver su nombre.
+La bandeja de borde discontinuo que hay bajo el campo de entrada contiene siete botones. Pasa el puntero sobre un botón para ver su nombre.
 
 | Botón | Qué hace |
 | --- | --- |
 | Breezell Browser (globo terráqueo) | Abre el panel del navegador integrado de Breezell. |
 | <BzWenben jian="inputToolbar.attach" /> (clip) | Adjunta al mensaje archivos de tu equipo. |
+| Modo de imagen (icono del pincel) | Envía el mensaje directamente a un modelo de imágenes. Consulta [Image Studio](./image-studio). |
 | <BzWenben jian="inputToolbar.quickPhrases" /> | Tus frases y comandos guardados. |
 | <BzWenben jian="inputToolbar.optimizePrompt" /> (varita) | Reescribe lo que has escrito como un prompt más claro. |
 | MCP | Activa o desactiva servidores MCP. |
@@ -126,28 +131,35 @@ Un pequeño punto verde en MCP o en Skills indica que hay al menos uno activado.
 
 Breezell Browser es el navegador integrado en Breezell. Las páginas se abren en pestañas del editor, justo al lado de tu código.
 
-<BzLiaotian tanchu="liulanqi" gaoliang="liulanqi" biaoji="1" />
+<BzJietu ming="ui-browser" />
 
-- Mientras no hay ningún navegador abierto, el panel muestra <BzWenben jian="browserPanel.readyToLaunch" />. Haz clic en <BzWenben jian="browserPanel.open" />, o escribe un enlace o unas palabras de búsqueda en el campo (<BzWenben jian="browserPanel.searchPlaceholder" />) y pulsa `Enter`.
+- Escribe una URL, un `:puerto` o la ruta de un archivo HTML local en el campo de arriba y pulsa `Enter` o <BzWenben jian="browserPanel.open" />. Las palabras corrientes se buscan directamente en la web. También puedes pulsar el botón de la carpeta (<BzWenben jian="browserPanel.pickLocalHtml" />) o arrastrar un archivo al panel.
+- <BzWenben jian="browserPanel.openBlank" /> abre una pestaña vacía. Los archivos HTML y los servidores locales que se pueden previsualizar aparecen en <BzWenben jian="browserPanel.quickSection" />, y las páginas visitadas hace poco, en <BzWenben jian="browserPanel.recentSection" />.
 - Cuando hay páginas abiertas, el panel las muestra como pestañas: haz clic en una para cambiar a ella y usa los botones de su fila para silenciarla o cerrarla. El botón del encabezado silencia todas las pestañas.
 
-Las herramientas de navegador propias de la IA se ejecutan fuera de la pantalla de forma predeterminada. Para verlas trabajar, desactiva <BzWenben jian="featureOptions.codeBehavior.browserHeadless" /> en [Opciones de funciones](/feature-options-overview).
+Si quieres ver o no el navegador que usa la propia IA se elige en <BzWenben jian="featureOptions.codeBehavior.browserDisplay" />, dentro de [Opciones de funciones](./feature-options-overview):
+
+| Opción | Efecto |
+| --- | --- |
+| <BzWenben jian="featureOptions.codeBehavior.browserAuto" /> | Muestra una vista previa o te cede el control cuando hace falta. |
+| <BzWenben jian="featureOptions.codeBehavior.browserBackground" /> | Se ejecuta en segundo plano; puedes abrir la página desde la conversación. |
+| <BzWenben jian="featureOptions.codeBehavior.browserFollow" /> | Muestra automáticamente la pestaña dedicada del Agent. |
 
 ### Frases rápidas {#quick-phrases}
 
 Las frases rápidas son textos y comandos que usas a menudo. El botón abre tus favoritas; haz clic en una para usarla.
 
-<BzLiaotian tanchu="duanyu" tanchugaoliang="guanli" biaoji="1" />
+<BzJietu ming="ui-phrases" />
 
 Haz clic en <BzWenben jian="quickPhrases.manage" /> para abrir el gestor. A la izquierda aparecen todas las frases y a la derecha tus favoritas, que son las que muestra el botón.
 
-<BzDuanyu gaoliang="jiantou" biaoji="2" />
+<BzJietu ming="ui-phrases-manage" />
 
 - Haz clic en la estrella de una frase, o selecciónala y haz clic en la flecha del centro, para añadirla a <BzWenben jian="quickPhrases.favorites" />. También puedes arrastrarla a la derecha. La **×** de una favorita solo la quita de las favoritas.
 - El lápiz de una favorita sirve para editarla; la papelera de la izquierda elimina la frase.
 - <BzWenben jian="common.add" />, en la parte superior, abre el editor para crear una frase nueva:
 
-<BzDuanyu bianji gaoliang="leixing" biaoji="3" />
+<BzJietu ming="ui-phrase-edit" />
 
 Cada frase tiene un nombre, un contenido y un tipo de acción:
 
@@ -163,19 +175,19 @@ Las frases rápidas también aparecen en el [menú `/`](#slash).
 
 Escribe una solicitud aproximada y haz clic en la varita. Breezell la reescribe como un prompt más claro y primero te muestra el resultado; no se envía nada.
 
-<BzLiaotian tanchu="youhua" shuru="poner modo oscuro en la página de configuración" youhuawen="Añade un interruptor de modo oscuro a la página de configuración. Guarda la elección para que se mantenga al recargar, aplícala cambiando una clase de tema en el elemento raíz y sigue la preferencia del sistema hasta que el usuario elija un modo." tanchugaoliang="tihuan" biaoji="1" />
+<BzJietu ming="ui-optimize" />
 
 - <BzWenben jian="promptOptimize.replace" /> coloca el texto nuevo en el campo de entrada. Mientras no cambies el texto, volver a hacer clic en la varita equivale a <BzWenben jian="promptOptimize.undo" /> y recupera tu texto original.
 - <BzWenben jian="promptOptimize.retrySame" /> escribe otra versión; <BzWenben jian="promptOptimize.dismiss" /> cierra el panel.
 - Con el campo de entrada vacío, la varita solo muestra <BzWenben jian="inputToolbar.optimizePromptEmpty" />.
 
-La reescritura usa el modelo de Chat, a menos que le asignes uno dedicado en [Opciones de funciones](/feature-options-overview) (<BzWenben jian="models.promptOptimizeModel.title" />).
+La reescritura usa el modelo de Chat, a menos que le asignes uno dedicado en [Opciones de funciones](./feature-options-overview) (<BzWenben jian="models.promptOptimizeModel.title" />).
 
 ### MCP {#mcp}
 
 El panel MCP muestra tus servidores MCP con su estado: verde significa conectado; rojo, que hay un error; gris, que está desactivado o no se ha iniciado.
 
-<BzLiaotian tanchu="mcp" gaoliang="mcp" biaoji="1" />
+<BzJietu ming="ui-mcp" />
 
 - El interruptor activa o desactiva un servidor para la IA. El encabezado muestra cuántos están activados; por ejemplo, `2/3`.
 - La flecha (<BzWenben jian="inputToolbar.referenceMcpServer" />) añade el servidor a tu mensaje, así que la IA usa sus herramientas para esta solicitud.
@@ -183,7 +195,7 @@ El panel MCP muestra tus servidores MCP con su estado: verde significa conectado
 
 ### Skills {#skills}
 
-El botón Skills funciona igual para las skills, con las pestañas <BzWenben jian="skills.builtinTab" /> y <BzWenben jian="skills.myTab" />. Consulta [Usar skills en un chat](/prompt-settings#use-skills-in-a-chat).
+El botón Skills funciona igual para las skills, con las pestañas <BzWenben jian="skills.builtinTab" /> y <BzWenben jian="skills.myTab" />. Consulta [Usar skills en un chat](./prompt-settings#use-skills-in-a-chat).
 
 ::: warning Configura los servidores MCP y las skills antes de una conversación larga
 <BzWenben jian="inputToolbar.toolsCacheTip" />
@@ -191,9 +203,9 @@ El botón Skills funciona igual para las skills, con las pestañas <BzWenben jia
 
 ## Uso y compresión del contexto {#context}
 
-El anillo junto a **@** se va llenando a medida que la conversación usa la ventana de contexto del modelo. Pasa el puntero sobre él para ver las cifras, por ejemplo `47.0% - 94.2K / 200.0K context used`, y haz clic en él para abrir el panel **Context**:
+El anillo junto a **@** se va llenando a medida que la conversación usa la ventana de contexto del modelo. Pasa el puntero sobre él para ver las cifras, por ejemplo `69.3% - 94.2K / 136.0K context used`, y haz clic en él para abrir el panel **Context**:
 
-<BzLiaotian tanchu="shangxiawen" tanchugaoliang="yasuo" biaoji="1" />
+<BzJietu ming="ui-context" />
 
 La barra y la lista reparten los tokens usados por tipo. Pasa el puntero sobre una fila para resaltar su parte de la barra.
 
@@ -227,14 +239,42 @@ Cuando cambias a un modelo con una ventana de contexto más pequeña, el anillo 
 
 Pasa el puntero sobre uno de tus mensajes enviados. Aparece un lápiz arriba a la izquierda y una flecha de retorno a la derecha:
 
-<BzLiaotian bianji gaoliang="huigun" biaoji="1" wen="Añade un interruptor de modo oscuro a la página de configuración." da="Listo. SettingsPage.vue ya tiene un interruptor de modo oscuro, la elección se guarda y la página sigue la configuración del sistema hasta que la cambies." />
+<BzJietu ming="ui-message-hover" />
 
 - **Editar**: haz clic en el mensaje o en el lápiz, cambia el texto y vuelve a enviarlo.
 - **Revertir** (<BzWenben jian="editor.revertToThisPoint" />): haz clic en la flecha y confirma. Los mensajes posteriores se eliminan y los archivos que cambiaron vuelven al estado que tenían en ese mensaje.
 
-<BzLiaotian huigun wen="Añade un interruptor de modo oscuro a la página de configuración." da="Listo. SettingsPage.vue ya tiene un interruptor de modo oscuro, la elección se guarda y la página sigue la configuración del sistema hasta que la cambies." />
+<BzJietu ming="ui-revert" />
 
 Una reversión no se puede deshacer desde el editor, así que revisa el cuadro de diálogo antes de hacer clic en <BzWenben jian="editor.revertConfirmDo" />. Mientras la IA siga respondiendo en esta conversación, la flecha aparece atenuada; detén primero la respuesta.
+
+### Cuando algo falla o se interrumpe {#retry}
+
+Si se corta la conexión o el servicio falla temporalmente, Breezell lo reintenta por su cuenta y muestra el progreso. Si sigue fallando, pulsa <BzWenben jian="errorDisplay.retryButton" />. Si el error llega a mitad de una respuesta, lo que ya se mostraba se conserva, y con <BzWenben jian="errorDisplay.continueReply" /> puede seguir escribiendo desde ahí. Si un mensaje en cola no se envió solo, puedes pulsar <BzWenben jian="chat.queue.sendNow" />.
+
+## Conservar o descartar los cambios de la IA {#changes}
+
+Cuando la IA ha cambiado archivos, puedes decidir de una vez con <BzWenben jian="fileChanges.acceptAll" /> o <BzWenben jian="fileChanges.rejectAll" />, o revisarlos uno a uno en la revisión de código.
+
+- <BzWenben jian="fileChanges.rejectAll" /> solo revierte los cambios que aún no has decidido; lo que conservaste antes no se toca.
+- Un archivo que no se puede revertir no impide revertir los demás.
+
+## Revisar cambios {#review}
+
+En el modo [Analyze](./mode-selection#analyze) puedes pedir a la IA que revise directamente tus cambios:
+
+1. Cambia el modo a Analyze.
+2. Pulsa <BzWenben jian="review.entry.button" />, junto al menú de modos.
+3. Elige el alcance: <BzWenben jian="review.scope.uncommitted" />, <BzWenben jian="review.scope.branch" />, un commit concreto o <BzWenben jian="review.scope.conversation" />.
+
+La IA enumera uno por uno los problemas, con su gravedad y su ubicación, y después los comprueba otra vez. También sirve en conversaciones antiguas.
+
+- **<BzWenben jian="review.deep.label" />**: actívala en el mismo menú; las revisiones siguientes también la usan. <BzWenben jian="review.deep.hint" />
+- **Pasar las correcciones a otro modo**: marca los problemas que quieras resolver y, junto a <BzWenben jian="review.report.handTo" />, elige Agent, Entanglement o Myth. Los modos con candado necesitan desbloquearse antes o tener el plan correspondiente (Myth suele requerir un plan de pago; lo que vale es lo que muestre la aplicación).
+- **<BzWenben jian="review.again" />**: tiene en cuenta los problemas ya señalados y los que se entregaron a Agent para corregir. Si no hay problemas graves, el informe te dice que puedes parar después de arreglar estos.
+- Los archivos binarios, generados, de bloqueo o demasiado grandes no se leen, y el informe lo indica.
+
+También puedes revisar cambios desde el teléfono; consulta la [guía del móvil](./phone-guide).
 
 ## Atajos de teclado {#shortcuts}
 
@@ -246,7 +286,7 @@ Una reversión no se puede deshacer desde el editor, así que revisa el cuadro d
 | `/` al principio | Abrir las skills y las frases rápidas |
 | `↑` `↓` y luego `Enter` | Moverse por un menú abierto y elegir |
 | `Esc` | Cerrar el panel o el menú abierto |
-| `Ctrl+L` / `Cmd+L` | Añadir la selección del editor al chat |
+| `Ctrl+L` / `Cmd+L` | Añadir al chat la selección del editor, o la pestaña de imagen o PDF actual |
 | `Ctrl+Shift+L` / `Cmd+Shift+L` | Iniciar un chat nuevo |
 
 ## Consejos

@@ -6,147 +6,175 @@ const only = onlyArg && onlyArg !== '-' ? new Set(onlyArg.split(',')) : undefine
 const parts = partsArg ? new Set(partsArg.split(',')) : undefined;
 const k = await start({ lang, theme, only });
 const { open, rectOf, textRect, controlOf, clickAt, tr, union, shot, part } = k;
-const SIDE = 256; // Box side bar
-const cat = (page, id) => page.locator(`[data-breezell-tour="box-models-category-${id}"]`).first();
-const box = (opts = {}, view) => open({ scenario: 'byok', byok: 'before', mount: 'box', section: 'models', ...opts }, view);
-const scrollMain = (page, dy) => page.evaluate((d) => { const s = [...document.querySelectorAll('*')].filter(e => /auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 4 && e.getBoundingClientRect().left > 200).sort((a, b) => b.clientHeight - a.clientHeight)[0]; if (s) s.scrollTop = d === 'top' ? 0 : s.scrollTop + d; return !!s; }, dy);
-const scrollToText = (page, text, block = 'center') => page.evaluate(([t, b]) => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (w.nextNode()) if (w.currentNode.nodeValue.trim() === t) { w.currentNode.parentElement.scrollIntoView({ block: b }); return true; } return false; }, [text, block]);
-const MAIN = { x: SIDE, y: 0, w: 880 - SIDE, h: 620 };
+// Box keeps its full side bar from 980 px on; below that it is a rail of icons, and the Models list is what the page talks about.
+// Longer words than Chinese need a wider window, or the buttons of a provider's page run into its name.
+const W = lang.startsWith('zh') ? 1000 : 1160, SIDE = 256;
+const box = (opts = {}, view = { width: W, height: 620 }) => open({ scenario: 'byok', byok: 'before', mount: 'box', section: 'models', ...opts }, view);
+const TALL = { width: W, height: 2600 };
+const MAIN = { x: SIDE, y: 0, w: W - SIDE, h: 620 };
+// the tabs over the provider cards (the sign-ins' tab is not a tour target: found by its word)
+const catTab = async (p, id) => id === 'signin'
+	? p.getByRole('tab', { name: await tr(p, 'box.models.group.signin') }).first()
+	: p.locator(`[data-breezell-tour="box-models-category-${id}"]`).first();
+const goTab = async (p, id) => { await (await catTab(p, id)).click(); await p.waitForTimeout(600); };
+const card = (p, title) => p.getByRole('button', { name: title, exact: true }).first();
+const openCard = async (p, title) => { await card(p, title).click(); await p.waitForTimeout(900); };
+// a provider opens in a sheet that slides over the cards
+const sheet = (p) => p.getByRole('dialog').first();
+const sheetRect = (p) => rectOf(sheet(p));
+const sheetButton = (p, name) => sheet(p).getByRole('button', { name, exact: true }).first();
+const openEdit = async (p) => { await sheetButton(p, await tr(p, 'box.models.editConfig')).click(); await p.waitForTimeout(900); };
+const openSlot = async (p) => { await goTab(p, 'compat'); await openCard(p, 'Claude Relay'); };
+// a strip of the sheet from y0 to y1
+const band = async (p, y0, y1) => { const s = await sheetRect(p); return { x: s.x, y: y0, w: s.w, h: y1 - y0 }; };
+const modelRow = (p, name) => sheet(p).locator('[data-model-row]').filter({ has: p.getByText(name, { exact: true }) }).first();
+const toggleOf = (p, name) => rectOf(modelRow(p, name).locator('button, [role=switch], input[type=checkbox], label').last());
+const dotsOf = (p, name) => modelRow(p, name).locator('button[aria-haspopup="menu"]').first();
+const menuItem = async (p, key) => p.getByText(await tr(p, key), { exact: true }).last();
 await part('models', async () => {
-const p = await box();
-await shot(p, 'step2-models', { marks: [[async () => textRect(p, await tr(p, 'tab.models'), { maxX: SIDE }), 2]] });
-await p.close();
+	const p = await box();
+	const tab = await controlOf(p, await tr(p, 'tab.models'), { minX: SIDE, maxY: 60 });
+	await shot(p, 'step2-models', { marks: [[tab, 1], [await controlOf(p, await tr(p, 'box.models.nav.providers'), { maxX: SIDE }), 2]] });
+	await p.close();
 }, parts);
-const toggleAt = (p, row) => row && p.evaluate((y) => { const c = [...document.querySelectorAll('*')].filter(e => { const b = e.getBoundingClientRect(); return b.width >= 34 && b.width <= 60 && b.height >= 16 && b.height <= 30 && Math.abs(b.y + b.height / 2 - y) < 12 && getComputedStyle(e).borderRadius !== '0px'; }).map(e => e.getBoundingClientRect()); c.sort((a, b) => b.x - a.x || b.width - a.width); const b = c[0]; return b && { x: b.x, y: b.y, w: b.width, h: b.height }; }, row.y + row.h / 2);
-const dotsAt = (p, row) => row && p.evaluate((y) => { const c = [...document.querySelectorAll('button')].filter(e => e.querySelector('.lucide-ellipsis') && Math.abs(e.getBoundingClientRect().y + e.getBoundingClientRect().height / 2 - y) < 14).map(e => e.getBoundingClientRect()); const b = c[0]; return b && { x: b.x, y: b.y, w: b.width, h: b.height }; }, row.y + row.h / 2);
-const selectApi = async (p, name) => { await cat(p, 'api').click(); await p.waitForTimeout(500); await clickAt(p, await controlOf(p, name, { minX: SIDE })); await p.waitForTimeout(700); };
-const openEdit = async (p) => { await clickAt(p, await controlOf(p, await tr(p, 'box.models.editConfig'), { minX: SIDE })); await p.waitForTimeout(900); };
-const openSlot = async (p) => { await cat(p, 'compat').click(); await p.waitForTimeout(700); await openEdit(p); };
-const TALL = { width: 880, height: 2600 };
-// the content column from y0 to y1
-const band = (y0, y1) => ({ x: SIDE, y: y0, w: 880 - SIDE, h: y1 - y0 });
-const tableTop = async (p) => (await textRect(p, 'claude-fable-5-2', { minX: SIDE }))?.y - 62;
 await part('anthropic', async () => {
 	const p = await box();
-	const search = p.locator(`input[placeholder="${await tr(p, 'box.models.searchProvidersPlaceholder')}"]`).first();
-	await cat(p, 'api').click(); await p.waitForTimeout(600);
+	await goTab(p, 'api');
+	const search = p.locator(`input[placeholder="${await tr(p, 'box.models.rail.search')}"]`).first();
 	await search.click(); await p.keyboard.type('Anthropic'); await p.waitForTimeout(500);
-	await clickAt(p, await controlOf(p, 'Anthropic', { minX: SIDE })); await p.waitForTimeout(700);
-	const edit = await tr(p, 'box.models.editConfig');
-	await scrollToText(p, edit, 'end'); await p.waitForTimeout(300);
-	const r = { cat: await rectOf(cat(p, 'api')), search: await rectOf(search), tile: await controlOf(p, 'Anthropic', { minX: SIDE }), edit: await controlOf(p, edit, { minX: SIDE }) };
-	await shot(p, 'a1-anthropic', { clip: MAIN, marks: [[r.cat, 1], [r.search, 2], [r.tile, 3], [r.edit, 4]] });
+	await p.evaluate(() => document.activeElement.blur());
+	const tile = await rectOf(card(p, 'Anthropic'));
+	const field = await rectOf(search.locator('xpath=..'));
+	await shot(p, 'a1-anthropic', { clip: { ...MAIN, h: Math.min(620, tile.y + tile.h + 90) }, marks: [[await rectOf(await catTab(p, 'api')), 1], [field, 2], [tile, 3]] });
 	await p.close();
 	const q = await box({}, TALL);
-	await selectApi(q, 'Anthropic'); await openEdit(q);
+	await goTab(q, 'api'); await openCard(q, 'Anthropic'); await openEdit(q);
 	const key = q.locator('input[placeholder*="sk-"]').first();
-	await key.click(); await q.keyboard.type('sk-ant-api03-DOCS-example-key-not-real'); await q.waitForTimeout(300);
-	const head = await controlOf(q, 'Anthropic', { minX: SIDE, nth: -1 }), kr = await rectOf(key);
-	await shot(q, 'a2-key', { clip: band(head.y - 24, kr.y + kr.h + 90), marks: [[kr, 1]] });
+	await key.click(); await q.keyboard.type('sk-ant-api03-DOCS-example-key-not-real'); await q.waitForTimeout(500);
+	await q.evaluate(() => document.activeElement.blur()); await q.waitForTimeout(300);
+	const s = await sheetRect(q), kr = await rectOf(key);
+	const page = await rectOf(sheet(q).getByRole('button', { name: /Get your API Key/ }).first());
+	await shot(q, 'a2-key', { clip: await band(q, s.y, kr.y + kr.h + 90), marks: [[kr, 1], [page, 2]] });
 	await q.close();
 }, parts);
 await part('anthropic-models', async () => {
 	const p = await box({ byok: 'after' }, TALL);
-	await selectApi(p, 'Anthropic');
+	await goTab(p, 'api'); await openCard(p, 'Anthropic');
 	const marks = [];
-	for (const m of ['claude-sonnet-5-5', 'claude-haiku-5-5']) { const r = await textRect(p, m, { minX: SIDE }); marks.push([await toggleAt(p, r), 0]); }
-	const top = (await controlOf(p, 'Anthropic', { minX: SIDE, nth: -1 })).y - 24, last = await textRect(p, 'claude-haiku-4-5', { minX: SIDE });
-	await shot(p, 'a3-models', { clip: band(top, last.y + last.h + 22), marks });
+	for (const m of ['claude-sonnet-5-5', 'claude-haiku-5-5']) marks.push([await toggleOf(p, m), 0]);
+	const s = await sheetRect(p), last = await rectOf(modelRow(p, 'claude-haiku-4-5'));
+	await shot(p, 'a3-models', { clip: await band(p, s.y, last.y + last.h + 16), marks });
 	await p.close();
 }, parts);
 await part('compat', async () => {
-	const p = await box();
-	await cat(p, 'compat').click(); await p.waitForTimeout(700);
-	const r = { cat: await rectOf(cat(p, 'compat')), slot: await controlOf(p, 'Slot 1', { minX: SIDE }), add: await controlOf(p, await tr(p, 'box.models.addCompat'), { minX: SIDE }), edit: await controlOf(p, await tr(p, 'box.models.editConfig'), { minX: SIDE }) };
-	await shot(p, 'b1-compat', { clip: MAIN, marks: [[r.cat, 1], [r.slot, 2], [r.add, 3], [r.edit, 4]] });
+	const p = await box({ relay: 'filled' });
+	await goTab(p, 'compat');
+	const slot = await rectOf(card(p, 'Claude Relay'));
+	const add = await controlOf(p, await tr(p, 'box.models.addCompat'), { minX: SIDE });
+	await shot(p, 'b1-compat', { clip: { ...MAIN, h: slot.y + slot.h + 60 }, marks: [[await rectOf(await catTab(p, 'compat')), 1], [add, 2], [slot, 3]] });
 	await p.close();
 }, parts);
-const reqRect = (p, label) => p.evaluate((l) => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let last = null; while (w.nextNode()) if (w.currentNode.nodeValue.includes(l)) { let e = w.currentNode.parentElement; while (e && e.getBoundingClientRect().width < 300) e = e.parentElement; const b = (e || w.currentNode.parentElement).getBoundingClientRect(); if (b.left > 200) last = { x: b.x, y: b.y, w: b.width, h: b.height }; } return last; }, label);
+const reqRect = (p, label) => p.evaluate((l) => { const w = document.createTreeWalker(document.querySelector('[role=dialog]'), NodeFilter.SHOW_TEXT); let last = null; while (w.nextNode()) if (w.currentNode.nodeValue.includes(l)) { let e = w.currentNode.parentElement; while (e && e.getBoundingClientRect().width < 300) e = e.parentElement; const b = (e || w.currentNode.parentElement).getBoundingClientRect(); last = { x: b.x, y: b.y, w: b.width, h: b.height }; } return last; }, label);
 await part('form', async () => {
 	for (const [name, fmt] of [['b2-form', 'anthropic'], ['c-form', 'openai']]) {
 		const p = await box({ relay: 'anthropic', relayFormat: fmt }, TALL);
-		await openSlot(p);
-		const top = await textRect(p, await tr(p, 'settings.sectionConnection'), { minX: SIDE });
+		await openSlot(p); await openEdit(p);
+		const s = await sheetRect(p);
 		const req = await reqRect(p, (await tr(p, 'settings.requestUrl')).replace(/[:：]\s*$/, ''));
-		const proto = await controlOf(p, fmt === 'openai' ? 'OpenAI' : 'Anthropic', { minX: SIDE, minY: top.y });
-		await shot(p, name, { clip: band(top.y - 20, req.y + req.h + 20), marks: [[proto, 0], [req, 0]] });
+		const proto = await controlOf(p, fmt === 'openai' ? 'OpenAI' : 'Anthropic', { minX: s.x, minY: s.y + 60 });
+		const field = async key => rectOf(sheet(p).getByText(await tr(p, key), { exact: true }).first().locator('xpath=following::input[1]'));
+		const fields = [await field('settings.nickname'), await field('settings.baseUrl'), await field('settings.apiKey'), proto, req];
+		await shot(p, name, { clip: await band(p, s.y, req.y + req.h + 16), marks: fmt === 'openai' ? [[proto, 0], [req, 0]] : fields.map((r, i) => [r, i + 1]) });
 		await p.close();
 	}
 }, parts);
 await part('headers', async () => {
 	const p = await box({ relay: 'anthropic' }, TALL);
-	await openSlot(p);
+	await openSlot(p); await openEdit(p);
 	const top = await textRect(p, await tr(p, 'settings.customHeaders'), { minX: SIDE, exact: false });
 	const one = await controlOf(p, 'Claude 1M', { minX: SIDE });
-	const pool = await controlOf(p, await tr(p, 'box.accountPool.manage'), { minX: SIDE, exact: false }).catch(() => null);
-	await shot(p, 'b4-headers', { clip: band(top.y - 20, (pool ? pool.y + pool.h : top.y + 240) + 30), marks: [[one, 0]] });
+	const pool = await controlOf(p, await tr(p, 'box.accountPool.manage'), { minX: SIDE, exact: false });
+	await shot(p, 'b4-headers', { clip: await band(p, top.y - 22, pool.y + pool.h + 28), marks: [[one, 0]] });
 	await p.close();
 }, parts);
 await part('fetch', async () => {
 	const p = await box({ relay: 'anthropic', fetchList: ['claude-fable-5-1', 'claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'gpt-6.2-sol', 'deepseek-v4.1-flash'] }, TALL);
 	await openSlot(p);
-	const f = await tr(p, 'box.models.fetch');
-	const fr = await controlOf(p, f, { minX: SIDE });
-	await clickAt(p, fr); await p.waitForTimeout(900);
-	for (const m of ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5']) { const r = await controlOf(p, m, { minX: SIDE }); if (r) { await clickAt(p, r); await p.waitForTimeout(150); } }
+	const f = sheetButton(p, await tr(p, 'box.models.fetch'));
+	await f.click(); await p.waitForTimeout(900);
+	for (const m of ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5']) { await sheet(p).locator('label').filter({ hasText: m }).first().click(); await p.waitForTimeout(150); }
+	const fr = await rectOf(f);
 	const add = await controlOf(p, await tr(p, 'box.models.addSelected'), { minX: SIDE, exact: false });
-	const lastRow = await textRect(p, 'deepseek-v4.1-flash', { minX: SIDE });
-	await shot(p, 'b5-fetch', { clip: band(fr.y - 70, Math.max(add ? add.y + add.h : 0, lastRow ? lastRow.y + lastRow.h : 0) + 26), marks: [[fr, 1], [add, 2]] });
+	const lastRow = await rectOf(sheet(p).locator('label').filter({ hasText: 'deepseek-v4.1-flash' }));
+	const s = await sheetRect(p);
+	await shot(p, 'b5-fetch', { clip: await band(p, s.y, lastRow.y + lastRow.h + 26), marks: [[fr, 1], [add, 2]] });
 	await p.close();
 }, parts);
 await part('check', async () => {
 	const p = await box({ relay: 'models', failModel: 'claude-haiku-5-5' }, TALL);
 	await openSlot(p);
-	const c = await tr(p, 'box.models.health.checkSlot');
-	const btn = await controlOf(p, c, { minX: SIDE, nth: -1 });
-	await clickAt(p, btn); await p.waitForTimeout(2000);
-	const top = await textRect(p, await tr(p, 'box.models.fetch'), { minX: SIDE }), last = await textRect(p, 'claude-sonnet-5-5', { minX: SIDE, nth: -1 });
-	await shot(p, 'b6-check', { clip: band(top.y - 70, last.y + last.h + 24), marks: [[btn, 1]] });
+	const b = sheetButton(p, await tr(p, 'box.models.health.checkSlot'));
+	await b.click(); await p.waitForTimeout(2000);
+	const s = await sheetRect(p), last = await rectOf(sheet(p).locator('[data-model-row]').last());
+	await shot(p, 'b6-check', { clip: await band(p, s.y, last.y + last.h + 20), marks: [[await rectOf(b), 1]] });
+	await p.close();
+}, parts);
+await part('vision-menu', async () => {
+	// a model that reads text only: its row menu has the vision proxy
+	const p = await box({ textOnly: true }, TALL);
+	await goTab(p, 'api'); await openCard(p, 'DeepSeek');
+	const d = dotsOf(p, 'deepseek-v4-pro'), dots = await rectOf(d);
+	await d.click(); await p.waitForTimeout(600);
+	const item = await controlOf(p, await tr(p, 'models.visionProxy'), { minX: SIDE });
+	const last = await rectOf(sheet(p).locator('[data-model-row]').last()), s = await sheetRect(p);
+	await shot(p, 'vision-menu', { clip: { x: s.x, y: s.y, w: W - s.x, h: Math.max(last.y + last.h, item.y + item.h + 140) + 20 - s.y }, marks: [[dots, 1], [item, 2]], hold: true });
 	await p.close();
 }, parts);
 await part('menu', async () => {
 	const p = await box({ relay: 'models' }, TALL);
 	await openSlot(p);
-	const row = await textRect(p, 'claude-opus-5-5', { minX: SIDE });
-	const dots = await dotsAt(p, row);
-	await clickAt(p, dots); await p.waitForTimeout(600);
-	const top = await textRect(p, await tr(p, 'box.models.fetch'), { minX: SIDE });
-	await shot(p, 'menu', { clip: band(top.y - 70, row.y + 260), marks: [[dots, 1]], hold: true });
+	const d = dotsOf(p, 'claude-opus-5-5');
+	const dots = await rectOf(d);
+	await d.click(); await p.waitForTimeout(600);
+	const bottom = await rectOf(await menuItem(p, 'box.models.remove'));
+	const s = await sheetRect(p);
+	// the menu reaches past the sheet's right edge
+	await shot(p, 'menu', { clip: { x: s.x, y: s.y, w: W - s.x, h: bottom.y + bottom.h + 28 - s.y }, marks: [[dots, 1]], hold: true });
 	await p.close();
-	const q = await box({ relay: 'models' }, { width: 880, height: 1000 });
+	const q = await box({ relay: 'models' }, { width: W, height: 1000 });
 	await openSlot(q);
-	await scrollToText(q, 'claude-opus-5-5', 'center'); await q.waitForTimeout(300);
-	await clickAt(q, await dotsAt(q, await textRect(q, 'claude-opus-5-5', { minX: SIDE }))); await q.waitForTimeout(500);
-	await clickAt(q, await controlOf(q, await tr(q, 'box.models.advanced'), { minX: SIDE })); await q.waitForTimeout(900);
+	await dotsOf(q, 'claude-opus-5-5').click(); await q.waitForTimeout(500);
+	await (await menuItem(q, 'box.models.advanced')).click(); await q.waitForTimeout(900);
 	const label = await tr(q, 'models.enableCustomSettings');
-	const geo = await q.evaluate((l) => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (w.nextNode()) if (w.currentNode.nodeValue.trim() === l) { const e = w.currentNode.parentElement; const sw = e.nextElementSibling.getBoundingClientRect(); let d = e; while (d && !(/fixed|absolute/.test(getComputedStyle(d).position) && d.getBoundingClientRect().width > 500)) d = d.parentElement; const b = d.getBoundingClientRect(); return { sw: { x: sw.x, y: sw.y, w: sw.width, h: sw.height }, dlg: { x: b.x - 14, y: b.y - 14, w: b.width + 28, h: b.height + 28 } }; } return null; }, label);
+	const geo = await q.evaluate((l) => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (w.nextNode()) if (w.currentNode.nodeValue.trim() === l) { const e = w.currentNode.parentElement; const sw = e.nextElementSibling.getBoundingClientRect(); let d = e; while (d && !(parseFloat(getComputedStyle(d).borderTopLeftRadius) >= 10 && d.getBoundingClientRect().width > 500)) d = d.parentElement; const b = d.getBoundingClientRect(); return { sw: { x: sw.x, y: sw.y, w: sw.width, h: sw.height }, dlg: { x: b.x - 14, y: b.y - 14, w: b.width + 28, h: b.height + 28 } }; } return null; }, label);
 	await clickAt(q, geo.sw); await q.waitForTimeout(600);
 	await shot(q, 'advanced', { clip: geo.dlg, marks: [[geo.sw, 1]] });
 	await q.close();
 }, parts);
 await part('signin', async () => {
-	// the tiles, Codex signed out, Copilot's device code, Copilot signed in
-	const p = await box({}, { width: 880, height: 1100 });
-	await cat(p, 'signin').click(); await p.waitForTimeout(700);
-	const tiles = await p.evaluate(() => { const g = [...document.querySelectorAll('*')].filter(e => /Codex/.test(e.textContent) && /OpenRouter/.test(e.textContent) && e.getBoundingClientRect().height < 260 && e.getBoundingClientRect().left > 250).sort((a, b) => a.getBoundingClientRect().height - b.getBoundingClientRect().height)[0]; const b = g.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height }; });
-	const head = await textRect(p, 'OpenAI Codex', { minX: SIDE });
-	await shot(p, 'signin-tiles', { clip: band(0, head.y + head.h + 26), marks: [[await rectOf(cat(p, 'signin')), 1], [tiles, 0]] });
-	await openEdit(p);
-	const btn = await controlOf(p, 'Sign in to OpenAI Codex', { minX: SIDE });
-	const first = await textRect(p, 'gpt-6.2-sol', { minX: SIDE });
-	await shot(p, 'signin-codex', { clip: band(head.y - 24, first.y - 30), marks: [[btn, 1]] });
+	// the cards, Codex signed out, Copilot's device code, Copilot signed in
+	const p = await box({}, { width: W, height: 1100 });
+	await goTab(p, 'signin');
+	const tiles = await p.evaluate(() => { const b = [...document.querySelectorAll('section')].at(-1).getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height }; });
+	await shot(p, 'signin-tiles', { clip: { ...MAIN, h: tiles.y + tiles.h + 24 }, marks: [[await rectOf(await catTab(p, 'signin')), 1], [tiles, 0]] });
+	await openCard(p, 'OpenAI Codex'); await openEdit(p); await p.waitForTimeout(600);
+	const s = await sheetRect(p);
+	const btn = await rectOf(sheetButton(p, await tr(p, 'box.models.group.signin')));
+	const first = await rectOf(sheet(p).locator('[data-model-row]').first());
+	await shot(p, 'signin-codex', { clip: await band(p, s.y, first.y - 76), marks: [[btn, 1]] });
 	await p.close();
 	for (const [name, oauth] of [['signin-copilot-code', 'out'], ['signin-copilot-done', 'in']]) {
-		const q = await box({ oauth }, { width: 880, height: 1100 });
-		await cat(q, 'signin').click(); await q.waitForTimeout(700);
-		await clickAt(q, await controlOf(q, 'Copilot', { minX: SIDE })); await q.waitForTimeout(600);
-		await openEdit(q);
+		const q = await box({ oauth }, { width: W, height: 1100 });
+		await goTab(q, 'signin'); await openCard(q, 'GitHub Copilot'); await openEdit(q); await q.waitForTimeout(600);
 		const marks = [];
-		if (oauth === 'out') { const b = await controlOf(q, 'Sign in to GitHub', { minX: SIDE }); await clickAt(q, b); await q.waitForTimeout(900); marks.push([await textRect(q, 'WDJB-MJHT', { minX: SIDE, exact: false }), 1]); }
-		else marks.push([await textRect(q, 'Signed in as your-github', { minX: SIDE, exact: false }), 0]);
-		const h = await textRect(q, 'GitHub Copilot', { minX: SIDE });
-		const firstRow = await q.evaluate(() => { const t = [...document.querySelectorAll('*')].find(e => e.childElementCount === 0 && /^claude-|^gpt-/.test(e.textContent.trim()) && e.getBoundingClientRect().left > 300); const b = t.getBoundingClientRect(); return b.y; });
-		await shot(q, name, { clip: band(h.y - 24, firstRow - 30), marks, hold: true });
+		if (oauth === 'out') { await sheetButton(q, await tr(q, 'box.models.group.signin')).click(); await q.waitForTimeout(900); marks.push([await textRect(q, 'WDJB-MJHT', { minX: SIDE, exact: false }), 1]); }
+		else {
+			// the account list arrives after the card and pushes things down: measure when it is there
+			await q.getByText(await tr(q, 'box.accounts.inUse'), { exact: true }).first().waitFor(); await q.waitForTimeout(900);
+			marks.push([await textRect(q, 'your-github', { minX: SIDE, nth: -1 }), 0]);
+		}
+		const sh = await sheetRect(q), field = await rectOf(sheet(q).locator('[data-model-row]').first());
+		await shot(q, name, { clip: await band(q, sh.y, field.y - 76), marks, hold: true });
 		await q.close();
 	}
 }, parts);

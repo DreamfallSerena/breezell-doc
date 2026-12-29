@@ -7,7 +7,8 @@ import biaoji from "./jietu.json";
 const props = defineProps<{ ming: string; alt?: string }>();
 const { localeIndex, isDark } = useData();
 const YUYAN: Record<string, string> = { root: "en", "zh-hans": "zh", "zh-hant": "zh-TW", ja: "ja", ko: "ko", es: "es", "pt-br": "pt-BR", ru: "ru" };
-const yuyan = computed(() => YUYAN[localeIndex.value] ?? "en");
+// 官網只有英文，它的截圖（web- 開頭，由 tools/shots/capture-site.mjs 截出）各語言共用
+const yuyan = computed(() => (props.ming.startsWith("web-") ? "site" : (YUYAN[localeIndex.value] ?? "en")));
 type Biao = { w: number; h: number; marks: { x: number; y: number; w: number; h: number; n: number }[] };
 const shuju = (zhuti: string) => (biaoji as Record<string, Record<string, Record<string, Biao>>>)[yuyan.value]?.[zhuti]?.[props.ming];
 const tu = (zhuti: string) => withBase(`/custom-api/shots/${yuyan.value}/${zhuti}/${props.ming}.webp`);
@@ -34,8 +35,7 @@ const tu = (zhuti: string) => withBase(`/custom-api/shots/${yuyan.value}/${zhuti
   margin: 20px 0;
 }
 .bz-jietu-tu {
-  position: relative;
-  overflow: hidden;
+  position: relative; /* 不裁切：標在圖邊緣的數字要露得出來 */
   border-radius: 12px;
   border: 1px solid color-mix(in srgb, var(--vp-c-divider) 80%, transparent);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02), 0 12px 32px -18px rgba(0, 0, 0, 0.35);
@@ -45,6 +45,7 @@ const tu = (zhuti: string) => withBase(`/custom-api/shots/${yuyan.value}/${zhuti
   display: block;
   width: 100%;
   height: auto;
+  border-radius: 11px;
 }
 .bz-jietu-dark,
 .dark .bz-jietu-light {

@@ -12,26 +12,26 @@ description: Breezell의 슈퍼 메모리가 대화를 메모리, 스킬, 경험
 - 저장된 모든 내용은 Box ▸ <BzWenben jian="box.memory.group" />에서 살펴보고, 고치고, 삭제할 수 있습니다.
 
 ::: tip 이 페이지의 화면 안내
-아래의 Breezell 화면은 Breezell 소스 코드를 바탕으로 HTML로 다시 만든 것입니다. 화면의 텍스트는 이 페이지의 언어를 따르며, 화면 속 메모리는 예시입니다. 메모리 라이브러리에서는 행을 펼치고, 우선순위를 바꾸고, 항목을 상주로 고정해 볼 수 있습니다.
+아래의 Breezell 그림은 실제 화면의 스크린샷입니다(버전 1.4.777). 이 페이지의 언어와 이 사이트의 밝은/어두운 모드에 맞춰 바뀝니다. 그림 속 메모리는 예시입니다.
 :::
 
 ## 작동 방식 {#how-it-works}
 
 Box를 열고 왼쪽 Console 그룹에서 <BzWenben jian="box.memory.group" />를 펼칩니다. 여기에는 <BzWenben jian="box.memory.overview" />, <BzWenben jian="box.memory.library" />, <BzWenben jian="box.memory.context" />, <BzWenben jian="box.memory.maintenance" />의 네 페이지가 있습니다.
 
-<BzHezi zu="memory" ye="box.memory.overview" gaoliang="ye" biaoji="1" />
+<BzJietu ming="ui-memory-nav" />
 
 <BzWenben jian="box.memory.overview" />는 순환 과정을 나타내는 다이어그램으로 시작하며, 실시간 수치가 함께 표시됩니다.
 
-<BzJiyi ye="zonglan" />
+<BzJietu ming="ui-memory-overview" />
 
 1. **<BzWenben jian="box.memory.flow.conversation" />**: 사용자와 모델이 주고받는 모든 턴입니다.
 2. **<BzWenben jian="box.memory.flow.extract" />**: <BzWenben jian="box.memory.flow.extractSub1" />. <BzWenben jian="box.memory.flow.extractSub2" />.
 3. **<BzWenben jian="box.memory.flow.store" />**: 항목이 활성 또는 휴면 상태로 저장되는 곳입니다.
-4. **<BzWenben jian="box.memory.flow.project" />**: 진입점, 명령, 의존성처럼 코드베이스에서 컴파일한 지식입니다.
+4. **<BzWenben jian="box.memory.flow.checks" />**: <BzWenben jian="box.memory.flow.checksSub1" />. <BzWenben jian="box.memory.flow.checksSub2" />. 통과하면 검증됨으로 표시하고, 실패하면 점수를 깎습니다.
 5. 다시 대화로: 상주 항목은 모든 요청에 주입되고, 요청에 필요하면 관련 항목을 불러옵니다.
 
-다이어그램 아래의 카드에는 항목 수, 상주 항목 수, 모든 항목을 전체 내용으로 불러올 때와 비교해 간결한 인덱스로 절약되는 양, 마지막으로 주입된 내용이 표시됩니다. 그 아래로는 종류별 구성, 우선순위, 항목의 최신성, 컴파일된 프로젝트 지식의 상태, 가장 많이 사용된 항목과 곧 만료될 항목이 이어집니다.
+다이어그램 아래의 카드에는 항목 수, 상주 항목 수, 모든 항목을 전체 내용으로 불러올 때와 비교해 간결한 인덱스로 절약되는 양, 마지막으로 주입된 내용이 표시됩니다. 그 아래로는 종류별 구성, 우선순위, 항목의 최신성, 가장 많이 사용된 항목과 곧 만료될 항목이 이어집니다.
 
 ## 다섯 가지 메모리 종류 {#kinds}
 
@@ -52,20 +52,21 @@ Box를 열고 왼쪽 Console 그룹에서 <BzWenben jian="box.memory.group" />�
 | 우선순위 | 수명 |
 | --- | --- |
 | <BzWenben jian="superMemory.p0Permanent" /> | 만료되지 않습니다. 상주 항목은 항상 P0입니다. |
-| <BzWenben jian="superMemory.p190Days" /> | 다시 확인되지 않으면 30일 후에 만료됩니다. |
-| <BzWenben jian="superMemory.p230Days" /> | 다시 확인되지 않으면 7일 후에 만료됩니다. 파일 편집처럼 수명이 짧은 세부 정보는 여기서 시작합니다. |
+| <BzWenben jian="superMemory.p190Days" /> | 30일 동안 사용되지 않으면 휴면 상태가 됩니다. |
+| <BzWenben jian="superMemory.p230Days" /> | 7일 동안 사용되지 않으면 휴면 상태가 됩니다. 파일 편집처럼 수명이 짧은 세부 정보는 여기서 시작합니다. |
 
-만료된 항목은 삭제되지 않고 **<BzWenben jian="superMemory.dormant" />** 상태가 됩니다. 휴면 항목은 계속 검색할 수 있고 복원할 수도 있습니다. P1 항목이 유용하다고 입증되면 Breezell은 해당 행의 **↑P0** 버튼으로 영구 항목으로 바꾸도록 제안합니다.
+일수는 마지막으로 사용된 때부터 셉니다. 기한이 된 항목은 **<BzWenben jian="superMemory.dormant" />** 상태가 되며, 여전히 검색하고 복원하고 불러올 수 있고, 한 번 사용되면 다시 활성화됩니다. 자동으로 생성된 메모리는 휴면 상태로 1년(P2는 반년) 동안 한 번도 사용되지 않아야 삭제됩니다. 항목 수는 기한에 영향을 주지 않습니다. P1 항목이 유용하다고 입증되면 Breezell은 해당 행의 **↑P0** 버튼으로 영구 항목으로 바꾸도록 제안합니다.
 
 ## 메모리 라이브러리 {#library}
 
 <BzWenben jian="box.memory.library" />: <BzWenben jian="box.memory.libraryDesc" />
 
-<BzJiyi ye="ku" yetou gaoliang="pchip" biaoji="1" />
+<BzJietu ming="ui-memory-library" />
 
 - **필터**: 검색한 다음 우선순위(P0 / P1 / P2), 종류, <BzWenben jian="superMemory.active" /> 또는 <BzWenben jian="superMemory.dormant" /> 상태로 범위를 좁힙니다.
 - **개수 표시줄**: 불러온 항목 수, 상주 할당량, 종류별 활성 예산을 보여 줍니다. <BzWenben jian="superMemory.batchSelect" />을 누르면 여러 항목을 체크해 한꺼번에 삭제할 수 있습니다.
 - **행**: 색이 있는 점은 종류를 나타냅니다. 제목 뒤에는 우선순위 칩이 오고, 상주 항목에는 **<BzWenben jian="superMemory.residentBadge" />**, 최근 24시간 안에 생긴 항목에는 **NEW**가 붙습니다. 두 번째 줄에는 마지막 업데이트 시점, 종류, 태그 수, 출처가 표시됩니다.
+- **프로젝트와 출처**: 메모리 라이브러리에서는 메모리가 있는 각 프로젝트를 골라 볼 수 있습니다. 같은 그룹의 다른 프로젝트에서 온 항목에는 "*프로젝트 이름*에서"라고 표시되며, 공유를 켜면 <BzWenben jian="superMemory.sourceAll" />, <BzWenben jian="superMemory.sourceOwn" />, <BzWenben jian="superMemory.sourceShared" />로 필터링할 수 있습니다.
 - **행을 펼치면** 태그, <BzWenben jian="superMemory.l1Overview" />, <BzWenben jian="superMemory.whyRemembered" />, 확인 및 사용 횟수, 만료 시점을 볼 수 있습니다. <BzWenben jian="box.memory.showFull" />를 누르면 <BzWenben jian="superMemory.l2Full" />이 추가로 표시됩니다.
 - **우선순위 칩**(1): 클릭해 <BzWenben jian="superMemory.p0Permanent" />, <BzWenben jian="superMemory.p190Days" />, <BzWenben jian="superMemory.p230Days" /> 중에서 고릅니다.
 - 핀을 누르면 항목이 상주로 설정되고, 휴지통을 누르면 삭제됩니다.
@@ -79,7 +80,7 @@ Breezell은 AI에 항목마다 짧은 한 줄(L0)을 보내고, 개요나 전체
 1. <BzWenben jian="box.memory.library" />를 열고 항목을 찾습니다.
 2. 해당 행의 핀을 클릭합니다(<BzWenben jian="superMemory.residentOn" />).
 
-<BzJiyi ye="ku" zhankai="m1" gaoliang="pin" biaoji="1" />
+<BzJietu ming="ui-memory-pinned" />
 
 - 항목은 P0 우선순위가 되고 <BzWenben jian="superMemory.residentBadge" /> 배지가 붙으며, 개수 표시줄에 새 합계가 표시됩니다(예: <BzWenben jian="superMemory.residentCapacity" canshu="1|12" />).
 - 최대 12개 항목을 상주로 설정할 수 있습니다. 한도에 도달하면 Breezell에 다음 안내가 표시됩니다. <BzWenben jian="superMemory.residentLimitReached" />
@@ -91,11 +92,11 @@ Breezell은 AI에 항목마다 짧은 한 줄(L0)을 보내고, 개요나 전체
 
 슈퍼 메모리가 요청에 항목을 주입하면 메시지 아래에 한 줄이 나타납니다. 클릭하면 어떤 항목이 사용되었는지 볼 수 있습니다.
 
-<BzLiaotian zhuru="1|1|0" zhurukai zhuruwen="번체 중국어로 답변하고 코드와 식별자는 영어로 유지" gaoliang="zhuru" biaoji="1" wen="안녕하세요" da="안녕하세요! 오늘은 어떤 작업을 도와드릴까요?" />
+<BzJietu ming="ui-recall-one" />
 
 이 예에서는 새 대화에 "안녕하세요"만 있는데도 항목 하나가 주입되었습니다. 바로 상주 메모리입니다. 관련 항목은 요청에 필요할 때 추가됩니다.
 
-<BzLiaotian zhuru="3|1|2" zhuruwen="번체 중국어로 답변하고 코드와 식별자는 영어로 유지|안전한 JSON 파싱으로 손상된 localStorage 상태 복구|작업, 필터, 카운터가 함께 고장 나면 공유 상태부터 수정" zhurukai wen="test2.html의 독서 목록에서 새로 고침하면 책이 사라집니다. 고쳐 주세요." da="작업 관리자와 같은 문제입니다. 목록이 JSON.stringify가 아니라 String()으로 저장되고 있습니다. 파싱을 안전하게 처리하고, 손상된 값은 버리고, 모든 책에 안정적인 id를 부여하겠습니다." />
+<BzJietu ming="ui-recall-three" />
 
 이 줄은 주입된 내용이 있을 때만 나타납니다. 검색을 끝내지 못한 경우에는 사용할 수 있는 내용으로 턴이 계속 진행되고, 이 줄에 그 사실이 표시됩니다.
 
@@ -103,7 +104,7 @@ Breezell은 AI에 항목마다 짧은 한 줄(L0)을 보내고, 개요나 전체
 
 <BzWenben jian="box.memory.context" />: <BzWenben jian="box.memory.contextDesc" />
 
-<BzJiyi ye="shangxiawen" />
+<BzJietu ming="ui-memory-context" />
 
 | 카드 | 표시 내용 |
 | --- | --- |
@@ -111,14 +112,16 @@ Breezell은 AI에 항목마다 짧은 한 줄(L0)을 보내고, 개요나 전체
 | <BzWenben jian="superMemory.memoryIndexPreview" /> | 다음 요청이 받게 될 간결한 인덱스입니다. 종류별로 묶여 있으며 예상 토큰 수가 함께 표시됩니다. |
 | <BzWenben jian="superMemory.convTurns" /> | 현재 대화의 턴입니다. 턴을 클릭하면 그 턴의 주입 내용을 확인하고 채팅의 해당 위치로 이동합니다. |
 
-## 예산 및 유지 관리 {#maintenance}
+## 기한과 유지 관리 {#maintenance}
 
 <BzWenben jian="box.memory.maintenance" />: <BzWenben jian="box.memory.maintenanceDesc" />
 
-<BzJiyi ye="weihu" />
+<BzJietu ming="ui-memory-maintenance" />
 
-- <BzWenben jian="box.memory.budgetTitle" />: <BzWenben jian="box.memory.budgetDesc" />
-- <BzWenben jian="box.memory.runLifecycle" />: <BzWenben jian="box.memory.runLifecycleDesc" />
+- <BzWenben jian="box.memory.keepTitle" />: 우선순위별 보관 기간([위](#priorities) 참조)과 <BzWenben jian="box.memory.residentQuota" />을 얼마나 사용했는지를 보여 줍니다.
+- <BzWenben jian="box.memory.semanticTitle" />: 불러올 때 의미도 비교하므로, 동의어, 다른 표현, 다른 언어로 쓴 메모리도 찾습니다. 컴퓨터에 있는 작은 모델(약 135 MB, 처음 필요할 때 한 번 내려받음)을 사용합니다. 카드에 현재 상태가 표시되며, 전체 설치 패키지가 필요하다고 표시되면 단어로만 불러옵니다.
+- <BzWenben jian="collab.card.title" />: <BzWenben jian="collab.card.desc" />
+- <BzWenben jian="box.memory.runLifecycle" />: 기한이 지난 P1 / P2 메모리를 예약 실행을 기다리지 않고 바로 휴면 상태로 전환합니다.
 - <BzWenben jian="box.memory.purge" />: <BzWenben jian="box.memory.purgeDesc" />
 - <BzWenben jian="box.memory.archiveExport" /> / <BzWenben jian="box.memory.archiveImport" />: 메모리 뱅크 전체를 `.zip` 파일로 다른 컴퓨터에 옮깁니다. <BzWenben jian="box.memory.archiveImportDesc" />
 
@@ -134,15 +137,15 @@ Breezell은 AI에 항목마다 짧은 한 줄(L0)을 보내고, 개요나 전체
 
 ## 일일 사용량을 모두 쓴 경우 {#quota}
 
-슈퍼 메모리에는 일일 사용량이 있습니다. 사용량을 모두 쓰면 모든 슈퍼 메모리 페이지에 <BzWenben jian="box.memory.quotaPausedTitle" />라는 안내가 표시됩니다. 사용량이 갱신될 때까지 채팅에서 새 항목이 자동으로 생성되지 않습니다. 기존 항목은 계속 보고 삭제할 수 있으며, [Rules, Memories & Skills](/prompt-settings)에서 직접 작성하는 규칙과 메모리는 영향을 받지 않습니다.
+슈퍼 메모리에는 일일 사용량이 있습니다. 사용량을 모두 쓰면 모든 슈퍼 메모리 페이지에 <BzWenben jian="box.memory.quotaPausedTitle" />라는 안내가 표시됩니다. 사용량이 갱신될 때까지 채팅에서 새 항목이 자동으로 생성되지 않습니다. 기존 항목은 계속 보고 삭제할 수 있으며, [Rules, Memories & Skills](./prompt-settings)에서 직접 작성하는 규칙과 메모리는 영향을 받지 않습니다.
 
 슈퍼 메모리가 포함된 요금제가 없으면 페이지에 다음과 같이 표시됩니다.
 
-<BzJiyi ye="suoding" />
+<BzJietu ming="ui-memory-locked" />
 
 ## 요약
 
 - 슈퍼 메모리는 사용자 모델의 토큰을 쓰지 않고 대화를 메모리, 스킬, 경험, 궤적, 리소스로 정제합니다.
 - 관련 항목은 이후 요청에 불러오고, 상주 항목(최대 12개, 항상 P0)은 모든 요청에 들어갑니다.
-- P1은 30일, P2는 7일 동안 유지되며 그 안에 다시 확인되지 않으면 만료됩니다. 만료된 항목은 휴면 상태가 되며 복원할 수 있습니다.
-- Box ▸ <BzWenben jian="box.memory.group" />에는 개요, 라이브러리, 컨텍스트 주입 화면, 유지 관리가 있습니다.
+- P1은 30일, P2는 7일 동안 사용되지 않으면 휴면 상태가 됩니다. 휴면 항목도 불러오고 복원할 수 있습니다.
+- Box ▸ <BzWenben jian="box.memory.group" />에는 개요, 라이브러리, 컨텍스트 주입 화면, 기한과 유지 관리가 있습니다.

@@ -1,13 +1,13 @@
 ---
 title: Página Agents
-description: "La página Agents de Breezell (nueva en 1.4.58, actualizada en 1.4.59): las ventanas nuevas se abren con las conversaciones de todos tus proyectos. Cómo cambiar de página, la barra lateral y Git, la agrupación, añadir proyectos, los subagentes, el menú de una conversación, cómo seguir desde aquí las conversaciones de otros proyectos, el lado derecho y los terminales, la barra de la cuenta, los espacios de trabajo de varios proyectos, los avisos de la aprobación automática, la Guía para nuevos usuarios y los límites actuales."
+description: "La página Agents de Breezell: las ventanas nuevas se abren con las conversaciones de todos tus proyectos. Cómo cambiar de página, la barra lateral y Git, la agrupación, añadir proyectos, los subagentes, el menú de una conversación, cómo seguir desde aquí las conversaciones de otros proyectos, el lado derecho y los terminales, la barra de la cuenta, los espacios de trabajo de varios proyectos, los avisos de la aprobación automática, la Guía para nuevos usuarios y los límites actuales."
 ---
 
 # Página Agents
 
 La página Agents es una página de Breezell que reúne **las conversaciones de todos tus proyectos en un solo lugar**. A la izquierda hay una barra lateral con cada proyecto y sus conversaciones. A la derecha está la misma área del editor que en el IDE, donde pueden estar abiertos a la vez archivos, conversaciones y el navegador integrado. Puedes ver qué hace cada IA y cuál te está esperando sin abrir antes la ventana de cada proyecto, y puedes seguir una conversación aquí mismo.
 
-Esta guía describe Breezell 1.4.59 (la página Agents apareció en 1.4.58). Explica cómo cambiar de página, cada parte de la barra lateral, cómo añadir proyectos, el menú de las conversaciones, cómo trabajar con las conversaciones de otros proyectos, el lado derecho y los terminales, la barra de la cuenta, los espacios de trabajo de varios proyectos, la Guía para nuevos usuarios y los límites actuales.
+La página Agents apareció en 1.4.58. Esta página explica cómo cambiar de página, cada parte de la barra lateral, cómo añadir proyectos, el menú contextual de las conversaciones, cómo trabajar con las conversaciones de otros proyectos, el lado derecho y los terminales, la barra de la cuenta, los espacios de trabajo de varios proyectos, la Guía para nuevos usuarios y los límites actuales.
 
 ## Cómo llegar a la página {#open}
 
@@ -38,7 +38,7 @@ Debajo está la sección **Agentes**, que muestra las conversaciones por proyect
 
 - Primero va el proyecto de esta ventana. Después, todos los demás proyectos con conversaciones y los que has añadido tú, empezando por los usados más recientemente.
 - Cada fila de proyecto muestra su entorno (por ejemplo `WSL: ubuntu` o `SSH: host`), cuándo se usó por última vez y un **+**. El **+** (descripción «Nuevo agente en {proyecto}») inicia una conversación nueva en ese proyecto.
-- Cada conversación tiene un punto que indica su estado: **Trabajando**, **Esperando tu respuesta** o inactiva (sin marca). Al lado se muestra su antigüedad, por ejemplo «ahora», «5 min» o «2 h».
+- Cada conversación tiene un punto que indica su estado: **Trabajando**, **Esperando tu respuesta** o inactiva (sin marca). Al lado se muestra su antigüedad, por ejemplo «ahora», «5 min» o «2 h». Las conversaciones se ordenan según la última vez que enviaste un mensaje, así que no cambian de sitio constantemente cuando varios agentes trabajan a la vez. Las que terminan, fallan o se interrumpen en segundo plano tienen un punto de no leído, y además aparece una tarjeta de aviso en una esquina.
 - Cuando un proyecto tiene más conversaciones de las que caben, pulsa **Mostrar más**.
 - Mientras la lista se desplaza, las entradas de arriba y el título **Agentes** se quedan en su sitio; con la agrupación por proyecto, el nombre de un proyecto se queda arriba de la lista hasta que sube el siguiente.
 
@@ -109,6 +109,8 @@ Todo lo que haces aquí se hace en ese proyecto:
 
 Si ese proyecto no tiene una ventana abierta, Breezell abre una en segundo plano sin mostrarla. Se cierra sola cuando lleva un rato inactiva: nada se está ejecutando, nadie la está mirando y no hay archivos sin guardar. Para ver su ventana, haz clic con el botón derecho en el proyecto y elige **Abrir en el IDE**.
 
+Si escribes `@` en el cuadro de mensaje de aquí, se listan los archivos de ese proyecto.
+
 Los enlaces a archivos de sus respuestas abren los archivos de ese proyecto en la línea correcta.
 
 Para trabajar en la ventana propia del proyecto, haz clic con el botón derecho en la conversación y elige **Continuar en su ventana**.
@@ -120,7 +122,7 @@ El lado derecho es el área del editor propia de la página Agents. Archivos, pe
 - Arrastra una conversación de la barra lateral al lado derecho para verla al lado, o usa **Abrir a la derecha** en su menú.
 - El botón de la parte superior de la página (**Mostrar panel derecho** / **Ocultar panel derecho**) lo oculta y lo vuelve a mostrar.
 - Arrastra el borde de la barra lateral para cambiar su ancho y haz doble clic en el borde para restablecerlo. El borde del lado derecho también se puede arrastrar para cambiar su tamaño.
-- Los terminales que abres en esta página (`Ctrl+J`, `` Ctrl+` ``, **Toggle Panel** en la barra de título, **New Terminal**, o **Abrir** en una tarjeta de comando) se abren a la derecha, en el proyecto de la conversación que estás viendo; un proyecto de WSL recibe un terminal de WSL. En el IDE, los terminales de esta ventana vuelven al panel del IDE.
+- Los terminales que abres en esta página (`Ctrl+J`, `` Ctrl+` ``, **Toggle Panel** en la barra de título, **New Terminal**, o **Abrir** en una tarjeta de comando) se abren a la derecha, en el proyecto de la conversación que estás viendo; un proyecto de WSL recibe un terminal de WSL. En el IDE, los terminales de esta ventana vuelven al panel del IDE. En una ventana con varias carpetas, un terminal nuevo empieza en la carpeta activa de la conversación; si no hay ninguna, se te pregunta.
 - En esta página, `Ctrl+Alt+B` abre y cierra el lado derecho.
 
 ## La barra de la cuenta {#account}

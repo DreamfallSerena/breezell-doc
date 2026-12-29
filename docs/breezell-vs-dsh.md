@@ -18,7 +18,7 @@ One of the questions we receive most often is how Breezell differs from DSH (dee
 | Consistency | Experience and quality can vary between extensions | More consistent behavior, design, and release standards |
 | BYOK configuration | Often depends on the native integration or additional community extensions | Unified, lightweight provider and model configuration |
 | Model coverage | Native coverage is narrower without additional integrations | Broad built-in support for providers, API formats, and model capabilities |
-| Built-in workflows | Additional workflows may require plugins or custom assembly | Six integrated modes cover conversation, analysis, planning, autonomous work, causal reasoning, and parallel collaboration |
+| Built-in workflows | Additional workflows may require plugins or custom assembly | Eight integrated modes cover conversation, analysis, planning, autonomous work, causal reasoning, reuse checks, parallel collaboration, and weighing approaches |
 | Security boundary | Depends strongly on each extension's source, permissions, and implementation | The officially maintained core stays within a more controlled boundary |
 | Main trade-off | Greater flexibility requires users to evaluate extensions carefully | Greater control means fixes and features may need to wait for official development |
 
@@ -48,7 +48,7 @@ Breezell treats **Bring Your Own Key (BYOK)** as a first-class product capabilit
 
 Breezell supports a broad range of providers, model families, API formats, reasoning levels, vision capabilities, image models, and video models through the same interface. Compared with native DSH without additional community integrations, Breezell provides wider built-in model coverage and avoids requiring a separate plugin or custom configuration path for every provider.
 
-## Six intelligent modes, built in
+## Eight intelligent modes, built in
 
 | Mode | Purpose |
 | --- | --- |
@@ -56,12 +56,14 @@ Breezell supports a broad range of providers, model families, API formats, reaso
 | **Agent** | Edits files and uses tools autonomously |
 | **Analyze** | Deep analysis without editing |
 | **Plan** | Produces an implementation plan before coding |
-| **Entanglement** | Causal reasoning with emotional awareness |
+| **Entanglement** | Causal reasoning from hypotheses and evidence |
 | **Teams** | Parallel AI teammates for complex tasks |
+| **Myth** | Finds reusable code before writing and reviews changes before answering (usually needs a paid plan) |
+| **DarkSelene** | Takes the problem apart first, then carries it out under review |
 
 These are native Breezell workflows, not mode labels supplied by separate plugins. Users can move from a quick question to analysis, planning, autonomous implementation, causal exploration, or multi-agent collaboration without installing another extension just to add a new working mode.
 
-The modes share Breezell's integrated context, tools, permissions, memory, interface, and task-state infrastructure. This keeps their behavior consistent and lets each mode remain specialized without fragmenting the overall experience.
+The eight modes share Breezell's integrated context, tools, permissions, memory, interface, and task-state infrastructure. This keeps their behavior consistent and lets each mode remain specialized without fragmenting the overall experience.
 
 ## Agent capability
 
