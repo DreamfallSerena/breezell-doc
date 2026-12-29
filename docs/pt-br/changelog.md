@@ -5,6 +5,24 @@ next: false
 
 # Registro de alterações
 
+## 1.4.778 · Hot Update · 2026-12-29
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Conversas longas
+
+- **Menos compressões, no momento certo:** Quando um serviço aceita menos contexto do que você configurou, o Breezell guarda esse limite e avisa você, em vez de comprimir a conversa várias vezes. Diante de um limite por minuto, ele espera e envia de novo, sem comprimir. Quando um serviço informa um uso muito acima do real, a compressão se antecipa com muito menos frequência.
+- **Mais erros resolvidos sozinhos:** O Breezell reconhece mais erros de "conversa longa demais", também em chinês: comprime a conversa e continua, em vez de interrompê-la.
+
+### Estabilidade
+
+- **Continuar após a janela fechar:** Se uma janela fechar ou travar antes de terminar uma resposta, o que foi escrito fica na conversa. Abra de novo e clique em "Continuar resposta".
+
+### Plugins
+
+- **As imagens não piscam mais:** Ao passar de uma imagem para outra da mesma pasta em uma aba do Breezell Office, a página não pisca mais.
+- **Por que um modelo não responde:** Quando o modelo de um plugin não está disponível, a mensagem diz o motivo, por exemplo que você não entrou na conta ou que não há conexão.
+
 ## App do celular 1.0.31 · 2026-12-28
 
 - Ao trabalhar em "Este celular", uma mensagem ao Agent conecta ao seu computador automaticamente, também pelo Breezell remote. Não é mais preciso mudar antes para o computador.

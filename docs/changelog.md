@@ -5,6 +5,24 @@ next: false
 
 # Changelog
 
+## 1.4.778 · Hot Update · 2026-12-29
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Long conversations
+
+- **Fewer, better timed compressions:** When a service takes less context than you set, Breezell remembers its limit and tells you, instead of compressing the conversation again and again. A per-minute limit is waited for and no longer compresses anything, and a service that reports far too much usage brings compression forward much less often.
+- **More errors handled for you:** More kinds of "conversation too long" errors, Chinese ones included, now compress the conversation and carry on instead of stopping it.
+
+### Stability
+
+- **Carry on after a window closed:** If a window closes or crashes before a reply is finished, what was written stays in the conversation. Open it again and press "Continue reply" to go on.
+
+### Plugins
+
+- **Pictures no longer flash:** Going from one picture of a folder to the next in a Breezell Office tab no longer makes the page flash.
+- **Why a model cannot answer:** When a plugin's model is not available, the message says why, for example that you are signed out or the network cannot be reached.
+
 ## Phone app 1.0.31 · 2026-12-28
 
 - Working on "This phone", a message to the Agent now connects to your computer by itself, through Breezell remote too. There is no need to switch to the computer first.
