@@ -5,6 +5,24 @@ next: false
 
 # Changelog
 
+## 1.4.780 · Hot Update · 2026-12-30
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+**This version changes parts of Breezell's core code and performs much better. If you run into a problem, please tell us soon and go back to the previous version: open Box ▸ Updates, check for updates, then pick 1.4.779 under "Switch to another version". If the update is offered again afterwards, press "Not now".**
+
+### Conversation map
+
+- **The map grows while the AI answers:** Once you send a question, the map updates along with the reply instead of waiting for its end, in all three views. Your computer draws it by itself, so it uses no tokens.
+- **The view follows what is being written:** After you drag, zoom or select something, the map stays where you are looking. Press "Follow what is being written" to catch up again.
+
+### Fixes
+
+- **Plugin pages open again:** Breezell Office and the pages of other plugins no longer fail to show because of the error "Could not register service worker".
+- **Smoother when memories are read:** With many memories, the window pauses far less while the AI reads them, and uses less memory.
+- **Works with a wrong computer clock:** Checking your plan no longer fails when the computer's clock is hours off.
+- **Long lists are smoother:** Many changed files, a long Git history or a large code review now open and scroll more smoothly.
+
 ## 1.4.779 · Hot Update · 2026-12-30
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

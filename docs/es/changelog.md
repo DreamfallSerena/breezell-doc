@@ -5,6 +5,24 @@ next: false
 
 # Registro de cambios
 
+## 1.4.780 · Hot Update · 2026-12-30
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+**Esta versión cambia parte del código central y rinde mucho mejor. Si encuentras un problema, avísanos pronto y vuelve a la versión anterior: abre Box ▸ Actualizaciones, busca actualizaciones y elige 1.4.779 en «Cambiar a otra versión». Si se ofrece de nuevo la actualización, pulsa «Ahora no».**
+
+### Mapa de la conversación
+
+- **El mapa crece mientras la IA responde:** Al enviar una pregunta, el mapa se actualiza junto con la respuesta sin esperar a que termine, en las tres vistas. Lo dibuja tu propio equipo, así que no gasta tokens.
+- **La vista sigue lo que se escribe:** Si arrastras, cambias el zoom o seleccionas algo, el mapa se queda donde estás mirando. Pulsa «Seguir lo que se está escribiendo» para volver a alcanzarlo.
+
+### Correcciones
+
+- **Las páginas de los plugins vuelven a abrirse:** Breezell Office y las páginas de otros plugins ya no dejan de mostrarse por el error «Could not register service worker».
+- **Más fluidez al leer recuerdos:** Con muchos recuerdos, la ventana se detiene mucho menos mientras la IA los lee, y usa menos memoria.
+- **Funciona aunque el reloj esté mal:** La comprobación del plan ya no falla cuando el reloj del equipo está desfasado varias horas.
+- **Listas largas más fluidas:** Muchos archivos cambiados, un historial de Git largo o una revisión de código grande se abren y se desplazan con más fluidez.
+
 ## 1.4.779 · Hot Update · 2026-12-30
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
