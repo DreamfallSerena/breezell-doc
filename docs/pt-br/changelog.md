@@ -5,6 +5,22 @@ next: false
 
 # Registro de alterações
 
+## 1.4.779 · Hot Update · 2026-12-30
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Mapa da conversa
+
+- **A conversa como um desenho:** Clique no botão do mapa abaixo de uma resposta, ou escolha "Mostrar como mapa" na linha do título da conversa ou no menu da lista de conversas. O próprio computador desenha o mapa, sem gastar tokens.
+- **Três visualizações:** "Mapa mental" resume uma resposta, "Tela" mostra a conversa inteira com suas ramificações e "Mapa do trabalho" lista os arquivos que a IA leu ou alterou e os comandos que executou. Alterne entre elas no canto superior esquerdo.
+- **Continue a partir do mapa:** Clique em um item para ler, ir para a mensagem, perguntar sobre ele ou continuar dali. Você também pode salvar o mapa como imagem, imagem vetorial ou estrutura de tópicos.
+
+### Correções
+
+- **A janela não trava mais enquanto a IA lê arquivos:** Um arquivo com um texto muito longo sem pontuação nem quebras de linha não deixa mais a janela sem responder, nem prende a conversa por muito tempo na exploração.
+- **Ir para uma mensagem ficou mais preciso:** Ir para uma mensagem pela página de memória do Box funciona mesmo com a conversa ainda abrindo.
+- **Arquivos novos aparecem como novos:** Os arquivos que a IA cria não aparecem mais como modificados.
+
 ## 1.4.778 · Hot Update · 2026-12-29
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.

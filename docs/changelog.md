@@ -5,6 +5,22 @@ next: false
 
 # Changelog
 
+## 1.4.779 · Hot Update · 2026-12-30
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Conversation map
+
+- **See a conversation as a picture:** Press the map button under a reply, or choose "Show as a map" in the conversation's title row or in the menu of the conversation list. Your computer draws it by itself, so it uses no tokens.
+- **Three views:** "Mind map" sums up one reply, "Canvas" shows the whole conversation with its branches, and "Work map" lists the files the AI read or changed and the commands it ran. Switch between them at the top left.
+- **Carry on from the map:** Click an item to read it, go to its message, ask about it or continue from there. You can also save the map as a picture, a vector image or an outline.
+
+### Fixes
+
+- **The window no longer hangs while the AI reads files:** A file with a very long text without punctuation or line breaks no longer stops the window from responding, or holds the conversation at exploring for a long time.
+- **Going to a message lands where it should:** Going to a message from the memory page in Box now works while the conversation is still opening.
+- **New files are listed as new:** Files the AI creates are no longer listed as modified.
+
 ## 1.4.778 · Hot Update · 2026-12-29
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
