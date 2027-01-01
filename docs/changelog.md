@@ -5,6 +5,15 @@ next: false
 
 # Changelog
 
+## 1.4.782 · Hot Update · 2026-12-31
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Chat
+
+- **File names in a reply open:** When the AI lists pictures or files by name, a click opens them from the folder the reply names, also files of your project that Git ignores. If a file cannot be found, Breezell tells you.
+- **Readable in a narrow panel:** A subagent's page now wraps in a narrow panel: its text no longer stands one character wide, and its buttons stay in view.
+
 ## 1.4.781 · Hot Update · 2026-12-31
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

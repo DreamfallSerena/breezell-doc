@@ -5,6 +5,15 @@ next: false
 
 # Registro de alterações
 
+## 1.4.782 · Hot Update · 2026-12-31
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Chat
+
+- **Os nomes de arquivo de uma resposta abrem:** Quando a IA lista imagens ou arquivos pelo nome, um clique os abre da pasta que a resposta cita, também os arquivos do projeto que o Git ignora. Se um arquivo não for encontrado, o Breezell avisa.
+- **Legível em um painel estreito:** A página de um subagente agora se ajusta em um painel estreito: o texto não fica mais com uma letra por linha e os botões continuam à vista.
+
 ## 1.4.781 · Hot Update · 2026-12-31
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
