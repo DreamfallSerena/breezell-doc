@@ -5,6 +5,17 @@ next: false
 
 # Registro de alterações
 
+## 1.4.784 · Hot Update · 2026-12-31
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Chat
+
+- **A compactação não fica mais parada em 95%:** Ao serem compactados, chats muito longos costumavam ficar vários minutos em 95%. Agora continuam em segundos, e Parar funciona na hora durante a compactação.
+- **Chats com imagens não são mais compactados sem parar:** Depois de ver imagens ou capturas de tela, o resultado da compactação é mantido como deve: a IA não compacta de novo a cada passo nem esquece o que já fez.
+- **Execuções longas mais estáveis:** Em tarefas longas, como as que passam a noite rodando, imagens já usadas, subagentes concluídos e terminais fechados liberam a memória em vez de acumular.
+- **Dá para ver o que está em execução:** Em um chat do Claude Code, o comando em execução aparece com o nome e o tempo desse passo, em vez de mostrar «Deciding next step» o tempo todo.
+
 ## 1.4.783 · Hot Update · 2026-12-31
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.

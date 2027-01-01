@@ -5,6 +5,17 @@ next: false
 
 # Registro de cambios
 
+## 1.4.784 · Hot Update · 2026-12-31
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Chat
+
+- **La compresión ya no se queda en el 95 %:** Al comprimirse, los chats muy largos se quedaban a menudo varios minutos en el 95 %. Ahora siguen en pocos segundos, y Detener surte efecto al instante durante la compresión.
+- **Los chats con imágenes ya no se comprimen una y otra vez:** Después de ver imágenes o capturas, el resultado de la compresión se conserva como debe: la IA ya no vuelve a comprimir en cada paso ni olvida lo que había hecho.
+- **Las tareas largas son más estables:** En tareas largas, como las que duran toda la noche, las imágenes ya usadas, los subagentes terminados y los terminales cerrados liberan su memoria en lugar de acumularse.
+- **Se ve qué se está ejecutando:** En un chat de Claude Code, el comando en curso se muestra con su nombre y el tiempo de ese paso, en lugar de «Deciding next step» todo el rato.
+
 ## 1.4.783 · Hot Update · 2026-12-31
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

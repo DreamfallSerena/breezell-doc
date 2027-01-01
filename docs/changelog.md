@@ -5,6 +5,17 @@ next: false
 
 # Changelog
 
+## 1.4.784 · Hot Update · 2026-12-31
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Chat
+
+- **Compression no longer stands at 95%:** Very long chats often stood at 95% for minutes while being compressed. They now go on within seconds, and Stop takes effect at once during a compression.
+- **Chats that looked at pictures are not compressed again and again:** After a chat has looked at pictures or screenshots, its compression is kept as it should be: the AI no longer compresses anew at every step, nor forgets what it did before.
+- **Long runs are steadier:** In long tasks, such as one that runs overnight, pictures no longer needed, finished subagents and closed terminals give their memory back instead of adding up.
+- **You can see what is running:** In a Claude Code chat, a running command is shown with its name and the time of that step, instead of "Deciding next step" all the while.
+
 ## 1.4.783 · Hot Update · 2026-12-31
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
