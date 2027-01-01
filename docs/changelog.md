@@ -5,6 +5,16 @@ next: false
 
 # Changelog
 
+## 1.4.783 · Hot Update · 2026-12-31
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Chat
+
+- **No more waiting forever on a subagent:** When the AI reads a subagent, the main chat or its memories while your computer is busy or the network is down, it goes on with what it has instead of leaving the whole chat standing still.
+- **Progress can be read at any time:** The main agent and its subagents can read each other while the other is still working, without trying again and again.
+- **Pasted text no longer affects the chat record:** Text pasted from Word or a web page may contain special line breaks; the chat is now updated and read correctly with them.
+
 ## 1.4.782 · Hot Update · 2026-12-31
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

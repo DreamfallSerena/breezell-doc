@@ -5,6 +5,16 @@ next: false
 
 # Registro de cambios
 
+## 1.4.783 · Hot Update · 2026-12-31
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Chat
+
+- **El chat ya no se queda parado al leer un subagente:** Cuando la IA lee un subagente, el chat principal o sus recuerdos y el equipo está ocupado o no hay red, sigue con lo que tiene en lugar de dejar parado todo el chat.
+- **El progreso se puede leer en cualquier momento:** El agente principal y sus subagentes pueden leerse mientras el otro sigue trabajando, sin intentarlo una y otra vez.
+- **El texto pegado ya no afecta al registro del chat:** El texto pegado desde Word o una página web puede llevar saltos de línea especiales; ahora el chat se actualiza y se lee bien con ellos.
+
 ## 1.4.782 · Hot Update · 2026-12-31
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
