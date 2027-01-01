@@ -5,6 +5,30 @@ next: false
 
 # Registro de cambios
 
+## 1.4.781 · Hot Update · 2026-12-31
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Chat
+
+- **«Enviar ahora» con una sola pulsación:** Mientras la IA responde, también con subagentes trabajando, «Enviar ahora» en un mensaje en cola muestra al instante que se está enviando, y el mensaje y sus adjuntos ya no vuelven al cuadro de texto.
+- **Editar y reenviar con fluidez:** Cambiar un mensaje enviado y volver a enviarlo ya no se atasca, el cuadro de edición no se cierra solo y basta una pulsación.
+- **Los mensajes anteriores siguen a la vista:** Salta a un mensaje anterior mientras la IA responde y la vista se queda donde estás leyendo.
+- **Fluido tras mucho uso:** Con un historial largo, las ventanas ya no se detienen un momento cada cierto tiempo.
+- **Copiar imágenes vuelve a funcionar:** Se pueden copiar las imágenes del chat, del navegador y de Image Studio.
+- **Progreso correcto cuando Claude Code compacta un chat:** El progreso ya no vuelve a empezar una y otra vez.
+
+### Control de la pantalla
+
+- **Ya no se detiene solo mientras espera:** Cuando la IA espera más tiempo algo en la pantalla, ya no se detiene de repente ni dice que la detuviste tú.
+- **«Ponlo en el escritorio» ya no interrumpe la programación:** Si pides el resultado en el escritorio mientras programas, la IA sigue trabajando con archivos y comandos. Cuando le pides controlar la pantalla, sigue usando solo el ratón y el teclado.
+
+### Otros
+
+- **Actualización del editor:** El editor pasa a VS Code 1.151.1, con sus correcciones de seguridad.
+- **Los pasos se pliegan por completo:** Al cerrar un grupo de pasos en un chat, también se cierra lo que estaba abierto dentro.
+- **Recuerdos correctos tras revertir:** Revertir un mensaje que habías vuelto a enviar ya no recupera el recuerdo antiguo que se había reemplazado.
+
 ## 1.4.780 · Hot Update · 2026-12-30
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

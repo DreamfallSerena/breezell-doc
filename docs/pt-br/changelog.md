@@ -5,6 +5,30 @@ next: false
 
 # Registro de alterações
 
+## 1.4.781 · Hot Update · 2026-12-31
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Chat
+
+- **"Enviar agora" com um só clique:** Enquanto a IA responde, também com subagentes trabalhando, "Enviar agora" em uma mensagem na fila mostra na hora que ela está sendo enviada, e a mensagem e os anexos não voltam mais para a caixa de texto.
+- **Editar e reenviar sem travar:** Alterar uma mensagem enviada e enviá-la de novo não trava mais, a caixa de edição não se fecha sozinha e basta um clique.
+- **Mensagens anteriores continuam à vista:** Vá para uma mensagem anterior enquanto a IA responde, e a tela fica onde você está lendo.
+- **Fluido mesmo após muito uso:** Com um histórico longo, as janelas não param mais por um instante de tempos em tempos.
+- **Copiar imagens voltou a funcionar:** As imagens do chat, do navegador e do Image Studio podem ser copiadas.
+- **Progresso certo quando o Claude Code compacta um chat:** O progresso não recomeça mais repetidamente.
+
+### Controle da tela
+
+- **Não para mais sozinho enquanto espera:** Quando a IA espera mais tempo por algo na tela, ela não para mais de repente nem diz que você a parou.
+- **"Coloque na área de trabalho" não interrompe mais a programação:** Se você pedir o resultado na área de trabalho enquanto programa, a IA continua com arquivos e comandos. Quando você pede para controlar a tela, ela ainda usa só o mouse e o teclado.
+
+### Outros
+
+- **Atualização do editor:** O editor agora usa o VS Code 1.151.1, com as correções de segurança.
+- **As etapas se recolhem por completo:** Ao fechar um grupo de etapas em um chat, o que estava aberto dentro dele também se fecha.
+- **Memórias corretas depois de reverter:** Reverter uma mensagem que você tinha enviado de novo não traz mais de volta a memória antiga que ela havia substituído.
+
 ## 1.4.780 · Hot Update · 2026-12-30
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.

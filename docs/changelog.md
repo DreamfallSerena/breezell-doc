@@ -5,6 +5,30 @@ next: false
 
 # Changelog
 
+## 1.4.781 · Hot Update · 2026-12-31
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Chat
+
+- **One press on "Send now" is enough:** While the AI replies, also with subagents at work, "Send now" on a queued message shows at once that it is being sent, and the message and its attachments no longer come back into the box.
+- **Edit and send again smoothly:** Changing a message you sent and sending it again no longer lags, the edit box stays open, and one press is enough.
+- **Earlier messages stay in view:** Jump to an earlier message while the AI replies, and the view stays where you are reading.
+- **Smooth after long use:** With a long chat history, windows no longer stop for a moment every so often.
+- **Copying pictures works again:** Pictures in the chat, the browser and Image Studio can be copied.
+- **Right progress while Claude Code condenses a chat:** The progress no longer starts over again and again.
+
+### Screen control
+
+- **No longer stops by itself while waiting:** When the AI waits longer for something on the screen, it no longer stops suddenly or says that you stopped it.
+- **"Put it on the desktop" no longer interrupts coding:** Ask for the result on your desktop while coding, and the AI goes on with files and commands. When you ask it to control the screen, it still uses the mouse and keyboard only.
+
+### Other
+
+- **Editor update:** The editor is now based on VS Code 1.151.1, with its security fixes.
+- **Steps fold away completely:** Closing a group of steps in a chat also closes what was opened inside it.
+- **Memories stay right after a revert:** Reverting a message you had sent again no longer brings back the old memory it had replaced.
+
 ## 1.4.780 · Hot Update · 2026-12-30
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
