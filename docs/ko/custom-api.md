@@ -26,6 +26,8 @@ BYOK는 Bring Your Own Key의 줄임말로, "내 키를 직접 가져와서 쓴�
 이 컴퓨터의 Claude Code, Codex, CC Switch, Magpie에 이미 서비스를 설정해 두었나요? 그렇다면 <BzWenben jian="tab.models" /> ▸ <BzWenben jian="settings.accountPool" />을 열고 <BzWenben jian="box.accountPool.import.open" />를 누르세요. 쓸 항목에 체크하고 추가하면 끝입니다.
 
 어떤 중계 서버 웹사이트에는 "Breezell에 추가" 같은 링크가 있습니다. 링크를 클릭하면 Breezell이 먼저 물어봅니다. 동의하면 웹 주소, 키, 모델이 한 번에 채워집니다.
+
+중계 서버를 직접 운영한다면 [중계 서버 원클릭 연결](./relay-link)을 보고 사이트에 이 링크를 두세요.
 :::
 
 ## 자주 나오는 말 여섯 가지 {#words}
@@ -114,6 +116,8 @@ BYOK는 Bring Your Own Key의 줄임말로, "내 키를 직접 가져와서 쓴�
 
 ## 방법 2: 중계 서버, 게이트웨이, 직접 운영하는 서버 {#relay}
 
+중계 서버 사이트에 Breezell 버튼이 있다면 클릭만 해도 자동으로 채워지므로 이 부분은 건너뛰어도 됩니다.
+
 시작하기 전에 다음 세 가지를 준비하세요. 보통 서비스의 설명서나 키 페이지에 적혀 있습니다.
 
 - **웹 주소**. 예: `https://relay.example.com`
@@ -127,7 +131,7 @@ BYOK는 Bring Your Own Key의 줄임말로, "내 키를 직접 가져와서 쓴�
 
 <BzJietu ming="b1-compat" />
 
-추가한 서비스는 카드 한 장이 됩니다(그림의 3). 나중에 고치려면 카드를 클릭한 다음 <BzWenben jian="box.models.editConfig" />을 클릭합니다. 서비스 하나에 카드 한 장이며, 최대 50장까지 만들 수 있습니다.
+추가한 서비스는 카드 한 장이 됩니다(그림의 3). 나중에 고치려면 카드를 클릭한 다음 <BzWenben jian="box.models.editConfig" />을 클릭합니다. 서비스 하나에 카드 한 장이며, 원하는 만큼 만들 수 있습니다.
 
 ### 2. 그림의 번호대로 입력하기
 
@@ -375,7 +379,7 @@ Breezell은 널리 쓰이는 모델을 알고 있어 한도를 자동으로 채�
 네. 서로 영향을 주지 않습니다. 둘 다 모델 메뉴에 나오며, 대화마다 다른 모델을 고를 수 있습니다.
 
 **중계 서버를 여러 개 추가할 수 있나요?**
-네. 중계 서버 하나에 카드 한 장이며, 최대 50장입니다. 같은 중계 서버의 키가 여러 개이고 번갈아 쓰고 싶다면 [계정 풀](./account-pool)을 보세요.
+네. 중계 서버 하나에 카드 한 장이며, 원하는 만큼 추가할 수 있습니다. 같은 중계 서버의 키가 여러 개이고 번갈아 쓰고 싶다면 [계정 풀](./account-pool)을 보세요.
 
 **돈은 누구에게 내나요?**
 나에게 키를 발급한 서비스에 냅니다. Breezell 사용 한도는 줄어들지 않습니다. 토큰을 얼마나 썼는지는 <BzWenben jian="tab.models" /> ▸ <BzWenben jian="box.usage.tab.tokens" />에서 볼 수 있습니다.

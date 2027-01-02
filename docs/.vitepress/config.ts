@@ -1,5 +1,5 @@
 import { defineConfig } from "vitepress";
-import { duoyuyanpeizhi } from "./duoyuyan";
+import { duoyuyanpeizhi, guideMatch, sidebarOf } from "./duoyuyan";
 
 export default defineConfig({
   title: "Breezell Docs",
@@ -79,7 +79,7 @@ export default defineConfig({
       {
         text: "Guide",
         link: "/introduction",
-        activeMatch: "^/(introduction|settings-page-language-settings|custom-api|custom-model-vision|prompt-settings|feature-options-overview|phone-guide|dialog-box-overview|super-memory|mode-selection|entanglement-mode-overview|project-group|agents-page|git)(/|$)",
+        activeMatch: guideMatch("root"),
       },
       { text: "About", link: "/about" },
       { text: "Contact", link: "/contact" },
@@ -102,188 +102,7 @@ export default defineConfig({
         ariaLabel: "Official website",
       },
     ],
-    sidebar: {
-      "/about": [
-        {
-          text: "About",
-          items: [{ text: "About", link: "/about" }],
-        },
-        {
-          text: "Get Started",
-          items: [
-            { text: "Introduction", link: "/introduction" },
-            { text: "Language Settings", link: "/settings-page-language-settings" },
-            { text: "Custom API (BYOK)", link: "/custom-api" },
-            { text: "Custom Model Vision", link: "/custom-model-vision" },
-            { text: "Prompt & Skill Settings", link: "/prompt-settings" },
-            { text: "Feature Options Overview", link: "/feature-options-overview" },
-            { text: "Phone & Self-Hosted Servers", link: "/phone-guide" },
-          ],
-        },
-        {
-          text: "Advanced Operations",
-          items: [
-            { text: "Dialog Box Overview", link: "/dialog-box-overview" },
-            { text: "Super Memory", link: "/super-memory" },
-            { text: "Mode Selection", link: "/mode-selection" },
-            { text: "Project Group and Shared Memories", link: "/project-group" },
-            { text: "Agents Page", link: "/agents-page" },
-            { text: "Git", link: "/git" },
-          ],
-        },
-        {
-          text: "Mode Guides",
-          items: [
-            { text: "Entanglement Mode Overview", link: "/entanglement-mode-overview" },
-          ],
-        },
-        {
-          text: "Plugins",
-          items: [{ text: "Plugins", link: "/plugins" }],
-        },
-        {
-          text: "Announcements",
-          items: [
-            { text: "Version 1.2.8 Access Update", link: "/version-1-2-8-access-update" },
-          { text: "How to Invite New Users", link: "/invite-new-users" },
-          ],
-        },
-      ],
-      "/contact": [
-        {
-          text: "Contact",
-          items: [{ text: "Contact", link: "/contact" }],
-        },
-        {
-          text: "Get Started",
-          items: [
-            { text: "Introduction", link: "/introduction" },
-            { text: "Language Settings", link: "/settings-page-language-settings" },
-            { text: "Custom API (BYOK)", link: "/custom-api" },
-            { text: "Custom Model Vision", link: "/custom-model-vision" },
-            { text: "Prompt & Skill Settings", link: "/prompt-settings" },
-            { text: "Feature Options Overview", link: "/feature-options-overview" },
-            { text: "Phone & Self-Hosted Servers", link: "/phone-guide" },
-          ],
-        },
-        {
-          text: "Advanced Operations",
-          items: [
-            { text: "Dialog Box Overview", link: "/dialog-box-overview" },
-            { text: "Super Memory", link: "/super-memory" },
-            { text: "Mode Selection", link: "/mode-selection" },
-            { text: "Project Group and Shared Memories", link: "/project-group" },
-            { text: "Agents Page", link: "/agents-page" },
-            { text: "Git", link: "/git" },
-          ],
-        },
-        {
-          text: "Mode Guides",
-          items: [
-            { text: "Entanglement Mode Overview", link: "/entanglement-mode-overview" },
-          ],
-        },
-        {
-          text: "Plugins",
-          items: [{ text: "Plugins", link: "/plugins" }],
-        },
-        {
-          text: "Announcements",
-          items: [
-            { text: "Version 1.2.8 Access Update", link: "/version-1-2-8-access-update" },
-          { text: "How to Invite New Users", link: "/invite-new-users" },
-          ],
-        },
-      ],
-      "/changelog": [
-        {
-          text: "Changelog",
-          items: [{ text: "Changelog", link: "/changelog" }],
-        },
-        {
-          text: "Get Started",
-          items: [
-            { text: "Introduction", link: "/introduction" },
-            { text: "Language Settings", link: "/settings-page-language-settings" },
-            { text: "Custom API (BYOK)", link: "/custom-api" },
-            { text: "Custom Model Vision", link: "/custom-model-vision" },
-            { text: "Prompt & Skill Settings", link: "/prompt-settings" },
-            { text: "Feature Options Overview", link: "/feature-options-overview" },
-            { text: "Phone & Self-Hosted Servers", link: "/phone-guide" },
-          ],
-        },
-        {
-          text: "Advanced Operations",
-          items: [
-            { text: "Dialog Box Overview", link: "/dialog-box-overview" },
-            { text: "Super Memory", link: "/super-memory" },
-            { text: "Mode Selection", link: "/mode-selection" },
-            { text: "Project Group and Shared Memories", link: "/project-group" },
-            { text: "Agents Page", link: "/agents-page" },
-            { text: "Git", link: "/git" },
-          ],
-        },
-        {
-          text: "Mode Guides",
-          items: [
-            { text: "Entanglement Mode Overview", link: "/entanglement-mode-overview" },
-          ],
-        },
-        {
-          text: "Plugins",
-          items: [{ text: "Plugins", link: "/plugins" }],
-        },
-        {
-          text: "Announcements",
-          items: [
-            { text: "Version 1.2.8 Access Update", link: "/version-1-2-8-access-update" },
-          { text: "How to Invite New Users", link: "/invite-new-users" },
-          ],
-        },
-      ],
-      "/": [
-        {
-          text: "Get Started",
-          items: [
-            { text: "Introduction", link: "/introduction" },
-            { text: "Language Settings", link: "/settings-page-language-settings" },
-            { text: "Custom API (BYOK)", link: "/custom-api" },
-            { text: "Custom Model Vision", link: "/custom-model-vision" },
-            { text: "Prompt & Skill Settings", link: "/prompt-settings" },
-            { text: "Feature Options Overview", link: "/feature-options-overview" },
-            { text: "Phone & Self-Hosted Servers", link: "/phone-guide" },
-          ],
-        },
-        {
-          text: "Advanced Operations",
-          items: [
-            { text: "Dialog Box Overview", link: "/dialog-box-overview" },
-            { text: "Super Memory", link: "/super-memory" },
-            { text: "Mode Selection", link: "/mode-selection" },
-            { text: "Project Group and Shared Memories", link: "/project-group" },
-            { text: "Agents Page", link: "/agents-page" },
-            { text: "Git", link: "/git" },
-          ],
-        },
-        {
-          text: "Mode Guides",
-          items: [
-            { text: "Entanglement Mode Overview", link: "/entanglement-mode-overview" },
-          ],
-        },
-        {
-          text: "Plugins",
-          items: [{ text: "Plugins", link: "/plugins" }],
-        },
-        {
-          text: "Announcements",
-          items: [
-            { text: "Version 1.2.8 Access Update", link: "/version-1-2-8-access-update" },
-          { text: "How to Invite New Users", link: "/invite-new-users" },
-          ],
-        },
-      ],
-    },
+    sidebar: sidebarOf("root"),
     docFooter: {
       prev: true,
       next: true,
@@ -294,7 +113,7 @@ export default defineConfig({
     lightModeSwitchTitle: "Switch to light theme",
     darkModeSwitchTitle: "Switch to dark theme",
     editLink: {
-      pattern: "https://github.com/Evavic44/adocs/edit/main/docs/:path",
+      pattern: "https://github.com/DreamfallSerena/breezell-doc/edit/main/docs/:path",
       text: "Edit this page on GitHub",
     },
   },

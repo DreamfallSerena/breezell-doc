@@ -427,3 +427,9 @@ html[lang="zh-TW"] .VPNavBarTranslations .button .text::after {
     display: none;
   }
 }
+
+/* A line to copy (```text:no-line-numbers) is shown whole, not cut off behind a scroll bar. */
+.vp-doc div.language-text:not(.line-numbers-mode) code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

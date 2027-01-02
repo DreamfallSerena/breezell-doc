@@ -26,6 +26,8 @@ BYOK 是 Bring Your Own Key 的縮寫，意思就是「自己帶金鑰」。
 這台電腦的 Claude Code、Codex、CC Switch 或 Magpie 如果已經設定好服務商，請打開 <BzWenben jian="tab.models" /> ▸ <BzWenben jian="settings.accountPool" />，按 <BzWenben jian="box.accountPool.import.open" />，勾選後加入即可。
 
 有些中轉站的網站也提供「加入 Breezell」的連結。點下去後 Breezell 會先問你，你同意後才把網址、金鑰和模型一次填好。
+
+你自己經營中轉站？看[中轉站一鍵接入](./relay-link)，在你的網站放上這個連結。
 :::
 
 ## 六個常見的詞 {#words}
@@ -114,6 +116,8 @@ BYOK 是 Bring Your Own Key 的縮寫，意思就是「自己帶金鑰」。
 
 ## 方法二：中轉站、閘道或自己架的服務 {#relay}
 
+你的中轉站有 Breezell 按鈕嗎？點一下就會自動填好，可以跳過這一節。
+
 開始之前，先準備好這三樣。通常寫在服務的說明文件或金鑰頁面裡：
 
 - **網址**，例如 `https://relay.example.com`
@@ -127,7 +131,7 @@ BYOK 是 Bring Your Own Key 的縮寫，意思就是「自己帶金鑰」。
 
 <BzJietu ming="b1-compat" />
 
-加過的服務會變成一張卡片（圖中 3）。以後要修改，點卡片，再點 <BzWenben jian="box.models.editConfig" />。一個服務一張卡片，最多 50 張。
+加過的服務會變成一張卡片（圖中 3）。以後要修改，點卡片，再點 <BzWenben jian="box.models.editConfig" />。一個服務一張卡片，想加幾張都可以。
 
 ### 2. 照著圖上的數字填
 
@@ -375,7 +379,7 @@ Breezell 認得常見的模型，會自動填好限制，大多數人不需要�
 可以。它們互不影響，都會出現在模型選單裡，每個對話可以選不同的模型。
 
 **可以加好幾個中轉站嗎？**
-可以，一個中轉站一張卡片，最多 50 張。同一個中轉站有好幾把金鑰，想輪流使用時，請看[帳號池](./account-pool)。
+可以，一個中轉站一張卡片，想加幾張都可以。同一個中轉站有好幾把金鑰，想輪流使用時，請看[帳號池](./account-pool)。
 
 **錢是付給誰？**
 付給發金鑰給你的那個服務，不會扣 Breezell 的額度。用了多少 token，可以在 <BzWenben jian="tab.models" /> ▸ <BzWenben jian="box.usage.tab.tokens" /> 查看。

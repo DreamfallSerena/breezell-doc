@@ -7,10 +7,14 @@ import biaoji from "./jietu.json";
 const props = defineProps<{ ming: string; alt?: string }>();
 const { localeIndex, isDark } = useData();
 const YUYAN: Record<string, string> = { root: "en", "zh-hans": "zh", "zh-hant": "zh-TW", ja: "ja", ko: "ko", es: "es", "pt-br": "pt-BR", ru: "ru" };
-// 官網只有英文，它的截圖（web- 開頭，由 tools/shots/capture-site.mjs 截出）各語言共用
-const yuyan = computed(() => (props.ming.startsWith("web-") ? "site" : (YUYAN[localeIndex.value] ?? "en")));
 type Biao = { w: number; h: number; marks: { x: number; y: number; w: number; h: number; n: number }[] };
-const shuju = (zhuti: string) => (biaoji as Record<string, Record<string, Record<string, Biao>>>)[yuyan.value]?.[zhuti]?.[props.ming];
+const pictures = biaoji as Record<string, Record<string, Record<string, Biao>>>;
+// 官網只有英文，它的截圖（web- 開頭，由 tools/shots/capture-site.mjs 截出）各語言共用；這個語言沒有的圖（例如面板沒有這個語言）用英文的
+const yuyan = computed(() => {
+  const own = YUYAN[localeIndex.value] ?? "en";
+  return props.ming.startsWith("web-") ? "site" : pictures[own]?.light?.[props.ming] ? own : "en";
+});
+const shuju = (zhuti: string) => pictures[yuyan.value]?.[zhuti]?.[props.ming];
 const tu = (zhuti: string) => withBase(`/custom-api/shots/${yuyan.value}/${zhuti}/${props.ming}.webp`);
 </script>
 <template>

@@ -567,7 +567,16 @@
   "browserPanel.pickLocalHtml": "Pick local HTML file to preview",
   "browserPanel.openBlank": "Blank tab",
   "browserPanel.quickSection": "Quick preview",
-  "browserPanel.recentSection": "Recent"
+  "browserPanel.recentSection": "Recent",
+  "customApiLink.name": "Name",
+  "customApiLink.address": "Address",
+  "customApiLink.protocol": "Protocol",
+  "customApiLink.key": "Key",
+  "customApiLink.add": "Add",
+  "customApiLink.open": "Open in Box",
+  "customApiLink.problem.baseUrl": "it has no valid http(s) address",
+  "customApiLink.problem.apiKey": "it has no valid key",
+  "customApiLink.problem.protocol": "its protocol is not openai, openai-responses, anthropic or gemini"
  },
  "zh-hans": {
   "box.title": "Breezell 设置",
@@ -1137,7 +1146,16 @@
   "browserPanel.pickLocalHtml": "选择本地 HTML 文件预览",
   "browserPanel.openBlank": "空白页",
   "browserPanel.quickSection": "快捷预览",
-  "browserPanel.recentSection": "最近访问"
+  "browserPanel.recentSection": "最近访问",
+  "customApiLink.name": "名称",
+  "customApiLink.address": "地址",
+  "customApiLink.protocol": "协议",
+  "customApiLink.key": "密钥",
+  "customApiLink.add": "添加",
+  "customApiLink.open": "在 Box 中打开",
+  "customApiLink.problem.baseUrl": "它没有有效的 http(s) 地址",
+  "customApiLink.problem.apiKey": "它没有有效的密钥",
+  "customApiLink.problem.protocol": "它的协议不是 openai、openai-responses、anthropic 或 gemini"
  },
  "zh-hant": {
   "box.title": "Breezell 設定",
@@ -1707,7 +1725,16 @@
   "browserPanel.pickLocalHtml": "選擇本機 HTML 檔案預覽",
   "browserPanel.openBlank": "空白頁",
   "browserPanel.quickSection": "快速預覽",
-  "browserPanel.recentSection": "最近造訪"
+  "browserPanel.recentSection": "最近造訪",
+  "customApiLink.name": "名稱",
+  "customApiLink.address": "位址",
+  "customApiLink.protocol": "協定",
+  "customApiLink.key": "金鑰",
+  "customApiLink.add": "加入",
+  "customApiLink.open": "在 Box 中開啟",
+  "customApiLink.problem.baseUrl": "它沒有有效的 http(s) 位址",
+  "customApiLink.problem.apiKey": "它沒有有效的金鑰",
+  "customApiLink.problem.protocol": "它的協定不是 openai、openai-responses、anthropic 或 gemini"
  },
  "ja": {
   "box.title": "Breezell 設定",
@@ -2277,7 +2304,16 @@
   "browserPanel.pickLocalHtml": "ローカル HTML ファイルを選択",
   "browserPanel.openBlank": "空のタブ",
   "browserPanel.quickSection": "クイックプレビュー",
-  "browserPanel.recentSection": "最近の履歴"
+  "browserPanel.recentSection": "最近の履歴",
+  "customApiLink.name": "名前",
+  "customApiLink.address": "アドレス",
+  "customApiLink.protocol": "プロトコル",
+  "customApiLink.key": "キー",
+  "customApiLink.add": "追加",
+  "customApiLink.open": "Box で開く",
+  "customApiLink.problem.baseUrl": "有効な http(s) アドレスがありません",
+  "customApiLink.problem.apiKey": "有効なキーがありません",
+  "customApiLink.problem.protocol": "プロトコルが openai、openai-responses、anthropic、gemini のいずれでもありません"
  },
  "ko": {
   "box.title": "Breezell 설정",
@@ -2847,7 +2883,16 @@
   "browserPanel.pickLocalHtml": "미리 볼 로컬 HTML 파일 선택",
   "browserPanel.openBlank": "빈 탭",
   "browserPanel.quickSection": "빠른 미리보기",
-  "browserPanel.recentSection": "최근 방문"
+  "browserPanel.recentSection": "최근 방문",
+  "customApiLink.name": "이름",
+  "customApiLink.address": "주소",
+  "customApiLink.protocol": "프로토콜",
+  "customApiLink.key": "키",
+  "customApiLink.add": "추가",
+  "customApiLink.open": "Box에서 열기",
+  "customApiLink.problem.baseUrl": "유효한 http(s) 주소가 없습니다",
+  "customApiLink.problem.apiKey": "유효한 키가 없습니다",
+  "customApiLink.problem.protocol": "프로토콜이 openai, openai-responses, anthropic, gemini 중 하나가 아닙니다"
  },
  "es": {
   "box.title": "Ajustes de Breezell",
@@ -3417,7 +3462,16 @@
   "browserPanel.pickLocalHtml": "Elegir archivo HTML local",
   "browserPanel.openBlank": "Pestaña vacía",
   "browserPanel.quickSection": "Vista rápida",
-  "browserPanel.recentSection": "Recientes"
+  "browserPanel.recentSection": "Recientes",
+  "customApiLink.name": "Nombre",
+  "customApiLink.address": "Dirección",
+  "customApiLink.protocol": "Protocolo",
+  "customApiLink.key": "Clave",
+  "customApiLink.add": "Añadir",
+  "customApiLink.open": "Abrir en Box",
+  "customApiLink.problem.baseUrl": "no tiene una dirección http(s) válida",
+  "customApiLink.problem.apiKey": "no tiene una clave válida",
+  "customApiLink.problem.protocol": "su protocolo no es openai, openai-responses, anthropic ni gemini"
  },
  "pt-br": {
   "box.title": "Configurações do Breezell",
@@ -3987,7 +4041,16 @@
   "browserPanel.pickLocalHtml": "Escolher arquivo HTML local",
   "browserPanel.openBlank": "Guia em branco",
   "browserPanel.quickSection": "Pré-visualização rápida",
-  "browserPanel.recentSection": "Recentes"
+  "browserPanel.recentSection": "Recentes",
+  "customApiLink.name": "Nome",
+  "customApiLink.address": "Endereço",
+  "customApiLink.protocol": "Protocolo",
+  "customApiLink.key": "Chave",
+  "customApiLink.add": "Adicionar",
+  "customApiLink.open": "Abrir no Box",
+  "customApiLink.problem.baseUrl": "ele não tem um endereço http(s) válido",
+  "customApiLink.problem.apiKey": "ele não tem uma chave válida",
+  "customApiLink.problem.protocol": "o protocolo dele não é openai, openai-responses, anthropic nem gemini"
  },
  "ru": {
   "box.title": "Настройки Breezell",
@@ -4557,6 +4620,15 @@
   "browserPanel.pickLocalHtml": "Выбрать локальный HTML-файл",
   "browserPanel.openBlank": "Пустая вкладка",
   "browserPanel.quickSection": "Быстрый предпросмотр",
-  "browserPanel.recentSection": "Недавние"
+  "browserPanel.recentSection": "Недавние",
+  "customApiLink.name": "Название",
+  "customApiLink.address": "Адрес",
+  "customApiLink.protocol": "Протокол",
+  "customApiLink.key": "Ключ",
+  "customApiLink.add": "Добавить",
+  "customApiLink.open": "Открыть в Box",
+  "customApiLink.problem.baseUrl": "в ней нет правильного адреса http(s)",
+  "customApiLink.problem.apiKey": "в ней нет правильного ключа",
+  "customApiLink.problem.protocol": "её протокол — не openai, openai-responses, anthropic или gemini"
  }
 }

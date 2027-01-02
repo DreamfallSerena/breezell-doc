@@ -26,6 +26,8 @@ First see which of these you have, then jump to that section:
 If Claude Code, Codex, CC Switch or Magpie on this computer already has providers set up, open <BzWenben jian="tab.models" /> ▸ <BzWenben jian="settings.accountPool" />, click <BzWenben jian="box.accountPool.import.open" />, tick the ones you want and add them.
 
 Some relay websites also have an "Add to Breezell" link. When you click it, Breezell asks you first. Only after you agree does it fill in the address, the key and the models for you, all at once.
+
+Do you run a relay yourself? [One-Click Setup for Relays](./relay-link) shows how to put this link on your site.
 :::
 
 ## Six words you will see often {#words}
@@ -114,6 +116,8 @@ The setup is done. Go on to [Use it in chat](#use-claude-in-chat).
 
 ## Method 2: A relay, a gateway or your own service {#relay}
 
+Does your relay's site have a Breezell button? Click it and everything is filled in for you, so you can skip this section.
+
 Before you start, get these three things ready. You can usually find them in the service's instructions or on its key page:
 
 - **The web address**, for example `https://relay.example.com`
@@ -127,7 +131,7 @@ Before you start, get these three things ready. You can usually find them in the
 
 <BzJietu ming="b1-compat" />
 
-A service you have added becomes a card (3 in the picture). To change it later, click the card, then <BzWenben jian="box.models.editConfig" />. Each service gets one card, and you can have up to 50.
+A service you have added becomes a card (3 in the picture). To change it later, click the card, then <BzWenben jian="box.models.editConfig" />. Each service gets one card, and you can add as many as you need.
 
 ### 2. Fill in the form, following the numbers in the picture
 
@@ -375,7 +379,7 @@ You can write numbers as `128k` or `1m`. Do not enter a number larger than the r
 Yes. They do not affect each other. Both appear in the model menu, and each conversation can use a different model.
 
 **Can I add several relays?**
-Yes. Each relay gets one card, and you can have up to 50. If you have several keys for one relay and want them used in turn, see [Account Pool](./account-pool).
+Yes. Each relay gets one card, and you can add as many as you need. If you have several keys for one relay and want them used in turn, see [Account Pool](./account-pool).
 
 **Who do I pay?**
 You pay the service that gave you the key. Your Breezell quota is not charged. You can see how many tokens you used under <BzWenben jian="tab.models" /> ▸ <BzWenben jian="box.usage.tab.tokens" />.

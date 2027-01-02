@@ -13,6 +13,7 @@ type yuyanwenben = {
   kaishi: string;
   yuyanshezhi: string;
   zidingyiapi: string;
+  relayLink: string;
   zidingyishijue: string;
   tishicishezhi: string;
   gongnengxuanxiang: string;
@@ -54,6 +55,7 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     kaishi: "Get Started",
     yuyanshezhi: "Language Settings",
     zidingyiapi: "Custom API (BYOK)",
+    relayLink: "One-Click Setup for Relays",
     zidingyishijue: "Custom Model Vision",
     tishicishezhi: "Prompt & Skill Settings",
     gongnengxuanxiang: "Feature Options Overview",
@@ -93,6 +95,7 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     kaishi: "はじめに",
     yuyanshezhi: "言語設定",
     zidingyiapi: "カスタム API（BYOK）",
+    relayLink: "中継サーバーのワンクリック設定",
     zidingyishijue: "カスタムモデルの視覚機能",
     tishicishezhi: "プロンプトとスキルの設定",
     gongnengxuanxiang: "機能オプションの概要",
@@ -132,6 +135,7 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     kaishi: "시작하기",
     yuyanshezhi: "언어 설정",
     zidingyiapi: "사용자 지정 API (BYOK)",
+    relayLink: "중계 서버 원클릭 연결",
     zidingyishijue: "사용자 지정 모델 비전",
     tishicishezhi: "프롬프트 및 스킬 설정",
     gongnengxuanxiang: "기능 옵션 개요",
@@ -171,6 +175,7 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     kaishi: "Primeros pasos",
     yuyanshezhi: "Configuración de idioma",
     zidingyiapi: "API personalizada (BYOK)",
+    relayLink: "Configuración con un clic para relays",
     zidingyishijue: "Visión para modelos personalizados",
     tishicishezhi: "Configuración de instrucciones y habilidades",
     gongnengxuanxiang: "Resumen de opciones",
@@ -210,6 +215,7 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     kaishi: "Primeiros passos",
     yuyanshezhi: "Configurações de idioma",
     zidingyiapi: "API personalizada (BYOK)",
+    relayLink: "Configuração com um clique para relays",
     zidingyishijue: "Visão para modelos personalizados",
     tishicishezhi: "Configurações de prompt e habilidades",
     gongnengxuanxiang: "Visão geral das opções",
@@ -249,6 +255,7 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     kaishi: "Начало работы",
     yuyanshezhi: "Настройки языка",
     zidingyiapi: "Пользовательский API (BYOK)",
+    relayLink: "Подключение ретранслятора в один клик",
     zidingyishijue: "Зрение для пользовательских моделей",
     tishicishezhi: "Настройки промптов и навыков",
     gongnengxuanxiang: "Обзор параметров",
@@ -288,6 +295,7 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     kaishi: "快速开始",
     yuyanshezhi: "语言设置",
     zidingyiapi: "自定义 API（BYOK）",
+    relayLink: "中转站一键接入",
     zidingyishijue: "自定义模型视觉",
     tishicishezhi: "提示词和技能设置",
     gongnengxuanxiang: "功能选项概览",
@@ -327,6 +335,7 @@ const yuyanwenben: Record<string, yuyanwenben> = {
     kaishi: "快速開始",
     yuyanshezhi: "語言設定",
     zidingyiapi: "自訂 API（BYOK）",
+    relayLink: "中轉站一鍵接入",
     zidingyishijue: "自訂模型視覺",
     tishicishezhi: "提示詞和技能設定",
     gongnengxuanxiang: "功能選項總覽",
@@ -378,6 +387,7 @@ function qudebianlan(luyou: string, wenben: yuyanwenben) {
     { text: wenben.kaishi, link: lianjie("/introduction") },
     { text: wenben.yuyanshezhi, link: lianjie("/settings-page-language-settings") },
     { text: wenben.zidingyiapi, link: lianjie("/custom-api") },
+    { text: wenben.relayLink, link: lianjie("/relay-link") },
     { text: wenben.zhanghao, link: lianjie("/accounts-and-usage") },
     { text: wenben.zhanghaochi, link: lianjie("/account-pool") },
     { text: wenben.zidingyishijue, link: lianjie("/custom-model-vision") },
@@ -451,13 +461,20 @@ function qudebianlan(luyou: string, wenben: yuyanwenben) {
   };
 }
 
+// The side bar of one language, English ("root") too: one list of pages for all of them.
+export const sidebarOf = (route: string) => qudebianlan(route, yuyanwenben[route]);
+
+// "Guide" in the top bar is marked on every page the guide's side bar lists.
+export function guideMatch(route: string) {
+  const pages = sidebarOf(route)[qudelianjie(route, "/")].flatMap((group) => group.items.map((item) => item.link));
+  return `^(${pages.join("|")})(/|$)`;
+}
+
 export function qudezhutipeizhi(luyou: string) {
   const wenben = yuyanwenben[luyou];
   const jiemian = jiemianwenben[luyou as keyof typeof jiemianwenben];
   const lianjie = (lujing: string) => qudelianjie(luyou, lujing);
-  const zhinanzhengze = luyou === "root"
-    ? "^/(introduction|settings-page-language-settings|custom-api|custom-model-vision|prompt-settings|feature-options-overview|phone-guide|dialog-box-overview|super-memory|mode-selection|entanglement-mode-overview|project-group|agents-page|git)(/|$)"
-    : `^/${luyou}/(introduction|settings-page-language-settings|custom-api|custom-model-vision|prompt-settings|feature-options-overview|phone-guide|dialog-box-overview|super-memory|mode-selection|entanglement-mode-overview|project-group|agents-page|git)(/|$)`;
+  const zhinanzhengze = guideMatch(luyou);
 
   return {
     search: {

@@ -26,6 +26,8 @@ Mira cuál de estos casos es el tuyo y salta a esa sección:
 Si en este ordenador Claude Code, Codex, CC Switch o Magpie ya tienen proveedores configurados, abre <BzWenben jian="tab.models" /> ▸ <BzWenben jian="settings.accountPool" />, pulsa <BzWenben jian="box.accountPool.import.open" />, marca los que quieras y añádelos.
 
 Las webs de algunos relays también tienen un enlace para «añadir a Breezell». Al pulsarlo, Breezell primero te pregunta. Solo si aceptas, rellena de una vez la dirección, la clave y los modelos.
+
+¿Gestionas un relay? En [Configuración con un clic para relays](./relay-link) se explica cómo poner este enlace en tu web.
 :::
 
 ## Seis palabras que verás a menudo {#words}
@@ -114,6 +116,8 @@ Ya está configurado. Sigue en [Usarlo en una conversación](#use-claude-in-chat
 
 ## Método 2: relay, pasarela o servicio propio {#relay}
 
+¿La web de tu relay tiene un botón de Breezell? Púlsalo y todo se rellena solo; puedes saltarte esta sección.
+
 Antes de empezar, ten a mano estas tres cosas. Suelen estar en las instrucciones del servicio o en la página de las claves:
 
 - **La dirección web**, por ejemplo `https://relay.example.com`
@@ -127,7 +131,7 @@ Antes de empezar, ten a mano estas tres cosas. Suelen estar en las instrucciones
 
 <BzJietu ming="b1-compat" />
 
-Cada servicio que añades se convierte en una tarjeta (3 en la imagen). Para cambiar algo más tarde, pulsa la tarjeta y después <BzWenben jian="box.models.editConfig" />. Hay una tarjeta por servicio, hasta 50.
+Cada servicio que añades se convierte en una tarjeta (3 en la imagen). Para cambiar algo más tarde, pulsa la tarjeta y después <BzWenben jian="box.models.editConfig" />. Hay una tarjeta por servicio y puedes añadir todas las que necesites.
 
 ### 2. Rellena según los números de la imagen
 
@@ -375,7 +379,7 @@ Los números se pueden escribir como `128k` o `1m`. No pongas más de lo que per
 Sí. No se estorban entre sí. Los dos aparecen en el menú de modelos y en cada conversación puedes elegir un modelo distinto.
 
 **¿Puedo añadir varios relays?**
-Sí, una tarjeta por relay, hasta 50. Si tienes varias claves del mismo relay y quieres usarlas por turnos, consulta [Pool de cuentas](./account-pool).
+Sí, una tarjeta por relay, y puedes añadir todas las que necesites. Si tienes varias claves del mismo relay y quieres usarlas por turnos, consulta [Pool de cuentas](./account-pool).
 
 **¿A quién le pago?**
 Al servicio que te dio la clave. No se descuenta de la cuota de Breezell. Puedes ver los tokens que has usado en <BzWenben jian="tab.models" /> ▸ <BzWenben jian="box.usage.tab.tokens" />.
