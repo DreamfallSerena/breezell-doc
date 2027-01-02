@@ -5,6 +5,31 @@ next: false
 
 # Registro de cambios
 
+## 1.4.785 · Hot Update · 2027-01-01
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+**Esta versión cambia gran parte del código central y mejora el uso de Codex. Si encuentras un problema, vuelve a la versión anterior y avísanos: abre Box ▸ Actualizaciones, busca actualizaciones y elige 1.4.784 en «Cambiar a otra versión». Si se ofrece de nuevo la actualización, pulsa «Ahora no».**
+
+### Chat
+
+- **Codex y GPT ya no dan vueltas en círculo:** En tareas largas con una sesión de Codex u otros modelos GPT, la IA podía olvidar archivos que acababa de leer cuando se había usado más o menos la mitad del chat, y mirar los mismos una y otra vez. Está corregido. Si aun así vuelve a consultar lo mismo repetidamente, Breezell primero se lo indica y, si no avanza, la detiene.
+- **Los resúmenes quedan a la vista:** Cuando la IA había escrito su resumen y un comando en segundo plano le hacía añadir una frase más, el resumen quedaba plegado bajo «Worked for». Ahora se queda fuera.
+- **Se ve cómo avanza la comprobación de una revisión:** Mientras se comprueban los hallazgos, se ven el paso en curso y el tiempo que lleva. Si falla, se intenta una vez más; si vuelve a fallar, se indica el motivo y «Repetir solo la comprobación» evita repetir toda la revisión.
+
+### Código
+
+- **La búsqueda acierta antes:** Cuando la IA busca en tu código, los resultados más relevantes aparecen primero. Si no encuentra nada, vuelve a buscar por sí sola de otra manera y muestra nombres parecidos. También puede leer una función o clase directamente por su nombre.
+- **Los archivos de solo lectura se indican como tales:** Si la IA debe cambiar un archivo que marcaste como de solo lectura, ahora dice que no puede, en lugar de mostrar el cambio como hecho mientras el archivo sigue igual.
+
+### Estabilidad y rendimiento
+
+- **Los archivos grandes usan menos memoria:** Al cambiar un archivo muy grande ahora solo se procesa la parte que cambia, con mucha menos memoria.
+- **El uso de memoria se adapta a tu equipo:** Con mucha memoria libre, Breezell tiene más a mano y va más rápido. Cuando falta, primero libera memoria; el trabajo grande espera y sigue solo más tarde, y las respuestas en curso no se cortan.
+- **Se conserva más tras un cierre inesperado:** Los chats se guardan más a menudo, y los cambios que aún no habías conservado ni descartado vuelven al abrir Breezell de nuevo.
+- **Las imágenes grandes se pegan más rápido:** Pegar varias imágenes grandes a la vez tarda aproximadamente la cuarta parte.
+- **Dos chats a la vez ya no se mezclan:** Con dos chats en marcha al mismo tiempo, lo que la IA pasaba a sus herramientas podía mezclarse. Está corregido.
+
 ## 1.4.784 · Hot Update · 2026-12-31
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

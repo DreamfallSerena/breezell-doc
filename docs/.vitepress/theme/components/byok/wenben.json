@@ -576,7 +576,8 @@
   "customApiLink.open": "Open in Box",
   "customApiLink.problem.baseUrl": "it has no valid http(s) address",
   "customApiLink.problem.apiKey": "it has no valid key",
-  "customApiLink.problem.protocol": "its protocol is not openai, openai-responses, anthropic or gemini"
+  "customApiLink.problem.protocol": "its protocol is not openai, openai-responses, anthropic or gemini",
+  "review.report.checkAgain": "Check these again"
  },
  "zh-hans": {
   "box.title": "Breezell 设置",
@@ -1155,7 +1156,8 @@
   "customApiLink.open": "在 Box 中打开",
   "customApiLink.problem.baseUrl": "它没有有效的 http(s) 地址",
   "customApiLink.problem.apiKey": "它没有有效的密钥",
-  "customApiLink.problem.protocol": "它的协议不是 openai、openai-responses、anthropic 或 gemini"
+  "customApiLink.problem.protocol": "它的协议不是 openai、openai-responses、anthropic 或 gemini",
+  "review.report.checkAgain": "只重新复核"
  },
  "zh-hant": {
   "box.title": "Breezell 設定",
@@ -1734,7 +1736,8 @@
   "customApiLink.open": "在 Box 中開啟",
   "customApiLink.problem.baseUrl": "它沒有有效的 http(s) 位址",
   "customApiLink.problem.apiKey": "它沒有有效的金鑰",
-  "customApiLink.problem.protocol": "它的協定不是 openai、openai-responses、anthropic 或 gemini"
+  "customApiLink.problem.protocol": "它的協定不是 openai、openai-responses、anthropic 或 gemini",
+  "review.report.checkAgain": "只重新複核"
  },
  "ja": {
   "box.title": "Breezell 設定",
@@ -2313,7 +2316,8 @@
   "customApiLink.open": "Box で開く",
   "customApiLink.problem.baseUrl": "有効な http(s) アドレスがありません",
   "customApiLink.problem.apiKey": "有効なキーがありません",
-  "customApiLink.problem.protocol": "プロトコルが openai、openai-responses、anthropic、gemini のいずれでもありません"
+  "customApiLink.problem.protocol": "プロトコルが openai、openai-responses、anthropic、gemini のいずれでもありません",
+  "review.report.checkAgain": "再確認だけやり直す"
  },
  "ko": {
   "box.title": "Breezell 설정",
@@ -2892,7 +2896,8 @@
   "customApiLink.open": "Box에서 열기",
   "customApiLink.problem.baseUrl": "유효한 http(s) 주소가 없습니다",
   "customApiLink.problem.apiKey": "유효한 키가 없습니다",
-  "customApiLink.problem.protocol": "프로토콜이 openai, openai-responses, anthropic, gemini 중 하나가 아닙니다"
+  "customApiLink.problem.protocol": "프로토콜이 openai, openai-responses, anthropic, gemini 중 하나가 아닙니다",
+  "review.report.checkAgain": "재확인만 다시 하기"
  },
  "es": {
   "box.title": "Ajustes de Breezell",
@@ -3471,7 +3476,8 @@
   "customApiLink.open": "Abrir en Box",
   "customApiLink.problem.baseUrl": "no tiene una dirección http(s) válida",
   "customApiLink.problem.apiKey": "no tiene una clave válida",
-  "customApiLink.problem.protocol": "su protocolo no es openai, openai-responses, anthropic ni gemini"
+  "customApiLink.problem.protocol": "su protocolo no es openai, openai-responses, anthropic ni gemini",
+  "review.report.checkAgain": "Repetir solo la comprobación"
  },
  "pt-br": {
   "box.title": "Configurações do Breezell",
@@ -4050,7 +4056,8 @@
   "customApiLink.open": "Abrir no Box",
   "customApiLink.problem.baseUrl": "ele não tem um endereço http(s) válido",
   "customApiLink.problem.apiKey": "ele não tem uma chave válida",
-  "customApiLink.problem.protocol": "o protocolo dele não é openai, openai-responses, anthropic nem gemini"
+  "customApiLink.problem.protocol": "o protocolo dele não é openai, openai-responses, anthropic nem gemini",
+  "review.report.checkAgain": "Repetir só a verificação"
  },
  "ru": {
   "box.title": "Настройки Breezell",
@@ -4629,6 +4636,7 @@
   "customApiLink.open": "Открыть в Box",
   "customApiLink.problem.baseUrl": "в ней нет правильного адреса http(s)",
   "customApiLink.problem.apiKey": "в ней нет правильного ключа",
-  "customApiLink.problem.protocol": "её протокол — не openai, openai-responses, anthropic или gemini"
+  "customApiLink.problem.protocol": "её протокол — не openai, openai-responses, anthropic или gemini",
+  "review.report.checkAgain": "Повторить только перепроверку"
  }
 }

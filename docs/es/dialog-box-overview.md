@@ -271,6 +271,7 @@ La IA enumera uno por uno los problemas, con su gravedad y su ubicación, y desp
 
 - **<BzWenben jian="review.deep.label" />**: actívala en el mismo menú; las revisiones siguientes también la usan. <BzWenben jian="review.deep.hint" />
 - **Pasar las correcciones a otro modo**: marca los problemas que quieras resolver y, junto a <BzWenben jian="review.report.handTo" />, elige Agent, Entanglement o Myth. Los modos con candado necesitan desbloquearse antes o tener el plan correspondiente (Myth suele requerir un plan de pago; lo que vale es lo que muestre la aplicación).
+- **<BzWenben jian="review.report.checkAgain" />**: cada problema se comprueba una segunda vez y la tarjeta muestra cómo avanza. Si falla, se intenta una vez más; si vuelve a fallar, la tarjeta indica el motivo y este botón repite solo la comprobación, no toda la revisión.
 - **<BzWenben jian="review.again" />**: tiene en cuenta los problemas ya señalados y los que se entregaron a Agent para corregir. Si no hay problemas graves, el informe te dice que puedes parar después de arreglar estos.
 - Los archivos binarios, generados, de bloqueo o demasiado grandes no se leen, y el informe lo indica.
 

@@ -271,6 +271,7 @@ AI 會逐一列出問題、嚴重程度和位置，然後再複核一遍。舊�
 
 - **<BzWenben jian="review.deep.label" />**：在同一個選單中開啟，之後的審查也會沿用。<BzWenben jian="review.deep.hint" />
 - **交給其他模式修復**：勾選要處理的問題，在 <BzWenben jian="review.report.handTo" /> 旁選 Agent、Entanglement 或 Myth。帶鎖頭的模式要先解鎖或有對應方案（Myth 一般需要付費方案，以 App 顯示為準）。
+- **<BzWenben jian="review.report.checkAgain" />**：每個問題都會再複核一遍，卡片上看得到進度。出錯時會自動再試一次；還是失敗，卡片會寫出原因，按這個按鈕就只重做複核，不必整個重審。
 - **<BzWenben jian="review.again" />**：會參考先前回報過和已交給 Agent 修復的問題。沒有嚴重問題時，報告會告訴你修完這些就可以停了。
 - 二進位、自動產生、鎖定檔或太大的檔案不會讀取，報告中會註明。
 

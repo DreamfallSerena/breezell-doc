@@ -5,6 +5,31 @@ next: false
 
 # Changelog
 
+## 1.4.785 · Hot Update · 2027-01-01
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+**This version changes a large part of Breezell's core code and makes working with Codex better. If you run into a problem, please go back to the previous version and tell us: open Box ▸ Updates, check for updates, then pick 1.4.784 under "Switch to another version". If the update is offered again afterwards, press "Not now".**
+
+### Chat
+
+- **Codex and GPT no longer go round in circles:** In long tasks with a Codex sign-in or other GPT models, the AI could forget files it had just read once about half of the chat's room was used, and keep looking at the same ones over and over. This is fixed. Should it look up the same things again and again after all, Breezell tells it so first, and stops it if it gets no further.
+- **Summaries stay in view:** When the AI had written its summary and a background command then made it add one more line, the summary was folded away under "Worked for". It now stays outside.
+- **A review shows how its second look is going:** While a review checks its findings again, you see the step it is at and the time it has taken. If that fails, it is tried once more; if it fails again, the card says why and offers "Check these again", so the whole review need not be repeated.
+
+### Code
+
+- **Search finds the right place sooner:** When the AI searches your code, the most relevant results come first. If nothing matches, it looks again in another way by itself and lists similar names. It can also read a function or class directly by its name.
+- **Read-only files are named as such:** When the AI is to change a file you marked as read-only, it now says that it cannot, instead of showing the change as made while the file stayed the same.
+
+### Stability and performance
+
+- **Large files take less memory:** Changing a very large file now handles only the part that changes, and takes far less memory.
+- **Memory use fits your computer:** With plenty of free memory, Breezell keeps more at hand to be faster. When memory runs short, it gives some back first; large work waits and goes on by itself later, and replies under way are not cut off.
+- **More is kept after an unexpected exit:** Chats are saved more often, and changes you had not yet kept or discarded are back when you open Breezell again.
+- **Large pictures paste faster:** Pasting several large pictures at once takes about a quarter of the time.
+- **Two chats at once no longer get mixed up:** With two chats running at the same time, what the AI gave its tools in one could get mixed up with the other. This is fixed.
+
 ## 1.4.784 · Hot Update · 2026-12-31
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

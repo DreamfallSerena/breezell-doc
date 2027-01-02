@@ -271,6 +271,7 @@ A IA lista cada problema, a gravidade e o local, e depois confere tudo mais uma 
 
 - **<BzWenben jian="review.deep.label" />**: ative no mesmo menu; as revisões seguintes continuam assim. <BzWenben jian="review.deep.hint" />
 - **Passar a correção a outro modo**: marque os problemas a tratar e escolha Agent, Entanglement ou Myth ao lado de <BzWenben jian="review.report.handTo" />. Um modo com cadeado precisa antes ser desbloqueado ou ter o plano correspondente (Myth normalmente exige um plano pago; vale o que o aplicativo mostrar).
+- **<BzWenben jian="review.report.checkAgain" />**: cada problema é verificado uma segunda vez, e o cartão mostra o andamento. Se falhar, há mais uma tentativa; se falhar de novo, o cartão informa o motivo, e este botão repete só a verificação, não a revisão inteira.
 - **<BzWenben jian="review.again" />**: leva em conta os problemas já relatados e os que foram passados ao Agent para correção. Quando não há problemas graves, o relatório diz que você pode parar depois de corrigir esses.
 - Arquivos binários, gerados automaticamente, de bloqueio (lock) ou grandes demais não são lidos, e o relatório avisa.
 

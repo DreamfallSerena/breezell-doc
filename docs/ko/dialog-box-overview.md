@@ -271,6 +271,7 @@ AI는 문제, 심각도, 위치를 하나씩 나열한 다음 다시 한번 검�
 
 - **<BzWenben jian="review.deep.label" />**: 같은 메뉴에서 켜며, 이후의 리뷰에도 그대로 적용됩니다. <BzWenben jian="review.deep.hint" />
 - **다른 모드에 수정 맡기기**: 처리할 문제를 체크하고, <BzWenben jian="review.report.handTo" /> 옆에서 Agent, Entanglement 또는 Myth를 고릅니다. 자물쇠가 있는 모드는 먼저 잠금을 해제하거나 해당 요금제가 있어야 합니다(Myth는 보통 유료 플랜이 필요하며, App에 표시되는 내용을 따릅니다).
+- **<BzWenben jian="review.report.checkAgain" />**: 문제마다 한 번 더 확인하며, 진행 상황이 카드에 표시됩니다. 실패하면 자동으로 한 번 더 시도하고, 또 실패하면 카드에 이유가 나옵니다. 이 버튼은 검토 전체가 아니라 재확인만 다시 합니다.
 - **<BzWenben jian="review.again" />**: 이전에 보고한 문제와 Agent에게 맡겨 수정한 문제를 참고합니다. 심각한 문제가 없으면 이것들만 고치고 그만해도 된다고 보고서가 알려 줍니다.
 - 바이너리, 자동 생성 파일, 잠금 파일, 너무 큰 파일은 읽지 않으며, 보고서에 그렇게 표시됩니다.
 

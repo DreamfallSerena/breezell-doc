@@ -271,6 +271,7 @@ The AI lists each problem with its severity and location, then checks them a sec
 
 - **<BzWenben jian="review.deep.label" />**: turn it on in the same menu; later reviews keep it. <BzWenben jian="review.deep.hint" />
 - **Hand fixes to another mode**: tick the problems to deal with, then choose Agent, Entanglement or Myth next to <BzWenben jian="review.report.handTo" />. A mode with a lock has to be unlocked first or needs the matching plan (Myth usually needs a paid plan; what the app shows applies).
+- **<BzWenben jian="review.report.checkAgain" />**: each problem is checked a second time, and the card shows how far that is. If it fails, it is tried once more by itself; if it fails again, the card says why, and this button repeats only the second check, not the whole review.
 - **<BzWenben jian="review.again" />**: takes into account the problems reported before and those already handed to Agent. When no serious problems are left, the report tells you that you can stop once these are fixed.
 - Binary, generated, lock and oversized files are not read; the report says so.
 
