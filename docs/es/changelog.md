@@ -5,6 +5,16 @@ next: false
 
 # Registro de cambios
 
+## 1.4.786 · Hot Update · 2027-01-02
+
+Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.
+
+### Estabilidad y rendimiento
+
+- **Los proyectos grandes ya no dejan el equipo al máximo:** Cuando la IA buscaba o cambiaba código en un proyecto muy grande, Breezell podía hacer varias búsquedas a la vez: el procesador se quedaba al máximo y, a veces, el resultado no llegaba. Ahora las búsquedas se hacen por turnos y dejan parte del procesador para los demás programas, y sus resultados llegan. Buscar en una carpeta pequeña sigue siendo inmediato.
+- **Menos trabajo después de un cambio:** Cuando la IA cambia varias funciones a la vez, una sola búsqueda encuentra todo lo que aún las usa. Si el proyecto es demasiado grande para revisarlo rápido, esa comprobación se omite en lugar de ocupar el equipo para nada.
+- **Detener surte efecto al momento:** Al detener la respuesta, la búsqueda de texto en curso termina al momento y ya no sigue en segundo plano.
+
 ## 1.4.785 · Hot Update · 2027-01-01
 
 Una actualización en caliente para 1.4.7, sin necesidad de reinstalar: Breezell la ofrece por sí solo, o compruébala en «Actualizaciones», al pie de la barra lateral de Box.

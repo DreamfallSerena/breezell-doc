@@ -5,6 +5,16 @@ next: false
 
 # Changelog
 
+## 1.4.786 · Hot Update · 2027-01-02
+
+This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.
+
+### Stability and performance
+
+- **Large projects no longer keep the computer at full load:** When the AI searched or changed code in a very large project, Breezell could run several searches at once. That kept the processor at full load, and sometimes no result came back at all. Searches now take turns and leave part of the processor to your other programs, and their results come back. A search of a small folder is still answered at once.
+- **Less work after a change:** When the AI changes several functions at once, a single search now finds everything that still uses them. Where a project is too large to check quickly, this is left out instead of keeping the computer busy for nothing.
+- **Stop really stops:** When you press Stop, a text search under way ends at once. It no longer goes on in the background.
+
 ## 1.4.785 · Hot Update · 2027-01-01
 
 This is a hot update for 1.4.7, so there is nothing to reinstall: Breezell offers the download by itself, or check by hand under "Updates" at the bottom of the Box side bar.

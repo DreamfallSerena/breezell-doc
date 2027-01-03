@@ -5,6 +5,16 @@ next: false
 
 # Registro de alterações
 
+## 1.4.786 · Hot Update · 2027-01-02
+
+Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
+
+### Estabilidade e desempenho
+
+- **Projetos grandes não deixam mais o computador no máximo:** Quando a IA pesquisava ou alterava código em um projeto muito grande, o Breezell podia fazer várias pesquisas ao mesmo tempo: o processador ficava no máximo e, às vezes, o resultado não chegava. Agora as pesquisas se revezam e deixam parte do processador para os outros programas, e os resultados chegam. Pesquisar em uma pasta pequena continua imediato.
+- **Menos trabalho depois de uma alteração:** Quando a IA altera várias funções de uma vez, uma única pesquisa encontra tudo o que ainda as usa. Se o projeto for grande demais para verificar rápido, essa verificação é deixada de lado em vez de ocupar o computador à toa.
+- **Parar funciona na hora:** Ao parar a resposta, a pesquisa de texto em andamento termina na hora e não continua mais em segundo plano.
+
 ## 1.4.785 · Hot Update · 2027-01-01
 
 Uma atualização rápida para a 1.4.7, sem precisar reinstalar: o Breezell a oferece sozinho, ou verifique em «Atualizações» no pé da barra lateral do Box.
